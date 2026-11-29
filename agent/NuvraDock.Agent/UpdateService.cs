@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Formats.Tar;
 using System.IO.Compression;
 using System.Net.Http.Json;
 using System.Runtime.InteropServices;
@@ -166,9 +167,10 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
                 catch (Exception ex) when (Transient(ex, ct))
                 {
                     var dlBase = $"https://github.com/{repo}/releases/download/{tag}";
+                    var ext = OperatingSystem.IsWindows() ? "zip" : "tar.gz";
                     _latest = new Release(ver, releaseUrl,
                         $"{dlBase}/NuvraDock-{ver}.apk",
-                        $"{dlBase}/NuvraDockAgent-{ver}-{AppPaths.Rid}.zip",
+                        $"{dlBase}/NuvraDockAgent-{ver}-{AppPaths.Rid}.{ext}",
                         $"{dlBase}/SHA256SUMS-{ver}.txt",
                         $"{dlBase}/NuvraDock-{ver}-{AppPaths.Rid}.dmg");
                 }
@@ -526,15 +528,37 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
     private async Task UpdateAgentAsync(CancellationToken ct)
     {
         _state = "updating agent";
-        var zip = await VerifiedDownloadAsync(_latest!.AgentZip!, $"PhoneDeskAgent-{_latest.Version}.zip", ct);
+        var url = _latest!.AgentZip!;
+        var isTarGz = url.EndsWith(".tar.gz", StringComparison.OrdinalIgnoreCase);
+        var assetName = Path.GetFileName(new Uri(url).AbsolutePath);
+        if (string.IsNullOrWhiteSpace(assetName)) assetName = $"NuvraDockAgent-{_latest.Version}.{(isTarGz ? "tar.gz" : "zip")}";
+        var archive = await VerifiedDownloadAsync(url, assetName, ct);
         var staging = Path.Combine(DownloadsDir, "agent-" + _latest.Version);
         if (Directory.Exists(staging)) Directory.Delete(staging, true);
-        ZipFile.ExtractToDirectory(zip, staging);
-        if (!File.Exists(Path.Combine(staging, ExeName))) throw new InvalidOperationException($"the agent package has no {ExeName}");
-
-        foreach (var src in Directory.EnumerateFiles(staging, "*", SearchOption.AllDirectories))
+        Directory.CreateDirectory(staging);
+        if (isTarGz)
         {
-            var rel = Path.GetRelativePath(staging, src);
+            using var fs = File.OpenRead(archive);
+            using var gz = new GZipStream(fs, CompressionMode.Decompress);
+            TarFile.ExtractToDirectory(gz, staging, overwriteFiles: true);
+        }
+        else
+        {
+            ZipFile.ExtractToDirectory(archive, staging);
+        }
+
+        // Support archives whose contents live directly at root or inside one top-level folder
+        var payloadRoot = staging;
+        if (!File.Exists(Path.Combine(payloadRoot, ExeName)))
+        {
+            var nested = Directory.EnumerateDirectories(staging).FirstOrDefault(d => File.Exists(Path.Combine(d, ExeName)));
+            if (nested is not null) payloadRoot = nested;
+        }
+        if (!File.Exists(Path.Combine(payloadRoot, ExeName))) throw new InvalidOperationException($"the agent package has no {ExeName}");
+
+        foreach (var src in Directory.EnumerateFiles(payloadRoot, "*", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(payloadRoot, src);
             var dst = Path.Combine(InstallDir, rel);
             Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
             if (File.Exists(dst))
@@ -545,7 +569,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
             }
             File.Move(src, dst);
         }
-        if (!OperatingSystem.IsWindows()) // zip files do not keep the executable bit
+        if (!OperatingSystem.IsWindows()) // archives may not keep the executable bit
             File.SetUnixFileMode(Path.Combine(InstallDir, ExeName), (UnixFileMode)0b111_101_101);
         log.LogInformation("agent updated to {Version}, restarting", _latest.Version);
         _state = "restarting";
@@ -706,7 +730,9 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
             var name = a.GetProperty("name").GetString() ?? "";
             var url = a.GetProperty("browser_download_url").GetString();
             if ((name.StartsWith("NuvraDock-", StringComparison.OrdinalIgnoreCase) || name.StartsWith("PhoneDesk-", StringComparison.OrdinalIgnoreCase)) && name.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) apk = url;
-            if ((name.StartsWith("NuvraDockAgent-", StringComparison.OrdinalIgnoreCase) || name.StartsWith("PhoneDeskAgent-", StringComparison.OrdinalIgnoreCase)) && name.EndsWith($"-{rid}.zip", StringComparison.OrdinalIgnoreCase)) zip = url;
+            if ((name.StartsWith("NuvraDockAgent-", StringComparison.OrdinalIgnoreCase) || name.StartsWith("PhoneDeskAgent-", StringComparison.OrdinalIgnoreCase))
+                && (name.EndsWith($"-{rid}.zip", StringComparison.OrdinalIgnoreCase) || name.EndsWith($"-{rid}.tar.gz", StringComparison.OrdinalIgnoreCase)))
+                zip = url;
             if ((name.StartsWith("NuvraDock-", StringComparison.OrdinalIgnoreCase) || name.StartsWith("PhoneDesk-", StringComparison.OrdinalIgnoreCase)) && name.EndsWith($"-{rid}.dmg", StringComparison.OrdinalIgnoreCase)) dmg = url;
             if (name.StartsWith("SHA256SUMS-", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)) sums = url;
         }
