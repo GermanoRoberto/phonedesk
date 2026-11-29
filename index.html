@@ -26,6 +26,341 @@
       --pd-radius: 18px;
       --pd-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
     }
+  
+    /* ================= 6 TELAS STANDBY & SELETOR NA TELA ================= */
+    .standby-top-bar {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      right: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 40;
+      pointer-events: auto;
+    }
+    .standby-screen-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px;
+      max-width: 100%;
+    }
+    .standby-screen-tabs::-webkit-scrollbar { display: none; }
+    .s-tab {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      font-size: clamp(10px, 1.4vw, 12px);
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+    .s-tab:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #f1f5f9;
+    }
+    .s-tab.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #34d399;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+    }
+    .s-tab-gear {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+    .s-tab-gear:hover {
+      color: #34d399;
+      border-color: #10b981;
+    }
+
+    /* As 6 Opções de Tela Standby */
+    .standby-view {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease;
+    }
+    .standby-view.active {
+      display: flex;
+    }
+
+    /* Tela 1: Standby Original Split */
+    .view-split {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 20px;
+      padding: clamp(16px, 3vh, 28px) clamp(24px, 4.5vw, 48px);
+    }
+
+    /* Tela 2: Retro Flip Full */
+    .view-flip-full {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: 16px;
+    }
+    .view-flip-full .flip-colon-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #86efac;
+      opacity: 0.85;
+      box-shadow: 0 0 10px rgba(134, 239, 172, 0.5);
+    }
+
+    /* Tela 3: Analógico Suíço Full */
+    .view-analog-full {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: 12px;
+    }
+
+    /* Tela 4: Vertical Pixel */
+    .view-vertical-pixel {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(24px, 5vw, 48px);
+      width: 100%;
+    }
+    .pixel-clock-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 0.82;
+      letter-spacing: -0.05em;
+      font-weight: 900;
+    }
+    .pixel-h {
+      font-size: clamp(74px, 14vw, 110px);
+      color: #ffffff;
+      text-shadow: 0 0 28px rgba(255, 255, 255, 0.28);
+    }
+    .pixel-m {
+      font-size: clamp(74px, 14vw, 110px);
+      color: #86efac;
+      text-shadow: 0 0 28px rgba(134, 239, 172, 0.35);
+    }
+    .pixel-divider {
+      width: 3px;
+      height: clamp(80px, 18vh, 120px);
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+    }
+    .pixel-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    /* Tela 5: Smart Hub Split */
+    .view-smart-hub {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(20px, 4vw, 36px);
+      width: 100%;
+      padding: clamp(16px, 3vh, 28px) clamp(24px, 4.5vw, 48px);
+    }
+    .view-smart-hub.active {
+      display: grid !important;
+    }
+    .hub-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px 20px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Tela 6: Horizontal Puro */
+    .view-horizontal-puro {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: 8px;
+    }
+    .puro-clock {
+      display: flex;
+      align-items: baseline;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.05em;
+      text-shadow: 0 0 32px rgba(255, 255, 255, 0.32);
+    }
+    .puro-clock .puro-num {
+      font-size: clamp(96px, 22vw, 160px);
+      line-height: 0.88;
+    }
+    .puro-colon {
+      font-size: clamp(72px, 16vw, 120px);
+      padding: 0 6px;
+      color: #94a3b8;
+      opacity: 0.8;
+      animation: softBlink 2.5s ease-in-out infinite;
+    }
+    .puro-date {
+      font-size: clamp(13px, 2.2vw, 18px);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* ================= MODAL DE PERSONALIZAÇÃO NA TELA ================= */
+    .customizer-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(14px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeInModal 0.25s ease;
+    }
+    .customizer-modal-backdrop.open {
+      display: flex;
+    }
+    @keyframes fadeInModal {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .customizer-modal-content {
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.95);
+      color: #f8fafc;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .modal-sec-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-grid-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .opt-card-btn {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .opt-card-btn:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(30, 41, 59, 0.8);
+    }
+    .opt-card-btn.selected {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.2);
+    }
+    .opt-card-btn .opt-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+    .opt-card-btn.selected .opt-badge {
+      color: #34d399;
+    }
+    .opt-card-btn .opt-desc {
+      font-size: 10px;
+      color: #64748b;
+      line-height: 1.25;
+    }
+    .opt-card-btn.selected .opt-desc {
+      color: #a7f3d0;
+    }
+    
   </style>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -936,7 +1271,7 @@
 <body>
   <div id="pdWallpaper"></div>
   <div id="pdWallpaperDim"></div>
-  <button type="button" onclick="openSettingsOnPC()" class="btn-settings" title="Abrir Configurações no Monitor do Computador" aria-label="Configurações">
+  <button type="button" onclick="toggleScreenCustomizer()" class="btn-settings" title="Opções de Tela & Configurações" aria-label="Configurações">
     <svg style="width: 15px; height: 15px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
   </button>
 
@@ -956,85 +1291,183 @@
 
   <div class="track" id="track">
 
-    <!-- TELA 1: HOME (STANDBY MODULAR) -->
-    <div class="page standby-page" data-page="home" id="pageHome" data-layout="split">
-      <div class="standby-clock-container" id="standbyClockBox" onclick="cycleClockStyle()" title="Toque para alternar o estilo do relógio">
-        <!-- 1. Standard Mint -->
-        <div class="clock-element clock-standard" id="clkStyleStandard">
-          <span class="standby-num" id="clkH">--</span>
-          <span class="standby-num colon-char" style="opacity: 0.85; padding: 0 4px;">:</span>
-          <span class="standby-num" id="clkM">--</span>
+        <!-- TELA 1: HOME (STANDBY MODULAR COM AS 6 OPÇÕES DE TELA) -->
+    <div class="page standby-page" data-page="home" id="pageHome">
+      
+      <!-- Barra Superior de Seleção Direta na Tela -->
+      <div class="standby-top-bar" id="standbyTopBar">
+        <div class="standby-screen-tabs">
+          <button type="button" class="s-tab" id="stab1" onclick="setStandbyScreen(1)">1. StandBy Original</button>
+          <button type="button" class="s-tab" id="stab2" onclick="setStandbyScreen(2)">2. Retro Flip</button>
+          <button type="button" class="s-tab" id="stab3" onclick="setStandbyScreen(3)">3. Analógico</button>
+          <button type="button" class="s-tab" id="stab4" onclick="setStandbyScreen(4)">4. Vertical Pixel</button>
+          <button type="button" class="s-tab" id="stab5" onclick="setStandbyScreen(5)">5. Smart Hub</button>
+          <button type="button" class="s-tab" id="stab6" onclick="setStandbyScreen(6)">6. Horizontal Puro</button>
         </div>
-
-        <!-- 2. Retro Flip Placas -->
-        <div class="clock-element clock-flip" id="clkStyleFlip" style="display: none;">
-          <div class="retro-flip-card">
-            <span class="flip-num" id="flipH">--</span>
-          </div>
-          <span class="flip-colon">:</span>
-          <div class="retro-flip-card" id="flipCardM">
-            <span class="flip-num" id="flipM">--</span>
-          </div>
-        </div>
-
-        <!-- 3. Vazado Duo Outline -->
-        <div class="clock-element clock-outline" id="clkStyleOutline" style="display: none;">
-          <span class="standby-num outline-h" id="outlineH">--</span>
-          <span class="standby-num colon-char" style="opacity: 0.75; padding: 0 4px;">:</span>
-          <span class="standby-num outline-m" id="outlineM">--</span>
-        </div>
-
-        <!-- 4. Branco Puro -->
-        <div class="clock-element clock-white" id="clkStyleWhite" style="display: none;">
-          <span class="standby-num white-num" id="whiteH">--</span>
-          <span class="standby-num colon-char" style="opacity: 0.75; padding: 0 4px; color: #94a3b8;">:</span>
-          <span class="standby-num white-num" id="whiteM">--</span>
-        </div>
-
-        <!-- 5. Analógico Suíço -->
-        <div class="clock-element clock-analog" id="clkStyleAnalog" style="display: none;">
-          <div class="clock-analog-face">
-            <span class="analog-mark m12">12</span>
-            <span class="analog-mark m3">3</span>
-            <span class="analog-mark m6">6</span>
-            <span class="analog-mark m9">9</span>
-            <div class="analog-pin"></div>
-            <div class="analog-hand hand-hour" id="analogH"></div>
-            <div class="analog-hand hand-min" id="analogM"></div>
-          </div>
-        </div>
+        <button type="button" class="s-tab-gear" onclick="toggleScreenCustomizer()" title="Opções e Temas">
+          <svg style="width: 12px; height: 12px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          <span>Personalizar</span>
+        </button>
       </div>
 
-      <!-- Data centralizada quando em layout center -->
-      <div class="standby-center-date" id="standbyCenterDate" style="display: none;">
-        <span id="centerDay">---, --</span>
-      </div>
+      <!-- ================= TELA 1: STANDBY ORIGINAL (SPLIT COM AGENDA & CLIMA) ================= -->
+      <div class="standby-view view-split active" id="screenView1">
+        <div class="standby-clock-container" id="standbyClockBox" onclick="cycleClockStyle()" title="Toque para alternar o estilo do relógio">
+          <!-- 1. Standard Mint -->
+          <div class="clock-element clock-standard" id="clkStyleStandard">
+            <span class="standby-num" id="clkH">--</span>
+            <span class="standby-num colon-char" style="opacity: 0.85; padding: 0 4px;">:</span>
+            <span class="standby-num" id="clkM">--</span>
+          </div>
 
-      <div class="standby-right">
-        <div>
-          <div style="font-size: clamp(22px, 3.6vw, 32px); font-weight: 900; text-transform: uppercase; color: #ffffff; letter-spacing: -0.5px;" id="fullDay">---, --</div>
-          <div style="font-size: clamp(13px, 1.9vw, 16px); font-weight: 700; color: #cbd5e1; margin-top: 2px;" id="fullMonth">---</div>
+          <!-- 2. Retro Flip Placas -->
+          <div class="clock-element clock-flip" id="clkStyleFlip" style="display: none;">
+            <div class="retro-flip-card">
+              <span class="flip-num" id="flipH">--</span>
+            </div>
+            <span class="flip-colon">:</span>
+            <div class="retro-flip-card" id="flipCardM">
+              <span class="flip-num" id="flipM">--</span>
+            </div>
+          </div>
+
+          <!-- 3. Vazado Duo Outline -->
+          <div class="clock-element clock-outline" id="clkStyleOutline" style="display: none;">
+            <span class="standby-num outline-h" id="outlineH">--</span>
+            <span class="standby-num colon-char" style="opacity: 0.75; padding: 0 4px;">:</span>
+            <span class="standby-num outline-m" id="outlineM">--</span>
+          </div>
+
+          <!-- 4. Branco Puro -->
+          <div class="clock-element clock-white" id="clkStyleWhite" style="display: none;">
+            <span class="standby-num white-num" id="whiteH">--</span>
+            <span class="standby-num colon-char" style="opacity: 0.75; padding: 0 4px; color: #94a3b8;">:</span>
+            <span class="standby-num white-num" id="whiteM">--</span>
+          </div>
+
+          <!-- 5. Analógico Suíço -->
+          <div class="clock-element clock-analog" id="clkStyleAnalog" style="display: none;">
+            <div class="clock-analog-face">
+              <span class="analog-mark m12">12</span>
+              <span class="analog-mark m3">3</span>
+              <span class="analog-mark m6">6</span>
+              <span class="analog-mark m9">9</span>
+              <div class="analog-pin"></div>
+              <div class="analog-hand hand-hour" id="analogH"></div>
+              <div class="analog-hand hand-min" id="analogM"></div>
+            </div>
+          </div>
         </div>
 
-        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 14px;">
-          <div id="wIcon" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
-            <svg style="width: 44px; height: 44px; color: #f59e0b;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          </div>
+        <div class="standby-right">
           <div>
-            <div style="font-size: clamp(32px, 5vw, 42px); font-weight: 900; line-height: 1; color: #ffffff;" id="wTemp">--°</div>
-            <div style="font-size: clamp(11px, 1.5vw, 13px); font-weight: 700; color: #94a3b8; margin-top: 3px;" id="wCity">Carregando clima...</div>
+            <div style="font-size: clamp(22px, 3.6vw, 32px); font-weight: 900; text-transform: uppercase; color: #ffffff; letter-spacing: -0.5px;" id="fullDay">---, --</div>
+            <div style="font-size: clamp(13px, 1.9vw, 16px); font-weight: 700; color: #cbd5e1; margin-top: 2px;" id="fullMonth">---</div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: flex-end; gap: 14px;">
+            <div id="wIcon" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+              <svg style="width: 44px; height: 44px; color: #f59e0b;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </div>
+            <div>
+              <div style="font-size: clamp(32px, 5vw, 42px); font-weight: 900; line-height: 1; color: #ffffff;" id="wTemp">--°</div>
+              <div style="font-size: clamp(11px, 1.5vw, 13px); font-weight: 700; color: #94a3b8; margin-top: 3px;" id="wCity">Carregando clima...</div>
+            </div>
+          </div>
+
+          <div id="weatherAlert" style="display: none; align-items: center; justify-content: flex-end; gap: 8px; font-size: clamp(12px, 1.8vw, 15px); font-weight: 700; margin-top: 8px; width: 100%; text-align: right;"></div>
+
+          <div class="standby-divider" id="standbyStatus" style="display: none; margin-top: 8px;">
+            <span class="status-dot"></span>
+            <span id="standbyStatusText" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></span>
           </div>
         </div>
+      </div>
 
-        <!-- Alerta de Clima (logo abaixo da temperatura) -->
-        <div id="weatherAlert" style="display: none; align-items: center; justify-content: flex-end; gap: 8px; font-size: clamp(12px, 1.8vw, 15px); font-weight: 700; margin-top: 8px; width: 100%; text-align: right;"></div>
+      <!-- ================= TELA 2: RETRO FLIP PLACAS MECÂNICAS (TELA CHEIA) ================= -->
+      <div class="standby-view view-flip-full" id="screenView2">
+        <div class="flex items-center gap-4 select-none" style="display: flex; align-items: center; gap: clamp(12px, 2.5vw, 24px);">
+          <div class="retro-flip-card" id="fHourCard2">
+            <span class="flip-num" id="fHourTxt2">--</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="flip-colon-dot"></div>
+            <div class="flip-colon-dot"></div>
+          </div>
+          <div class="retro-flip-card" id="fMinCard2">
+            <span class="flip-num" id="fMinTxt2">--</span>
+          </div>
+        </div>
+        <div class="puro-date" id="flipFullDate">---, -- DE ---</div>
+      </div>
 
-        <!-- Compromissos da Agenda (abaixo do alerta, oculto se não houver compromissos) -->
-        <div class="standby-divider" id="standbyStatus" style="display: none; margin-top: 8px;">
-          <span class="status-dot"></span>
-          <span id="standbyStatusText" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></span>
+      <!-- ================= TELA 3: ANALÓGICO SUÍÇO (MOSTRADOR CIRCULAR PURO) ================= -->
+      <div class="standby-view view-analog-full" id="screenView3">
+        <div class="clock-analog-face" style="width: clamp(170px, 34vw, 240px); height: clamp(170px, 34vw, 240px);">
+          <span class="analog-mark m12">12</span>
+          <span class="analog-mark m3">3</span>
+          <span class="analog-mark m6">6</span>
+          <span class="analog-mark m9">9</span>
+          <div class="analog-pin" style="width: 14px; height: 14px;"></div>
+          <div class="analog-hand hand-hour" id="analogH3" style="width: 4px; height: 32%;"></div>
+          <div class="analog-hand hand-min" id="analogM3" style="width: 3px; height: 46%;"></div>
+        </div>
+        <div class="puro-date" id="analogFullDate">---, -- DE ---</div>
+      </div>
+
+      <!-- ================= TELA 4: VERTICAL PIXEL (GOOGLE PIXEL / NOTHING OS) ================= -->
+      <div class="standby-view view-vertical-pixel" id="screenView4">
+        <div class="pixel-clock-stack">
+          <span class="pixel-h" id="pixelH">--</span>
+          <span class="pixel-m" id="pixelM">--</span>
+        </div>
+        <div class="pixel-divider"></div>
+        <div class="pixel-meta">
+          <div style="font-size: clamp(20px, 3.5vw, 28px); font-weight: 900; text-transform: uppercase; color: #ffffff; letter-spacing: -0.5px;" id="pixelDay">---</div>
+          <div style="font-size: clamp(12px, 1.8vw, 15px); font-weight: 700; color: #94a3b8;" id="pixelDate">---, -- de ---</div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: clamp(11px, 1.6vw, 13px); font-weight: 700; color: #34d399; margin-top: 4px;" id="pixelWeather">
+            <span style="font-size: 16px; font-weight: 900; color: #ffffff;" id="pixelTemp">--°</span>
+            <span id="pixelCity">Carregando...</span>
+          </div>
+          <div id="pixelEvent" style="font-size: clamp(11px, 1.5vw, 12px); color: #cbd5e1; background: rgba(255,255,255,0.06); padding: 4px 8px; border-radius: 6px; display: none;"></div>
         </div>
       </div>
+
+      <!-- ================= TELA 5: SMART HUB SPLIT (ESTILO NEST HUB / ECHO SHOW) ================= -->
+      <div class="standby-view view-smart-hub" id="screenView5">
+        <div style="display: flex; flex-direction: column; justify-content: center; text-align: left;">
+          <div style="font-size: clamp(68px, 15vw, 108px); font-weight: 900; line-height: 0.9; color: #ffffff; letter-spacing: -0.04em;">
+            <span id="hubH">--</span><span style="color: #64748b; padding: 0 4px;">:</span><span id="hubM">--</span>
+          </div>
+          <div style="font-size: clamp(13px, 2vw, 17px); font-weight: 800; text-transform: uppercase; color: #94a3b8; margin-top: 10px; letter-spacing: 0.05em;" id="hubDate">
+            ---, -- DE ---
+          </div>
+        </div>
+        <div class="hub-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px;">
+            <span style="font-size: 11px; font-weight: 800; color: #cbd5e1; letter-spacing: 0.05em;">AGENDA DO DIA</span>
+            <span style="font-size: 10px; font-weight: 800; color: #34d399; background: rgba(52, 211, 153, 0.15); padding: 2px 6px; border-radius: 4px;">HOJE</span>
+          </div>
+          <div id="hubStatusBox" style="font-size: clamp(12px, 1.6vw, 14px); font-weight: 700; color: #ffffff;">
+            Nenhum compromisso pendente
+          </div>
+          <div style="font-size: clamp(11px, 1.5vw, 13px); color: #94a3b8; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); pt: 6px;">
+            <span id="hubWeather">Clima: --°</span>
+            <span style="color: #34d399; font-weight: 700;">Tudo tranquilo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TELA 6: HORIZONTAL PURO GIGANTE (O DO PRINT) ================= -->
+      <div class="standby-view view-horizontal-puro" id="screenView6">
+        <div class="puro-clock" onclick="cycleClockStyle()" title="Toque para alternar estilo">
+          <span class="puro-num" id="puroH">--</span>
+          <span class="puro-colon">:</span>
+          <span class="puro-num" id="puroM">--</span>
+        </div>
+        <div class="puro-date" id="puroDate">SEXTA-FEIRA, 27 DE NOVEMBRO</div>
+      </div>
+
     </div>
 
     <!-- TELA 2: STREAM DECK (ATALHOS DINÂMICOS DO CONFIG) -->
@@ -1417,6 +1850,87 @@
     let currentClockStyle = localStorage.getItem('nuvra_clock_style') || 'standard';
     let currentClockLayout = localStorage.getItem('nuvra_clock_layout') || 'split';
 
+    
+    // ================= CONTROLE DAS 6 TELAS & CUSTOMIZER =================
+    let currentStandbyScreen = parseInt(localStorage.getItem('nuvra_standby_screen') || '1', 10);
+    if (isNaN(currentStandbyScreen) || currentStandbyScreen < 1 || currentStandbyScreen > 6) currentStandbyScreen = 1;
+    let showTopBar = localStorage.getItem('nuvra_show_topbar') !== 'false';
+
+    function setStandbyScreen(screenNum) {
+      if (screenNum < 1 || screenNum > 6) screenNum = 1;
+      currentStandbyScreen = screenNum;
+      try { localStorage.setItem('nuvra_standby_screen', String(screenNum)); } catch (_) {}
+
+      // Atualiza visualização das 6 views
+      for (let i = 1; i <= 6; i++) {
+        const v = document.getElementById(`screenView${i}`);
+        if (v) {
+          if (i === screenNum) v.classList.add('active');
+          else v.classList.remove('active');
+        }
+        const stab = document.getElementById(`stab${i}`);
+        if (stab) {
+          if (i === screenNum) stab.classList.add('active');
+          else stab.classList.remove('active');
+        }
+        const mopt = document.getElementById(`mopt${i}`);
+        if (mopt) {
+          if (i === screenNum) mopt.classList.add('selected');
+          else mopt.classList.remove('selected');
+        }
+      }
+
+      haptic();
+      const names = {
+        1: '1. StandBy Original',
+        2: '2. Retro Flip Placas',
+        3: '3. Analógico Suíço',
+        4: '4. Vertical Pixel',
+        5: '5. Smart Hub Split',
+        6: '6. Horizontal Puro'
+      };
+      showToast(`Tela: ${names[screenNum]}`);
+      updateClock();
+    }
+
+    function toggleScreenCustomizer(force) {
+      haptic();
+      const modal = document.getElementById('screenCustomizerModal');
+      if (!modal) return;
+      const isOpen = modal.classList.contains('open');
+      const target = (typeof force === 'boolean') ? force : !isOpen;
+      if (target) {
+        modal.classList.add('open');
+        // Sincroniza estados dos botões
+        for (let i = 1; i <= 6; i++) {
+          const mopt = document.getElementById(`mopt${i}`);
+          if (mopt) {
+            if (i === currentStandbyScreen) mopt.classList.add('selected');
+            else mopt.classList.remove('selected');
+          }
+        }
+        CLOCK_STYLES.forEach(s => {
+          const b = document.getElementById(`mclk_${s}`);
+          if (b) {
+            if (s === currentClockStyle) b.classList.add('selected');
+            else b.classList.remove('selected');
+          }
+        });
+        const chk = document.getElementById('chkShowTopBar');
+        if (chk) chk.checked = showTopBar;
+      } else {
+        modal.classList.remove('open');
+      }
+    }
+
+    function toggleTopBarVisibility(show) {
+      showTopBar = show;
+      try { localStorage.setItem('nuvra_show_topbar', String(show)); } catch (_) {}
+      const bar = document.getElementById('standbyTopBar');
+      if (bar) bar.style.display = show ? 'flex' : 'none';
+    }
+    
+
     function setClockStyle(style) {
       if (!CLOCK_STYLES.includes(style)) style = 'standard';
       currentClockStyle = style;
@@ -1431,6 +1945,11 @@
       };
       for (const k in map) {
         if (map[k]) map[k].style.display = (k === style) ? 'flex' : 'none';
+        const mb = document.getElementById(`mclk_${k}`);
+        if (mb) {
+          if (k === style) mb.classList.add('selected');
+          else mb.classList.remove('selected');
+        }
       }
       updateClock();
     }
@@ -1520,6 +2039,59 @@
       const pw = document.getElementById('pomoWall');
       if (pw) pw.textContent = `${hh}:${mm}`;
 
+      // Atualizações para as 6 Telas
+      const longDateUpper = `${DIAS_LONGOS[d.getDay()]}, ${d.getDate()} DE ${MESES[d.getMonth()].toUpperCase()}`;
+      const longDateFull = `${DIAS_LONGOS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`;
+
+      // View 2: Flip Full
+      const fh2 = document.getElementById('fHourTxt2');
+      const fm2 = document.getElementById('fMinTxt2');
+      if (fh2) fh2.textContent = hh;
+      if (fm2) {
+        if (lastFlipM && lastFlipM !== mm) {
+          const c2 = document.getElementById('fMinCard2');
+          if (c2) { c2.classList.remove('flip-anim'); void c2.offsetWidth; c2.classList.add('flip-anim'); }
+        }
+        fm2.textContent = mm;
+      }
+      const fd2 = document.getElementById('flipFullDate');
+      if (fd2) fd2.textContent = longDateUpper;
+
+      // View 3: Analog Full
+      const ah3 = document.getElementById('analogH3');
+      const am3 = document.getElementById('analogM3');
+      if (ah3) ah3.style.transform = `rotate(${hourDeg}deg)`;
+      if (am3) am3.style.transform = `rotate(${minDeg}deg)`;
+      const ad3 = document.getElementById('analogFullDate');
+      if (ad3) ad3.textContent = longDateUpper;
+
+      // View 4: Vertical Pixel
+      const ph = document.getElementById('pixelH');
+      const pm = document.getElementById('pixelM');
+      if (ph) ph.textContent = hh;
+      if (pm) pm.textContent = mm;
+      const pd = document.getElementById('pixelDay');
+      if (pd) pd.textContent = DIAS_LONGOS[d.getDay()];
+      const pdate = document.getElementById('pixelDate');
+      if (pdate) pdate.textContent = `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`;
+
+      // View 5: Smart Hub Split
+      const hh5 = document.getElementById('hubH');
+      const hm5 = document.getElementById('hubM');
+      if (hh5) hh5.textContent = hh;
+      if (hm5) hm5.textContent = mm;
+      const hd5 = document.getElementById('hubDate');
+      if (hd5) hd5.textContent = longDateUpper;
+
+      // View 6: Horizontal Puro
+      const puroH = document.getElementById('puroH');
+      const puroM = document.getElementById('puroM');
+      if (puroH) puroH.textContent = hh;
+      if (puroM) puroM.textContent = mm;
+      const puroDate = document.getElementById('puroDate');
+      if (puroDate) puroDate.textContent = longDateUpper;
+    
+
       if (standbyActive && !boostTimer) {
         setNativeBrightness(standbyBrightness());
       }
@@ -1527,6 +2099,8 @@
     updateClock();
     setInterval(updateClock, 1000);
     setClockStyle(currentClockStyle);
+    setStandbyScreen(currentStandbyScreen);
+    toggleTopBarVisibility(showTopBar);
     setClockLayout(currentClockLayout);
 
     // Ícones SVG de Clima (ZERO emojis)
@@ -1765,6 +2339,7 @@
       }
       if (d.clockStyle) setClockStyle(d.clockStyle);
       if (d.clockLayout) setClockLayout(d.clockLayout);
+      if (d.standbyScreen) setStandbyScreen(parseInt(d.standbyScreen, 10));
     }
 
     async function loadConfigShortcuts() {
@@ -2545,5 +3120,94 @@
       }, 15000);
     }
   </script>
+
+  <!-- MODAL / GAVETA DE PERSONALIZAÇÃO DIRETO NA TELA DO CELULAR -->
+  <div class="customizer-modal-backdrop" id="screenCustomizerModal" onclick="if(event.target===this) toggleScreenCustomizer(false)">
+    <div class="customizer-modal-content">
+      <div class="modal-head">
+        <div class="modal-title">
+          <span>🎨</span>
+          <span>Personalizar Telas & Relógios</span>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="toggleScreenCustomizer(false)">✕ Fechar</button>
+      </div>
+
+      <!-- 1. As 6 Opções de Tela -->
+      <div class="modal-sec-title">
+        <span>1. Selecionar Tela & Layout</span>
+        <span style="color: #34d399;">Ativa na Tela 1</span>
+      </div>
+      <div class="modal-grid-options">
+        <button type="button" class="opt-card-btn" id="mopt1" onclick="setStandbyScreen(1)">
+          <div class="opt-badge">1. StandBy Original</div>
+          <div class="opt-desc">Split com Clima, Data e Agenda à direita</div>
+        </button>
+        <button type="button" class="opt-card-btn" id="mopt2" onclick="setStandbyScreen(2)">
+          <div class="opt-badge">2. Retro Flip</div>
+          <div class="opt-desc">Placas mecânicas com animação flap</div>
+        </button>
+        <button type="button" class="opt-card-btn" id="mopt3" onclick="setStandbyScreen(3)">
+          <div class="opt-badge">3. Analógico Suíço</div>
+          <div class="opt-desc">Mostrador circular de alta precisão</div>
+        </button>
+        <button type="button" class="opt-card-btn" id="mopt4" onclick="setStandbyScreen(4)">
+          <div class="opt-badge">4. Vertical Pixel</div>
+          <div class="opt-desc">Horas sobre minutos estilo Google Pixel</div>
+        </button>
+        <button type="button" class="opt-card-btn" id="mopt5" onclick="setStandbyScreen(5)">
+          <div class="opt-badge">5. Smart Hub Split</div>
+          <div class="opt-desc">Card de agenda estilo Nest Hub / Echo Show</div>
+        </button>
+        <button type="button" class="opt-card-btn" id="mopt6" onclick="setStandbyScreen(6)">
+          <div class="opt-badge">6. Horizontal Puro</div>
+          <div class="opt-desc">Relógio gigante centralizado + data por extenso</div>
+        </button>
+      </div>
+
+      <!-- 2. Estilo do Relógio (Combinar Livremente) -->
+      <div class="modal-sec-title">
+        <span>2. Estilo do Relógio (Dígitos)</span>
+        <span style="color: #94a3b8;">Aplicável ao StandBy e Horizontal</span>
+      </div>
+      <div class="modal-grid-options">
+        <button type="button" class="opt-card-btn" id="mclk_standard" onclick="setClockStyle('standard')">
+          <div class="opt-badge">🟢 Padrão Mint</div>
+          <div class="opt-desc">Verde suave clássico</div>
+        </button>
+        <button type="button" class="opt-card-btn" id="mclk_flip" onclick="setClockStyle('flip')">
+          <div class="opt-badge">🔲 Placas Flip</div>
+          <div class="opt-desc">Estilo aeroporto / retro</div>
+        </button>
+        <button type="button" class="opt-card-btn" id="mclk_outline" onclick="setClockStyle('outline')">
+          <div class="opt-badge">⭕ Vazado Outline</div>
+          <div class="opt-desc">Traçado vazado moderno</div>
+        </button>
+        <button type="button" class="opt-card-btn" id="mclk_white" onclick="setClockStyle('white')">
+          <div class="opt-badge">⚪ Branco Puro</div>
+          <div class="opt-desc">Apple StandBy alto contraste</div>
+        </button>
+        <button type="button" class="opt-card-btn" id="mclk_analog" onclick="setClockStyle('analog')">
+          <div class="opt-badge">⏱️ Analógico</div>
+          <div class="opt-desc">Ponteiros circulares</div>
+        </button>
+      </div>
+
+      <!-- 3. Exibição da Barra Superior e Ajustes -->
+      <div class="modal-sec-title">
+        <span>3. Opções da Interface</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: rgba(15, 23, 42, 0.5); padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #cbd5e1; cursor: pointer;">
+          <input type="checkbox" id="chkShowTopBar" onchange="toggleTopBarVisibility(this.checked)" checked style="accent-color: #10b981;">
+          <span>Mostrar barra de abas no topo da Tela 1</span>
+        </label>
+        <button type="button" onclick="openSettingsOnPC()" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;">
+          🖥️ Abrir Configurações no PC
+        </button>
+      </div>
+
+    </div>
+  </div>
+
 </body>
 </html>

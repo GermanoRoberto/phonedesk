@@ -228,6 +228,8 @@ public sealed class DisplayConfig
     public string ClockStyle { get; set; } = "standard";
     /// <summary>Modular screen layout on Tela 1 / StandBy: split (with Agenda/Weather) or center (centered desk clock).</summary>
     public string ClockLayout { get; set; } = "split";
+    /// <summary>Active StandBy screen on Tela 1 (1 to 6).</summary>
+    public int StandbyScreen { get; set; } = 1;
     public bool ShowSeconds { get; set; } = true;
     /// <summary>false ("14:05", default), true ("2:05 PM") or "auto" (follow the phone).</summary>
     [JsonConverter(typeof(Hour12JsonConverter))]
