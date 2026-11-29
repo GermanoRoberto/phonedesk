@@ -49,74 +49,106 @@ public sealed class Tray : IHostedService
         var language => CultureInfo.GetCultureInfo(language),
     };
 
-    private static string Text(string key, CultureInfo culture) =>
-        Strings.GetString(key, culture) ?? throw new MissingManifestResourceException(key);
+    private static string Text(string key, CultureInfo culture)
+    {
+        try
+        {
+            return Strings.GetString(key, culture) ?? Strings.GetString(key, CultureInfo.InvariantCulture) ?? key;
+        }
+        catch
+        {
+            return key switch
+            {
+                "tooltipConnected" => "Nuvra Dock conectado",
+                "tooltipWaiting" => "Nuvra Dock aguardando celular",
+                "settings" => "Configurações",
+                "openPanel" => "Abrir Painel",
+                "editConfig" => "Editar Configuração",
+                "openLog" => "Abrir Log",
+                "autostart" => "Iniciar com o Windows",
+                "quit" => "Sair",
+                "connected" => "Conectado ({0})",
+                "disconnected" => "Aguardando conexão",
+                _ => key
+            };
+        }
+    }
 
-    private string Tooltip(CultureInfo culture) =>
-        Text(_adb.Connected ? "tooltipConnected" : "tooltipWaiting", culture);
+    private string Tooltip(CultureInfo culture)
+    {
+        var s = Text(_adb.Connected ? "tooltipConnected" : "tooltipWaiting", culture);
+        return s.Length > 63 ? s.Substring(0, 63) : s;
+    }
 
     private void Run()
     {
-        Application.EnableVisualStyles();
-        // Invisible control used to marshal calls onto this UI thread (its handle is created here).
-        var host = new Control();
-        _ = host.Handle;
-        _invoker = host;
-        _ctx = new ApplicationContext();
-
-        using var iconStream = AppPaths.Resource("nuvradock.ico");
-        var status = new ToolStripMenuItem { Enabled = false };
-        var autostart = new ToolStripMenuItem();
-        autostart.Click += (_, _) => { ToggleAutostart(UiCulture()); autostart.Checked = File.Exists(AppPaths.StartupShortcut); };
-
-        var menu = new ContextMenuStrip();
-        menu.Items.Add(new ToolStripMenuItem($"PhoneDesk {AppPaths.Version}") { Enabled = false });
-        menu.Items.Add(status);
-        menu.Items.Add(new ToolStripSeparator());
-        var settings = new ToolStripMenuItem("", null, (_, _) => OpenUrl(SettingsUrl)) { Font = new Font(menu.Font, FontStyle.Bold) };
-        menu.Items.Add(settings);
-        // cancelled while Windows is ending the session (no adb is started then, for at most a minute): nothing to show
-        var openPanel = menu.Items.Add("", null, async (_, _) => { try { await _adb.OpenPanelAsync(); } catch (OperationCanceledException) { } });
-        menu.Items.Add(new ToolStripSeparator());
-        var editConfig = menu.Items.Add("", null, (_, _) => Open("notepad.exe", AppPaths.ConfigPath));
-        var openLog = menu.Items.Add("", null, (_, _) => Open("notepad.exe", AppPaths.LogPath));
-        menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add(autostart);
-        menu.Items.Add(new ToolStripSeparator());
-        var quit = menu.Items.Add("", null, (_, _) => _life.StopApplication());
-        menu.Opening += (_, _) =>
+        try
         {
-            var culture = UiCulture();
-            menu.RightToLeft = culture.TextInfo.IsRightToLeft ? RightToLeft.Yes : RightToLeft.No;
-            settings.Text = Text("settings", culture);
-            openPanel.Text = Text("openPanel", culture);
-            editConfig.Text = Text("editConfig", culture);
-            openLog.Text = Text("openLog", culture);
-            autostart.Text = Text("autostart", culture);
-            quit.Text = Text("quit", culture);
-            status.Text = _adb.Connected
-                ? string.Format(culture, Text("connected", culture), _adb.Devices)
-                : Text("disconnected", culture);
-            _icon!.Text = Tooltip(culture);
-            autostart.Checked = File.Exists(AppPaths.StartupShortcut);
-        };
+            Application.EnableVisualStyles();
+            // Invisible control used to marshal calls onto this UI thread (its handle is created here).
+            var host = new Control();
+            _ = host.Handle;
+            _invoker = host;
+            _ctx = new ApplicationContext();
 
-        _icon = new NotifyIcon
-        {
-            Icon = iconStream is null ? SystemIcons.Application : new Icon(iconStream, 32, 32),
-            Text = Tooltip(UiCulture()),
-            ContextMenuStrip = menu,
-            Visible = true,
-        };
-        _icon.DoubleClick += (_, _) => OpenUrl(SettingsUrl);
-        _adb.StateChanged += () =>
-        {
-            try { host.BeginInvoke(() => _icon.Text = Tooltip(UiCulture())); } catch { }
-        };
+            using var iconStream = AppPaths.Resource("nuvradock.ico");
+            var status = new ToolStripMenuItem { Enabled = false };
+            var autostart = new ToolStripMenuItem();
+            autostart.Click += (_, _) => { ToggleAutostart(UiCulture()); autostart.Checked = File.Exists(AppPaths.StartupShortcut); };
 
-        Application.Run(_ctx);
-        _icon.Visible = false;
-        _icon.Dispose();
+            var menu = new ContextMenuStrip();
+            menu.Items.Add(new ToolStripMenuItem($"PhoneDesk {AppPaths.Version}") { Enabled = false });
+            menu.Items.Add(status);
+            menu.Items.Add(new ToolStripSeparator());
+            var settings = new ToolStripMenuItem("", null, (_, _) => OpenUrl(SettingsUrl)) { Font = new Font(menu.Font, FontStyle.Bold) };
+            menu.Items.Add(settings);
+            // cancelled while Windows is ending the session (no adb is started then, for at most a minute): nothing to show
+            var openPanel = menu.Items.Add("", null, async (_, _) => { try { await _adb.OpenPanelAsync(); } catch (OperationCanceledException) { } });
+            menu.Items.Add(new ToolStripSeparator());
+            var editConfig = menu.Items.Add("", null, (_, _) => Open("notepad.exe", AppPaths.ConfigPath));
+            var openLog = menu.Items.Add("", null, (_, _) => Open("notepad.exe", AppPaths.LogPath));
+            menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add(autostart);
+            menu.Items.Add(new ToolStripSeparator());
+            var quit = menu.Items.Add("", null, (_, _) => _life.StopApplication());
+            menu.Opening += (_, _) =>
+            {
+                var culture = UiCulture();
+                menu.RightToLeft = culture.TextInfo.IsRightToLeft ? RightToLeft.Yes : RightToLeft.No;
+                settings.Text = Text("settings", culture);
+                openPanel.Text = Text("openPanel", culture);
+                editConfig.Text = Text("editConfig", culture);
+                openLog.Text = Text("openLog", culture);
+                autostart.Text = Text("autostart", culture);
+                quit.Text = Text("quit", culture);
+                status.Text = _adb.Connected
+                    ? string.Format(culture, Text("connected", culture), _adb.Devices)
+                    : Text("disconnected", culture);
+                _icon!.Text = Tooltip(culture);
+                autostart.Checked = File.Exists(AppPaths.StartupShortcut);
+            };
+
+            _icon = new NotifyIcon
+            {
+                Icon = iconStream is null ? SystemIcons.Application : new Icon(iconStream, 32, 32),
+                Text = Tooltip(UiCulture()),
+                ContextMenuStrip = menu,
+                Visible = true,
+            };
+            _icon.DoubleClick += (_, _) => OpenUrl(SettingsUrl);
+            _adb.StateChanged += () =>
+            {
+                try { host.BeginInvoke(() => _icon.Text = Tooltip(UiCulture())); } catch { }
+            };
+
+            Application.Run(_ctx);
+            if (_icon != null)
+            {
+                _icon.Visible = false;
+                _icon.Dispose();
+            }
+        }
+        catch { }
     }
 
     private static void OpenUrl(string url)
