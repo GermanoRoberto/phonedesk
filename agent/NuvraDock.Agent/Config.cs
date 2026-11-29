@@ -201,6 +201,8 @@ public sealed class NightConfig
     public string End { get; set; } = "07:30";
     /// <summary>StandBy Puro / night brightness (0.05–1). 70% stays readable in daylight on LCD phones.</summary>
     public double Brightness { get; set; } = 0.70;
+    /// <summary>Auto-adjust brightness based on time-of-day solar curve (70% day, soft 4% night).</summary>
+    public bool AutoCurve { get; set; } = true;
 }
 
 /// <summary>The wallpaper's look; the picture itself is <see cref="WallpaperStore"/>'s.</summary>
@@ -222,6 +224,10 @@ public sealed class DisplayConfig
     /// <summary>The codes the panel and the settings page are translated into (i18n.js). Casing matters for pt-BR:
     /// it is a distinct entry from pt, not a variant of it, so it must survive a save in this exact form.</summary>
     internal static readonly string[] Languages = ["auto", "en", "tr", "de", "fr", "es", "it", "pt", "pt-BR", "nl", "pl", "ru", "el", "vi", "zh", "ja", "ko", "id", "th", "uk", "hi", "cs", "ar", "zh-Hant"];
+    /// <summary>Modular clock style on Tela 1 / StandBy: standard, flip, outline, white, analog.</summary>
+    public string ClockStyle { get; set; } = "standard";
+    /// <summary>Modular screen layout on Tela 1 / StandBy: split (with Agenda/Weather) or center (centered desk clock).</summary>
+    public string ClockLayout { get; set; } = "split";
     public bool ShowSeconds { get; set; } = true;
     /// <summary>false ("14:05", default), true ("2:05 PM") or "auto" (follow the phone).</summary>
     [JsonConverter(typeof(Hour12JsonConverter))]

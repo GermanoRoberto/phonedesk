@@ -1014,6 +1014,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
           </div>
           <div class="field"><label><span>Brilho do StandBy Puro: </span><span id="nbv"></span></label><input type="range" min="0.1" max="1" step="0.05" data-bind="night.brightness" data-type="num"></div>
         </div>
+        <label class="check" style="margin-top:10px"><input type="checkbox" data-bind="night.autoCurve"> <span>Ajustar brilho automaticamente pela curva solar (70% dia pleno / 4% noite suave OLED)</span></label>
         <label class="check" style="margin-top:10px"><input type="checkbox" data-bind="display.nightWhenUnreachable"> <span>Mostrar o StandBy Puro quando o computador estiver desligado ou inacessível</span></label>
         <div class="field" style="max-width:420px"><label>Minutos sem o computador antes do StandBy Puro</label><input type="number" min="1" max="30" data-bind="display.unreachableNightDelayMin" data-type="int"></div>
         <div class="row" style="margin-top:8px"><button type="button" class="btn sm" onclick="location.hash='#pages'; setTimeout(() => window.nvPreviewStandby && window.nvPreviewStandby(), 150)">Visualizar StandBy Puro</button></div>
@@ -1021,6 +1022,23 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 
       <div class="card">
         <h3 data-i18n="s.display.title">Display</h3>
+        <div class="row" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
+          <div class="field" style="margin:0"><label>Estilo do Relógio (Tela 1 / StandBy)</label>
+            <select data-bind="display.clockStyle">
+              <option value="standard">Padrão Mint (Original)</option>
+              <option value="flip">Placas Flip (Mecânico)</option>
+              <option value="outline">Vazado Duo Outline</option>
+              <option value="white">Branco Puro (Apple StandBy)</option>
+              <option value="analog">Analógico Suíço</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0"><label>Layout da Tela 1</label>
+            <select data-bind="display.clockLayout">
+              <option value="split">Com Agenda &amp; Clima à direita</option>
+              <option value="center">Centralizado na tela cheia</option>
+            </select>
+          </div>
+        </div>
         <div class="row" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
           <div class="field pd-legacy" style="margin:0"><label data-i18n="lang.label">Language</label>
             <select data-bind="display.language" id="displayLangSel"></select></div>

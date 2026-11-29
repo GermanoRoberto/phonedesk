@@ -17,9 +17,12 @@
     "enabled": true,
     "start": "00:30",
     "end": "07:30",
-    "brightness": 0.7
+    "brightness": 0.7,
+    "autoCurve": true
   },
   "display": {
+    "clockStyle": "standard",
+    "clockLayout": "split",
     "appearance": {
       "style": "cards"
     },

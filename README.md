@@ -1,4 +1,4 @@
-# Nuvra Dock (v1.0.2)
+# Nuvra Dock (v1.0.3)
 
 > **Transforme qualquer smartphone ou tablet Android em um Smart Desk Panel & Control Deck interativo para Windows, macOS (Apple Silicon, Intel & Hackintosh) e Linux.**  
 > Execução 100% local na sua rede ou via USB/ADB (sem nuvem, sem assinaturas e sem intermediários).
@@ -9,6 +9,17 @@
 > Na primeira execução, o **Nuvra Dock** migra automaticamente suas configurações anteriores (`PhoneDesk`) e substitui o aplicativo antigo no celular via ADB sem perda de dados!
 
 ---
+
+## Novidades da Release v1.0.3
+
+- **Relógios Modulares na Tela 1 / StandBy:**
+  - Escolha livre entre 5 estilos de relógio elegantes: **Padrão Mint**, **Placas Flip Mecânicas** (com fenda horizontal e dígitos nítidos), **Vazado Duo Outline**, **Branco Puro** (Apple StandBy clean) e **Analógico Suíço**.
+  - Suporte modular a 2 layouts: **Split** (relógio à esquerda + Clima, Data e Agenda à direita) ou **Centralizado** (relógio em tela cheia com data centralizada).
+  - Troca instantânea: toque no relógio para ciclar estilos ou configure nas abas de Display/Aparência.
+- **Auto-Brilho Solar Suave:**
+  - Curva de iluminação automática pelo horário local do dispositivo (`70%` de dia das 07:00 às 18:30; transição suave ao entardecer; `4%` soft dimming OLED das 22:00 às 06:30; transição suave na alvorada). Sem marcas d'água ou poluição visual.
+- **StandBy Integrado ao Tema:**
+  - A Tela 1 agora atua nativamente como a tela de repouso / StandBy elegante com os mesmos estilos e sem sobreposições desnecessárias.
 
 ## Novidades da Release v1.0.2
 

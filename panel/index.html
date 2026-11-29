@@ -199,19 +199,53 @@
       opacity: 0.78;
     }
 
-    /* Tela 1: StandBy Desk */
+    /* Tela 1: StandBy Desk (Modular) */
     .standby-page {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
       padding: clamp(16px, 3vh, 28px) clamp(24px, 4.5vw, 48px) clamp(32px, 5vh, 42px) clamp(24px, 4.5vw, 48px);
       gap: 20px;
+      transition: all 0.3s ease;
     }
 
-    .standby-clock {
+    .standby-page[data-layout="center"] {
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12px !important;
+    }
+    .standby-page[data-layout="center"] .standby-right {
+      display: none !important;
+    }
+    .standby-page[data-layout="center"] .standby-center-date {
+      display: block !important;
+      font-size: clamp(13px, 2.2vw, 18px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .standby-clock-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .standby-page[data-layout="center"] .standby-clock-container {
+      max-width: 100%;
+    }
+
+    /* 1. Standard Mint */
+    .clock-standard {
       display: flex;
       align-items: baseline;
-      flex-shrink: 0;
     }
 
     .standby-num {
@@ -222,6 +256,156 @@
       color: #86efac;
       font-variant-numeric: tabular-nums;
       text-shadow: 0 0 26px rgba(134, 239, 172, 0.24);
+    }
+
+    /* 2. Retro Flip Cards */
+    .clock-flip {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1.8vw, 16px);
+    }
+    .retro-flip-card {
+      position: relative;
+      background: linear-gradient(180deg, #1c1c22 0%, #121216 49.5%, #08080b 50.5%, #050508 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      width: clamp(84px, 16vw, 134px);
+      height: clamp(96px, 18vw, 150px);
+    }
+    .retro-flip-card::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #000000;
+      box-shadow: 0 1px 1px rgba(255, 255, 255, 0.08), 0 -1px 1px rgba(0, 0, 0, 0.9);
+      z-index: 10;
+    }
+    .retro-flip-card::after {
+      content: '';
+      position: absolute;
+      top: calc(50% - 6px);
+      left: 0;
+      right: 0;
+      height: 12px;
+      border-left: 4px solid #000000;
+      border-right: 4px solid #000000;
+      z-index: 15;
+    }
+    .flip-num {
+      font-weight: 900;
+      font-size: clamp(66px, 13vw, 106px);
+      line-height: 1;
+      color: #86efac;
+      letter-spacing: -0.04em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(134, 239, 172, 0.25);
+      z-index: 5;
+    }
+    .flip-colon {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 900;
+      color: #86efac;
+      opacity: 0.8;
+      text-shadow: 0 0 14px rgba(134, 239, 172, 0.3);
+    }
+    @keyframes flipTick {
+      0% { transform: scaleY(1); }
+      50% { transform: scaleY(0.85); }
+      100% { transform: scaleY(1); }
+    }
+    .flip-anim { animation: flipTick 0.35s ease-in-out; }
+
+    /* 3. Duo Outline */
+    .clock-outline {
+      display: flex;
+      align-items: baseline;
+    }
+    .clock-outline .outline-h {
+      -webkit-text-stroke: clamp(2px, 0.35vw, 3px) #86efac;
+      color: transparent !important;
+      text-shadow: none !important;
+    }
+    .clock-outline .outline-m {
+      color: #86efac;
+      text-shadow: 0 0 26px rgba(134, 239, 172, 0.24);
+    }
+
+    /* 4. Pure White */
+    .clock-white {
+      display: flex;
+      align-items: baseline;
+    }
+    .clock-white .white-num {
+      color: #ffffff !important;
+      text-shadow: 0 0 28px rgba(255, 255, 255, 0.24) !important;
+    }
+
+    /* 5. Swiss Analog */
+    .clock-analog {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .clock-analog-face {
+      position: relative;
+      width: clamp(120px, 20vw, 160px);
+      height: clamp(120px, 20vw, 160px);
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      background: radial-gradient(circle, #0e131d 0%, #06080e 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .analog-mark {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 800;
+      color: #64748b;
+      font-family: monospace;
+    }
+    .analog-mark.m12 { top: 8px; }
+    .analog-mark.m3 { right: 10px; }
+    .analog-mark.m6 { bottom: 8px; }
+    .analog-mark.m9 { left: 10px; }
+    .analog-pin {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #000000;
+      border: 2px solid #86efac;
+      z-index: 30;
+    }
+    .analog-hand {
+      position: absolute;
+      border-radius: 99px;
+      transform-origin: bottom center;
+      bottom: 50%;
+      left: calc(50% - 2px);
+      transition: transform 0.2s cubic-bezier(0.4, 2.08, 0.55, 0.44);
+    }
+    .analog-hand.hand-hour {
+      width: 4px;
+      height: 38%;
+      background: #ffffff;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+    .analog-hand.hand-min {
+      width: 3px;
+      height: 48%;
+      background: #86efac;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 
     .standby-right {
@@ -521,23 +705,12 @@
     }
 
     /* StandBy Puro: tela exclusiva (fora do carrossel), relógio branco sobre preto, clima no canto esquerdo */
+    /* StandBy Puro desativado em favor da Tela 1 integrada */
     #pureStandby {
-      position: fixed;
-      inset: 0;
-      z-index: 9000;
-      background: #000000;
-      color: #ffffff;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
+      display: none !important;
     }
-    #pureStandby.on { display: flex; }
-    body.standby-on .track,
     body.standby-on .pager,
-    body.standby-on .btn-settings,
-    body.standby-on .toast { visibility: hidden !important; pointer-events: none !important; }
+    body.standby-on .btn-settings { opacity: 0 !important; pointer-events: none !important; }
     .sb-weather {
       position: absolute;
       left: clamp(16px, 3.5vw, 32px);
@@ -783,12 +956,58 @@
 
   <div class="track" id="track">
 
-    <!-- TELA 1: HOME -->
-    <div class="page standby-page" data-page="home">
-      <div class="standby-clock">
-        <span class="standby-num" id="clkH">--</span>
-        <span class="standby-num" style="opacity: 0.85; padding: 0 4px;">:</span>
-        <span class="standby-num" id="clkM">--</span>
+    <!-- TELA 1: HOME (STANDBY MODULAR) -->
+    <div class="page standby-page" data-page="home" id="pageHome" data-layout="split">
+      <div class="standby-clock-container" id="standbyClockBox" onclick="cycleClockStyle()" title="Toque para alternar o estilo do relógio">
+        <!-- 1. Standard Mint -->
+        <div class="clock-element clock-standard" id="clkStyleStandard">
+          <span class="standby-num" id="clkH">--</span>
+          <span class="standby-num colon-char" style="opacity: 0.85; padding: 0 4px;">:</span>
+          <span class="standby-num" id="clkM">--</span>
+        </div>
+
+        <!-- 2. Retro Flip Placas -->
+        <div class="clock-element clock-flip" id="clkStyleFlip" style="display: none;">
+          <div class="retro-flip-card">
+            <span class="flip-num" id="flipH">--</span>
+          </div>
+          <span class="flip-colon">:</span>
+          <div class="retro-flip-card" id="flipCardM">
+            <span class="flip-num" id="flipM">--</span>
+          </div>
+        </div>
+
+        <!-- 3. Vazado Duo Outline -->
+        <div class="clock-element clock-outline" id="clkStyleOutline" style="display: none;">
+          <span class="standby-num outline-h" id="outlineH">--</span>
+          <span class="standby-num colon-char" style="opacity: 0.75; padding: 0 4px;">:</span>
+          <span class="standby-num outline-m" id="outlineM">--</span>
+        </div>
+
+        <!-- 4. Branco Puro -->
+        <div class="clock-element clock-white" id="clkStyleWhite" style="display: none;">
+          <span class="standby-num white-num" id="whiteH">--</span>
+          <span class="standby-num colon-char" style="opacity: 0.75; padding: 0 4px; color: #94a3b8;">:</span>
+          <span class="standby-num white-num" id="whiteM">--</span>
+        </div>
+
+        <!-- 5. Analógico Suíço -->
+        <div class="clock-element clock-analog" id="clkStyleAnalog" style="display: none;">
+          <div class="clock-analog-face">
+            <span class="analog-mark m12">12</span>
+            <span class="analog-mark m3">3</span>
+            <span class="analog-mark m6">6</span>
+            <span class="analog-mark m9">9</span>
+            <div class="analog-pin"></div>
+            <div class="analog-hand hand-hour" id="analogH"></div>
+            <div class="analog-hand hand-min" id="analogM"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data centralizada quando em layout center -->
+      <div class="standby-center-date" id="standbyCenterDate" style="display: none;">
+        <span id="centerDay">---, --</span>
       </div>
 
       <div class="standby-right">
@@ -1189,26 +1408,126 @@
       }).catch(() => {});
     }
 
-    // Relógio e Data em Português
+    // Relógio e Data em Português (Modular)
     const DIAS = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
     const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
     const DIAS_LONGOS = ['DOMINGO', 'SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'QUARTA-FEIRA', 'QUINTA-FEIRA', 'SEXTA-FEIRA', 'SÁBADO'];
+
+    const CLOCK_STYLES = ['standard', 'flip', 'outline', 'white', 'analog'];
+    let currentClockStyle = localStorage.getItem('nuvra_clock_style') || 'standard';
+    let currentClockLayout = localStorage.getItem('nuvra_clock_layout') || 'split';
+
+    function setClockStyle(style) {
+      if (!CLOCK_STYLES.includes(style)) style = 'standard';
+      currentClockStyle = style;
+      try { localStorage.setItem('nuvra_clock_style', style); } catch (_) {}
+      
+      const map = {
+        standard: document.getElementById('clkStyleStandard'),
+        flip: document.getElementById('clkStyleFlip'),
+        outline: document.getElementById('clkStyleOutline'),
+        white: document.getElementById('clkStyleWhite'),
+        analog: document.getElementById('clkStyleAnalog')
+      };
+      for (const k in map) {
+        if (map[k]) map[k].style.display = (k === style) ? 'flex' : 'none';
+      }
+      updateClock();
+    }
+
+    function setClockLayout(layout) {
+      if (layout !== 'center' && layout !== 'split') layout = 'split';
+      currentClockLayout = layout;
+      try { localStorage.setItem('nuvra_clock_layout', layout); } catch (_) {}
+      const p = document.querySelector('.page[data-page="home"]');
+      if (p) p.setAttribute('data-layout', layout);
+    }
+
+    function cycleClockStyle() {
+      haptic();
+      const idx = CLOCK_STYLES.indexOf(currentClockStyle);
+      const next = CLOCK_STYLES[(idx + 1) % CLOCK_STYLES.length];
+      setClockStyle(next);
+      const names = { standard: 'Padrão Mint', flip: 'Placas Flip', outline: 'Vazado Outline', white: 'Branco Puro', analog: 'Analógico Suíço' };
+      showToast(`Relógio: ${names[next]}`);
+    }
+
+    function toggleClockLayout() {
+      haptic();
+      const next = currentClockLayout === 'split' ? 'center' : 'split';
+      setClockLayout(next);
+      showToast(next === 'center' ? 'Layout: Centralizado' : 'Layout: Com Agenda & Clima');
+    }
+
+    let lastFlipM = '';
     function updateClock() {
       const d = new Date();
       const hh = String(d.getHours()).padStart(2, '0');
       const mm = String(d.getMinutes()).padStart(2, '0');
-      document.getElementById('clkH').textContent = hh;
-      document.getElementById('clkM').textContent = mm;
-      document.getElementById('fullDay').textContent = `${DIAS[d.getDay()]}, ${d.getDate()}`;
-      document.getElementById('fullMonth').textContent = `${MESES[d.getMonth()]} de ${d.getFullYear()}`;
-      document.getElementById('sbH').textContent = hh;
-      document.getElementById('sbM').textContent = mm;
-      document.getElementById('sbDate').textContent = `${DIAS_LONGOS[d.getDay()]} • ${d.getDate()} DE ${MESES[d.getMonth()].toUpperCase()}`;
+
+      // 1. Standard Mint
+      const clkH = document.getElementById('clkH');
+      const clkM = document.getElementById('clkM');
+      if (clkH) clkH.textContent = hh;
+      if (clkM) clkM.textContent = mm;
+
+      // 2. Retro Flip
+      const flipH = document.getElementById('flipH');
+      const flipM = document.getElementById('flipM');
+      if (flipH) flipH.textContent = hh;
+      if (flipM) {
+        if (lastFlipM && lastFlipM !== mm) {
+          const card = document.getElementById('flipCardM');
+          if (card) {
+            card.classList.remove('flip-anim');
+            void card.offsetWidth;
+            card.classList.add('flip-anim');
+          }
+        }
+        flipM.textContent = mm;
+        lastFlipM = mm;
+      }
+
+      // 3. Duo Outline
+      const outH = document.getElementById('outlineH');
+      const outM = document.getElementById('outlineM');
+      if (outH) outH.textContent = hh;
+      if (outM) outM.textContent = mm;
+
+      // 4. Pure White
+      const wH = document.getElementById('whiteH');
+      const wM = document.getElementById('whiteM');
+      if (wH) wH.textContent = hh;
+      if (wM) wM.textContent = mm;
+
+      // 5. Swiss Analog
+      const minDeg = (d.getMinutes() / 60) * 360;
+      const hourDeg = (((d.getHours() % 12) + d.getMinutes() / 60) / 12) * 360;
+      const aH = document.getElementById('analogH');
+      const aM = document.getElementById('analogM');
+      if (aH) aH.style.transform = `rotate(${hourDeg}deg)`;
+      if (aM) aM.style.transform = `rotate(${minDeg}deg)`;
+
+      // Dates
+      const fullDay = document.getElementById('fullDay');
+      const fullMonth = document.getElementById('fullMonth');
+      if (fullDay) fullDay.textContent = `${DIAS[d.getDay()]}, ${d.getDate()}`;
+      if (fullMonth) fullMonth.textContent = `${MESES[d.getMonth()]} de ${d.getFullYear()}`;
+
+      const centerDay = document.getElementById('centerDay');
+      if (centerDay) centerDay.textContent = `${DIAS_LONGOS[d.getDay()]}, ${d.getDate()} DE ${MESES[d.getMonth()].toUpperCase()}`;
+
       const pw = document.getElementById('pomoWall');
       if (pw) pw.textContent = `${hh}:${mm}`;
+
+      if (standbyActive && !boostTimer) {
+        setNativeBrightness(standbyBrightness());
+      }
     }
     updateClock();
     setInterval(updateClock, 1000);
+    setClockStyle(currentClockStyle);
+    setClockLayout(currentClockLayout);
 
     // Ícones SVG de Clima (ZERO emojis)
     function weatherSvg(code, isDay) {
@@ -1444,6 +1763,8 @@
           wd.style.display = 'none';
         }
       }
+      if (d.clockStyle) setClockStyle(d.clockStyle);
+      if (d.clockLayout) setClockLayout(d.clockLayout);
     }
 
     async function loadConfigShortcuts() {
@@ -1482,8 +1803,24 @@
       } catch (_) {}
     }
     function standbyBrightness() {
-      const v = Number(currentCfg?.night?.brightness ?? 0.7);
-      return Math.max(0.05, Math.min(1, Number.isFinite(v) ? v : 0.7));
+      const n = currentCfg?.night;
+      if (n && n.autoCurve === false && Number.isFinite(Number(n.brightness))) {
+        return Math.max(0.04, Math.min(1, Number(n.brightness)));
+      }
+      // Curva solar suave baseada no horário local do próprio aparelho
+      const d = new Date();
+      const t = d.getHours() + d.getMinutes() / 60; // 0.00 a 23.99
+      if (t >= 7.0 && t < 18.5) {
+        return 0.70; // Dia pleno
+      } else if (t >= 18.5 && t < 22.0) {
+        const p = (t - 18.5) / (22.0 - 18.5);
+        return Math.round((0.70 - p * (0.70 - 0.15)) * 100) / 100; // Entardecer suave
+      } else if (t >= 22.0 || t < 6.5) {
+        return 0.04; // Noite / madrugada OLED suave
+      } else {
+        const p = (t - 6.5) / (7.0 - 6.5);
+        return Math.round((0.04 + p * (0.70 - 0.04)) * 100) / 100; // Amanhecer suave
+      }
     }
     function hmToMin(s) {
       const m = String(s || '').match(/^(\d{1,2}):(\d{2})/);
@@ -1504,14 +1841,12 @@
       return Math.max(1, Number(d?.unreachableNightDelayMin || 1)) * 60;
     }
     function showStandby(on, reason) {
-      const ov = document.getElementById('pureStandby');
       if (on) {
         standbyReason = reason || standbyReason;
         if (!standbyActive) {
           standbyActive = true;
           document.body.classList.add('standby-on');
-          ov.classList.add('on');
-          ov.setAttribute('aria-hidden', 'false');
+          go(0); // Volta suave para Tela 1 (Home/StandBy)
           updateClock();
         }
         if (!boostTimer) setNativeBrightness(standbyBrightness());
@@ -1519,8 +1854,6 @@
         standbyActive = false;
         standbyReason = '';
         document.body.classList.remove('standby-on');
-        ov.classList.remove('on');
-        ov.setAttribute('aria-hidden', 'true');
         clearTimeout(boostTimer);
         boostTimer = 0;
         setNativeBrightness(null);
@@ -1534,8 +1867,8 @@
       else if (night) showStandby(true, 'night');
       else showStandby(false);
     }
-    // Toque no StandBy Puro: à noite (PC ligado) libera o painel por 5 min; com o PC desligado acende 100% por 15 s.
-    document.getElementById('pureStandby').addEventListener('pointerdown', () => {
+    // Toque no StandBy: à noite libera o painel por 5 min; com o PC desligado acende 100% por 15 s.
+    window.addEventListener('pointerdown', (e) => {
       if (!standbyActive || IS_PREVIEW) return;
       haptic();
       if (standbyReason === 'night') {
@@ -1550,6 +1883,20 @@
         if (standbyActive) setNativeBrightness(standbyBrightness());
       }, 15000);
     });
+
+    // Toque longo na Tela 1 para alternar layout (Split <-> Centralizado)
+    const homeEl = document.querySelector('.page[data-page="home"]');
+    if (homeEl) {
+      let pressTimer = null;
+      homeEl.addEventListener('touchstart', (e) => {
+        if (e.target.closest('#volSlider') || e.target.closest('button')) return;
+        pressTimer = setTimeout(() => {
+          toggleClockLayout();
+        }, 800);
+      }, { passive: true });
+      homeEl.addEventListener('touchend', () => { clearTimeout(pressTimer); }, { passive: true });
+      homeEl.addEventListener('touchmove', () => { clearTimeout(pressTimer); }, { passive: true });
+    }
 
     loadConfigShortcuts();
     if (!IS_PREVIEW) setInterval(loadConfigShortcuts, 10000);
