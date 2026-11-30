@@ -1,5 +1,5 @@
-449b2547d7541a25d416d1353174199e0c606461229bfa7e4e0383532c397a44  NuvraDockAgent-1.0.3-win-x64.zip
-c4fb91a44e305afeee62907a0faa6007641c58a5c8718911c76e96c8282fcd90  NuvraDockAgent-1.0.3-osx-arm64.tar.gz
-a7cb17e81eb512c816ffce40902305070bc9c13e2f44415a28be8e33c791a11f  NuvraDockAgent-1.0.3-osx-x64.tar.gz
-ed7f5e790466367f53a57f9f921968ea8c38f7881972118d039401f22aaca295  NuvraDockAgent-1.0.3-linux-x64.tar.gz
-12ea61febca42be3eb48917fc2df40110a63a0870d586660e9feec85b8531285  NuvraDockAgent-1.0.3-linux-arm64.tar.gz
+cad9ba44833344b5a884b5cb03da83aa1b20977e9ae1633f9dde24e6f5103d05  NuvraDockAgent-1.0.3-win-x64.zip
+6faab188ae9b425fbc8075dfb6b735ceb9bb5cda773ee829350bb193aacba810  NuvraDockAgent-1.0.3-osx-arm64.tar.gz
+68362ee171aaf88b740978ef4959da6da1cc3daf9690fe762235f1f85a482f58  NuvraDockAgent-1.0.3-osx-x64.tar.gz
+b021e5257c13699cb92dc880104566560aecd1321405fffe350a65ebfd7b8151  NuvraDockAgent-1.0.3-linux-x64.tar.gz
+1e21b6dbabffa294e1e1bde56bebb665eb13221daced272639ae3730c06825b5  NuvraDockAgent-1.0.3-linux-arm64.tar.gz

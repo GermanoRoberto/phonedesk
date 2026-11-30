@@ -41,7 +41,29 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
     /// <summary>Phone app version, reported by the app on every request (X-PhoneDesk-App header).</summary>
     public static volatile string? AppVersion;
 
-    public static bool RunningInstalled => SameFolder(AppContext.BaseDirectory, InstallDir);
+    public static bool RunningInstalled
+    {
+        get
+        {
+            if (SameFolder(AppContext.BaseDirectory, InstallDir)) return true;
+            if (OperatingSystem.IsWindows())
+            {
+                var localApp = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                string[] validDirs = [
+                    Path.Combine(localApp, "Programs", "PhoneDesk"),
+                    Path.Combine(localApp, "PhoneDesk"),
+                    Path.Combine(localApp, "Programs", "NuvraDock"),
+                    Path.Combine(localApp, "NuvraDock"),
+                    Path.Combine(localApp, "NuvraDock", "app"),
+                ];
+                foreach (var dir in validDirs)
+                {
+                    if (SameFolder(AppContext.BaseDirectory, dir)) return true;
+                }
+            }
+            return false;
+        }
+    }
 
     /// <summary>The PhoneBox.app this agent runs from (macOS disk image installs), else null.</summary>
     internal static string? BundleDir(string baseDirectory)
@@ -556,21 +578,55 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         }
         if (!File.Exists(Path.Combine(payloadRoot, ExeName))) throw new InvalidOperationException($"the agent package has no {ExeName}");
 
-        foreach (var src in Directory.EnumerateFiles(payloadRoot, "*", SearchOption.AllDirectories))
+        var targetDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { InstallDir };
+        if (RunningInstalled && !string.IsNullOrWhiteSpace(AppContext.BaseDirectory))
         {
-            var rel = Path.GetRelativePath(payloadRoot, src);
-            var dst = Path.Combine(InstallDir, rel);
-            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-            if (File.Exists(dst))
-            {
-                var old = dst + ".old";
-                if (File.Exists(old)) File.Delete(old);
-                File.Move(dst, old); // works even while the file is in use
-            }
-            File.Move(src, dst);
+            targetDirs.Add(AppContext.BaseDirectory);
         }
-        if (!OperatingSystem.IsWindows()) // archives may not keep the executable bit
-            File.SetUnixFileMode(Path.Combine(InstallDir, ExeName), (UnixFileMode)0b111_101_101);
+
+        foreach (var targetDir in targetDirs)
+        {
+            foreach (var src in Directory.EnumerateFiles(payloadRoot, "*", SearchOption.AllDirectories))
+            {
+                var rel = Path.GetRelativePath(payloadRoot, src);
+                var dst = Path.Combine(targetDir, rel);
+                Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+                if (File.Exists(dst))
+                {
+                    var old = dst + ".old";
+                    if (File.Exists(old)) File.Delete(old);
+                    File.Move(dst, old); // works even while the file is in use
+                }
+                File.Copy(src, dst, true);
+
+                // Keep PhoneDeskAgent.exe in sync if it existed
+                if (OperatingSystem.IsWindows() && Path.GetFileName(dst).Equals(ExeName, StringComparison.OrdinalIgnoreCase))
+                {
+                    var legacyExe = Path.Combine(targetDir, "PhoneDeskAgent.exe");
+                    if (File.Exists(legacyExe))
+                    {
+                        var oldLegacy = legacyExe + ".old";
+                        if (File.Exists(oldLegacy)) File.Delete(oldLegacy);
+                        File.Move(legacyExe, oldLegacy);
+                        File.Copy(src, legacyExe, true);
+                    }
+                }
+            }
+            if (!OperatingSystem.IsWindows()) // archives may not keep the executable bit
+                File.SetUnixFileMode(Path.Combine(targetDir, ExeName), (UnixFileMode)0b111_101_101);
+        }
+
+        if (OperatingSystem.IsWindows())
+        {
+            try
+            {
+                var startupDir = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
+                var oldLnk = Path.Combine(startupDir, "PhoneDesk.lnk");
+                if (File.Exists(oldLnk)) File.Delete(oldLnk);
+            }
+            catch { }
+        }
+
         log.LogInformation("agent updated to {Version}, restarting", _latest.Version);
         _state = "restarting";
         AppRestart.Requested = true;
@@ -755,6 +811,14 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         string[] args = replace ? ["-s", serial, "install", "-r"] : ["-s", serial, "install"];
         using var installing = adb.Installing(); // the USB loop doesn't restart the adb server meanwhile (it would end this)
         var output = await Run(adbExe, [.. args, apk], ct);
+        if (output.Contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE", StringComparison.OrdinalIgnoreCase))
+        {
+            log.LogWarning("{Serial}: signature incompatibility detected. Removing legacy packages and performing clean install...", serial);
+            await Run(adbExe, ["-s", serial, "uninstall", "br.com.camilo.phonedesk"], ct);
+            await Run(adbExe, ["-s", serial, "uninstall", "com.phonedesk.app"], ct);
+            await Run(adbExe, ["-s", serial, "uninstall", "com.nuvradock.app"], ct);
+            output = await Run(adbExe, ["-s", serial, "install", apk], ct);
+        }
         if (!RetryWithoutStreaming(output)) return output;
         log.LogInformation("{Serial}: the streamed install failed ({Why}); trying again without streaming", serial,
             output.Trim().Split('\n').LastOrDefault());
@@ -764,7 +828,16 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
     /// <summary>"dumpsys package" for the app; empty when the phone does not answer (the install then goes ahead).</summary>
     private static async Task<string> InstalledDumpAsync(string adbExe, string serial, CancellationToken ct)
     {
-        try { return await Run(adbExe, ["-s", serial, "shell", "dumpsys", "package", "com.nuvradock.app"], ct, TimeSpan.FromSeconds(20)); }
+        try
+        {
+            var outNew = await Run(adbExe, ["-s", serial, "shell", "dumpsys", "package", "com.nuvradock.app"], ct, TimeSpan.FromSeconds(15));
+            if (outNew.Contains("versionName=")) return outNew;
+            var outOld1 = await Run(adbExe, ["-s", serial, "shell", "dumpsys", "package", "br.com.camilo.phonedesk"], ct, TimeSpan.FromSeconds(5));
+            if (outOld1.Contains("versionName=")) return outOld1;
+            var outOld2 = await Run(adbExe, ["-s", serial, "shell", "dumpsys", "package", "com.phonedesk.app"], ct, TimeSpan.FromSeconds(5));
+            if (outOld2.Contains("versionName=")) return outOld2;
+            return await Run(adbExe, ["-s", serial, "shell", "dumpsys", "package", "net.oxog.phonebox.deskpanel"], ct, TimeSpan.FromSeconds(5));
+        }
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested) { return ""; }
     }
 

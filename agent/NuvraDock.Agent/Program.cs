@@ -388,8 +388,23 @@ app.Use(async (ctx, next) =>
             }
         }
     }
-    if (ctx.Request.Headers.TryGetValue("X-PhoneBox-App", out var appVersion) && appVersion.ToString().Length is > 0 and < 32)
+    if ((ctx.Request.Headers.TryGetValue("X-NuvraDock-App", out var appVersion)
+        || ctx.Request.Headers.TryGetValue("X-PhoneDesk-App", out appVersion)
+        || ctx.Request.Headers.TryGetValue("X-PhoneBox-App", out appVersion))
+        && appVersion.ToString().Length is > 0 and < 32)
+    {
         UpdateService.AppVersion = appVersion.ToString();
+    }
+    else
+    {
+        var ua = ctx.Request.Headers.UserAgent.ToString();
+        var uaIdx = ua.IndexOf("NuvraDock/", StringComparison.OrdinalIgnoreCase);
+        if (uaIdx >= 0)
+        {
+            var v = ua[(uaIdx + 10)..].Split(' ')[0];
+            if (v.Length is > 0 and < 32) UpdateService.AppVersion = v;
+        }
+    }
     ctx.Response.Headers.CacheControl = "no-store";
     // only the panel may be framed, and only by the settings page itself (the live preview)
     ctx.Response.Headers["X-Frame-Options"] = ctx.Request.Path.StartsWithSegments("/panel")

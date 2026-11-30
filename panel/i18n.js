@@ -5141,7 +5141,7 @@
       's.adv.phoneApp': 'Aplicativo do telefone',
       's.adv.upToDate': '(atualizado)',
       's.adv.needsUsb': '(precisa de USB)',
-      's.adv.notInstalledCopy': 'não é a cópia instalada, só se atualiza sozinho a partir de %LOCALAPPDATA%\\PhoneBox\\app',
+      's.adv.notInstalledCopy': 'executando fora da pasta instalada',
       's.adv.notSeenYet': 'ainda não visto',
       's.adv.log': 'Log',
       's.kiosk.pin': 'Fixar o painel: Início e Recentes ficam travados nele (o Android pergunta uma vez; segure Voltar e Visão geral juntos para desafixar)',

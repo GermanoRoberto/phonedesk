@@ -599,38 +599,86 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                     _setHere.Remove(d);
                 }
             }
+            // Check packages and report version to UpdateService
+            var hasPhoneDesk = (await Adb(adb, $"-s {d} shell pm path com.nuvradock.app", ct, anyExit: true)).Contains("package:");
+            var hasOldPhoneDesk = (await Adb(adb, $"-s {d} shell pm path com.phonedesk.app", ct, anyExit: true)).Contains("package:")
+                || (await Adb(adb, $"-s {d} shell pm path br.com.camilo.phonedesk", ct, anyExit: true)).Contains("package:");
+
+            if (hasPhoneDesk)
+            {
+                var dump = await Adb(adb, $"-s {d} shell dumpsys package com.nuvradock.app", ct, anyExit: true);
+                if (UsbLink.ParseVersionName(dump) is { } v)
+                {
+                    UpdateService.AppVersion = v;
+                }
+            }
+            else if (hasOldPhoneDesk)
+            {
+                var oldPkg = (await Adb(adb, $"-s {d} shell pm path br.com.camilo.phonedesk", ct, anyExit: true)).Contains("package:")
+                    ? "br.com.camilo.phonedesk" : "com.phonedesk.app";
+                var dump = await Adb(adb, $"-s {d} shell dumpsys package {oldPkg}", ct, anyExit: true);
+                if (UsbLink.ParseVersionName(dump) is { } v)
+                {
+                    UpdateService.AppVersion ??= v;
+                }
+            }
+
+            // Automatic migration: if old package is present or new package is missing
+            if (hasOldPhoneDesk || !hasPhoneDesk)
+            {
+                var apkCandidates = new[]
+                {
+                    Path.Combine(AppContext.BaseDirectory, "NuvraDock.apk"),
+                    Path.Combine(AppPaths.InstallDir, "NuvraDock.apk"),
+                    Path.Combine(AppPaths.LocalDir, "app", "NuvraDock.apk"),
+                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NuvraDock", "app", "NuvraDock.apk"),
+                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "PhoneDesk", "NuvraDock.apk"),
+                };
+                var bundledApk = apkCandidates.FirstOrDefault(File.Exists);
+
+                if (!hasPhoneDesk && bundledApk is not null)
+                {
+                    try
+                    {
+                        var installOut = await Adb(adb, ["-s", d, "install", "-r", bundledApk], ct, anyExit: true);
+                        if (installOut.Contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE", StringComparison.OrdinalIgnoreCase))
+                        {
+                            await Adb(adb, $"-s {d} uninstall br.com.camilo.phonedesk", ct, anyExit: true);
+                            await Adb(adb, $"-s {d} uninstall com.phonedesk.app", ct, anyExit: true);
+                            await Adb(adb, $"-s {d} uninstall com.nuvradock.app", ct, anyExit: true);
+                            installOut = await Adb(adb, ["-s", d, "install", bundledApk], ct, anyExit: true);
+                        }
+                        hasPhoneDesk = installOut.Contains("Success", StringComparison.OrdinalIgnoreCase);
+                        if (hasPhoneDesk)
+                        {
+                            log.LogInformation("{Device}: auto-migrated Android app to Nuvra Dock (com.nuvradock.app)", d);
+                            var dump = await Adb(adb, $"-s {d} shell dumpsys package com.nuvradock.app", ct, anyExit: true);
+                            if (UsbLink.ParseVersionName(dump) is { } v) UpdateService.AppVersion = v;
+                        }
+                    }
+                    catch (Exception ex) when (ex is IOException or TimeoutException) { }
+                }
+
+                if (hasPhoneDesk && hasOldPhoneDesk)
+                {
+                    try
+                    {
+                        log.LogInformation("{Device}: removing legacy PhoneDesk Android packages...", d);
+                        await Adb(adb, $"-s {d} uninstall com.phonedesk.app", ct, anyExit: true);
+                        await Adb(adb, $"-s {d} uninstall br.com.camilo.phonedesk", ct, anyExit: true);
+                        await Adb(adb, $"-s {d} shell am start -n {PhoneDeskActivity}", ct, anyExit: true);
+                        log.LogInformation("{Device}: removed legacy PhoneDesk Android package and started Nuvra Dock", d);
+                    }
+                    catch (Exception ex) when (ex is IOException or TimeoutException) { }
+                }
+            }
+
             var webRule = WebRule;
             var webRuled = webRule is null || !listable || HasWebRule(list, webRule);
             var ruled = (listable ? HasOwnRule(list) : _reverseSet.Contains(d)) && webRuled;
             var isPhoneDeskApp = _deviceActivity.TryGetValue(d, out var knownAct) && knownAct == PhoneDeskActivity;
             var keyed = isPhoneDeskApp || usb is null || KeyAskedRecently(d, usb.HasKey(d) && !refreshKeys ? KeyRefreshMs : KeyRetryMs);
             if (ruled && keyed && !_missingApp.Contains(d)) continue;
-            // is PhoneDesk (or legacy PhoneBox) installed on the phone?
-            // Force migration to com.nuvradock.app whenever bundled NuvraDock.apk is available, removing legacy PhoneDesk packages
-            var hasPhoneDesk = (await Adb(adb, $"-s {d} shell pm path com.nuvradock.app", ct, anyExit: true)).Contains("package:");
-            var hasOldPhoneDesk = (await Adb(adb, $"-s {d} shell pm path com.phonedesk.app", ct, anyExit: true)).Contains("package:")
-                || (await Adb(adb, $"-s {d} shell pm path br.com.camilo.phonedesk", ct, anyExit: true)).Contains("package:");
-            var bundledApk = Path.Combine(AppContext.BaseDirectory, "NuvraDock.apk");
-            if ((!hasPhoneDesk || hasOldPhoneDesk) && File.Exists(bundledApk))
-            {
-                try
-                {
-                    if (!hasPhoneDesk)
-                    {
-                        var installOut = await Adb(adb, ["-s", d, "install", "-r", bundledApk], ct, anyExit: true);
-                        hasPhoneDesk = installOut.Contains("Success", StringComparison.OrdinalIgnoreCase);
-                        if (hasPhoneDesk) log.LogInformation("{Device}: migrated Android app to Nuvra Dock (com.nuvradock.app)", d);
-                    }
-                    if (hasPhoneDesk && hasOldPhoneDesk)
-                    {
-                        await Adb(adb, $"-s {d} uninstall com.phonedesk.app", ct, anyExit: true);
-                        await Adb(adb, $"-s {d} uninstall br.com.camilo.phonedesk", ct, anyExit: true);
-                        await Adb(adb, $"-s {d} shell am start -n {PhoneDeskActivity}", ct, anyExit: true);
-                        log.LogInformation("{Device}: removed legacy PhoneDesk Android package", d);
-                    }
-                }
-                catch (Exception ex) when (ex is IOException or TimeoutException) { }
-            }
             var hasLegacy = !hasPhoneDesk && (await Adb(adb, $"-s {d} shell pm path net.oxog.phonebox.deskpanel", ct, anyExit: true)).Contains("package:");
             var installed = hasPhoneDesk || hasLegacy;
             if (hasPhoneDesk) _deviceActivity[d] = PhoneDeskActivity;
@@ -743,7 +791,13 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         if (!_oldApp.Add(d)) return;
         log.LogWarning("{Device}: the PhoneBox app on the phone is too old for this agent's USB connection; update it from the settings page", d);
         // it can't report its version over USB any more, so the update check takes it from here
-        if (UsbLink.ParseVersionName(dump) is { } version) UpdateService.AppVersion ??= version;
+        if (UsbLink.ParseVersionName(dump) is { } version)
+            UpdateService.AppVersion ??= version;
+        else
+        {
+            var nuvraDump = await Adb(adb, $"-s {d} shell dumpsys package com.nuvradock.app", ct, anyExit: true);
+            if (UsbLink.ParseVersionName(nuvraDump) is { } nv) UpdateService.AppVersion ??= nv;
+        }
     }
 
     private bool KeyAskedRecently(string d, long window) =>

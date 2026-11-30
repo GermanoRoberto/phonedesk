@@ -22,6 +22,7 @@ import android.widget.TextView;
 public class MainActivity extends Activity {
     private WebView webView;
     private TextView loadingOverlay;
+    private static final String APP_VERSION = "1.0.3";
     private static final String TARGET_USB_URL = "http://127.0.0.1:8770/";
     private String activeUrl = TARGET_USB_URL;
     private boolean isRetrying = false;
@@ -55,6 +56,20 @@ public class MainActivity extends Activity {
                     } catch (Exception e) {}
                 }
             });
+        }
+    }
+
+    private static java.util.Map<String, String> getAppHeaders() {
+        java.util.Map<String, String> h = new java.util.HashMap<>();
+        h.put("X-NuvraDock-App", APP_VERSION);
+        h.put("X-PhoneDesk-App", APP_VERSION);
+        h.put("X-PhoneBox-App", APP_VERSION);
+        return h;
+    }
+
+    private void loadAppUrl(String url) {
+        if (webView != null && url != null) {
+            webView.loadUrl(url, getAppHeaders());
         }
     }
 
@@ -107,6 +122,8 @@ public class MainActivity extends Activity {
         ws.setUseWideViewPort(true);
         ws.setMediaPlaybackRequiresUserGesture(false);
         ws.setCacheMode(WebSettings.LOAD_DEFAULT);
+        String defaultUa = ws.getUserAgentString();
+        ws.setUserAgentString((defaultUa != null ? defaultUa : "Android") + " NuvraDock/" + APP_VERSION);
 
         PhoneDeskInterface bridge = new PhoneDeskInterface();
         webView.setWebChromeClient(new WebChromeClient());
@@ -126,7 +143,7 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request != null && request.getUrl() != null ? request.getUrl().toString() : null;
                 if (isTrustedPanelUrl(url)) {
-                    view.loadUrl(url);
+                    loadAppUrl(url);
                 }
                 return true;
             }
@@ -134,7 +151,7 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
                 if (isTrustedPanelUrl(url)) {
-                    view.loadUrl(url);
+                    loadAppUrl(url);
                 }
                 return true;
             }
@@ -186,7 +203,7 @@ public class MainActivity extends Activity {
 
         String intentUrl = extractTrustedIntentUrl(getIntent());
         if (intentUrl != null) activeUrl = intentUrl;
-        webView.loadUrl(activeUrl);
+        loadAppUrl(activeUrl);
     }
 
     private static String extractTrustedIntentUrl(Intent intent) {
@@ -206,9 +223,9 @@ public class MainActivity extends Activity {
             activeUrl = u;
             hasLoadedPage = false;
             loadingOverlay.setVisibility(View.VISIBLE);
-            webView.loadUrl(activeUrl);
+            loadAppUrl(activeUrl);
         } else if (!hasLoadedPage && !isRetrying && webView != null) {
-            webView.loadUrl(activeUrl);
+            loadAppUrl(activeUrl);
         }
     }
 
@@ -223,7 +240,7 @@ public class MainActivity extends Activity {
             public void run() {
                 isRetrying = false;
                 if (!hasLoadedPage && webView != null) {
-                    webView.loadUrl(activeUrl);
+                    loadAppUrl(activeUrl);
                 }
             }
         }, 2000);
@@ -234,7 +251,7 @@ public class MainActivity extends Activity {
         super.onResume();
         hideSystemUI();
         if (!hasLoadedPage && !isRetrying && webView != null) {
-            webView.loadUrl(activeUrl);
+            loadAppUrl(activeUrl);
         }
     }
 
