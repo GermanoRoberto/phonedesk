@@ -1039,13 +1039,24 @@
       transition: opacity 0.5s ease;
     }
 
-    /* StandBy Puro: tela exclusiva (fora do carrossel), relógio branco sobre preto, clima no canto esquerdo */
-    /* StandBy Puro desativado em favor da Tela 1 integrada */
+    /* StandBy Puro: overlay exclusivo (fora do carrossel), relógio branco sobre preto, clima no canto esquerdo como no Mac */
     #pureStandby {
-      display: none !important;
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: #000000;
+      color: #ffffff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
     }
+    #pureStandby.on { display: flex !important; }
+    body.standby-on .track,
     body.standby-on .pager,
-    body.standby-on .btn-settings { opacity: 0 !important; pointer-events: none !important; }
+    body.standby-on .btn-settings,
+    body.standby-on .toast { visibility: hidden !important; pointer-events: none !important; }
     .sb-weather {
       position: absolute;
       left: clamp(16px, 3.5vw, 32px);
@@ -1291,27 +1302,9 @@
 
   <div class="track" id="track">
 
-        <!-- TELA 1: HOME (STANDBY MODULAR COM AS 6 OPÇÕES DE TELA) -->
+        <!-- TELA 1: HOME (TELA PRINCIPAL COM AGENDA & CLIMA) -->
     <div class="page standby-page" data-page="home" id="pageHome">
-      
-      <!-- Barra Superior de Seleção Direta na Tela -->
-      <div class="standby-top-bar" id="standbyTopBar">
-        <div class="standby-screen-tabs">
-          <button type="button" class="s-tab" id="stab1" onclick="setStandbyScreen(1)">1. StandBy Original</button>
-          <button type="button" class="s-tab" id="stab2" onclick="setStandbyScreen(2)">2. Retro Flip</button>
-          <button type="button" class="s-tab" id="stab3" onclick="setStandbyScreen(3)">3. Analógico</button>
-          <button type="button" class="s-tab" id="stab4" onclick="setStandbyScreen(4)">4. Vertical Pixel</button>
-          <button type="button" class="s-tab" id="stab5" onclick="setStandbyScreen(5)">5. Smart Hub</button>
-          <button type="button" class="s-tab" id="stab6" onclick="setStandbyScreen(6)">6. Horizontal Puro</button>
-        </div>
-        <button type="button" class="s-tab-gear" onclick="toggleScreenCustomizer()" title="Opções e Temas">
-          <svg style="width: 12px; height: 12px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-          <span>Personalizar</span>
-        </button>
-      </div>
-
-      <!-- ================= TELA 1: STANDBY ORIGINAL (SPLIT COM AGENDA & CLIMA) ================= -->
-      <div class="standby-view view-split active" id="screenView1">
+      <div class="standby-view view-split active" id="screenView1" style="display: flex; width: 100%; height: 100%;">
         <div class="standby-clock-container" id="standbyClockBox" onclick="cycleClockStyle()" title="Toque para alternar o estilo do relógio">
           <!-- 1. Standard Mint -->
           <div class="clock-element clock-standard" id="clkStyleStandard">
@@ -1383,91 +1376,6 @@
           </div>
         </div>
       </div>
-
-      <!-- ================= TELA 2: RETRO FLIP PLACAS MECÂNICAS (TELA CHEIA) ================= -->
-      <div class="standby-view view-flip-full" id="screenView2">
-        <div class="flex items-center gap-4 select-none" style="display: flex; align-items: center; gap: clamp(12px, 2.5vw, 24px);">
-          <div class="retro-flip-card" id="fHourCard2">
-            <span class="flip-num" id="fHourTxt2">--</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 10px;">
-            <div class="flip-colon-dot"></div>
-            <div class="flip-colon-dot"></div>
-          </div>
-          <div class="retro-flip-card" id="fMinCard2">
-            <span class="flip-num" id="fMinTxt2">--</span>
-          </div>
-        </div>
-        <div class="puro-date" id="flipFullDate">---, -- DE ---</div>
-      </div>
-
-      <!-- ================= TELA 3: ANALÓGICO SUÍÇO (MOSTRADOR CIRCULAR PURO) ================= -->
-      <div class="standby-view view-analog-full" id="screenView3">
-        <div class="clock-analog-face" style="width: clamp(170px, 34vw, 240px); height: clamp(170px, 34vw, 240px);">
-          <span class="analog-mark m12">12</span>
-          <span class="analog-mark m3">3</span>
-          <span class="analog-mark m6">6</span>
-          <span class="analog-mark m9">9</span>
-          <div class="analog-pin" style="width: 14px; height: 14px;"></div>
-          <div class="analog-hand hand-hour" id="analogH3" style="width: 4px; height: 32%;"></div>
-          <div class="analog-hand hand-min" id="analogM3" style="width: 3px; height: 46%;"></div>
-        </div>
-        <div class="puro-date" id="analogFullDate">---, -- DE ---</div>
-      </div>
-
-      <!-- ================= TELA 4: VERTICAL PIXEL (GOOGLE PIXEL / NOTHING OS) ================= -->
-      <div class="standby-view view-vertical-pixel" id="screenView4">
-        <div class="pixel-clock-stack">
-          <span class="pixel-h" id="pixelH">--</span>
-          <span class="pixel-m" id="pixelM">--</span>
-        </div>
-        <div class="pixel-divider"></div>
-        <div class="pixel-meta">
-          <div style="font-size: clamp(20px, 3.5vw, 28px); font-weight: 900; text-transform: uppercase; color: #ffffff; letter-spacing: -0.5px;" id="pixelDay">---</div>
-          <div style="font-size: clamp(12px, 1.8vw, 15px); font-weight: 700; color: #94a3b8;" id="pixelDate">---, -- de ---</div>
-          <div style="display: flex; align-items: center; gap: 8px; font-size: clamp(11px, 1.6vw, 13px); font-weight: 700; color: #34d399; margin-top: 4px;" id="pixelWeather">
-            <span style="font-size: 16px; font-weight: 900; color: #ffffff;" id="pixelTemp">--°</span>
-            <span id="pixelCity">Carregando...</span>
-          </div>
-          <div id="pixelEvent" style="font-size: clamp(11px, 1.5vw, 12px); color: #cbd5e1; background: rgba(255,255,255,0.06); padding: 4px 8px; border-radius: 6px; display: none;"></div>
-        </div>
-      </div>
-
-      <!-- ================= TELA 5: SMART HUB SPLIT (ESTILO NEST HUB / ECHO SHOW) ================= -->
-      <div class="standby-view view-smart-hub" id="screenView5">
-        <div style="display: flex; flex-direction: column; justify-content: center; text-align: left;">
-          <div style="font-size: clamp(68px, 15vw, 108px); font-weight: 900; line-height: 0.9; color: #ffffff; letter-spacing: -0.04em;">
-            <span id="hubH">--</span><span style="color: #64748b; padding: 0 4px;">:</span><span id="hubM">--</span>
-          </div>
-          <div style="font-size: clamp(13px, 2vw, 17px); font-weight: 800; text-transform: uppercase; color: #94a3b8; margin-top: 10px; letter-spacing: 0.05em;" id="hubDate">
-            ---, -- DE ---
-          </div>
-        </div>
-        <div class="hub-card">
-          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px;">
-            <span style="font-size: 11px; font-weight: 800; color: #cbd5e1; letter-spacing: 0.05em;">AGENDA DO DIA</span>
-            <span style="font-size: 10px; font-weight: 800; color: #34d399; background: rgba(52, 211, 153, 0.15); padding: 2px 6px; border-radius: 4px;">HOJE</span>
-          </div>
-          <div id="hubStatusBox" style="font-size: clamp(12px, 1.6vw, 14px); font-weight: 700; color: #ffffff;">
-            Nenhum compromisso pendente
-          </div>
-          <div style="font-size: clamp(11px, 1.5vw, 13px); color: #94a3b8; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); pt: 6px;">
-            <span id="hubWeather">Clima: --°</span>
-            <span style="color: #34d399; font-weight: 700;">Tudo tranquilo</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ================= TELA 6: HORIZONTAL PURO GIGANTE (O DO PRINT) ================= -->
-      <div class="standby-view view-horizontal-puro" id="screenView6">
-        <div class="puro-clock" onclick="cycleClockStyle()" title="Toque para alternar estilo">
-          <span class="puro-num" id="puroH">--</span>
-          <span class="puro-colon">:</span>
-          <span class="puro-num" id="puroM">--</span>
-        </div>
-        <div class="puro-date" id="puroDate">SEXTA-FEIRA, 27 DE NOVEMBRO</div>
-      </div>
-
     </div>
 
     <!-- TELA 2: STREAM DECK (ATALHOS DINÂMICOS DO CONFIG) -->
@@ -1852,14 +1760,14 @@
 
     
     // ================= CONTROLE DAS 6 TELAS & CUSTOMIZER =================
-    let currentStandbyScreen = parseInt(localStorage.getItem('nuvra_standby_screen') || '1', 10);
-    if (isNaN(currentStandbyScreen) || currentStandbyScreen < 1 || currentStandbyScreen > 6) currentStandbyScreen = 1;
+    let currentStandbyScreen = parseInt(localStorage.getItem('nuvra_standby_screen_v2') || '6', 10);
+    if (isNaN(currentStandbyScreen) || currentStandbyScreen < 1 || currentStandbyScreen > 6) currentStandbyScreen = 6;
     let showTopBar = localStorage.getItem('nuvra_show_topbar') !== 'false';
 
-    function setStandbyScreen(screenNum) {
-      if (screenNum < 1 || screenNum > 6) screenNum = 1;
+    function setStandbyScreen(screenNum, silent) {
+      if (screenNum < 1 || screenNum > 6) screenNum = 6;
       currentStandbyScreen = screenNum;
-      try { localStorage.setItem('nuvra_standby_screen', String(screenNum)); } catch (_) {}
+      try { localStorage.setItem('nuvra_standby_screen_v2', String(screenNum)); } catch (_) {}
 
       // Atualiza visualização das 6 views
       for (let i = 1; i <= 6; i++) {
@@ -1880,16 +1788,18 @@
         }
       }
 
-      haptic();
-      const names = {
-        1: '1. StandBy Original',
-        2: '2. Retro Flip Placas',
-        3: '3. Analógico Suíço',
-        4: '4. Vertical Pixel',
-        5: '5. Smart Hub Split',
-        6: '6. Horizontal Puro'
-      };
-      showToast(`Tela: ${names[screenNum]}`);
+      if (!silent) {
+        haptic();
+        const names = {
+          1: '1. StandBy Original',
+          2: '2. Retro Flip Placas',
+          3: '3. Analógico Suíço',
+          4: '4. Vertical Pixel',
+          5: '5. Smart Hub Split',
+          6: '6. StandBy Puro'
+        };
+        showToast(`Tela: ${names[screenNum]}`);
+      }
       updateClock();
     }
 
@@ -2083,14 +1993,13 @@
       const hd5 = document.getElementById('hubDate');
       if (hd5) hd5.textContent = longDateUpper;
 
-      // View 6: Horizontal Puro
-      const puroH = document.getElementById('puroH');
-      const puroM = document.getElementById('puroM');
-      if (puroH) puroH.textContent = hh;
-      if (puroM) puroM.textContent = mm;
-      const puroDate = document.getElementById('puroDate');
-      if (puroDate) puroDate.textContent = longDateUpper;
-    
+      // StandBy Puro (Overlay exclusivo completo como no Mac)
+      const sbH = document.getElementById('sbH');
+      const sbM = document.getElementById('sbM');
+      const sbDate = document.getElementById('sbDate');
+      if (sbH) sbH.textContent = hh;
+      if (sbM) sbM.textContent = mm;
+      if (sbDate) sbDate.textContent = longDateUpper;
 
       if (standbyActive && !boostTimer) {
         setNativeBrightness(standbyBrightness());
@@ -2099,8 +2008,6 @@
     updateClock();
     setInterval(updateClock, 1000);
     setClockStyle(currentClockStyle);
-    setStandbyScreen(currentStandbyScreen);
-    toggleTopBarVisibility(showTopBar);
     setClockLayout(currentClockLayout);
 
     // Ícones SVG de Clima (ZERO emojis)
@@ -2339,7 +2246,6 @@
       }
       if (d.clockStyle) setClockStyle(d.clockStyle);
       if (d.clockLayout) setClockLayout(d.clockLayout);
-      if (d.standbyScreen) setStandbyScreen(parseInt(d.standbyScreen, 10));
     }
 
     async function loadConfigShortcuts() {
@@ -2416,12 +2322,16 @@
       return Math.max(1, Number(d?.unreachableNightDelayMin || 1)) * 60;
     }
     function showStandby(on, reason) {
+      const ov = document.getElementById('pureStandby');
       if (on) {
         standbyReason = reason || standbyReason;
         if (!standbyActive) {
           standbyActive = true;
           document.body.classList.add('standby-on');
-          go(0); // Volta suave para Tela 1 (Home/StandBy)
+          if (ov) {
+            ov.classList.add('on');
+            ov.setAttribute('aria-hidden', 'false');
+          }
           updateClock();
         }
         if (!boostTimer) setNativeBrightness(standbyBrightness());
@@ -2429,6 +2339,10 @@
         standbyActive = false;
         standbyReason = '';
         document.body.classList.remove('standby-on');
+        if (ov) {
+          ov.classList.remove('on');
+          ov.setAttribute('aria-hidden', 'true');
+        }
         clearTimeout(boostTimer);
         boostTimer = 0;
         setNativeBrightness(null);
@@ -3159,8 +3073,8 @@
           <div class="opt-desc">Card de agenda estilo Nest Hub / Echo Show</div>
         </button>
         <button type="button" class="opt-card-btn" id="mopt6" onclick="setStandbyScreen(6)">
-          <div class="opt-badge">6. Horizontal Puro</div>
-          <div class="opt-desc">Relógio gigante centralizado + data por extenso</div>
+          <div class="opt-badge">6. StandBy Puro</div>
+          <div class="opt-desc">Relógio horizontal gigante + data por extenso (OLED puro)</div>
         </button>
       </div>
 

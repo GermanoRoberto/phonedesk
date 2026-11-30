@@ -57,7 +57,8 @@
     "wallpaper": {
       "dim": 45,
       "blur": 0
-    }
+    },
+    "standbyScreen": 6
   },
   "lan": {
     "enabled": true,
