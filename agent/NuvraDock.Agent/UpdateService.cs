@@ -12,13 +12,16 @@ public sealed record UpdateStatus(string AgentVersion, string? AppVersion, strin
     bool AgentUpdate, bool AppUpdate, long? LastCheck, string State, string? Error);
 
 /// <summary>
-/// Keeps the agent and the phone app up to date from GitHub releases (PhoneDesk-&lt;v&gt;.apk and
-/// PhoneDeskAgent-&lt;v&gt;-&lt;rid&gt;.zip, rid = win-x64, linux-x64, linux-arm64, osx-arm64 or osx-x64):
-///  - phone: installed with "adb install -r" while the phone is on USB (no prompt on the phone). Android refuses
-///    an APK signed with a different key, and the agent never uninstalls to force it.
-///  - agent: files are swapped in place (running files are renamed to *.old, which Windows allows) and the agent
-///    restarts itself. Only when running from the installed location, never from a build folder. An agent running
-///    from PhoneBox.app (the macOS disk image, PhoneDesk-&lt;v&gt;-&lt;rid&gt;.dmg) replaces the whole app from the new image.
+/// Keeps the agent and the phone app up to date from GitHub releases.
+/// MANDATORY RELEASE CONTRACT — EVERY GitHub release v{ver} MUST include ALL 7 assets (checked by scripts/verify-release.sh):
+///   - NuvraDock-{ver}.apk
+///   - NuvraDockAgent-{ver}-win-x64.zip
+///   - NuvraDockAgent-{ver}-osx-x64.tar.gz
+///   - NuvraDockAgent-{ver}-osx-arm64.tar.gz
+///   - NuvraDockAgent-{ver}-linux-x64.tar.gz
+///   - NuvraDockAgent-{ver}-linux-arm64.tar.gz
+///   - SHA256SUMS-{ver}.txt
+/// Never publish a partial release leaving any OS/architecture behind.
 /// </summary>
 public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicationLifetime life, ILogger<UpdateService> log) : BackgroundService
 {
