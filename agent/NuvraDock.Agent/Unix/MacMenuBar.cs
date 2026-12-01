@@ -290,11 +290,11 @@ internal static class MacMenuBar
 /// </summary>
 internal static class MacLoginItem
 {
-    internal const string Label = "net.oxog.phonebox.app";
+    internal const string Label = "com.nuvradock.app";
     internal static readonly string Plist = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library", "LaunchAgents", Label + ".plist");
-    internal static readonly string SetupScriptPlist = Path.Combine(Path.GetDirectoryName(Plist)!, "net.oxog.phonebox.agent.plist");
+    internal static readonly string SetupScriptPlist = Path.Combine(Path.GetDirectoryName(Plist)!, "com.nuvradock.agent.plist");
 
-    internal const string BundleId = "net.oxog.phonebox.agent";
+    internal const string BundleId = "com.nuvradock.agent";
 
     internal static bool Enabled => File.Exists(Plist);
     internal static bool OtherLoginItem => File.Exists(SetupScriptPlist);

@@ -788,6 +788,20 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
       </div>
 
       <div class="card">
+        <h3>Relógio &amp; Layout da Tela Inicial</h3>
+        <div class="row" style="gap:16px;flex-wrap:wrap;align-items:flex-end">
+          <div class="field" style="margin:0;min-width:220px">
+            <label>Estilo do Relógio</label>
+            <div class="pd-screen-tabs" id="themeClockStyleTabs" style="margin:0"></div>
+          </div>
+          <div class="field" style="margin:0;min-width:220px">
+            <label>Layout da Tela Inicial</label>
+            <div class="pd-screen-tabs" id="themeClockLayoutTabs" style="margin:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <h3>Temas prontos</h3>
         <div class="pd-theme-grid" id="themePresetGrid"></div>
       </div>
@@ -1012,9 +1026,9 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
             <div class="field" style="flex:1"><label>Das</label><input type="time" data-bind="night.start"></div>
             <div class="field" style="flex:1"><label>Até</label><input type="time" data-bind="night.end"></div>
           </div>
-          <div class="field"><label><span>Brilho do StandBy Puro: </span><span id="nbv"></span></label><input type="range" min="0.1" max="1" step="0.05" data-bind="night.brightness" data-type="num"></div>
+          <div class="field"><label><span>Brilho do StandBy Puro: </span><span id="nbv"></span></label><input type="range" min="0.01" max="1" step="0.01" data-bind="night.brightness" data-type="num"></div>
         </div>
-        <label class="check" style="margin-top:10px"><input type="checkbox" data-bind="night.autoCurve"> <span>Ajustar brilho automaticamente pela curva solar (70% dia pleno / 4% noite suave OLED)</span></label>
+        <label class="check" style="margin-top:10px"><input type="checkbox" data-bind="night.autoCurve"> <span>Reduzir brilho automaticamente pela curva solar à noite (usa o brilho acima como teto de dia e reduz até 4% na madrugada)</span></label>
         <label class="check" style="margin-top:10px"><input type="checkbox" data-bind="display.nightWhenUnreachable"> <span>Mostrar o StandBy Puro quando o computador estiver desligado ou inacessível</span></label>
         <div class="field" style="max-width:420px"><label>Minutos sem o computador antes do StandBy Puro</label><input type="number" min="1" max="30" data-bind="display.unreachableNightDelayMin" data-type="int"></div>
         <div class="row" style="margin-top:8px"><button type="button" class="btn sm" onclick="location.hash='#pages'; setTimeout(() => window.nvPreviewStandby && window.nvPreviewStandby(), 150)">Visualizar StandBy Puro</button></div>
@@ -1023,16 +1037,6 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
       <div class="card">
         <h3 data-i18n="s.display.title">Display</h3>
         <div class="row" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
-          <div class="field" style="margin:0"><label>Tela StandBy Ativa</label>
-            <select data-bind="display.standbyScreen">
-              <option value="6">6. StandBy Puro (Relógio Horizontal Puro)</option>
-              <option value="1">1. StandBy Original (Split com Agenda &amp; Clima)</option>
-              <option value="2">2. Retro Flip Placas</option>
-              <option value="3">3. Analógico Suíço</option>
-              <option value="4">4. Vertical Pixel</option>
-              <option value="5">5. Smart Hub Split</option>
-            </select>
-          </div>
           <div class="field" style="margin:0"><label>Estilo do Relógio</label>
             <select data-bind="display.clockStyle">
               <option value="standard">Padrão Mint (Original)</option>
@@ -1042,7 +1046,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
               <option value="analog">Analógico Suíço</option>
             </select>
           </div>
-          <div class="field" style="margin:0"><label>Layout Modular</label>
+          <div class="field" style="margin:0"><label>Layout da Tela Inicial</label>
             <select data-bind="display.clockLayout">
               <option value="split">Com Agenda &amp; Clima à direita</option>
               <option value="center">Centralizado na tela cheia</option>
@@ -1067,12 +1071,12 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
             <div class="field" style="margin:0;width:110px"><label data-i18n="s.display.wallpaperBlur">Blur (px)</label><input type="number" min="0" max="20" data-bind="display.wallpaper.blur" data-type="int"></div>
           </div>
           <span class="hint" data-i18n="s.display.wallpaperHint">A JPEG, PNG or WEBP picture (up to 4 MB) behind every page. It is saved at once; Darken and Blur are saved with the other settings.</span></div>
-        <div class="field" style="max-width:420px"><label data-i18n="s.display.orientation">Orientation</label>
+        <div class="field pd-legacy" style="max-width:420px"><label data-i18n="s.display.orientation">Orientation</label>
           <select data-bind="display.orientation"><option value="landscape" data-i18n="s.display.orientation.landscape">Landscape</option><option value="portrait" data-i18n="s.display.orientation.portrait">Portrait</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select>
           <span class="hint" data-i18n="s.display.orientationHint">You design pages in landscape; in portrait the panel arranges the widgets by itself, top to bottom. Tablets use the same pages, just bigger.</span></div>
         <div class="field" style="max-width:420px"><label data-i18n="s.display.timeFormat">Time format</label>
           <select data-bind="display.hour12" data-type="hour12"><option value="false" data-i18n="s.display.h24">24-hour (14:05)</option><option value="true" data-i18n="s.display.h12">12-hour (2:05 PM)</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select></div>
-        <label class="check"><input type="checkbox" data-bind="display.showSeconds"> <span data-i18n="s.display.showSeconds">Show seconds on the clock</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.showSeconds"> <span data-i18n="s.display.showSeconds">Show seconds on the clock</span></label>
         <label class="check pd-legacy"><input type="checkbox" data-bind="display.vibrate"> <span data-i18n="s.display.vibrate">Vibrate when a session finishes or needs input</span></label>
         <label class="check pd-legacy"><input type="checkbox" data-bind="display.finishToast"> <span data-i18n="s.display.finishToast">Show a message when a session finishes</span></label>
         <label class="check pd-legacy"><input type="checkbox" data-bind="display.finishSound"> <span data-i18n="s.display.finishSound">Sound when a session finishes</span></label>
@@ -1118,12 +1122,12 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
       <div class="card">
         <h3 data-i18n="s.kiosk.title">Kiosk</h3>
         <p class="hint" style="margin:0 0 12px" data-i18n="s.kiosk.lead">Keep the phone on the panel. Neither needs root.</p>
-        <label class="check"><input type="checkbox" data-bind="display.pin"> <span data-i18n="s.kiosk.pin">Pin the panel: Home and Recents stay on it (Android asks once; hold Back and Overview together to unpin)</span></label>
-        <label class="check"><input type="checkbox" data-bind="display.homeScreen"> <span data-i18n="s.kiosk.homeScreen">Use the panel as the phone's home screen: it starts after a reboot and Home returns to it (turn off to get your launcher back)</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.pin"> <span data-i18n="s.kiosk.pin">Pin the panel: Home and Recents stay on it (Android asks once; hold Back and Overview together to unpin)</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.homeScreen"> <span data-i18n="s.kiosk.homeScreen">Use the panel as the phone's home screen: it starts after a reboot and Home returns to it (turn off to get your launcher back)</span></label>
         <label class="check"><input type="checkbox" data-bind="display.keepAwake"> <span data-i18n="s.kiosk.keepAwake">Keep the phone awake: turn off Android's screen saver (it starts on the charger) and keep the screen on while plugged in (set over USB)</span></label>
-        <label class="check"><input type="checkbox" data-bind="display.openOnConnect"> <span data-i18n="s.kiosk.openOnConnect">Open PhoneDesk when the phone is plugged in: wake the phone and bring the panel to the front whenever it connects over USB (turn off to open it yourself, for a phone you also use for app testing)</span></label>
-        <label class="check"><input type="checkbox" data-bind="display.wakeOnUnlock"> <span data-i18n="s.kiosk.wakeOnUnlock">Wake and unlock: when PhoneDesk opens over USB, step over a swipe-only lock screen (a PIN, pattern or password is never passed)</span></label>
-        <label class="check" id="followComputerLockOption" style="display:none"><input type="checkbox" data-bind="display.followComputerLock"> <span data-i18n="s.kiosk.followLock">Follow the computer lock: turn the phone screen off when macOS locks; wake it and open PhoneDesk when macOS unlocks (ADB required; unlock phones secured by a PIN or password manually)</span></label>
+        <label class="check"><input type="checkbox" data-bind="display.openOnConnect"> <span data-i18n="s.kiosk.openOnConnect">Open Nuvra Dock when the phone is plugged in: wake the phone and bring the panel to the front whenever it connects over USB</span></label>
+        <label class="check"><input type="checkbox" data-bind="display.wakeOnUnlock"> <span data-i18n="s.kiosk.wakeOnUnlock">Wake and unlock: when Nuvra Dock opens over USB, step over a swipe-only lock screen (a PIN, pattern or password is never passed)</span></label>
+        <label class="check" id="followComputerLockOption" style="display:none"><input type="checkbox" data-bind="display.followComputerLock"> <span data-i18n="s.kiosk.followLock">Follow the computer lock: turn the phone screen off when macOS locks; wake it and open Nuvra Dock when macOS unlocks (ADB required)</span></label>
         <label class="check"><input type="checkbox" data-bind="display.lockPhoneWithShortcut"> <span data-i18n="s.kiosk.lockPhoneWithShortcut">Sleep the phone with the Lock shortcut: also turn the phone screen off whenever the Lock shortcut is run (ADB required)</span></label>
       </div>
 
@@ -4137,7 +4141,7 @@ function bindForm() {
       if (p === 'charge.method') renderCharge();
       if (p === 'lan.enabled') renderLanStatus();
       if (p === 'photos.source' || p === 'photos.immichUrl' || p === 'photos.immichKey') renderPhotoSource();
-      if (p === 'display.theme' || p === 'display.accent') {
+      if (p === 'display.theme' || p === 'display.accent' || p === 'display.clockStyle' || p === 'display.clockLayout' || p === 'display.hour12' || p === 'night.brightness' || p === 'night.autoCurve') {
         if (typeof renderThemes === 'function') renderThemes();
         queuePreview();
       }
@@ -4227,9 +4231,22 @@ async function loadInfo() {
     sel.replaceChildren(...opts.map(([v, l]) => h('option', { value: v, selected: v === cur }, l)));
     sel.onchange = () => { cfg.deviceSerial = sel.value || null; changed(); };
     const lan = await (await fetch('/api/lan')).json();
-    $('lanHosts').textContent = lan.hosts.length
-      ? lan.hosts.map((a) => a.startsWith('100.') ? a + ' (Tailscale)' : a).join(', ')
-      : 'No LAN or Tailscale address found';
+    const webLinks = (lan.webActive && lan.webUrls && lan.webUrls.length)
+      ? lan.webUrls.map((u) => lan.webToken ? `${u}?token=${encodeURIComponent(lan.webToken)}` : u)
+      : [];
+    $('lanHosts').replaceChildren();
+    if (webLinks.length) {
+      $('lanHosts').appendChild(h('div', { style: 'display:flex;flex-direction:column;gap:4px' },
+        ...webLinks.map((url) => h('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap' },
+          h('code', { style: 'font-size:11.5px;word-break:break-all' }, url),
+          h('button', { type: 'button', class: 'btn sm', onclick: () => { navigator.clipboard?.writeText(url); toast('Link Wi-Fi copiado!'); } }, 'Copiar')
+        ))
+      ));
+    } else {
+      $('lanHosts').textContent = lan.hosts.length
+        ? lan.hosts.map((a) => a.startsWith('100.') ? a + ' (Tailscale)' : a).join(', ')
+        : 'No LAN or Tailscale address found';
+    }
     lanInfo = lan;
     renderLanStatus();
     if (window.pdSyncDashboard) window.pdSyncDashboard(i, lan);
@@ -4754,6 +4771,43 @@ function renderThemes() {
         pdThemePage = idx;
         renderThemes();
         sendPreview();
+      } }, lbl)));
+  }
+  const PD_CLOCK_STYLES = [
+    ['standard', 'Padrão'],
+    ['flip', 'Placas Flip'],
+    ['outline', 'Vazado Outline'],
+    ['white', 'Branco Puro'],
+    ['analog', 'Analógico Suíço']
+  ];
+  const PD_CLOCK_LAYOUTS = [
+    ['split', 'Com Agenda & Clima'],
+    ['center', 'Centralizado']
+  ];
+  const curClkStyle = cfg.display.clockStyle || 'standard';
+  const curClkLayout = cfg.display.clockLayout || 'split';
+  if ($('themeClockStyleTabs')) {
+    $('themeClockStyleTabs').replaceChildren(...PD_CLOCK_STYLES.map(([val, lbl]) =>
+      h('button', { type: 'button', class: 'pd-screen-tab' + (curClkStyle === val ? ' on' : ''), onclick: () => {
+        cfg.display.clockStyle = val;
+        const sel = document.querySelector('[data-bind="display.clockStyle"]');
+        if (sel) sel.value = val;
+        pdThemePage = 0;
+        renderThemes();
+        changed();
+        queuePreview();
+      } }, lbl)));
+  }
+  if ($('themeClockLayoutTabs')) {
+    $('themeClockLayoutTabs').replaceChildren(...PD_CLOCK_LAYOUTS.map(([val, lbl]) =>
+      h('button', { type: 'button', class: 'pd-screen-tab' + (curClkLayout === val ? ' on' : ''), onclick: () => {
+        cfg.display.clockLayout = val;
+        const sel = document.querySelector('[data-bind="display.clockLayout"]');
+        if (sel) sel.value = val;
+        pdThemePage = 0;
+        renderThemes();
+        changed();
+        queuePreview();
       } }, lbl)));
   }
   const activeId = cfg.display.theme || 'standby-oled';

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO.Compression;
 
 namespace PhoneBox.Agent;
 
@@ -50,10 +51,17 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
     private string _lastState = "";
     private volatile string[] _devices = [];
     private volatile string[] _all = [];
+    private volatile string[] _unauthorized = [];
+    private volatile bool _downloadingAdb;
+    private long _lastAdbDownloadAttemptMs;
 
     public bool Connected => _devices.Length > 0;
+    public string[] UnauthorizedDevices => _unauthorized;
     /// <summary>Why the phone is missing from adb although it reports in over Wi-Fi (see <see cref="UsbDoctor"/>), or null.</summary>
-    public string? UsbProblem => UsbDoctor.Diagnose(ChargeGuard.LastReport, Connected, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+    public string? UsbProblem =>
+        _downloadingAdb ? "Baixando Android Platform Tools (ADB) automaticamente em segundo plano…"
+        : _unauthorized.Length > 0 ? $"Celular conectado via USB ({string.Join(", ", _unauthorized)}), mas aguardando autorização: desbloqueie a tela do aparelho e toque em 'Permitir depuração USB'."
+        : UsbDoctor.Diagnose(ChargeGuard.LastReport, Connected, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
     private string? _lastProblem;
     public string Devices => string.Join(", ", _devices);
     /// <summary>Connected phones after the deviceSerial filter (the phone mic picks the first one).</summary>
@@ -508,7 +516,12 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         var adb = FindAdb(cfg.Get().AdbPath);
         if (adb is null)
         {
+            adb = await TryAutoInstallPlatformToolsAsync(ct);
+        }
+        if (adb is null)
+        {
             SetDevices([]);
+            _unauthorized = [];
             Report("adb not found: " + (OperatingSystem.IsWindows() ? "run 'winget install Google.PlatformTools'"
                 : OperatingSystem.IsMacOS() ? "run 'brew install android-platform-tools'" : "run 'sudo apt install adb' (or your distribution's package)") + " or set adbPath in the settings");
             return;
@@ -526,10 +539,17 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         if (_restarted) { _restarted = false; log.LogInformation("adb server answers again after the restart"); }
         _watchdog.Answered();
         listed = await ReconcileWirelessAdbAsync(adb, listed, ct);
-        var devices = listed
+        var parsedRows = listed
             .Split('\n').Skip(1)
             .Select(l => l.Trim().Split('\t'))
-            .Where(p => p.Length == 2 && p[1] == "device")
+            .Where(p => p.Length >= 2)
+            .ToArray();
+        _unauthorized = parsedRows
+            .Where(p => p[1].Equals("unauthorized", StringComparison.OrdinalIgnoreCase))
+            .Select(p => p[0])
+            .ToArray();
+        var devices = parsedRows
+            .Where(p => p[1] == "device")
             .Select(p => p[0])
             .ToArray();
         _all = devices;
@@ -623,40 +643,46 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                 }
             }
 
-            // Automatic migration: if old package is present or new package is missing
+            // Automatic migration & first-time install: if old package is present or new package is missing
             if (hasOldPhoneDesk || !hasPhoneDesk)
             {
-                var apkCandidates = new[]
-                {
-                    Path.Combine(AppContext.BaseDirectory, "NuvraDock.apk"),
-                    Path.Combine(AppPaths.InstallDir, "NuvraDock.apk"),
-                    Path.Combine(AppPaths.LocalDir, "app", "NuvraDock.apk"),
-                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NuvraDock", "app", "NuvraDock.apk"),
-                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "PhoneDesk", "NuvraDock.apk"),
-                };
-                var bundledApk = apkCandidates.FirstOrDefault(File.Exists);
+                var bundledApk = ResolveBundledApk();
 
                 if (!hasPhoneDesk && bundledApk is not null)
                 {
                     try
                     {
-                        var installOut = await Adb(adb, ["-s", d, "install", "-r", bundledApk], ct, anyExit: true);
+                        using var installing = Installing();
+                        var installOut = await Adb(adb, ["-s", d, "install", "-r", bundledApk], ct, anyExit: true, timeoutSec: 45);
                         if (installOut.Contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE", StringComparison.OrdinalIgnoreCase))
                         {
                             await Adb(adb, $"-s {d} uninstall br.com.camilo.phonedesk", ct, anyExit: true);
                             await Adb(adb, $"-s {d} uninstall com.phonedesk.app", ct, anyExit: true);
                             await Adb(adb, $"-s {d} uninstall com.nuvradock.app", ct, anyExit: true);
-                            installOut = await Adb(adb, ["-s", d, "install", bundledApk], ct, anyExit: true);
+                            installOut = await Adb(adb, ["-s", d, "install", bundledApk], ct, anyExit: true, timeoutSec: 45);
+                        }
+                        if (!installOut.Contains("Success", StringComparison.OrdinalIgnoreCase)
+                            && !installOut.Contains("INSTALL_FAILED_", StringComparison.Ordinal)
+                            && !installOut.Contains("INSTALL_PARSE_FAILED_", StringComparison.Ordinal))
+                        {
+                            installOut = await Adb(adb, ["-s", d, "install", "-r", "--no-streaming", bundledApk], ct, anyExit: true, timeoutSec: 45);
                         }
                         hasPhoneDesk = installOut.Contains("Success", StringComparison.OrdinalIgnoreCase);
                         if (hasPhoneDesk)
                         {
-                            log.LogInformation("{Device}: auto-migrated Android app to Nuvra Dock (com.nuvradock.app)", d);
+                            log.LogInformation("{Device}: auto-installed/migrated Android app to Nuvra Dock (com.nuvradock.app)", d);
                             var dump = await Adb(adb, $"-s {d} shell dumpsys package com.nuvradock.app", ct, anyExit: true);
                             if (UsbLink.ParseVersionName(dump) is { } v) UpdateService.AppVersion = v;
                         }
+                        else
+                        {
+                            log.LogWarning("{Device}: auto-install of NuvraDock.apk failed: {Out}", d, installOut.Trim());
+                        }
                     }
-                    catch (Exception ex) when (ex is IOException or TimeoutException) { }
+                    catch (Exception ex) when (ex is IOException or TimeoutException)
+                    {
+                        log.LogWarning("{Device}: auto-install of NuvraDock.apk error: {Msg}", d, ex.Message);
+                    }
                 }
 
                 if (hasPhoneDesk && hasOldPhoneDesk)
@@ -1043,6 +1069,107 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         log.LogInformation("{State}", state);
     }
 
+    /// <summary>
+    /// Locates NuvraDock.apk on disk or extracts the APK embedded inside the agent binary so first-time USB
+    /// setup always works offline and out of the box on Windows, macOS and Linux.
+    /// </summary>
+    public static string? ResolveBundledApk()
+    {
+        var candidates = new[]
+        {
+            Path.Combine(AppContext.BaseDirectory, "NuvraDock.apk"),
+            Path.Combine(AppPaths.InstallDir, "NuvraDock.apk"),
+            Path.Combine(AppPaths.LocalDir, "app", "NuvraDock.apk"),
+            Path.Combine(AppPaths.LocalDir, $"NuvraDock-{AppPaths.Version}.apk"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NuvraDock", "app", "NuvraDock.apk"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "PhoneDesk", "NuvraDock.apk"),
+        };
+        if (candidates.FirstOrDefault(File.Exists) is { } existing) return existing;
+
+        try
+        {
+            using var stream = AppPaths.Resource("NuvraDock.apk");
+            if (stream is null) return null;
+            Directory.CreateDirectory(AppPaths.LocalDir);
+            var extracted = Path.Combine(AppPaths.LocalDir, $"NuvraDock-{AppPaths.Version}.apk");
+            var tmp = extracted + ".tmp";
+            using (var fs = File.Create(tmp)) stream.CopyTo(fs);
+            File.Move(tmp, extracted, overwrite: true);
+            return extracted;
+        }
+        catch { return null; }
+    }
+
+    private async Task<string?> TryAutoInstallPlatformToolsAsync(CancellationToken ct)
+    {
+        var now = Clock();
+        if (_lastAdbDownloadAttemptMs != 0 && now - _lastAdbDownloadAttemptMs < 600_000) return null;
+        _lastAdbDownloadAttemptMs = now;
+
+        var url = OperatingSystem.IsWindows()
+            ? "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
+            : OperatingSystem.IsMacOS()
+                ? "https://dl.google.com/android/repository/platform-tools-latest-darwin.zip"
+                : OperatingSystem.IsLinux() && System.Runtime.InteropServices.RuntimeInformation.OSArchitecture == System.Runtime.InteropServices.Architecture.X64
+                    ? "https://dl.google.com/android/repository/platform-tools-latest-linux.zip"
+                    : null;
+        if (url is null) return null;
+
+        _downloadingAdb = true;
+        StateChanged?.Invoke();
+        try
+        {
+            var ptRoot = Path.Combine(AppPaths.LocalDir, "platform-tools");
+            var adbName = OperatingSystem.IsWindows() ? "adb.exe" : "adb";
+            var adbTarget = Path.Combine(ptRoot, adbName);
+            if (File.Exists(adbTarget)) return adbTarget;
+
+            log.LogInformation("adb not found on system — downloading official Android Platform Tools from Google...");
+            Directory.CreateDirectory(AppPaths.LocalDir);
+            var zipPath = Path.Combine(AppPaths.LocalDir, "platform-tools.zip.part");
+            using (var http = new HttpClient { Timeout = TimeSpan.FromMinutes(3) })
+            {
+                http.DefaultRequestHeaders.UserAgent.ParseAdd("NuvraDock/" + AppPaths.Version);
+                using var res = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
+                res.EnsureSuccessStatusCode();
+                await using var src = await res.Content.ReadAsStreamAsync(ct);
+                await using var dst = File.Create(zipPath);
+                await src.CopyToAsync(dst, ct);
+            }
+
+            var staging = Path.Combine(AppPaths.LocalDir, "platform-tools-staging");
+            if (Directory.Exists(staging)) Directory.Delete(staging, true);
+            ZipFile.ExtractToDirectory(zipPath, staging);
+            try { File.Delete(zipPath); } catch { }
+
+            var extractedDir = Directory.Exists(Path.Combine(staging, "platform-tools"))
+                ? Path.Combine(staging, "platform-tools") : staging;
+            if (Directory.Exists(ptRoot)) Directory.Delete(ptRoot, true);
+            Directory.Move(extractedDir, ptRoot);
+            try { if (Directory.Exists(staging)) Directory.Delete(staging, true); } catch { }
+
+            if (!OperatingSystem.IsWindows() && File.Exists(adbTarget))
+                File.SetUnixFileMode(adbTarget, (UnixFileMode)0b111_101_101);
+
+            if (File.Exists(adbTarget))
+            {
+                log.LogInformation("Android Platform Tools installed automatically at {Path}", adbTarget);
+                return adbTarget;
+            }
+            return null;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+        {
+            log.LogWarning("Auto-download of Android Platform Tools failed: {Msg}", ex.Message);
+            return null;
+        }
+        finally
+        {
+            _downloadingAdb = false;
+            StateChanged?.Invoke();
+        }
+    }
+
     public static string? FindAdb(string? configured)
     {
         if (!string.IsNullOrEmpty(configured) && File.Exists(configured)) return configured;
@@ -1050,12 +1177,18 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         if (!OperatingSystem.IsWindows())
         {
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            candidates.Add(Path.Combine(AppContext.BaseDirectory, "adb"));
+            candidates.Add(Path.Combine(AppContext.BaseDirectory, "platform-tools", "adb"));
+            candidates.Add(Path.Combine(AppPaths.LocalDir, "platform-tools", "adb"));
             foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':', StringSplitOptions.RemoveEmptyEntries))
                 candidates.Add(Path.Combine(dir, "adb"));
             candidates.AddRange([Path.Combine(home, "Android", "Sdk", "platform-tools", "adb"), Path.Combine(home, "Library", "Android", "sdk", "platform-tools", "adb"),
                 "/opt/homebrew/bin/adb", "/usr/local/bin/adb", "/usr/bin/adb", "/usr/lib/android-sdk/platform-tools/adb"]);
             return candidates.FirstOrDefault(File.Exists);
         }
+        candidates.Add(Path.Combine(AppContext.BaseDirectory, "adb.exe"));
+        candidates.Add(Path.Combine(AppContext.BaseDirectory, "platform-tools", "adb.exe"));
+        candidates.Add(Path.Combine(AppPaths.LocalDir, "platform-tools", "adb.exe"));
         foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
             candidates.Add(Path.Combine(dir.Trim().Trim('"'), "adb.exe")); // PATH entries may be quoted
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -1084,27 +1217,27 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         return map;
     }
 
-    internal static Task<string> Adb(string adb, string args, CancellationToken ct, bool anyExit = false) =>
-        RunAdb(new ProcessStartInfo(adb, args), ct, anyExit);
+    internal static Task<string> Adb(string adb, string args, CancellationToken ct, bool anyExit = false, int timeoutSec = 8) =>
+        RunAdb(new ProcessStartInfo(adb, args), ct, anyExit, timeoutSec);
 
     /// <summary>The same with each argument kept separate (a serial is passed as it is).</summary>
-    internal static Task<string> Adb(string adb, IEnumerable<string> args, CancellationToken ct, bool anyExit = false)
+    internal static Task<string> Adb(string adb, IEnumerable<string> args, CancellationToken ct, bool anyExit = false, int timeoutSec = 8)
     {
         var psi = new ProcessStartInfo(adb);
         foreach (var a in args) psi.ArgumentList.Add(a);
-        return RunAdb(psi, ct, anyExit);
+        return RunAdb(psi, ct, anyExit, timeoutSec);
     }
 
-    private static async Task<string> RunAdb(ProcessStartInfo psi, CancellationToken ct, bool anyExit)
+    private static async Task<string> RunAdb(ProcessStartInfo psi, CancellationToken ct, bool anyExit, int timeoutSec = 8)
     {
         if (SessionEnding) throw new OperationCanceledException("the session is ending");
         psi.RedirectStandardOutput = psi.RedirectStandardError = true;
         psi.UseShellExecute = false;
         psi.CreateNoWindow = true;
         psi.WorkingDirectory = AppPaths.NeutralCwd;
-        var result = await ToolProcess.RunAsync(psi, TimeSpan.FromSeconds(8), ct);
+        var result = await ToolProcess.RunAsync(psi, TimeSpan.FromSeconds(timeoutSec), ct);
         if (result.ExitCode != 0 && !anyExit) throw new IOException($"ADB exited with code {result.ExitCode}");
-        return result.Output;
+        return result.Output + (anyExit ? "\n" + result.Error : "");
     }
 }
 

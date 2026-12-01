@@ -24,3 +24,8 @@ android/app/build/dex_new/
 android/app/build/*unaligned*
 android/app/build/*aligned*
 dist/
+publish/
+*.zip
+*.tar.gz
+*.idsig
+SHA256SUMS-*.txt

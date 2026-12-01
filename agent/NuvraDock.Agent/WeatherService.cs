@@ -14,7 +14,7 @@ public sealed class WeatherService
     private static HttpClient CreateClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneDeskAgent/1.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("NuvraDockAgent/" + AppPaths.Version);
         return client;
     }
 

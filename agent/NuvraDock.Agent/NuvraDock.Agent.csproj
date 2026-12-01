@@ -13,7 +13,7 @@
     <Product>Nuvra Dock</Product>
     <Company>Nuvra Dock</Company>
     <Description>Nuvra Dock desktop agent: Smart Desk Panel and Control Deck.</Description>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
@@ -50,8 +50,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- every release zip: it bundles the .NET runtime (and NAudio on Windows) -->
+    <!-- every release zip: it bundles the .NET runtime (and NAudio on Windows) and the Android APK -->
     <None Update="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\NuvraDock.apk" Link="NuvraDock.apk" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('..\..\NuvraDock.apk')" />
   </ItemGroup>
 
   <ItemGroup>
@@ -62,6 +63,7 @@
     <EmbeddedResource Include="settings.html" LogicalName="settings.html" />
     <EmbeddedResource Include="widgets.json" LogicalName="widgets.json" />
     <EmbeddedResource Include="templates.json" LogicalName="templates.json" />
+    <EmbeddedResource Include="..\..\NuvraDock.apk" LogicalName="NuvraDock.apk" Condition="Exists('..\..\NuvraDock.apk')" />
     <!-- the phone's panel, served at /panel/ for the live preview in the layout editor -->
     <EmbeddedResource Include="..\..\panel\*.*" LogicalName="www/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\panel\widgets\*.*" LogicalName="www/widgets/%(Filename)%(Extension)" />

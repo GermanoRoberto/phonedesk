@@ -22,9 +22,12 @@ import android.widget.TextView;
 public class MainActivity extends Activity {
     private WebView webView;
     private TextView loadingOverlay;
-    private static final String APP_VERSION = "1.0.3";
+    private static final String APP_VERSION = "1.0.4";
     private static final String TARGET_USB_URL = "http://127.0.0.1:8770/";
+    private static final String PREFS_NAME = "nuvradock_prefs";
+    private static final String KEY_LAN_URL = "lan_fallback_url";
     private String activeUrl = TARGET_USB_URL;
+    private int usbFailCount = 0;
     private boolean isRetrying = false;
     private boolean hasLoadedPage = false;
     private boolean lastLoadHadError = false;
@@ -56,6 +59,13 @@ public class MainActivity extends Activity {
                     } catch (Exception e) {}
                 }
             });
+        }
+
+        @android.webkit.JavascriptInterface
+        public void saveLanFallbackUrl(final String url) {
+            if (isTrustedPanelUrl(url) && !url.contains("127.0.0.1") && !url.contains("localhost")) {
+                getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().putString(KEY_LAN_URL, url).apply();
+            }
         }
     }
 
@@ -229,12 +239,22 @@ public class MainActivity extends Activity {
         }
     }
 
+    private String getSavedLanFallbackUrl() {
+        String u = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getString(KEY_LAN_URL, null);
+        return isTrustedPanelUrl(u) ? u : null;
+    }
+
     private void handleLoadError() {
         if (hasLoadedPage) return;
         webView.setVisibility(View.INVISIBLE);
         loadingOverlay.setVisibility(View.VISIBLE);
         if (isRetrying) return;
         isRetrying = true;
+        usbFailCount++;
+        final String lanFallback = getSavedLanFallbackUrl();
+        if (lanFallback != null && usbFailCount >= 2) {
+            activeUrl = TARGET_USB_URL.equals(activeUrl) ? lanFallback : TARGET_USB_URL;
+        }
         webView.postDelayed(new Runnable() {
             @Override
             public void run() {

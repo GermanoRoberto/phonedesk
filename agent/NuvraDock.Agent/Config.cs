@@ -199,10 +199,10 @@ public sealed class NightConfig
     public bool Enabled { get; set; } = true;
     public string Start { get; set; } = "00:30";
     public string End { get; set; } = "07:30";
-    /// <summary>StandBy Puro / night brightness (0.05–1). 70% stays readable in daylight on LCD phones.</summary>
-    public double Brightness { get; set; } = 0.70;
-    /// <summary>Auto-adjust brightness based on time-of-day solar curve (70% day, soft 4% night).</summary>
-    public bool AutoCurve { get; set; } = true;
+    /// <summary>StandBy Puro / night brightness (0.01–1).</summary>
+    public double Brightness { get; set; } = 0.25;
+    /// <summary>Auto-adjust brightness based on time-of-day solar curve (uses Brightness as daytime ceiling, drops to 4% at night).</summary>
+    public bool AutoCurve { get; set; } = false;
 }
 
 /// <summary>The wallpaper's look; the picture itself is <see cref="WallpaperStore"/>'s.</summary>
@@ -1023,7 +1023,7 @@ public sealed partial class ConfigStore(string path)
         c.OpenCode ??= new();
         c.OpenCode.TimeoutSec = Math.Clamp(c.OpenCode.TimeoutSec, 10, 3600);
         c.OpenCode.AlwaysCountdownSec = Math.Clamp(c.OpenCode.AlwaysCountdownSec, 0, 60);
-        if (string.IsNullOrWhiteSpace(c.Updates.Repo)) c.Updates.Repo = "ersinkoc/phonebox";
+        if (string.IsNullOrWhiteSpace(c.Updates.Repo)) c.Updates.Repo = "GermanoRoberto/phonedesk";
         c.Lan.Port = Math.Clamp(c.Lan.Port, 1024, 65535);
         c.Lan.WebPort = Math.Clamp(c.Lan.WebPort <= 0 ? 8770 : c.Lan.WebPort, 1024, 65535);
         c.Lan.WebRoot = string.IsNullOrWhiteSpace(c.Lan.WebRoot) ? null : c.Lan.WebRoot.Trim();

@@ -445,8 +445,13 @@ app.MapPost("/api/pair/start", (ConfigStore cfg, PairingCodes codes) =>
     var (code, expiresAt, attempt) = codes.Start(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
     var hosts = Lan.Addresses();
     var fingerprint = Lan.Fingerprint(lanCert);
-    var link = PairingCodes.Link(Environment.MachineName, fingerprint, lanCfg.Port, hosts, code);
-    var apk = $"https://github.com/ersinkoc/phonebox/releases/download/v{AppPaths.Version}/PhoneBox-{AppPaths.Version}.apk";
+    var lan = cfg.Get().Lan;
+    var link = (lanWebActive && hosts.Count > 0)
+        ? $"http://{hosts[0]}:{lanCfg.WebPort}/" + (lan.WebRequireToken && !string.IsNullOrEmpty(lan.Token) ? $"?token={Uri.EscapeDataString(lan.Token)}" : "")
+        : PairingCodes.Link(Environment.MachineName, fingerprint, lanCfg.Port, hosts, code);
+    var repo = cfg.Get().Updates.Repo;
+    if (string.IsNullOrWhiteSpace(repo)) repo = "GermanoRoberto/phonedesk";
+    var apk = $"https://github.com/{repo}/releases/download/v{AppPaths.Version}/NuvraDock-{AppPaths.Version}.apk";
     return Results.Json(new
     {
         enabled = true,
@@ -483,8 +488,21 @@ app.MapGet("/api/lan", (ConfigStore cfg) =>
         webEnabled = lan.WebEnabled,
         webActive = lanWebActive,
         webPort = lanCfg.WebPort,
+        webToken = lan.WebRequireToken ? lan.Token : null,
         webUrls = lanWebActive ? Lan.Addresses().Select(h => $"http://{h}:{lanCfg.WebPort}/").ToArray() : Array.Empty<string>(),
     });
+});
+// Loopback/USB only: hands the phone app its Wi-Fi fallback URL so it can reconnect over LAN even after a phone reboot.
+app.MapGet("/api/phonedesk/lan-hint", (HttpContext ctx, ConfigStore cfg) =>
+{
+    var remote = ctx.Connection.RemoteIpAddress;
+    if (remote is not null && remote.IsIPv4MappedToIPv6) remote = remote.MapToIPv4();
+    if (remote is null || !IPAddress.IsLoopback(remote)) return Results.StatusCode(StatusCodes.Status403Forbidden);
+    var lan = cfg.Get().Lan;
+    var host = Lan.Addresses().FirstOrDefault();
+    if (!lanWebActive || string.IsNullOrWhiteSpace(host)) return Results.Json(new { url = (string?)null });
+    var url = $"http://{host}:{lanCfg.WebPort}/" + (lan.WebRequireToken && !string.IsNullOrEmpty(lan.Token) ? $"?token={Uri.EscapeDataString(lan.Token)}" : "");
+    return Results.Json(new { url });
 });
 
 app.MapGet("/api/update", (UpdateService upd, ConfigStore cfg) => Results.Json(new { status = upd.Status(), auto = cfg.Get().Updates.Auto, installed = UpdateService.CanUpdateAgent }));
@@ -779,6 +797,7 @@ app.MapGet("/api/info", (AdbReverse adb, ConfigStore cfg) =>
             : (adb.Connected || ApprovalStore.PhoneConnected) ? "Wi-Fi" : null,
         phoneModel = recentPhone?.Model,
         devices = adb.AllDevices,
+        unauthorizedDevices = adb.UnauthorizedDevices,
         appMissing = adb.MissingApp,
         usbProblem = adb.UsbProblem,
         webviewProblem = WebViewDoctor.DiagnoseRecent(PhoneRegistry.All(), nowMs),

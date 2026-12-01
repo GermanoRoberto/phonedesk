@@ -170,7 +170,12 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
                 var releaseUrl = $"https://github.com/{repo}/releases/tag/{tag}";
                 if (!Newer(ver, AppPaths.Version))
                 {
-                    _latest = new Release(ver, releaseUrl, null, null, null, null);
+                    var dlBase = $"https://github.com/{repo}/releases/download/{tag}";
+                    _latest = new Release(ver, releaseUrl,
+                        $"{dlBase}/NuvraDock-{ver}.apk",
+                        null,
+                        $"{dlBase}/SHA256SUMS-{ver}.txt",
+                        null);
                     _lastCheck = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
                     _error = null;
                     _state = "idle";
@@ -300,23 +305,35 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
     public async Task<string?> InstallAppAsync(CancellationToken ct = default)
     {
         var targets = adb.MissingApp;
-        if (targets.Length == 0) return "no connected phone is missing the app";
-        if (!await _gate.WaitAsync(0, ct)) return "an update is already running";
+        if (targets.Length == 0) targets = adb.DeviceList;
+        if (targets.Length == 0) return "nenhum celular conectado via USB";
+        if (!await _gate.WaitAsync(0, ct)) return "uma atualização já está em andamento";
         try
         {
             _state = "installing the phone app";
-            if (_latest is null) { await CheckCoreAsync(ct); _state = "installing the phone app"; } // not CheckAsync: this method already holds the gate
-            if (_latest?.Apk is null) return "could not find the phone app in the GitHub releases";
-            var apk = await VerifiedDownloadAsync(_latest.Apk, $"PhoneDesk-{_latest.Version}.apk", ct);
+            var apk = AdbReverse.ResolveBundledApk();
+            var versionLabel = AppPaths.Version;
+            if (apk is null)
+            {
+                if (_latest?.Apk is null) { await CheckCoreAsync(ct); _state = "installing the phone app"; }
+                if (_latest?.Apk is null) return "could not find the phone app in the GitHub releases";
+                apk = await VerifiedDownloadAsync(_latest.Apk, $"NuvraDock-{_latest.Version}.apk", ct);
+                versionLabel = _latest.Version;
+            }
             var adbExe = AdbReverse.FindAdb(cfg.Get().AdbPath) ?? throw new InvalidOperationException("adb not found");
             var failed = new List<string>();
             foreach (var serial in targets)
             {
                 try
                 {
-                    var output = await InstallAsync(adbExe, serial, apk, replace: false, ct);
+                    var output = await InstallAsync(adbExe, serial, apk, replace: true, ct);
                     if (!output.Contains("Success")) failed.Add($"installing on {serial} failed: {output.Trim().Split('\n').LastOrDefault()}");
-                    else log.LogInformation("phone app {Version} installed on {Serial}", _latest.Version, serial);
+                    else
+                    {
+                        log.LogInformation("phone app {Version} installed on {Serial}", versionLabel, serial);
+                        AppVersion = versionLabel;
+                        try { await Run(adbExe, ["-s", serial, "shell", "am", "start", "-n", AdbReverse.PanelActivity], ct, TimeSpan.FromSeconds(15)); } catch { }
+                    }
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
                 {
@@ -950,7 +967,7 @@ public static class AppRestart
     /// pid, or on an older systemd its parent process is systemd.
     /// </remarks>
     internal static bool ServiceManaged(Func<string, string?> env, int pid, Func<string?> parentName) =>
-        env("XPC_SERVICE_NAME") == "net.oxog.phonebox.agent"
+        env("XPC_SERVICE_NAME") is "com.nuvradock.agent" or "net.oxog.phonebox.agent"
         || (!string.IsNullOrEmpty(env("INVOCATION_ID")) && (env("SYSTEMD_EXEC_PID") is { Length: > 0 } exec
             ? exec == pid.ToString(System.Globalization.CultureInfo.InvariantCulture)
             : parentName() == "systemd"));

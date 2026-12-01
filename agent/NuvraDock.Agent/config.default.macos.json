@@ -17,8 +17,8 @@
     "enabled": true,
     "start": "00:30",
     "end": "07:30",
-    "brightness": 0.7,
-    "autoCurve": true
+    "brightness": 0.25,
+    "autoCurve": false
   },
   "display": {
     "clockStyle": "standard",
