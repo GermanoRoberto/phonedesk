@@ -594,19 +594,31 @@ app.MapPost("/api/restart", (IHostApplicationLifetime life) =>
 // Motivo: evita que um index.html solto de uma versão anterior na pasta %LOCALAPPDATA%\NuvraDock\app\
 // sobrescreva o painel novo após um auto-update (bug ocorrido na transição 1.0.4 -> 1.0.5).
 // Em desenvolvimento (dotnet run) ou com lan.webRoot explícito, o arquivo do disco continua vencendo para hot-reload.
+const string PanelCsp = "frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'";
+const string StudioCsp = "frame-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
 var preferEmbeddedWeb = UpdateService.CanUpdateAgent && string.IsNullOrWhiteSpace(lanCfg.WebRoot);
 app.MapGet("/", (HttpContext ctx) =>
 {
+    ctx.Response.Headers.XContentTypeOptions = "nosniff";
     if (lanWebActive && ctx.Connection.LocalPort == lanCfg.WebPort)
+    {
+        ctx.Response.Headers["Content-Security-Policy"] = PanelCsp;
         return Program.ServeWebAsset(webRoot, "index.html", "www/index.html", preferEmbeddedWeb);
+    }
+    ctx.Response.Headers["Content-Security-Policy"] = StudioCsp;
     using var s = AppPaths.Resource("settings.html")!;
     using var r = new StreamReader(s);
     return Results.Content(r.ReadToEnd(), "text/html; charset=utf-8");
 });
-app.MapGet("/index.html", () => Program.ServeWebAsset(webRoot, "index.html", "www/index.html", preferEmbeddedWeb));
-app.MapGet("/settings", () => Program.ServeWebAsset(null, "settings.html", "settings.html"));
-app.MapGet("/settings.html", () => Program.ServeWebAsset(null, "settings.html", "settings.html"));
-app.MapGet("/config", () => Program.ServeWebAsset(null, "settings.html", "settings.html"));
+app.MapGet("/index.html", (HttpResponse res) =>
+{
+    res.Headers.XContentTypeOptions = "nosniff";
+    res.Headers["Content-Security-Policy"] = PanelCsp;
+    return Program.ServeWebAsset(webRoot, "index.html", "www/index.html", preferEmbeddedWeb);
+});
+app.MapGet("/settings", (HttpResponse res) => { res.Headers.XContentTypeOptions = "nosniff"; res.Headers["Content-Security-Policy"] = StudioCsp; return Program.ServeWebAsset(null, "settings.html", "settings.html"); });
+app.MapGet("/settings.html", (HttpResponse res) => { res.Headers.XContentTypeOptions = "nosniff"; res.Headers["Content-Security-Policy"] = StudioCsp; return Program.ServeWebAsset(null, "settings.html", "settings.html"); });
+app.MapGet("/config", (HttpResponse res) => { res.Headers.XContentTypeOptions = "nosniff"; res.Headers["Content-Security-Policy"] = StudioCsp; return Program.ServeWebAsset(null, "settings.html", "settings.html"); });
 app.MapGet("/manifest.json", () => Program.ServeWebAsset(webRoot, "manifest.json", null));
 app.MapGet("/sw.js", () => Program.ServeWebAsset(webRoot, "sw.js", null));
 app.MapGet("/icon.svg", () => Program.ServeWebAsset(webRoot, "icon.svg", null));

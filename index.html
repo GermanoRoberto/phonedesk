@@ -1931,7 +1931,15 @@
               al.style.display = 'inline-flex';
               al.style.background = 'rgba(10, 14, 22, 0.74)';
               al.style.border = `1px solid ${border}`;
-              al.innerHTML = `<span style="width: 7px; height: 7px; border-radius: 50%; background: ${color}; box-shadow: 0 0 8px ${glow}; flex-shrink: 0;"></span><span id="weatherAlertText" style="color: ${textColor}; font-weight: 800; letter-spacing: 0.01em;">${w.alert.title}</span>`;
+              al.textContent = '';
+              const dot = document.createElement('span');
+              dot.style.cssText = `width: 7px; height: 7px; border-radius: 50%; background: ${color}; box-shadow: 0 0 8px ${glow}; flex-shrink: 0;`;
+              const txt = document.createElement('span');
+              txt.id = 'weatherAlertText';
+              txt.style.cssText = `color: ${textColor}; font-weight: 800; letter-spacing: 0.01em;`;
+              txt.textContent = String(w.alert.title);
+              al.appendChild(dot);
+              al.appendChild(txt);
             } else {
               al.style.display = 'none';
             }

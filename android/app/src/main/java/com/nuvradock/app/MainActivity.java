@@ -28,6 +28,7 @@ public class MainActivity extends Activity {
     private static final String KEY_LAN_URL = "lan_fallback_url";
     private static final String KEY_AUTH_TOKEN = "usb_auth_token";
     private String activeUrl = TARGET_USB_URL;
+    private volatile String currentLoadedUrl = TARGET_USB_URL;
     private int usbFailCount = 0;
     private boolean isRetrying = false;
     private boolean hasLoadedPage = false;
@@ -71,6 +72,7 @@ public class MainActivity extends Activity {
 
         @android.webkit.JavascriptInterface
         public String getAuthToken() {
+            if (!isTrustedPanelUrl(currentLoadedUrl)) return null;
             return getSavedAuthToken();
         }
     }
@@ -109,7 +111,8 @@ public class MainActivity extends Activity {
     }
 
     private void loadAppUrl(String url) {
-        if (webView != null && url != null) {
+        if (webView != null && url != null && isTrustedPanelUrl(url)) {
+            currentLoadedUrl = url;
             webView.loadUrl(url, getAppHeaders());
         }
     }
@@ -220,6 +223,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                 super.onPageStarted(view, url, favicon);
+                currentLoadedUrl = url;
                 if (isTrustedPanelUrl(url)) {
                     lastLoadHadError = false;
                 }
@@ -228,6 +232,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
+                currentLoadedUrl = url;
                 if (!lastLoadHadError && isTrustedPanelUrl(url)) {
                     hasLoadedPage = true;
                     webView.setVisibility(View.VISIBLE);

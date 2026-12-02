@@ -935,8 +935,8 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
     /// download, or an old partial file kept in the updates folder) is deleted and fetched once more, then refused. A
     /// release without a checksum file (none so far) is installed as before, with a warning.
     /// </summary>
-    /// <param name="requireSums">Refuse an asset of a release without a checksum file instead of installing it unchecked (an app update replaces a signed app, so it never goes unchecked).</param>
-    private async Task<string> VerifiedDownloadAsync(string url, string localName, CancellationToken ct, bool requireSums = false)
+    /// <param name="requireSums">Refuse an asset of a release without a checksum file (true by default so updates never install unchecked).</param>
+    private async Task<string> VerifiedDownloadAsync(string url, string localName, CancellationToken ct, bool requireSums = true)
     {
         var release = _latest!;
         if (release.Sums is null && requireSums)
