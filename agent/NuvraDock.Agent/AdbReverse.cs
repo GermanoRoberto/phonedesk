@@ -36,7 +36,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
 
     /// <summary>
     /// Builds the <c>am start</c> arguments for launching the panel over USB, handing the pairing token
-    /// to <c>com.nuvradock.app</c> when <see cref="LanConfig.WebRequireToken"/> is enabled.
+    /// as a dedicated intent extra (<c>auth_token</c>) rather than embedding it in the URL string.
     /// </summary>
     private string StartPanelCommand(string device)
     {
@@ -44,8 +44,8 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         var lan = cfg.Get().Lan;
         if (act == PhoneDeskActivity && lan.WebEnabled && lan.WebRequireToken && !string.IsNullOrWhiteSpace(lan.Token))
         {
-            var url = $"http://127.0.0.1:{lan.WebPort}/?token={Uri.EscapeDataString(lan.Token)}";
-            return $"am start -n {act} --es url \"{url}\"";
+            var url = $"http://127.0.0.1:{lan.WebPort}/";
+            return $"am start -n {act} --es url \"{url}\" --es auth_token \"{lan.Token}\"";
         }
         return $"am start -n {act}";
     }

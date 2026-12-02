@@ -26,6 +26,7 @@ public class MainActivity extends Activity {
     private static final String TARGET_USB_URL = "http://127.0.0.1:8770/";
     private static final String PREFS_NAME = "nuvradock_prefs";
     private static final String KEY_LAN_URL = "lan_fallback_url";
+    private static final String KEY_AUTH_TOKEN = "usb_auth_token";
     private String activeUrl = TARGET_USB_URL;
     private int usbFailCount = 0;
     private boolean isRetrying = false;
@@ -67,13 +68,43 @@ public class MainActivity extends Activity {
                 getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().putString(KEY_LAN_URL, url).apply();
             }
         }
+
+        @android.webkit.JavascriptInterface
+        public String getAuthToken() {
+            return getSavedAuthToken();
+        }
     }
 
-    private static java.util.Map<String, String> getAppHeaders() {
+    private static boolean isValidTokenFormat(String t) {
+        if (t == null || t.length() < 16 || t.length() > 128) return false;
+        for (int i = 0; i < t.length(); i++) {
+            char c = t.charAt(i);
+            boolean ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_';
+            if (!ok) return false;
+        }
+        return true;
+    }
+
+    private void captureIntentAuthToken(Intent intent) {
+        if (intent == null || !intent.hasExtra("auth_token")) return;
+        String t = intent.getStringExtra("auth_token");
+        if (isValidTokenFormat(t)) {
+            getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().putString(KEY_AUTH_TOKEN, t).apply();
+        }
+    }
+
+    private String getSavedAuthToken() {
+        String t = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getString(KEY_AUTH_TOKEN, null);
+        return isValidTokenFormat(t) ? t : null;
+    }
+
+    private java.util.Map<String, String> getAppHeaders() {
         java.util.Map<String, String> h = new java.util.HashMap<>();
         h.put("X-NuvraDock-App", APP_VERSION);
         h.put("X-PhoneDesk-App", APP_VERSION);
         h.put("X-PhoneBox-App", APP_VERSION);
+        String tok = getSavedAuthToken();
+        if (tok != null) h.put("Authorization", "Bearer " + tok);
         return h;
     }
 
@@ -231,6 +262,7 @@ public class MainActivity extends Activity {
         setContentView(root);
         hideSystemUI();
 
+        captureIntentAuthToken(getIntent());
         String intentUrl = extractTrustedIntentUrl(getIntent());
         if (intentUrl != null) activeUrl = intentUrl;
         loadAppUrl(activeUrl);
@@ -248,9 +280,11 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        boolean hadToken = intent != null && intent.hasExtra("auth_token");
+        captureIntentAuthToken(intent);
         String u = extractTrustedIntentUrl(intent);
-        if (u != null && webView != null) {
-            activeUrl = u;
+        if ((u != null || hadToken) && webView != null) {
+            if (u != null) activeUrl = u;
             hasLoadedPage = false;
             loadingOverlay.setVisibility(View.VISIBLE);
             loadAppUrl(activeUrl);

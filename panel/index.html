@@ -1531,6 +1531,12 @@
     // Suporte a token Wi-Fi/LAN (?token=...) para comunicação direta sem cabo USB na porta 8770
     (() => {
       try {
+        const nativeTok = (window.NuvraDockNative && typeof window.NuvraDockNative.getAuthToken === 'function')
+          ? window.NuvraDockNative.getAuthToken()
+          : ((window.PhoneDeskNative && typeof window.PhoneDeskNative.getAuthToken === 'function') ? window.PhoneDeskNative.getAuthToken() : null);
+        if (nativeTok) {
+          localStorage.setItem('nuvra_lan_token', nativeTok);
+        }
         const params = new URLSearchParams(location.search);
         const urlToken = params.get('token');
         if (urlToken) {
