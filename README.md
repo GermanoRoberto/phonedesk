@@ -77,14 +77,36 @@ irm https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.ps1 
 curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.sh | bash
 ```
 
-### Opção B — Instalação Manual Verificada (Recomendada se preferir inspecionar antes de rodar)
+### Opção B — Instalação e Configuração Manual (Sem Script Automático)
 
-1. Baixe o pacote da sua plataforma e o arquivo `SHA256SUMS.txt` na aba **[Releases](https://github.com/GermanoRoberto/phonedesk/releases/latest)**.
-2. Confira a integridade do arquivo baixado antes de extrair:
+1. Baixe o pacote da sua plataforma e o arquivo `SHA256SUMS-1.0.5.txt` na aba **[Releases](https://github.com/GermanoRoberto/phonedesk/releases/latest)**.
+2. Confira a integridade antes de extrair:
    - **Windows (PowerShell):** `Get-FileHash .\NuvraDockAgent-*-win-x64.zip -Algorithm SHA256`
    - **macOS:** `shasum -a 256 NuvraDockAgent-*.tar.gz`
    - **Linux:** `sha256sum NuvraDockAgent-*.tar.gz`
-3. Compare com o hash correspondente em `SHA256SUMS.txt`, extraia e execute `NuvraDockAgent`.
+3. **Extraia e execute conforme o seu sistema:**
+   - **Windows 10 / 11:**
+     1. Extraia o `.zip` para `%LOCALAPPDATA%\NuvraDock\app`.
+     2. Execute `NuvraDockAgent.exe` (ele fica na bandeja do sistema ao lado do relógio e abre o Studio).
+     3. Se o Firewall do Windows perguntar, permita acesso em **Redes Privadas**.
+   - **macOS (Apple Silicon, Intel & Hackintosh):**
+     ```bash
+     mkdir -p "$HOME/Library/Application Support/NuvraDock/app"
+     tar -xzf NuvraDockAgent-*-osx-*.tar.gz -C "$HOME/Library/Application Support/NuvraDock/app"
+     xattr -dr com.apple.quarantine "$HOME/Library/Application Support/NuvraDock/app"
+     chmod +x "$HOME/Library/Application Support/NuvraDock/app/NuvraDockAgent"
+     "$HOME/Library/Application Support/NuvraDock/app/NuvraDockAgent"
+     ```
+   - **Linux (`x64` / `ARM64`):**
+     ```bash
+     mkdir -p "$HOME/.local/share/nuvradock/app"
+     tar -xzf NuvraDockAgent-*-linux-*.tar.gz -C "$HOME/.local/share/nuvradock/app"
+     chmod +x "$HOME/.local/share/nuvradock/app/NuvraDockAgent"
+     "$HOME/.local/share/nuvradock/app/NuvraDockAgent"
+     ```
+4. **Conectar o celular manualmente (com ou sem cabo USB):**
+   - **Pelo cabo USB:** ative a *Depuração USB* no Android e conecte; o agente instala o `NuvraDock.apk` sozinho.
+   - **Sem cabo USB (via QR Code):** instale o `NuvraDock-*.apk` manualmente no celular, abra `http://127.0.0.1:8765/` no PC, vá em **Geral › Wi-Fi & Tailscale**, ative a opção de Wi-Fi, clique em **Parear um telefone por Wi-Fi** e escaneie o QR Code com o celular.
 
 *No Linux (opcional, para controles de mídia):* instale `playerctl` (`sudo apt install -y playerctl` / `dnf` / `pacman`). Em Linux ARM64, instale também `adb` pela sua distro.
 
