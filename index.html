@@ -354,8 +354,9 @@
       line-height: 0.86;
     }
     .clock-outline .outline-h {
-      -webkit-text-stroke: clamp(2.5px, 0.42vw, 4px) var(--pd-clock);
-      color: transparent !important;
+      -webkit-text-stroke: clamp(5px, 0.85vw, 8px) var(--pd-clock);
+      paint-order: stroke fill;
+      color: var(--pd-bg-solid, #000000) !important;
       text-shadow: none !important;
     }
     .clock-outline .outline-m {
@@ -1846,6 +1847,7 @@
       r.dataset.theme = mapped;
       r.dataset.light = light ? '1' : '0';
       r.style.setProperty('--pd-bg', bg);
+      r.style.setProperty('--pd-bg-solid', pal.bgStart || (light ? '#f1f5f9' : '#000000'));
       r.style.setProperty('--pd-text', pal.text || (light ? '#0f172a' : '#ffffff'));
       r.style.setProperty('--pd-muted', pal.muted || (light ? '#475569' : '#94a3b8'));
       r.style.setProperty('--pd-soft', light ? (pal.text || '#0f172a') : '#cbd5e1');
