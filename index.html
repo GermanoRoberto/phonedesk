@@ -2147,7 +2147,21 @@
       if (wp && wd) {
         if (wallpaperRev) {
           wp.style.display = 'block';
-          wp.style.backgroundImage = `url('/api/wallpaper?v=${encodeURIComponent(wallpaperRev)}')`;
+          const revStr = String(wallpaperRev);
+          if (window._wpLoadedRev !== revStr) {
+            window._wpLoadedRev = revStr;
+            fetch('/api/wallpaper?v=' + encodeURIComponent(revStr), { cache: 'no-store' })
+              .then(r => r.ok ? r.blob() : null)
+              .then(blob => {
+                if (!blob || window._wpLoadedRev !== revStr) return;
+                if (window._wpBlobUrl) URL.revokeObjectURL(window._wpBlobUrl);
+                window._wpBlobUrl = URL.createObjectURL(blob);
+                wp.style.backgroundImage = `url('${window._wpBlobUrl}')`;
+              })
+              .catch(() => {});
+          } else if (window._wpBlobUrl) {
+            wp.style.backgroundImage = `url('${window._wpBlobUrl}')`;
+          }
           const posX = Math.max(0, Math.min(100, Number(d.wallpaper?.posX ?? 50)));
           const posY = Math.max(0, Math.min(100, Number(d.wallpaper?.posY ?? 50)));
           const zoomPct = Math.max(50, Math.min(250, Number(d.wallpaper?.zoom ?? 100)));
@@ -2163,6 +2177,7 @@
           wd.style.display = 'block';
           wd.style.opacity = String(Math.max(0, Math.min(0.9, Number(d.wallpaper?.dim ?? 45) / 100)));
         } else {
+          window._wpLoadedRev = null;
           wp.style.display = 'none';
           wd.style.display = 'none';
         }
