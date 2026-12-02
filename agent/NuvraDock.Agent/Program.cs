@@ -520,15 +520,22 @@ app.MapPost("/api/restart", (IHostApplicationLifetime life) =>
 });
 
 // ---------------------------------------------------------------- settings & universal web UI (browser)
+// NOTA DE MANUTENÇÃO (Auto-Update & Precedência de Assets Web):
+// Quando o agente roda instalado (CanUpdateAgent == true) sem lan.webRoot customizado, SEMPRE priorizamos o
+// recurso embutido no próprio executável ("www/index.html", originado de panel/index.html no build).
+// Motivo: evita que um index.html solto de uma versão anterior na pasta %LOCALAPPDATA%\NuvraDock\app\
+// sobrescreva o painel novo após um auto-update (bug ocorrido na transição 1.0.4 -> 1.0.5).
+// Em desenvolvimento (dotnet run) ou com lan.webRoot explícito, o arquivo do disco continua vencendo para hot-reload.
+var preferEmbeddedWeb = UpdateService.CanUpdateAgent && string.IsNullOrWhiteSpace(lanCfg.WebRoot);
 app.MapGet("/", (HttpContext ctx) =>
 {
     if (lanWebActive && ctx.Connection.LocalPort == lanCfg.WebPort)
-        return Program.ServeWebAsset(webRoot, "index.html", "www/index.html");
+        return Program.ServeWebAsset(webRoot, "index.html", "www/index.html", preferEmbeddedWeb);
     using var s = AppPaths.Resource("settings.html")!;
     using var r = new StreamReader(s);
     return Results.Content(r.ReadToEnd(), "text/html; charset=utf-8");
 });
-app.MapGet("/index.html", () => Program.ServeWebAsset(webRoot, "index.html", "www/index.html"));
+app.MapGet("/index.html", () => Program.ServeWebAsset(webRoot, "index.html", "www/index.html", preferEmbeddedWeb));
 app.MapGet("/settings", () => Program.ServeWebAsset(null, "settings.html", "settings.html"));
 app.MapGet("/settings.html", () => Program.ServeWebAsset(null, "settings.html", "settings.html"));
 app.MapGet("/config", () => Program.ServeWebAsset(null, "settings.html", "settings.html"));
@@ -1600,7 +1607,12 @@ public partial class Program
         return Results.NotFound();
     }
 
-    internal static IResult ServeWebAsset(string? webRoot, string relativePath, string? embeddedFallback)
+    /// <summary>
+    /// Serve um asset web do disco (<paramref name="webRoot"/>) ou do recurso embutido no executável (<paramref name="embeddedFallback"/>).
+    /// Quando <paramref name="preferEmbedded"/> é true (agente instalado sem lan.webRoot customizado), o recurso embutido
+    /// tem prioridade sobre o disco para garantir que o painel nunca fique preso em um index.html antigo após auto-update.
+    /// </summary>
+    internal static IResult ServeWebAsset(string? webRoot, string relativePath, string? embeddedFallback, bool preferEmbedded = false)
     {
         if (IsBlockedWebAsset(relativePath)) return Results.NotFound();
         var ext = Path.GetExtension(relativePath).ToLowerInvariant();
@@ -1619,6 +1631,8 @@ public partial class Program
             _ => null,
         };
         if (mime is null) return Results.NotFound();
+        if (preferEmbedded && embeddedFallback is not null && AppPaths.Resource(embeddedFallback) is { } embeddedFirst)
+            return Results.Stream(embeddedFirst, mime);
         if (!string.IsNullOrWhiteSpace(webRoot))
         {
             var rootFull = Path.GetFullPath(webRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;

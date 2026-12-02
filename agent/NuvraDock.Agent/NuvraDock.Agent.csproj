@@ -49,6 +49,16 @@
     <PackageReference Include="QRCoder" Version="1.9.0" />
   </ItemGroup>
 
+  <!--
+    NOTA DE MANUTENÇÃO (CHECKLIST OBRIGATÓRIO DE RELEASE / ATUALIZAÇÃO):
+    1. Sempre manter index.html (raiz) e panel/index.html 100% IDÊNTICOS antes de compilar ou subir tag:
+       este .csproj embute panel/index.html como "www/index.html" dentro do binário NuvraDockAgent.
+    2. Em produção (agente instalado), Program.cs prioriza o "www/index.html" embutido no executável para
+       impedir que um index.html órfão de versão antiga no disco congele os temas/relógios após auto-update.
+    3. O APK Android (NuvraDock.apk) também é embutido aqui e compilado automaticamente a partir da tag
+       no workflow .github/workflows/release.yml (versionCode sempre crescente: major*10000 + minor*100 + patch).
+    4. No celular, UpdateService.cs e AdbReverse.cs sempre sobrescrevem o APK em caso de conflito/downgrade.
+  -->
   <ItemGroup>
     <!-- every release zip: it bundles the .NET runtime (and NAudio on Windows) and the Android APK -->
     <None Update="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

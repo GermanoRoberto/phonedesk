@@ -1055,6 +1055,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 
       <div class="card">
         <h3 data-i18n="s.display.title">Display</h3>
+        <!-- NOTA DE MANUTENÇÃO: manter estes 3 <select> sincronizados com PD_PRESETS, PD_CLOCK_STYLES e PD_CLOCK_LAYOUTS (final deste arquivo) e com index.html -->
         <div class="row" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
           <div class="field" style="margin:0"><label>Estilo do Relógio</label>
             <select data-bind="display.clockStyle">
@@ -1063,12 +1064,17 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
               <option value="outline">Vazado Duo Outline</option>
               <option value="white">Branco Puro (Apple StandBy)</option>
               <option value="analog">Analógico Suíço</option>
+              <option value="stacked">Empilhado</option>
+              <option value="editorial">Editorial</option>
+              <option value="matrix">Matriz LED</option>
             </select>
           </div>
           <div class="field" style="margin:0"><label>Layout da Tela Inicial</label>
             <select data-bind="display.clockLayout">
               <option value="split">Com Agenda &amp; Clima à direita</option>
               <option value="center">Centralizado na tela cheia</option>
+              <option value="minimal-corner">Minimalista Canto</option>
+              <option value="glass-card">Painel Glass</option>
             </select>
           </div>
         </div>
@@ -1076,7 +1082,33 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
           <div class="field pd-legacy" style="margin:0"><label data-i18n="lang.label">Language</label>
             <select data-bind="display.language" id="displayLangSel"></select></div>
           <div class="field" style="margin:0"><label data-i18n="s.display.theme">Theme</label>
-            <select data-bind="display.theme"><option value="standby-oled">OLED StandBy (Preto Absoluto)</option><option value="cobalt-desk">Cobalt Desk (Azul Executivo)</option><option value="carbon-pro">Carbon Pro (Grafite Metálico)</option><option value="amber-night">Amber Desk (Âmbar Noturno)</option><option value="nordic-light">Nordic Light (Claro Diurno)</option><option value="crimson-studio">Crimson Studio</option><option value="forest-moss">Forest Moss</option><option value="sunset-slate">Sunset Slate</option><option value="custom">Personalizado (Workspace › Temas)</option></select></div>
+            <select data-bind="display.theme">
+              <option value="standby-oled">OLED StandBy (Preto Absoluto)</option>
+              <option value="cobalt-desk">Cobalt Desk (Azul Executivo)</option>
+              <option value="carbon-pro">Carbon Pro (Grafite Metálico)</option>
+              <option value="amber-night">Amber Desk (Âmbar Noturno)</option>
+              <option value="nordic-light">Nordic Light (Claro Diurno)</option>
+              <option value="crimson-studio">Crimson Studio</option>
+              <option value="forest-moss">Forest Moss</option>
+              <option value="sunset-slate">Sunset Slate</option>
+              <option value="aurora-teal">Aurora Boreal</option>
+              <option value="cyber-violet">Cyber Violet</option>
+              <option value="espresso-gold">Espresso Gold</option>
+              <option value="tokyo-sakura">Tokyo Sakura</option>
+              <option value="ocean-mint">Ocean Mint</option>
+              <option value="solar-coral">Solar Coral</option>
+              <option value="monochrome-ink">Mono Ink</option>
+              <option value="matcha-cream">Matcha Cream</option>
+              <option value="apple-standby">Apple StandBy</option>
+              <option value="nest-hub">Nest Hub Clean</option>
+              <option value="nothing-led">Nothing / LED</option>
+              <option value="braun-desk">Braun Industrial</option>
+              <option value="paper-eink">Paper E-Ink</option>
+              <option value="crt-terminal">Retro CRT</option>
+              <option value="gaming-hud">Gaming HUD</option>
+              <option value="tahoe-glass">Tahoe Glass</option>
+              <option value="custom">Personalizado (Workspace › Temas)</option>
+            </select></div>
           <div class="field" style="margin:0"><label data-i18n="s.display.accent">Accent colour</label><input type="color" data-bind="display.accent" style="width:56px;height:36px;padding:2px"></div>
           <label class="check pd-legacy" style="margin-bottom:8px"><input type="checkbox" data-bind="display.artTint"> <span data-i18n="s.display.artTint">Tint the background with the album art</span></label>
         </div>

@@ -604,8 +604,29 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
             targetDirs.Add(AppContext.BaseDirectory);
         }
 
+        // NOTA DE MANUTENÇÃO (Auto-Update Limpo — Windows, macOS e Linux):
+        // 1. Copia e substitui TODOS os arquivos presentes no pacote da nova versão (usando .old para binários em uso).
+        // 2. Remove arquivos web/APK órfãos que existiam na versão anterior mas NÃO vieram no pacote novo, evitando que
+        //    um index.html ou NuvraDock.apk antigo fique esquecido na pasta app/ sobrescrevendo o recurso embutido no executável.
+        var payloadRelativeFiles = new HashSet<string>(
+            Directory.EnumerateFiles(payloadRoot, "*", SearchOption.AllDirectories)
+                .Select(f => Path.GetRelativePath(payloadRoot, f)),
+            OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
+        string[] managedStaleCandidates = ["index.html", "sw.js", "manifest.json", "icon.svg", "app.js", "style.css", "NuvraDock.apk"];
+
         foreach (var targetDir in targetDirs)
         {
+            foreach (var staleName in managedStaleCandidates)
+            {
+                if (payloadRelativeFiles.Contains(staleName)) continue;
+                var stalePath = Path.Combine(targetDir, staleName);
+                if (File.Exists(stalePath))
+                {
+                    try { File.Delete(stalePath); }
+                    catch { try { File.Move(stalePath, stalePath + ".old", overwrite: true); } catch { } }
+                }
+            }
+
             foreach (var src in Directory.EnumerateFiles(payloadRoot, "*", SearchOption.AllDirectories))
             {
                 var rel = Path.GetRelativePath(payloadRoot, src);
