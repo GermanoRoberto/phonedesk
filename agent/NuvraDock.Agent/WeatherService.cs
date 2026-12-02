@@ -56,22 +56,83 @@ public sealed class WeatherService
             return (200, cached.Json);
         }
 
-        var url = string.Create(CultureInfo.InvariantCulture,
+        var baseUrl = string.Create(CultureInfo.InvariantCulture,
             $"https://api.open-meteo.com/v1/forecast?latitude={lat:F4}&longitude={lon:F4}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m,wind_gusts_10m,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=7");
-        if (!string.IsNullOrEmpty(model))
-            url += "&models=" + Uri.EscapeDataString(model);
         if (unit == "fahrenheit")
-            url += "&temperature_unit=fahrenheit";
+            baseUrl += "&temperature_unit=fahrenheit";
+
+        var url = !string.IsNullOrEmpty(model)
+            ? baseUrl + "&models=" + Uri.EscapeDataString(model)
+            : baseUrl;
 
         try
         {
-            var raw = await Http.GetStringAsync(url, ct);
-            var node = JsonNode.Parse(raw)?.AsObject() ?? throw new JsonException("Invalid weather payload");
+            JsonObject node;
+            try
+            {
+                string raw;
+                try
+                {
+                    raw = await Http.GetStringAsync(url, ct);
+                }
+                catch (HttpRequestException)
+                {
+                    if (!string.IsNullOrEmpty(model))
+                    {
+                        try
+                        {
+                            raw = await Http.GetStringAsync(baseUrl, ct);
+                        }
+                        catch (HttpRequestException)
+                        {
+                            var liteUrl = string.Create(CultureInfo.InvariantCulture,
+                                $"https://api.open-meteo.com/v1/forecast?latitude={lat:F4}&longitude={lon:F4}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m,wind_gusts_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=3")
+                                + (unit == "fahrenheit" ? "&temperature_unit=fahrenheit" : "");
+                            raw = await Http.GetStringAsync(liteUrl, ct);
+                        }
+                    }
+                    else
+                    {
+                        var liteUrl = string.Create(CultureInfo.InvariantCulture,
+                            $"https://api.open-meteo.com/v1/forecast?latitude={lat:F4}&longitude={lon:F4}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m,wind_gusts_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=3")
+                            + (unit == "fahrenheit" ? "&temperature_unit=fahrenheit" : "");
+                        raw = await Http.GetStringAsync(liteUrl, ct);
+                    }
+                }
+                node = JsonNode.Parse(raw)?.AsObject() ?? throw new JsonException("Invalid weather payload");
+                if (string.IsNullOrEmpty(model))
+                {
+                    var curObj = node["current"]?.AsObject();
+                    var curCode = curObj?["weather_code"]?.GetValue<int>() ?? 0;
+                    var curPrecip = curObj?["precipitation"]?.GetValue<double>() ?? 0.0;
+                    if (curCode < 51 && curPrecip <= 0.01)
+                    {
+                        try
+                        {
+                            var iconRaw = await Http.GetStringAsync(baseUrl + "&models=icon_seamless", ct);
+                            var iconNode = JsonNode.Parse(iconRaw)?.AsObject();
+                            var iconCur = iconNode?["current"]?.AsObject();
+                            var iconCode = iconCur?["weather_code"]?.GetValue<int>() ?? 0;
+                            var iconPrecip = iconCur?["precipitation"]?.GetValue<double>() ?? 0.0;
+                            if (iconNode is not null && (iconCode >= 51 || iconPrecip > 0.05))
+                            {
+                                node = iconNode;
+                                node["model"] = "icon_seamless";
+                            }
+                        }
+                        catch { }
+                    }
+                }
+            }
+            catch (Exception) when (!ct.IsCancellationRequested)
+            {
+                node = await FetchWttrFallbackAsync(lat, lon, unit, ct);
+            }
             node["city"] = city;
             node["lat"] = lat;
             node["lon"] = lon;
             node["unit"] = unit;
-            node["model"] = model;
+            node["model"] ??= model;
             node["intervalMin"] = intervalMin;
             node["updated"] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             node["stale"] = false;
@@ -231,4 +292,106 @@ public sealed class WeatherService
         catch { }
         return null;
     }
+
+    private static async Task<JsonObject> FetchWttrFallbackAsync(double lat, double lon, string unit, CancellationToken ct)
+    {
+        var wttrUrl = string.Create(CultureInfo.InvariantCulture, $"https://wttr.in/{lat:F4},{lon:F4}?format=j1");
+        var raw = await Http.GetStringAsync(wttrUrl, ct);
+        var root = JsonNode.Parse(raw)?.AsObject() ?? throw new JsonException("Invalid wttr.in payload");
+        var cur = root["current_condition"]?[0]?.AsObject() ?? throw new JsonException("Missing current_condition");
+        var isF = unit == "fahrenheit";
+
+        static double ParseD(JsonNode? n, double fallback = 0)
+            => double.TryParse(n?.ToString(), NumberStyles.Any, CultureInfo.InvariantCulture, out var v) ? v : fallback;
+        static int ParseI(JsonNode? n, int fallback = 0)
+            => int.TryParse(n?.ToString(), NumberStyles.Any, CultureInfo.InvariantCulture, out var v) ? v : fallback;
+
+        var temp = ParseD(cur[isF ? "temp_F" : "temp_C"], 22);
+        var feels = ParseD(cur[isF ? "FeelsLikeF" : "FeelsLikeC"], temp);
+        var humidity = ParseI(cur["humidity"], 60);
+        var precip = ParseD(cur["precipMM"], 0);
+        var wind = ParseD(cur["windspeedKmph"], 0);
+        var wwoCode = ParseI(cur["weatherCode"], 113);
+        var wmoCode = MapWwoCodeToWmo(wwoCode);
+        var hour = DateTime.Now.Hour;
+        var isDay = hour >= 6 && hour < 18 ? 1 : 0;
+
+        var maxArr = new JsonArray();
+        var minArr = new JsonArray();
+        var codeArr = new JsonArray();
+        var probArr = new JsonArray();
+        var uvArr = new JsonArray();
+        var timeArr = new JsonArray();
+
+        if (root["weather"] is JsonArray days)
+        {
+            foreach (var d in days)
+            {
+                if (d is not JsonObject dayObj) continue;
+                timeArr.Add(dayObj["date"]?.ToString() ?? DateTime.Now.ToString("yyyy-MM-dd"));
+                maxArr.Add(ParseD(dayObj[isF ? "maxtempF" : "maxtempC"], temp));
+                minArr.Add(ParseD(dayObj[isF ? "mintempF" : "mintempC"], temp));
+                uvArr.Add(ParseD(dayObj["uvIndex"], 0));
+
+                var dayCode = wmoCode;
+                var maxRainProb = 0;
+                if (dayObj["hourly"] is JsonArray hrs && hrs.Count > 0)
+                {
+                    foreach (var h in hrs)
+                    {
+                        if (h is not JsonObject hObj) continue;
+                        var p = ParseI(hObj["chanceofrain"], 0);
+                        if (p > maxRainProb) maxRainProb = p;
+                    }
+                    var mid = hrs[Math.Min(hrs.Count - 1, hrs.Count / 2)]?.AsObject();
+                    if (mid is not null)
+                        dayCode = MapWwoCodeToWmo(ParseI(mid["weatherCode"], wwoCode));
+                }
+                codeArr.Add(dayCode);
+                probArr.Add(maxRainProb);
+            }
+        }
+
+        return new JsonObject
+        {
+            ["provider"] = "wttr.in",
+            ["current"] = new JsonObject
+            {
+                ["temperature_2m"] = temp,
+                ["apparent_temperature"] = feels,
+                ["relative_humidity_2m"] = humidity,
+                ["precipitation"] = precip,
+                ["rain"] = precip,
+                ["weather_code"] = wmoCode,
+                ["wind_speed_10m"] = wind,
+                ["wind_gusts_10m"] = wind,
+                ["is_day"] = isDay
+            },
+            ["daily"] = new JsonObject
+            {
+                ["time"] = timeArr,
+                ["weather_code"] = codeArr,
+                ["temperature_2m_max"] = maxArr,
+                ["temperature_2m_min"] = minArr,
+                ["precipitation_probability_max"] = probArr,
+                ["uv_index_max"] = uvArr
+            }
+        };
+    }
+
+    private static int MapWwoCodeToWmo(int wwo) => wwo switch
+    {
+        113 => 0,
+        116 => 2,
+        119 or 122 => 3,
+        143 or 248 or 260 => 45,
+        176 or 263 or 266 or 281 or 284 => 51,
+        293 or 296 or 311 or 314 => 61,
+        299 or 302 => 63,
+        305 or 308 or 356 or 359 => 65,
+        179 or 182 or 185 or 227 or 230 or 317 or 320 or 323 or 326 or 329 or 332 or 335 or 338 or 350 or 362 or 365 or 368 or 371 or 374 or 377 => 71,
+        353 => 80,
+        200 or 386 or 389 or 392 or 395 => 95,
+        _ => 2
+    };
 }

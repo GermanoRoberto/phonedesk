@@ -41,7 +41,7 @@
     }
 
     #pdWallpaper {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 0;
       background-position: center;
@@ -50,7 +50,7 @@
       display: none;
     }
     #pdWallpaperDim {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 0;
       background: #000000;
@@ -201,6 +201,8 @@
 
     /* Tela 1: Home (Relógios Modulares + Clima & Agenda) */
     .standby-page {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: row;
       align-items: center;
@@ -209,14 +211,60 @@
       gap: clamp(18px, 3.5vw, 36px);
       transition: all 0.25s ease;
     }
+    .standby-page .standby-clock-container,
+    .standby-page .standby-center-date,
+    .standby-page .standby-center-weather,
+    .standby-page .standby-right {
+      z-index: 1;
+    }
 
+    .standby-left-col {
+      display: contents;
+    }
     .standby-page[data-layout="center"] {
+      position: relative;
       flex-direction: column !important;
       align-items: center !important;
       justify-content: center !important;
       gap: clamp(10px, 2.2vh, 18px) !important;
     }
+    .standby-page[data-layout="center"] .standby-left-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      min-width: 0;
+      gap: clamp(8px, 1.8vh, 14px);
+    }
     .standby-page[data-layout="center"] .standby-right {
+      position: absolute;
+      left: clamp(16px, 3.5vw, 32px);
+      top: clamp(12px, 3vh, 24px);
+      display: flex !important;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 4px;
+      max-width: 46%;
+    }
+    .standby-page[data-layout="center"] .standby-right > div:nth-child(2) {
+      justify-content: flex-start !important;
+    }
+    .standby-page[data-layout="center"] .standby-right > div:nth-child(2) > div:last-child {
+      text-align: left !important;
+    }
+    .standby-page[data-layout="center"] #weatherAlert {
+      justify-content: flex-start !important;
+      text-align: left !important;
+      font-size: clamp(11px, 1.5vw, 13px) !important;
+      margin-top: 4px !important;
+      margin-left: 0 !important;
+      gap: 6px !important;
+    }
+    .standby-page[data-layout="center"] .standby-right > div:first-child,
+    .standby-page[data-layout="center"] #wCity,
+    .standby-page[data-layout="center"] #standbyStatus {
       display: none !important;
     }
     .standby-center-date {
@@ -236,9 +284,10 @@
     .standby-clock-container {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      flex: 1 1 auto;
+      justify-content: center;
+      flex: 1 1 54%;
       min-width: 0;
+      overflow: hidden;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -257,7 +306,7 @@
     }
 
     .standby-num {
-      font-size: clamp(86px, 19.5vw, 152px);
+      font-size: clamp(64px, 14.5vw, 128px);
       line-height: 0.86;
       letter-spacing: -0.04em;
       font-weight: 900;
@@ -266,7 +315,7 @@
       text-shadow: 0 0 26px var(--pd-clock-glow);
     }
     .standby-page[data-layout="center"] .standby-num {
-      font-size: clamp(104px, 24vw, 184px);
+      font-size: clamp(92px, 20vw, 158px);
     }
 
     /* 2. Retro Flip Cards */
@@ -469,6 +518,100 @@
       z-index: 25;
       transition: none;
     }
+
+    /* 6. Empilhado Vertical */
+    .clock-stacked {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 0.80;
+    }
+    .clock-stacked .stack-h,
+    .clock-stacked .stack-m {
+      font-size: clamp(92px, 34vh, 148px);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+      line-height: 0.82;
+    }
+    .standby-page[data-layout="center"] .clock-stacked .stack-h,
+    .standby-page[data-layout="center"] .clock-stacked .stack-m {
+      font-size: clamp(104px, 38vh, 168px);
+    }
+    .clock-stacked .stack-h { color: var(--pd-clock); text-shadow: 0 0 24px var(--pd-clock-glow); }
+    .clock-stacked .stack-m { color: var(--pd-accent); text-shadow: 0 0 24px var(--pd-accent-glow); }
+
+    /* 7. Editorial Clássico */
+    .clock-editorial { display: flex; align-items: baseline; line-height: 0.86; }
+    .clock-editorial .standby-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* 9. Matriz LED */
+    .clock-matrix { display: flex; align-items: baseline; line-height: 0.86; }
+    .clock-matrix .standby-num {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: clamp(76px, 16.5vw, 132px);
+    }
+
+    /* Layouts extras da Tela Inicial */
+    .standby-page[data-layout="glass-card"] .standby-right {
+      background: var(--pd-card-bg);
+      border: 1px solid var(--pd-card-border);
+      border-radius: var(--pd-radius);
+      padding: clamp(14px, 2.6vh, 22px) clamp(18px, 2.8vw, 26px);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--pd-shadow);
+    }
+    .standby-page[data-layout="minimal-corner"] {
+      align-items: flex-end !important;
+      padding-bottom: clamp(20px, 5vh, 38px);
+    }
+    .standby-page[data-layout="minimal-corner"] .standby-clock-container {
+      justify-content: flex-start;
+      align-items: flex-end;
+    }
+    .standby-page[data-layout="minimal-corner"] .standby-num {
+      font-size: clamp(50px, 11vw, 92px) !important;
+      font-weight: 700;
+    }
+    .standby-page[data-layout="minimal-corner"] .clock-stacked .stack-h,
+    .standby-page[data-layout="minimal-corner"] .clock-stacked .stack-m {
+      font-size: clamp(54px, 22vh, 96px) !important;
+    }
+    .standby-page[data-layout="minimal-corner"] .clock-analog-face {
+      width: clamp(96px, 28vh, 132px);
+      height: clamp(96px, 28vh, 132px);
+    }
+    .standby-page[data-layout="minimal-corner"] .standby-right {
+      justify-content: flex-end;
+      gap: 6px;
+      padding-bottom: 4px;
+    }
+    .standby-page[data-layout="minimal-corner"] #fullMonth,
+    .standby-page[data-layout="minimal-corner"] #wCity,
+    .standby-page[data-layout="minimal-corner"] #standbyStatus { display: none !important; }
+    .standby-center-weather {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--pd-card-bg);
+      border: 1px solid var(--pd-card-border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pd-text);
+    }
+    .standby-page[data-layout="center"] .standby-center-weather { display: none !important; }
 
     .standby-right {
       text-align: right;
@@ -1008,8 +1151,6 @@
   </style>
 </head>
 <body>
-  <div id="pdWallpaper"></div>
-  <div id="pdWallpaperDim"></div>
   <button type="button" onclick="toggleScreenCustomizer()" class="btn-settings" title="Opções de Tela & Configurações" aria-label="Configurações">
     <svg style="width: 15px; height: 15px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
   </button>
@@ -1032,6 +1173,9 @@
 
     <!-- TELA 1: HOME (TELA PRINCIPAL COM AGENDA & CLIMA) -->
     <div class="page standby-page" data-page="home" data-layout="split" id="pageHome">
+      <div id="pdWallpaper"></div>
+      <div id="pdWallpaperDim"></div>
+      <div class="standby-left-col">
       <div class="standby-clock-container" id="standbyClockBox" onclick="cycleClockStyle()" title="Toque para alternar o estilo do relógio">
         <!-- 1. Standard Mint -->
         <div class="clock-element clock-standard" id="clkStyleStandard">
@@ -1078,27 +1222,52 @@
             <div class="analog-hand hand-sec" id="analogS"></div>
           </div>
         </div>
+
+        <!-- 6. Empilhado Vertical -->
+        <div class="clock-element clock-stacked" id="clkStyleStacked" style="display: none;">
+          <span class="stack-h" id="stackH">--</span>
+          <span class="stack-m" id="stackM">--</span>
+        </div>
+
+        <!-- 7. Editorial Clássico -->
+        <div class="clock-element clock-editorial" id="clkStyleEditorial" style="display: none;">
+          <span class="standby-num" id="editH">--</span>
+          <span class="standby-num colon-char" style="opacity: 0.78; padding: 0 4px;">:</span>
+          <span class="standby-num" id="editM">--</span>
+        </div>
+
+        <!-- 9. Matriz LED -->
+        <div class="clock-element clock-matrix" id="clkStyleMatrix" style="display: none;">
+          <span class="standby-num" id="matH">--</span>
+          <span class="standby-num colon-char" style="opacity: 0.85; padding: 0 2px;">:</span>
+          <span class="standby-num" id="matM">--</span>
+        </div>
       </div>
 
       <div class="standby-center-date" id="centerDay">---, -- DE ---</div>
+      </div>
+      <div class="standby-center-weather" id="centerWeather">
+        <span id="centerWIcon" style="display:inline-flex;width:18px;height:18px;"></span>
+        <span id="centerWText">--°</span>
+      </div>
 
       <div class="standby-right">
         <div>
-          <div style="font-size: clamp(22px, 3.6vw, 32px); font-weight: 900; text-transform: uppercase; color: #ffffff; letter-spacing: -0.5px;" id="fullDay">---, --</div>
-          <div style="font-size: clamp(13px, 1.9vw, 16px); font-weight: 700; color: #cbd5e1; margin-top: 2px;" id="fullMonth">---</div>
+          <div style="font-size: clamp(22px, 3.6vw, 32px); font-weight: 900; text-transform: uppercase; color: var(--pd-text); letter-spacing: -0.5px;" id="fullDay">---, --</div>
+          <div style="font-size: clamp(13px, 1.9vw, 16px); font-weight: 700; color: var(--pd-muted); margin-top: 2px;" id="fullMonth">---</div>
         </div>
 
-        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 14px;">
+        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
           <div id="wIcon" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
             <svg style="width: 44px; height: 44px; color: #f59e0b;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           </div>
-          <div>
-            <div style="font-size: clamp(32px, 5vw, 42px); font-weight: 900; line-height: 1; color: #ffffff;" id="wTemp">--°</div>
-            <div style="font-size: clamp(11px, 1.5vw, 13px); font-weight: 700; color: #94a3b8; margin-top: 3px;" id="wCity">Carregando clima...</div>
+          <div style="text-align: right;">
+            <div style="font-size: clamp(32px, 5vw, 42px); font-weight: 900; line-height: 1; color: var(--pd-text);" id="wTemp">--°</div>
+            <div style="font-size: clamp(11px, 1.5vw, 13px); font-weight: 700; color: var(--pd-muted); margin-top: 3px;" id="wCity">Carregando clima...</div>
           </div>
         </div>
 
-        <div id="weatherAlert" style="display: none; align-items: center; justify-content: flex-end; gap: 8px; font-size: clamp(12px, 1.8vw, 15px); font-weight: 700; margin-top: 8px; width: 100%; text-align: right;"></div>
+        <div id="weatherAlert" style="display: none; align-items: center; justify-content: flex-end; gap: 7px; font-size: clamp(12px, 1.7vw, 14px); font-weight: 800; margin-top: 8px; margin-left: auto; width: fit-content; max-width: 100%; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); text-align: right;"></div>
 
         <div class="standby-divider" id="standbyStatus" style="display: none; margin-top: 8px;">
           <span class="status-dot"></span>
@@ -1519,7 +1688,8 @@
     const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
     const DIAS_LONGOS = ['DOMINGO', 'SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'QUARTA-FEIRA', 'QUINTA-FEIRA', 'SEXTA-FEIRA', 'SÁBADO'];
 
-    const CLOCK_STYLES = ['standard', 'flip', 'outline', 'white', 'analog'];
+    const CLOCK_STYLES = ['standard', 'flip', 'outline', 'white', 'analog', 'stacked', 'editorial', 'matrix'];
+    const HOME_LAYOUTS = ['split', 'center', 'minimal-corner', 'glass-card'];
     let currentClockStyle = localStorage.getItem('nuvra_clock_style') || 'standard';
     let currentClockLayout = localStorage.getItem('nuvra_clock_layout') || 'split';
 
@@ -1533,7 +1703,10 @@
         flip: document.getElementById('clkStyleFlip'),
         outline: document.getElementById('clkStyleOutline'),
         white: document.getElementById('clkStyleWhite'),
-        analog: document.getElementById('clkStyleAnalog')
+        analog: document.getElementById('clkStyleAnalog'),
+        stacked: document.getElementById('clkStyleStacked'),
+        editorial: document.getElementById('clkStyleEditorial'),
+        matrix: document.getElementById('clkStyleMatrix')
       };
       for (const k in map) {
         if (map[k]) map[k].style.display = (k === style) ? 'flex' : 'none';
@@ -1542,7 +1715,7 @@
     }
 
     function setClockLayout(layout) {
-      if (layout !== 'center' && layout !== 'split') layout = 'split';
+      if (!HOME_LAYOUTS.includes(layout)) layout = 'split';
       currentClockLayout = layout;
       try { localStorage.setItem('nuvra_clock_layout', layout); } catch (_) {}
       const p = document.querySelector('.page[data-page="home"]');
@@ -1554,15 +1727,17 @@
       const idx = CLOCK_STYLES.indexOf(currentClockStyle);
       const next = CLOCK_STYLES[(idx + 1) % CLOCK_STYLES.length];
       setClockStyle(next);
-      const names = { standard: 'Padrão Mint', flip: 'Placas Flip', outline: 'Vazado Outline', white: 'Branco Puro', analog: 'Analógico Suíço' };
-      showToast(`Relógio: ${names[next]}`);
+      const names = { standard: 'Padrão', flip: 'Placas Flip', outline: 'Vazado Outline', white: 'Branco Puro', analog: 'Analógico Suíço', stacked: 'Empilhado', editorial: 'Editorial', matrix: 'Matriz LED' };
+      showToast(`Relógio: ${names[next] || next}`);
     }
 
     function toggleClockLayout() {
       haptic();
-      const next = currentClockLayout === 'split' ? 'center' : 'split';
+      const idx = HOME_LAYOUTS.indexOf(currentClockLayout);
+      const next = HOME_LAYOUTS[(idx + 1) % HOME_LAYOUTS.length];
       setClockLayout(next);
-      showToast(next === 'center' ? 'Layout: Centralizado' : 'Layout: Com Agenda & Clima');
+      const lnames = { split: 'Com Agenda & Clima', center: 'Centralizado', 'minimal-corner': 'Minimalista Canto', 'glass-card': 'Painel Glass' };
+      showToast(`Layout: ${lnames[next] || next}`);
     }
 
     let lastFlipM = '';
@@ -1612,6 +1787,13 @@
       const wM = document.getElementById('whiteM');
       if (wH) wH.textContent = hh;
       if (wM) wM.textContent = mm;
+
+      // 6-9. Empilhado / Neon / Editorial / Matriz
+      for (const [hId, mId] of [['stackH', 'stackM'], ['neonH', 'neonM'], ['editH', 'editM'], ['matH', 'matM']]) {
+        const eh = document.getElementById(hId), em = document.getElementById(mId);
+        if (eh) eh.textContent = hh;
+        if (em) em.textContent = mm;
+      }
 
       // 5. Swiss Analog
       const secDeg = (d.getSeconds() / 60) * 360;
@@ -1671,32 +1853,70 @@
       return '<svg style="width:44px;height:44px;color:#f59e0b;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
     }
 
+    function weatherDesc(code) {
+      if (code >= 95) return 'Tempestade';
+      if (code >= 80 && code <= 82) return 'Pancadas de chuva';
+      if (code >= 61 && code <= 67) return 'Chuva';
+      if (code >= 51 && code <= 57) return 'Chuvisco';
+      if (code >= 45 && code <= 48) return 'Neblina';
+      if (code === 3) return 'Nublado';
+      if (code === 2) return 'Parcialmente nublado';
+      if (code === 1) return 'Poucas nuvens';
+      return 'Céu limpo';
+    }
+
+    let _weatherRetryTimer = null;
+    function scheduleWeatherRetry() {
+      if (_weatherRetryTimer) return;
+      _weatherRetryTimer = setTimeout(() => {
+        _weatherRetryTimer = null;
+        fetchWeather();
+      }, 12000);
+    }
+
     async function fetchWeather() {
       try {
         const res = await fetch('/api/phonedesk/weather');
-        if (!res.ok) return;
+        if (!res.ok) { scheduleWeatherRetry(); return; }
         const w = await res.json();
         if (w.temp !== null && w.temp !== undefined) {
+          if (_weatherRetryTimer) { clearTimeout(_weatherRetryTimer); _weatherRetryTimer = null; }
+          const code = Number(w.code || 0);
+          const isDay = w.isDay !== false;
+          const cond = weatherDesc(code);
           document.getElementById('wTemp').textContent = `${w.temp}°`;
-          const feelsStr = (w.feelsLike !== null && w.feelsLike !== undefined) ? ` • Sensação ${w.feelsLike}°` : '';
-          document.getElementById('wCity').textContent = `${w.city || 'Juiz de Fora'}${feelsStr}`;
-          document.getElementById('wIcon').innerHTML = weatherSvg(Number(w.code || 0), w.isDay !== false);
+          document.getElementById('wCity').textContent = `${w.city || 'Juiz de Fora'} • ${cond}`;
+
+          const svg = weatherSvg(code, isDay);
+          document.getElementById('wIcon').innerHTML = svg;
           document.getElementById('sbTemp').textContent = `${w.temp}°`;
-          document.getElementById('sbIcon').innerHTML = weatherSvg(Number(w.code || 0), w.isDay !== false);
+          document.getElementById('sbIcon').innerHTML = svg;
+          const cwIco = document.getElementById('centerWIcon');
+          const cwTxt = document.getElementById('centerWText');
+          if (cwIco) cwIco.innerHTML = svg.replace(/width:4[24]px;height:4[24]px;/g, 'width:18px;height:18px;');
+          if (cwTxt) cwTxt.textContent = `${w.temp}° • ${cond}`;
           const al = document.getElementById('weatherAlert');
           if (al) {
             if (w.alert && w.alert.title) {
               const lvl = (w.alert.level || 'danger').toLowerCase();
               const color = lvl === 'warning' ? '#f59e0b' : lvl === 'info' ? '#38bdf8' : '#ef4444';
+              const textColor = lvl === 'warning' ? '#fef08a' : lvl === 'info' ? '#bae6fd' : '#fecaca';
+              const border = lvl === 'warning' ? 'rgba(245, 158, 11, 0.45)' : lvl === 'info' ? 'rgba(56, 189, 248, 0.45)' : 'rgba(239, 68, 68, 0.48)';
               const glow = lvl === 'warning' ? 'rgba(245, 158, 11, 0.9)' : lvl === 'info' ? 'rgba(56, 189, 248, 0.9)' : 'rgba(239, 68, 68, 0.9)';
-              al.style.display = 'flex';
-              al.innerHTML = `<span style="width: 8px; height: 8px; border-radius: 50%; background: ${color}; box-shadow: 0 0 10px ${glow}; flex-shrink: 0;"></span><span id="weatherAlertText" style="color: ${color}; font-weight: 700;">${w.alert.title}</span>`;
+              al.style.display = 'inline-flex';
+              al.style.background = 'rgba(10, 14, 22, 0.74)';
+              al.style.border = `1px solid ${border}`;
+              al.innerHTML = `<span style="width: 7px; height: 7px; border-radius: 50%; background: ${color}; box-shadow: 0 0 8px ${glow}; flex-shrink: 0;"></span><span id="weatherAlertText" style="color: ${textColor}; font-weight: 800; letter-spacing: 0.01em;">${w.alert.title}</span>`;
             } else {
               al.style.display = 'none';
             }
           }
+        } else {
+          scheduleWeatherRetry();
         }
-      } catch (_) {}
+      } catch (_) {
+        scheduleWeatherRetry();
+      }
     }
     fetchWeather();
     setInterval(fetchWeather, 300000);
@@ -1809,7 +2029,23 @@
       'nordic-light':  { bgStart: '#f1f5f9', bgEnd: '#e2e8f0', bgAngle: 135, text: '#0f172a', muted: '#475569', clock: '#0284c7', accent: '#0284c7', cardBg: '#ffffff', cardOpacity: 88, cardBorder: '#cbd5e1', cardRadius: 16 },
       'crimson-studio':{ bgStart: '#16070b', bgEnd: '#2d0c17', bgAngle: 135, text: '#fff1f2', muted: '#fda4af', clock: '#fb7185', accent: '#f43f5e', cardBg: '#881337', cardOpacity: 24, cardBorder: '#fb7185', cardRadius: 18 },
       'forest-moss':   { bgStart: '#06130e', bgEnd: '#0d261c', bgAngle: 135, text: '#ecfdf5', muted: '#6ee7b7', clock: '#6ee7b7', accent: '#10b981', cardBg: '#065f46', cardOpacity: 24, cardBorder: '#34d399', cardRadius: 18 },
-      'sunset-slate':  { bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 }
+      'sunset-slate':  { bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 },
+      'aurora-teal':   { bgStart: '#031316', bgEnd: '#082c2c', bgAngle: 135, text: '#ecfeff', muted: '#67e8f9', clock: '#2dd4bf', accent: '#14b8a6', cardBg: '#0d9488', cardOpacity: 18, cardBorder: '#2dd4bf', cardRadius: 18 },
+      'cyber-violet':  { bgStart: '#0c0617', bgEnd: '#200f3d', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c084fc', accent: '#a855f7', cardBg: '#6d28d9', cardOpacity: 22, cardBorder: '#c084fc', cardRadius: 18 },
+      'espresso-gold': { bgStart: '#0f0b08', bgEnd: '#241911', bgAngle: 135, text: '#fefce8', muted: '#d6bc98', clock: '#facc15', accent: '#eab308', cardBg: '#713f12', cardOpacity: 22, cardBorder: '#facc15', cardRadius: 18 },
+      'tokyo-sakura':  { bgStart: '#141018', bgEnd: '#2a1829', bgAngle: 135, text: '#fdf2f8', muted: '#f9a8d4', clock: '#f472b6', accent: '#ec4899', cardBg: '#9d174d', cardOpacity: 20, cardBorder: '#f472b6', cardRadius: 18 },
+      'ocean-mint':    { bgStart: '#041221', bgEnd: '#0a2940', bgAngle: 135, text: '#f0f9ff', muted: '#7dd3fc', clock: '#5eead4', accent: '#38bdf8', cardBg: '#0369a1', cardOpacity: 20, cardBorder: '#5eead4', cardRadius: 18 },
+      'solar-coral':   { bgStart: '#170a09', bgEnd: '#301410', bgAngle: 135, text: '#fff7ed', muted: '#fdba74', clock: '#fb7185', accent: '#f97316', cardBg: '#9a3412', cardOpacity: 22, cardBorder: '#fb7185', cardRadius: 18 },
+      'monochrome-ink':{ bgStart: '#000000', bgEnd: '#141414', bgAngle: 135, text: '#ffffff', muted: '#a1a1aa', clock: '#e4e4e7', accent: '#d4d4d8', cardBg: '#ffffff', cardOpacity: 8,  cardBorder: '#ffffff', cardRadius: 16 },
+      'matcha-cream':  { bgStart: '#f5f3ec', bgEnd: '#e7e4d8', bgAngle: 135, text: '#1c241b', muted: '#52634f', clock: '#15803d', accent: '#16a34a', cardBg: '#ffffff', cardOpacity: 86, cardBorder: '#cbd5c0', cardRadius: 16 },
+      'apple-standby': { bgStart: '#000000', bgEnd: '#000000', bgAngle: 135, text: '#ffffff', muted: '#98989d', clock: '#ff453a', accent: '#ff9f0a', cardBg: '#1c1c1e', cardOpacity: 85, cardBorder: '#ffffff', cardRadius: 20 },
+      'nest-hub':      { bgStart: '#171c22', bgEnd: '#232b35', bgAngle: 135, text: '#e8eaed', muted: '#9aa0a6', clock: '#e8eaed', accent: '#8ab4f8', cardBg: '#8ab4f8', cardOpacity: 14, cardBorder: '#8ab4f8', cardRadius: 20 },
+      'nothing-led':   { bgStart: '#0a0a0a', bgEnd: '#0a0a0a', bgAngle: 135, text: '#ffffff', muted: '#737373', clock: '#ffffff', accent: '#ff2e2e', cardBg: '#ffffff', cardOpacity: 6,  cardBorder: '#ffffff', cardRadius: 14 },
+      'braun-desk':    { bgStart: '#1c1c1e', bgEnd: '#1c1c1e', bgAngle: 135, text: '#f5f5f4', muted: '#a8a29e', clock: '#f5f5f4', accent: '#ea580c', cardBg: '#27272a', cardOpacity: 75, cardBorder: '#52525b', cardRadius: 14 },
+      'paper-eink':    { bgStart: '#f2efe9', bgEnd: '#e7e2d8', bgAngle: 135, text: '#18181b', muted: '#52525b', clock: '#18181b', accent: '#18181b', cardBg: '#e7e2d8', cardOpacity: 85, cardBorder: '#d4cfc4', cardRadius: 14 },
+      'crt-terminal':  { bgStart: '#040a04', bgEnd: '#040a04', bgAngle: 135, text: '#86efac', muted: '#22c55e', clock: '#4ade80', accent: '#22c55e', cardBg: '#166534', cardOpacity: 18, cardBorder: '#4ade80', cardRadius: 12 },
+      'gaming-hud':    { bgStart: '#090514', bgEnd: '#1b0a2e', bgAngle: 135, text: '#f8fafc', muted: '#a78bfa', clock: '#22d3ee', accent: '#f43f5e', cardBg: '#1e1b4b', cardOpacity: 36, cardBorder: '#f43f5e', cardRadius: 14 },
+      'tahoe-glass':   { bgStart: '#0a1428', bgEnd: '#162b4d', bgAngle: 135, text: '#f8fafc', muted: '#93c5fd', clock: '#ffffff', accent: '#38bdf8', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 20 }
     };
     const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midnight: 'cobalt-desk', graphite: 'carbon-pro', warm: 'amber-night' };
     function hexToRgb(hex) {
@@ -1879,9 +2115,15 @@
         if (wallpaperRev) {
           wp.style.display = 'block';
           wp.style.backgroundImage = `url('/api/wallpaper?v=${encodeURIComponent(wallpaperRev)}')`;
+          const posX = Math.max(0, Math.min(100, Number(d.wallpaper?.posX ?? 50)));
+          const posY = Math.max(0, Math.min(100, Number(d.wallpaper?.posY ?? 50)));
+          const zoomPct = Math.max(100, Math.min(250, Number(d.wallpaper?.zoom ?? 100)));
+          wp.style.backgroundPosition = `${posX}% ${posY}%`;
+          wp.style.transformOrigin = `${posX}% ${posY}%`;
           const blurPx = Math.max(0, Math.min(20, Number(d.wallpaper?.blur ?? 0)));
           wp.style.filter = blurPx > 0 ? `blur(${blurPx}px)` : '';
-          wp.style.transform = blurPx > 0 ? 'scale(1.06)' : '';
+          const totalScale = (zoomPct / 100) * (blurPx > 0 ? 1.06 : 1);
+          wp.style.transform = totalScale !== 1 ? `scale(${totalScale.toFixed(3)})` : '';
           wd.style.display = 'block';
           wd.style.opacity = String(Math.max(0, Math.min(0.9, Number(d.wallpaper?.dim ?? 45) / 100)));
         } else {

@@ -785,6 +785,25 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
             <div class="preview" id="themePreviewBox"></div>
           </div>
         </div>
+        <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <h3 style="margin:0;font-size:14px">Imagem de Fundo (Papel de Parede)</h3>
+            <span class="hint" style="margin:0">JPEG, PNG ou WEBP até 4 MB — ajusta direto na prévia acima</span>
+          </div>
+          <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap">
+            <img id="thWpPreview" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:none">
+            <button class="btn sm" type="button" id="thWpUpload">Escolher imagem…</button>
+            <button class="btn sm" type="button" id="thWpRemove" style="display:none">Remover</button>
+            <div class="field" style="margin:0;width:110px"><label>Escurecer (%)</label><input type="number" id="thWpDim" min="0" max="90" value="45"></div>
+            <div class="field" style="margin:0;width:110px"><label>Desfoque (px)</label><input type="number" id="thWpBlur" min="0" max="20" value="0"></div>
+          </div>
+          <div class="row" style="align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:10px">
+            <div class="field" style="margin:0;min-width:140px;flex:1"><label>Posição Horizontal (<span id="thWpPosXVal">50%</span>)</label><input type="range" id="thWpPosX" min="0" max="100" value="50" style="width:100%"></div>
+            <div class="field" style="margin:0;min-width:140px;flex:1"><label>Posição Vertical (<span id="thWpPosYVal">50%</span>)</label><input type="range" id="thWpPosY" min="0" max="100" value="50" style="width:100%"></div>
+            <div class="field" style="margin:0;min-width:140px;flex:1"><label>Zoom (<span id="thWpZoomVal">100%</span>)</label><input type="range" id="thWpZoom" min="100" max="250" value="100" style="width:100%"></div>
+            <button class="btn sm" type="button" id="thWpResetPos">Centralizar</button>
+          </div>
+        </div>
       </div>
 
       <div class="card">
@@ -1241,6 +1260,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
           <div class="field"><label data-i18n="s.wifi.addresses">Addresses offered to the phone</label><div id="lanHosts" class="hint">—</div></div>
         </div>
         <div class="row"><button class="btn primary" id="lanPair" data-i18n="s.wifi.pair">Pair a phone over Wi-Fi</button><button class="btn" id="lanRegen" data-i18n="s.wifi.newKey">New key (unpair phones)</button><span class="hint" id="lanStatus"></span></div>
+        <p class="hint" style="margin:10px 0 0"><b>Segurança:</b> O pareamento por QR Code acima usa HTTPS com certificado próprio e token secreto. Se preferir não manter a depuração ADB por Wi-Fi ativa no celular, você pode desativar a Depuração USB/Sem Fio no Android após instalar o app e usar apenas o modo pareado.</p>
       </div>
       <div class="card">
         <h3 data-i18n="s.updates.title">Updates</h3>
@@ -4446,11 +4466,15 @@ async function refreshWallpaper() {
     img.src = img.dataset.url;
     img.style.display = '';
     $('wallpaperRemove').style.display = '';
+    if ($('thWpPreview')) { $('thWpPreview').src = img.dataset.url; $('thWpPreview').style.display = ''; }
+    if ($('thWpRemove')) $('thWpRemove').style.display = '';
     wallpaperShown = 'settings-' + mine; // a new address for each picture, which the agent never caches
   } catch (_) {
     if (mine !== wallpaperRefresh) return;
     img.style.display = 'none';
     $('wallpaperRemove').style.display = 'none';
+    if ($('thWpPreview')) $('thWpPreview').style.display = 'none';
+    if ($('thWpRemove')) $('thWpRemove').style.display = 'none';
     wallpaperShown = null;
   }
   queuePreview();
@@ -4477,6 +4501,53 @@ $('wallpaperFile').onchange = (e) => {
   if (f) sendWallpaper('POST', f, f.type);
 };
 $('wallpaperRemove').onclick = () => sendWallpaper('DELETE');
+if ($('thWpUpload')) $('thWpUpload').onclick = () => $('wallpaperFile').click();
+if ($('thWpRemove')) $('thWpRemove').onclick = () => sendWallpaper('DELETE');
+if ($('thWpDim')) $('thWpDim').oninput = (e) => {
+  cfg.display ??= {}; cfg.display.wallpaper ??= {};
+  cfg.display.wallpaper.dim = Math.max(0, Math.min(90, parseInt(e.target.value || '45', 10)));
+  const g = document.querySelector('[data-bind="display.wallpaper.dim"]'); if (g) g.value = cfg.display.wallpaper.dim;
+  changed(); queuePreview();
+};
+if ($('thWpBlur')) $('thWpBlur').oninput = (e) => {
+  cfg.display ??= {}; cfg.display.wallpaper ??= {};
+  cfg.display.wallpaper.blur = Math.max(0, Math.min(20, parseInt(e.target.value || '0', 10)));
+  const g = document.querySelector('[data-bind="display.wallpaper.blur"]'); if (g) g.value = cfg.display.wallpaper.blur;
+  changed(); queuePreview();
+};
+function updateWpCropPreview() {
+  const wp = cfg.display?.wallpaper || {};
+  const x = wp.posX ?? 50, y = wp.posY ?? 50, z = wp.zoom ?? 100;
+  if ($('thWpPosXVal')) $('thWpPosXVal').textContent = x + '%';
+  if ($('thWpPosYVal')) $('thWpPosYVal').textContent = y + '%';
+  if ($('thWpZoomVal')) $('thWpZoomVal').textContent = z + '%';
+  if ($('thWpPreview')) {
+    $('thWpPreview').style.objectPosition = `${x}% ${y}%`;
+  }
+}
+if ($('thWpPosX')) $('thWpPosX').oninput = (e) => {
+  cfg.display ??= {}; cfg.display.wallpaper ??= {};
+  cfg.display.wallpaper.posX = Math.max(0, Math.min(100, parseInt(e.target.value || '50', 10)));
+  updateWpCropPreview(); changed(); queuePreview();
+};
+if ($('thWpPosY')) $('thWpPosY').oninput = (e) => {
+  cfg.display ??= {}; cfg.display.wallpaper ??= {};
+  cfg.display.wallpaper.posY = Math.max(0, Math.min(100, parseInt(e.target.value || '50', 10)));
+  updateWpCropPreview(); changed(); queuePreview();
+};
+if ($('thWpZoom')) $('thWpZoom').oninput = (e) => {
+  cfg.display ??= {}; cfg.display.wallpaper ??= {};
+  cfg.display.wallpaper.zoom = Math.max(100, Math.min(250, parseInt(e.target.value || '100', 10)));
+  updateWpCropPreview(); changed(); queuePreview();
+};
+if ($('thWpResetPos')) $('thWpResetPos').onclick = () => {
+  cfg.display ??= {}; cfg.display.wallpaper ??= {};
+  cfg.display.wallpaper.posX = 50; cfg.display.wallpaper.posY = 50; cfg.display.wallpaper.zoom = 100;
+  if ($('thWpPosX')) $('thWpPosX').value = '50';
+  if ($('thWpPosY')) $('thWpPosY').value = '50';
+  if ($('thWpZoom')) $('thWpZoom').value = '100';
+  updateWpCropPreview(); changed(); queuePreview();
+};
 refreshWallpaper();
 $('modalClose').onclick = closeModal;
 $('lanPair').onclick = pairOverWifi;
@@ -4721,7 +4792,23 @@ const PD_PRESETS = [
   { id: 'nordic-light',  name: 'Nordic Light',   tag: 'Claro',   bgStart: '#f1f5f9', bgEnd: '#e2e8f0', bgAngle: 135, text: '#0f172a', muted: '#475569', clock: '#0284c7', accent: '#0284c7', cardBg: '#ffffff', cardOpacity: 88, cardBorder: '#cbd5e1', cardRadius: 16 },
   { id: 'crimson-studio',name: 'Crimson Studio', tag: 'Rubi',    bgStart: '#16070b', bgEnd: '#2d0c17', bgAngle: 135, text: '#fff1f2', muted: '#fda4af', clock: '#fb7185', accent: '#f43f5e', cardBg: '#881337', cardOpacity: 24, cardBorder: '#fb7185', cardRadius: 18 },
   { id: 'forest-moss',   name: 'Forest Moss',    tag: 'Verde',   bgStart: '#06130e', bgEnd: '#0d261c', bgAngle: 135, text: '#ecfdf5', muted: '#6ee7b7', clock: '#6ee7b7', accent: '#10b981', cardBg: '#065f46', cardOpacity: 24, cardBorder: '#34d399', cardRadius: 18 },
-  { id: 'sunset-slate',  name: 'Sunset Slate',   tag: 'Gradiente', bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 }
+  { id: 'sunset-slate',  name: 'Sunset Slate',   tag: 'Gradiente', bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 },
+  { id: 'aurora-teal',   name: 'Aurora Boreal',  tag: 'Neon',    bgStart: '#031316', bgEnd: '#082c2c', bgAngle: 135, text: '#ecfeff', muted: '#67e8f9', clock: '#2dd4bf', accent: '#14b8a6', cardBg: '#0d9488', cardOpacity: 18, cardBorder: '#2dd4bf', cardRadius: 18 },
+  { id: 'cyber-violet',  name: 'Cyber Violet',   tag: 'Roxo',    bgStart: '#0c0617', bgEnd: '#200f3d', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c084fc', accent: '#a855f7', cardBg: '#6d28d9', cardOpacity: 22, cardBorder: '#c084fc', cardRadius: 18 },
+  { id: 'espresso-gold', name: 'Espresso Gold',  tag: 'Luxo',    bgStart: '#0f0b08', bgEnd: '#241911', bgAngle: 135, text: '#fefce8', muted: '#d6bc98', clock: '#facc15', accent: '#eab308', cardBg: '#713f12', cardOpacity: 22, cardBorder: '#facc15', cardRadius: 18 },
+  { id: 'tokyo-sakura',  name: 'Tokyo Sakura',   tag: 'Suave',   bgStart: '#141018', bgEnd: '#2a1829', bgAngle: 135, text: '#fdf2f8', muted: '#f9a8d4', clock: '#f472b6', accent: '#ec4899', cardBg: '#9d174d', cardOpacity: 20, cardBorder: '#f472b6', cardRadius: 18 },
+  { id: 'ocean-mint',    name: 'Ocean Mint',     tag: 'Frio',    bgStart: '#041221', bgEnd: '#0a2940', bgAngle: 135, text: '#f0f9ff', muted: '#7dd3fc', clock: '#5eead4', accent: '#38bdf8', cardBg: '#0369a1', cardOpacity: 20, cardBorder: '#5eead4', cardRadius: 18 },
+  { id: 'solar-coral',   name: 'Solar Coral',    tag: 'Quente',  bgStart: '#170a09', bgEnd: '#301410', bgAngle: 135, text: '#fff7ed', muted: '#fdba74', clock: '#fb7185', accent: '#f97316', cardBg: '#9a3412', cardOpacity: 22, cardBorder: '#fb7185', cardRadius: 18 },
+  { id: 'monochrome-ink',name: 'Mono Ink',       tag: 'Minimal', bgStart: '#000000', bgEnd: '#141414', bgAngle: 135, text: '#ffffff', muted: '#a1a1aa', clock: '#e4e4e7', accent: '#d4d4d8', cardBg: '#ffffff', cardOpacity: 8,  cardBorder: '#ffffff', cardRadius: 16 },
+  { id: 'matcha-cream',  name: 'Matcha Cream',   tag: 'Claro',   bgStart: '#f5f3ec', bgEnd: '#e7e4d8', bgAngle: 135, text: '#1c241b', muted: '#52634f', clock: '#15803d', accent: '#16a34a', cardBg: '#ffffff', cardOpacity: 86, cardBorder: '#cbd5c0', cardRadius: 16 },
+  { id: 'apple-standby', name: 'Apple StandBy',  tag: 'Dock',    bgStart: '#000000', bgEnd: '#000000', bgAngle: 135, text: '#ffffff', muted: '#98989d', clock: '#ff453a', accent: '#ff9f0a', cardBg: '#1c1c1e', cardOpacity: 85, cardBorder: '#ffffff', cardRadius: 20 },
+  { id: 'nest-hub',      name: 'Nest Hub Clean', tag: 'Dock',    bgStart: '#171c22', bgEnd: '#232b35', bgAngle: 135, text: '#e8eaed', muted: '#9aa0a6', clock: '#e8eaed', accent: '#8ab4f8', cardBg: '#8ab4f8', cardOpacity: 14, cardBorder: '#8ab4f8', cardRadius: 20 },
+  { id: 'nothing-led',   name: 'Nothing / LED',  tag: 'LED',     bgStart: '#0a0a0a', bgEnd: '#0a0a0a', bgAngle: 135, text: '#ffffff', muted: '#737373', clock: '#ffffff', accent: '#ff2e2e', cardBg: '#ffffff', cardOpacity: 6,  cardBorder: '#ffffff', cardRadius: 14 },
+  { id: 'braun-desk',    name: 'Braun Industrial',tag: 'Mesa',   bgStart: '#1c1c1e', bgEnd: '#1c1c1e', bgAngle: 135, text: '#f5f5f4', muted: '#a8a29e', clock: '#f5f5f4', accent: '#ea580c', cardBg: '#27272a', cardOpacity: 75, cardBorder: '#52525b', cardRadius: 14 },
+  { id: 'paper-eink',    name: 'Paper E-Ink',    tag: 'Papel',   bgStart: '#f2efe9', bgEnd: '#e7e2d8', bgAngle: 135, text: '#18181b', muted: '#52525b', clock: '#18181b', accent: '#18181b', cardBg: '#e7e2d8', cardOpacity: 85, cardBorder: '#d4cfc4', cardRadius: 14 },
+  { id: 'crt-terminal',  name: 'Retro CRT',      tag: 'Fósforo', bgStart: '#040a04', bgEnd: '#040a04', bgAngle: 135, text: '#86efac', muted: '#22c55e', clock: '#4ade80', accent: '#22c55e', cardBg: '#166534', cardOpacity: 18, cardBorder: '#4ade80', cardRadius: 12 },
+  { id: 'gaming-hud',    name: 'Gaming HUD',     tag: 'Gamer',   bgStart: '#090514', bgEnd: '#1b0a2e', bgAngle: 135, text: '#f8fafc', muted: '#a78bfa', clock: '#22d3ee', accent: '#f43f5e', cardBg: '#1e1b4b', cardOpacity: 36, cardBorder: '#f43f5e', cardRadius: 14 },
+  { id: 'tahoe-glass',   name: 'Tahoe Glass',    tag: 'Vidro',   bgStart: '#0a1428', bgEnd: '#162b4d', bgAngle: 135, text: '#f8fafc', muted: '#93c5fd', clock: '#ffffff', accent: '#38bdf8', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 20 }
 ];
 function activeThemeModel() {
   const id = cfg?.display?.theme || 'standby-oled';
@@ -4778,12 +4865,23 @@ function renderThemes() {
     ['flip', 'Placas Flip'],
     ['outline', 'Vazado Outline'],
     ['white', 'Branco Puro'],
-    ['analog', 'Analógico Suíço']
+    ['analog', 'Analógico Suíço'],
+    ['stacked', 'Empilhado'],
+    ['editorial', 'Editorial'],
+    ['matrix', 'Matriz LED']
   ];
   const PD_CLOCK_LAYOUTS = [
     ['split', 'Com Agenda & Clima'],
-    ['center', 'Centralizado']
+    ['center', 'Centralizado'],
+    ['minimal-corner', 'Minimalista Canto'],
+    ['glass-card', 'Painel Glass']
   ];
+  if ($('thWpDim')) $('thWpDim').value = String(cfg.display.wallpaper?.dim ?? 45);
+  if ($('thWpBlur')) $('thWpBlur').value = String(cfg.display.wallpaper?.blur ?? 0);
+  if ($('thWpPosX')) $('thWpPosX').value = String(cfg.display.wallpaper?.posX ?? 50);
+  if ($('thWpPosY')) $('thWpPosY').value = String(cfg.display.wallpaper?.posY ?? 50);
+  if ($('thWpZoom')) $('thWpZoom').value = String(cfg.display.wallpaper?.zoom ?? 100);
+  if (typeof updateWpCropPreview === 'function') updateWpCropPreview();
   const curClkStyle = cfg.display.clockStyle || 'standard';
   const curClkLayout = cfg.display.clockLayout || 'split';
   if ($('themeClockStyleTabs')) {

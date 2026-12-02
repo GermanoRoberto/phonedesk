@@ -1,0 +1,101 @@
+name: Release Nuvra Dock
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Copy embedded APK
+        shell: pwsh
+        run: Copy-Item android/app/build/NuvraDock.apk NuvraDock.apk
+      - name: Publish win-x64
+        shell: pwsh
+        run: |
+          $ver = "${{ github.ref_name }}".TrimStart('v')
+          dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0-windows10.0.19041.0 -r win-x64 --self-contained true -o out/win-x64
+          Compress-Archive -Path out/win-x64/* -DestinationPath "NuvraDockAgent-$ver-win-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-win-x64
+          path: NuvraDockAgent-*-win-x64.zip
+
+  build-macos:
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        rid: [osx-x64, osx-arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Copy embedded APK
+        run: cp android/app/build/NuvraDock.apk NuvraDock.apk
+      - name: Publish ${{ matrix.rid }}
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0 -r "${{ matrix.rid }}" --self-contained true -o "out/${{ matrix.rid }}"
+          tar -czf "NuvraDockAgent-${VER}-${{ matrix.rid }}.tar.gz" -C "out/${{ matrix.rid }}" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.rid }}
+          path: NuvraDockAgent-*.tar.gz
+
+  build-linux:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        rid: [linux-x64, linux-arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Copy embedded APK
+        run: cp android/app/build/NuvraDock.apk NuvraDock.apk
+      - name: Publish ${{ matrix.rid }}
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0 -r "${{ matrix.rid }}" --self-contained true -o "out/${{ matrix.rid }}"
+          tar -czf "NuvraDockAgent-${VER}-${{ matrix.rid }}.tar.gz" -C "out/${{ matrix.rid }}" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.rid }}
+          path: NuvraDockAgent-*.tar.gz
+
+  publish-release:
+    needs: [build-windows, build-macos, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Prepare APK and SHA256SUMS
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          cp android/app/build/NuvraDock.apk "artifacts/NuvraDock-${VER}.apk"
+          (cd artifacts && sha256sum NuvraDockAgent-${VER}-* NuvraDock-${VER}.apk > "SHA256SUMS-${VER}.txt")
+          ls -lh artifacts
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true
+      - name: Verify complete multi-OS release
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          chmod +x scripts/verify-release.sh
+          ./scripts/verify-release.sh "${{ github.repository }}" "${VER}"

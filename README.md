@@ -1,30 +1,28 @@
-# Nuvra Dock (v1.0.4)
+# Nuvra Dock
 
-> **Transforme qualquer smartphone ou tablet Android em um Smart Desk Panel & Control Deck interativo para Windows, macOS (Apple Silicon, Intel & Hackintosh) e Linux.**  
-> Execução 100% local na sua rede ou via USB/ADB (sem nuvem, sem assinaturas e sem intermediários).
+**Português** | [English](README.en.md)
 
----
+> **Transforme qualquer smartphone ou tablet Android em um Smart Desk Panel & Stream Deck interativo para Windows, macOS (Apple Silicon, Intel & Hackintosh) e Linux.**  
+> Execução **100% local** na sua rede ou via cabo USB/ADB — sem nuvem, sem conta e sem assinaturas.
 
-## Novidades da Release v1.0.4
-
-- **Instalação 100% Plug-and-Play (Windows, macOS & Linux):**
-  - `NuvraDock.apk` agora vai **embutido dentro do próprio executável `NuvraDockAgent`** e também incluso em todos os pacotes `.zip` / `.tar.gz`.
-  - **Auto-instalação do ADB (`Android Platform Tools`) oficial do Google:** se a máquina não tiver `adb`, o agente baixa e configura automaticamente em segundo plano — basta conectar o celular!
-  - Novos instaladores oficiais de 1 comando: `install.ps1` (Windows) e `install.sh` (macOS & Linux), com validação SHA-256 e inicialização automática.
-  - Aviso claro no Studio quando o celular estiver aguardando toque em *"Permitir depuração USB"* (`unauthorized`).
-- **Relógios Modulares Corrigidos & Alinhados na Home:**
-  - 5 estilos de relógio (**Padrão**, **Placas Flip**, **Vazado Outline**, **Branco Puro**, **Analógico Suíço com segundos**) e 2 layouts (**Com Agenda & Clima** e **Centralizado**) com posicionamento limpo, sem padding duplo e respeitando 100% as cores do tema ativo.
-  - Seletor rápido de relógio e layout direto na aba **Temas** com pré-visualização instantânea ao vivo.
-- **StandBy Puro com Brilho Real (Online & Sem Computador):**
-  - O slider **Brilho do StandBy Puro** (`1%` a `100%`) agora comanda o brilho real tanto no Android quanto na opacidade visual (conforto verdadeiro no escuro em telas OLED e LCD), salvo em `localStorage` para funcionar mesmo quando o computador está desligado.
-  - Curva solar noturna agora é opcional e usa o brilho escolhido como teto diurno (nunca ultrapassa o valor configurado).
-- **Wi-Fi Direto & Fallback Automático Pós-Reboot:**
-  - Link direto e QR Code com token de autenticação prontos no Studio (`Geral › Wi-Fi`) para abrir no navegador ou celular sem cabo USB.
-  - O app Android (`com.nuvradock.app` v1.0.4) agora salva automaticamente o fallback Wi-Fi na primeira conexão USB e reconecta sozinho pela rede mesmo se o celular reiniciar fora do cabo.
+![Nuvra Dock Demo](docs/screenshots/demo.gif)
 
 ---
 
-## Compatibilidade de Sistemas
+## O que o Nuvra Dock faz
+
+- **Home Modular:** Relógios personalizáveis, previsão do tempo local e alertas meteorológicos em tempo real.
+- **Stream Deck Universal:** Abra aplicativos, sites, scripts e atalhos do computador com ícones nativos extraídos automaticamente.
+- **Mídia & Volume:** Controle de reprodução, capa do álbum, barra de progresso e volume do sistema (SMTC/CoreAudio/PipeWire).
+- **Pomodoro & Foco:** Temporizador persistente com ciclos de foco/pausa e estatísticas diárias.
+- **Telemetria de Hardware:** CPU, RAM, GPU (uso, temperatura, VRAM, watts, clock), discos e latência de rede em tempo real.
+- **Agenda & Feeds RSS:** Próximos compromissos via `.ics` e notícias locais/globais em tempo real.
+- **StandBy Puro:** Modo noturno OLED com controle real de brilho, mesmo com o PC desligado.
+- **Nuvra Dock Studio:** Central web local (`http://127.0.0.1:8765/`) com motor de temas, pré-visualização ao vivo e papel de parede ajustável.
+
+---
+
+## Compatibilidade
 
 | Plataforma | Arquiteturas | Recursos Nativos Suportados |
 | :--- | :--- | :--- |
@@ -37,10 +35,10 @@
 
 ## Vitrine de Funcionalidades
 
-### 1. Home — Relógios Modulares, Clima Exato & Alertas Meteorológicos
+### 1. Home — Relógios Modulares, Clima & Alertas
 ![Home - Relógio e Clima com Alertas](docs/screenshots/01-standby.png)
 
-### 2. Stream Deck — Gaveta Universal de Programas (Windows, macOS & Linux)
+### 2. Stream Deck — Gaveta Universal de Programas
 ![Stream Deck - Gaveta Padrão](docs/screenshots/02-stream-deck.png)
 
 ### 3. Mídia & Controle de Volume
@@ -52,59 +50,70 @@
 ### 5. Telemetria de Hardware em Tempo Real
 ![Telemetria de Hardware](docs/screenshots/04-hardware.png)
 
-### 6. Agenda & Feeds RSS de Notícias
+### 6. Agenda & Feeds RSS
 ![Agenda e Feeds RSS](docs/screenshots/05-agenda-feeds.png)
 
-### 7. StandBy Puro (Exclusivo fora do carrossel)
+### 7. StandBy Puro
 ![StandBy Puro](docs/screenshots/09-standby-puro.png)
 
-### 8. Central de Controle (`Nuvra Dock Studio`) & Motor de Temas
+### 8. Nuvra Dock Studio & Motor de Temas
 ![Motor de Temas e Personalização](docs/screenshots/07-themes-studio.png)
 
 ---
 
-# Manual Passo a Passo de Instalação
+## Instalação
 
-> **Não precisa instalar .NET SDK nem ADB manualmente!** Os pacotes de release já são autocontidos, incluem o `NuvraDock.apk` embutido e configuram o ADB automaticamente.
+> **Não precisa instalar .NET SDK nem ADB manualmente.** Os pacotes de release já são autocontidos, trazem o `NuvraDock.apk` embutido e configuram o ADB quando necessário.
 
-## Passo 1 — Instalar no Computador
+### Opção A — Instalação Rápida (1 comando)
 
-### Windows 10 / 11 (Recomendado — 1 comando no PowerShell)
+**Windows 10 / 11 (PowerShell):**
 ```powershell
 irm https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.ps1 | iex
 ```
-*Instalação manual alternativa:* baixe `NuvraDockAgent-1.0.4-win-x64.zip` na aba [Releases](https://github.com/GermanoRoberto/phonedesk/releases/latest), extraia em `%LOCALAPPDATA%\NuvraDock\app` e execute `NuvraDockAgent.exe`.
 
-### macOS (Apple Silicon, Intel & Hackintosh) e Linux (x64 & ARM64)
+**macOS & Linux:**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.sh | bash
 ```
-*No Linux (opcional, para controles de mídia):* `sudo apt install -y playerctl` (Ubuntu/Debian), `sudo dnf install -y playerctl` (Fedora) ou `sudo pacman -S playerctl` (Arch). Em Linux ARM64, instale também `adb` pelo gerenciador da distro (`sudo apt install -y adb`).
+
+### Opção B — Instalação Manual Verificada (Recomendada se preferir inspecionar antes de rodar)
+
+1. Baixe o pacote da sua plataforma e o arquivo `SHA256SUMS.txt` na aba **[Releases](https://github.com/GermanoRoberto/phonedesk/releases/latest)**.
+2. Confira a integridade do arquivo baixado antes de extrair:
+   - **Windows (PowerShell):** `Get-FileHash .\NuvraDockAgent-*-win-x64.zip -Algorithm SHA256`
+   - **macOS:** `shasum -a 256 NuvraDockAgent-*.tar.gz`
+   - **Linux:** `sha256sum NuvraDockAgent-*.tar.gz`
+3. Compare com o hash correspondente em `SHA256SUMS.txt`, extraia e execute `NuvraDockAgent`.
+
+*No Linux (opcional, para controles de mídia):* instale `playerctl` (`sudo apt install -y playerctl` / `dnf` / `pacman`). Em Linux ARM64, instale também `adb` pela sua distro.
 
 ---
 
-## Passo 2 — Conectar o Celular ou Tablet Android
+## Conectar o Celular Android
 
-1. **No Android, ative a Depuração USB** (apenas uma vez):
-   - Abra **Configurações › Sobre o telefone › Informações do software** e toque **7 vezes** em **Número da compilação** até ativar o *Modo de desenvolvedor*.
-   - Volte em **Configurações › Opções do desenvolvedor** e ligue **Depuração USB**.
-2. **Conecte o celular ao computador via cabo USB** (use um cabo de dados, não apenas de energia).
-3. **Na tela do celular**, quando aparecer o aviso **"Permitir depuração USB?"**, marque **"Sempre permitir a partir deste computador"** e toque em **Permitir**.
-4. **Pronto!** Em poucos segundos o `NuvraDockAgent`:
-   - Instala automaticamente o **Nuvra Dock (`com.nuvradock.app`)** no celular (e migra/remove versões antigas do PhoneDesk se existirem).
-   - Cria o túnel USB (`127.0.0.1:8770`) e abre o painel em tela cheia.
-   - Configura o **Wi-Fi ADB** e salva o **fallback Wi-Fi direto** — depois da primeira conexão, você pode desconectar o cabo USB e deixar o celular direto no carregador de parede!
+1. **Ative a Depuração USB (apenas na primeira configuração):**
+   - **Configurações › Sobre o telefone › Informações do software** → toque **7 vezes** em **Número da compilação**.
+   - **Configurações › Opções do desenvolvedor** → ative **Depuração USB**.
+2. Conecte o cabo USB de dados ao computador e toque em **"Permitir"** no aviso de depuração USB.
+3. O `NuvraDockAgent` instala automaticamente o app **Nuvra Dock (`com.nuvradock.app`)**, abre o túnel USB e configura o fallback Wi-Fi.
+4. Abra o Studio no navegador do computador em **`http://127.0.0.1:8765/`** para personalizar temas, relógios, atalhos, clima e pareamento Wi-Fi.
 
 ---
 
-## Passo 3 — Personalizar no Nuvra Dock Studio
+## Segurança e Superfície de Ataque
 
-Abra no navegador do computador:
-- **`http://127.0.0.1:8765/`**
+O Nuvra Dock foi desenhado para uso **100% local**, com isolamento entre a interface de configuração do PC e a rede:
 
-Lá você escolhe temas, estilos de relógio, layout da Home, brilho do StandBy Puro, cidade do clima, atalhos do Stream Deck, calendários ICS, feeds RSS e link/QR Code Wi-Fi.
+- **Studio (`127.0.0.1:8765`):** escuta **exclusivamente em loopback (`127.0.0.1`)**, valida o header `Host` contra *DNS rebinding* e exige `Origin` / `Sec-Fetch-*` de mesma origem para bloquear CSRF.
+- **Túnel USB (`UsbLink`):** opera sobre TLS com *certificate pinning* e chave gerada por pareamento lida via ADB.
+- **Wi-Fi TLS (`8443` / configurável) & Painel Web LAN (`8770`):** o modo Wi-Fi pareado usa TLS + token secreto; a porta web `8770` aceita apenas IPs privados da rede local, bloqueia acesso às rotas de configuração (`/settings`) e exige token (`Bearer`) nas chamadas `/api/*` quando habilitado.
+- **Aviso sobre ADB Wi-Fi:** o fallback de depuração via ADB TCP/IP mantém a porta de depuração acessível na rede local enquanto ativo. Se preferir não manter o ADB de rede ativo, utilize o **pareamento Wi-Fi TLS via QR Code** no Studio (`Geral › Wi-Fi`) e desative a depuração USB/sem fio no Android após instalar o aplicativo.
+
+Mais detalhes em [SECURITY.md](SECURITY.md) e histórico de versões em [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
 ## Licença
-Distribuído sob a licença MIT. Baseado inicialmente na arquitetura open-source do [PhoneBox](https://github.com/ersinkoc/phonebox), expandido e reestruturado como **Nuvra Dock**. Veja [THIRD-PARTY-NOTICES.txt](agent/NuvraDock.Agent/THIRD-PARTY-NOTICES.txt) e [SECURITY.md](SECURITY.md).
+
+Distribuído sob a licença **MIT**. Baseado inicialmente na arquitetura open-source do [PhoneBox](https://github.com/ersinkoc/phonebox), expandido e reestruturado como **Nuvra Dock**. Veja [THIRD-PARTY-NOTICES.txt](agent/NuvraDock.Agent/THIRD-PARTY-NOTICES.txt).
