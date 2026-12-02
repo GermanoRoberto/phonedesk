@@ -64,7 +64,8 @@
     "port": 8766,
     "webEnabled": true,
     "webPort": 8770,
-    "webRequireToken": true
+    "webRequireToken": true,
+    "adbWifiAuto": false
   },
   "updates": {
     "auto": true,

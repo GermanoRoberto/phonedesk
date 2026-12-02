@@ -55,7 +55,13 @@ builder.WebHost.ConfigureKestrel(k =>
     // percent-encoded, fit in 16 KB
     k.Limits.MaxRequestLineSize = 16 * 1024;
     k.Listen(IPAddress.Loopback, Port);
-    if (lanWebActive) k.Listen(IPAddress.Any, lanCfg.WebPort);
+    if (lanWebActive)
+    {
+        var webBindIp = !string.IsNullOrWhiteSpace(lanCfg.WebBindAddress) && IPAddress.TryParse(lanCfg.WebBindAddress, out var parsedBindIp)
+            ? parsedBindIp
+            : IPAddress.Any;
+        k.Listen(webBindIp, lanCfg.WebPort);
+    }
     // USB: the end of the phone's adb reverse tunnel, on a port of its own, over TLS the app pins, with the app's key
     k.Listen(IPAddress.Loopback, usb.Port, l => l.UseHttps(usbCert));
     // Wi-Fi / Tailscale: HTTPS with a pinned self-signed certificate, token required (see Lan.cs).

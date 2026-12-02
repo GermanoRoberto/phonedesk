@@ -348,10 +348,14 @@ public sealed class LanConfig
     public string? Token { get; set; }
     /// <summary>Separate key for the webhook API from other machines (push/notify/goto/refresh only). May appear in URLs.</summary>
     public string? WebhookToken { get; set; }
-    /// <summary>Universal HTTP Web UI & API listener for smartphone/tablet browsers on the local LAN.</summary>
+    /// <summary>Universal HTTP Web UI &amp; API listener for smartphone/tablet browsers on the local LAN.</summary>
     public bool WebEnabled { get; set; } = true;
     public int WebPort { get; set; } = 8770;
     public bool WebRequireToken { get; set; } = true;
+    /// <summary>Optional IP address to bind the LAN Web port to a single interface (empty = 0.0.0.0 with private-IP filter).</summary>
+    public string? WebBindAddress { get; set; }
+    /// <summary>Opt-in automatic ADB-over-Wi-Fi provisioning (adb tcpip 5555) when a phone is attached over USB. Disabled by default.</summary>
+    public bool AdbWifiAuto { get; set; } = false;
     public string? WebRoot { get; set; }
 }
 
@@ -1038,6 +1042,8 @@ public sealed partial class ConfigStore(string path)
         if (string.IsNullOrWhiteSpace(c.Updates.Repo)) c.Updates.Repo = "GermanoRoberto/phonedesk";
         c.Lan.Port = Math.Clamp(c.Lan.Port, 1024, 65535);
         c.Lan.WebPort = Math.Clamp(c.Lan.WebPort <= 0 ? 8770 : c.Lan.WebPort, 1024, 65535);
+        var bindAddr = string.IsNullOrWhiteSpace(c.Lan.WebBindAddress) ? null : c.Lan.WebBindAddress.Trim();
+        c.Lan.WebBindAddress = bindAddr is not null && System.Net.IPAddress.TryParse(bindAddr, out _) ? bindAddr : null;
         c.Lan.WebRoot = string.IsNullOrWhiteSpace(c.Lan.WebRoot) ? null : c.Lan.WebRoot.Trim();
         if (string.IsNullOrWhiteSpace(c.Lan.Token)) c.Lan.Token = NewToken();
         if (string.IsNullOrWhiteSpace(c.Lan.WebhookToken)) c.Lan.WebhookToken = NewToken();

@@ -877,14 +877,14 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         .Any(p => p.Length >= 2 && p[^2] == webRule && p[^1] == webRule);
 
     /// <summary>
-    /// Cross-platform automatic ADB-over-Wi-Fi provisioning and reconnection (Windows, macOS &amp; Linux) for ANY Android device:
-    /// - When any Android phone/tablet is attached over physical USB, detects its active Wi-Fi LAN IPv4 (wlan*, swlan*, etc.),
-    ///   saves serial → IP in wifi-adb-devices.json, and ensures adbd listens on TCP 5555 so the cable can be unplugged anytime.
-    /// - On PC boot / wake / Wi-Fi reconnect, probes every remembered Android device IP:5555 and runs "adb connect" automatically.
+    /// Opt-in automatic ADB-over-Wi-Fi provisioning and reconnection (Windows, macOS &amp; Linux):
+    /// Only runs when <see cref="LanConfig.AdbWifiAuto"/> is explicitly enabled by the user (disabled by default
+    /// so TCP port 5555 is never opened on the phone without consent).
     /// </summary>
     private async Task<string> ReconcileWirelessAdbAsync(string adb, string listed, CancellationToken ct)
     {
         var lan = cfg.Get().Lan;
+        if (!lan.AdbWifiAuto) return listed;
         if (!lan.Enabled && !lan.WebEnabled) return listed;
 
         var rows = listed.Split('\n').Skip(1)

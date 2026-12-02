@@ -3,7 +3,7 @@
 [Português](README.md) | **English**
 
 > **Turn any Android smartphone or tablet into an interactive Smart Desk Panel & Stream Deck for Windows, macOS (Apple Silicon, Intel & Hackintosh), and Linux.**  
-> **100% local execution** over USB/ADB or your local Wi-Fi network — no cloud, no account, no subscriptions.
+> **No proprietary cloud, no account, and no telemetry** — runs directly over USB/ADB or your local Wi-Fi / Tailscale network.
 
 ![Nuvra Dock Demo](docs/screenshots/demo.gif)
 
@@ -51,8 +51,8 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
 
 ### Option B — Manual Setup & Verification (Without Auto-Installer)
 
-1. Download your platform archive and `SHA256SUMS-1.0.5.txt` from **[Releases](https://github.com/GermanoRoberto/phonedesk/releases/latest)**.
-2. Verify the SHA-256 checksum before extracting:
+1. Download your platform archive and `SHA256SUMS-*.txt` from **[Releases (latest)](https://github.com/GermanoRoberto/phonedesk/releases/latest)**.
+2. Verify the SHA-256 checksum before extracting *(checksums protect against corrupted downloads; see [SECURITY.md](SECURITY.md) for verification caveats)*:
    - **Windows (PowerShell):** `Get-FileHash .\NuvraDockAgent-*-win-x64.zip -Algorithm SHA256`
    - **macOS:** `shasum -a 256 NuvraDockAgent-*.tar.gz`
    - **Linux:** `sha256sum NuvraDockAgent-*.tar.gz`
@@ -69,6 +69,7 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
      chmod +x "$HOME/Library/Application Support/NuvraDock/app/NuvraDockAgent"
      "$HOME/Library/Application Support/NuvraDock/app/NuvraDockAgent"
      ```
+     > *Why is `xattr -dr com.apple.quarantine` needed?* The open-source binary is not Apple Developer notarized yet, so macOS Gatekeeper quarantines manually downloaded tarballs. Always verify the SHA-256 checksum before clearing quarantine.
    - **Linux (`x64` / `ARM64`):**
      ```bash
      mkdir -p "$HOME/.local/share/nuvradock/app"
@@ -78,9 +79,37 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
      ```
 4. **Connect your Android device manually (USB or cable-free):**
    - **Via USB:** enable *USB Debugging* on Android and plug it in; the agent installs `NuvraDock.apk` automatically.
-   - **Without USB (QR Code):** install `NuvraDock-*.apk` manually on your phone, open `http://127.0.0.1:8765/` on your PC, go to **General › Wi-Fi & Tailscale**, enable Wi-Fi, click **Pair a phone over Wi-Fi**, and scan the QR code.
+   - **Without USB (QR Code / Wi-Fi TLS or Tailscale):** install `NuvraDock-*.apk` manually on your phone, open `http://127.0.0.1:8765/` on your PC, go to **General › Wi-Fi & Tailscale**, enable Wi-Fi, click **Pair a phone over Wi-Fi**, and scan the QR code. Works on the same LAN or over **[Tailscale](https://tailscale.com)** (`100.64.0.0/10`) without opening router ports.
 
 *Linux optional media dependency:* install `playerctl` (`sudo apt install -y playerctl` / `dnf` / `pacman`). On Linux ARM64, also install `adb` from your distro package manager.
+
+---
+
+## Updating & Uninstalling
+
+### Updating
+Open Studio (`http://127.0.0.1:8765/`) → **General › Updates** and apply the latest release (or re-run your platform installer).
+
+### Full Uninstall
+- **Windows:**
+  1. Quit `NuvraDockAgent` from the system tray (or `Stop-Process -Name NuvraDockAgent -Force`).
+  2. Delete the autostart shortcut `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\NuvraDock.lnk`.
+  3. Delete `%LOCALAPPDATA%\NuvraDock` (binaries/ADB) and `%APPDATA%\NuvraDock` (settings).
+- **macOS:**
+  ```bash
+  launchctl unload "$HOME/Library/LaunchAgents/com.nuvradock.agent.plist" 2>/dev/null || true
+  rm -f "$HOME/Library/LaunchAgents/com.nuvradock.agent.plist"
+  pkill -f NuvraDockAgent || true
+  rm -rf "$HOME/Library/Application Support/NuvraDock"
+  ```
+- **Linux:**
+  ```bash
+  systemctl --user disable --now nuvradock.service 2>/dev/null || true
+  rm -f "$HOME/.config/systemd/user/nuvradock.service"
+  systemctl --user daemon-reload 2>/dev/null || true
+  pkill -f NuvraDockAgent || true
+  rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/NuvraDock" "${XDG_CONFIG_HOME:-$HOME/.config}/NuvraDock"
+  ```
 
 ---
 
@@ -90,21 +119,29 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
    - **Settings › About phone › Software information** → tap **Build number** 7 times.
    - **Settings › Developer options** → enable **USB Debugging**.
 2. Connect a data USB cable and tap **Allow** on the USB debugging prompt.
-3. `NuvraDockAgent` automatically installs **Nuvra Dock (`com.nuvradock.app`)**, sets up the USB tunnel, and configures Wi-Fi fallback.
-4. Open **`http://127.0.0.1:8765/`** on your PC to customize themes, clocks, shortcuts, weather, and Wi-Fi pairing.
+3. `NuvraDockAgent` automatically installs **Nuvra Dock (`com.nuvradock.app`)** and establishes the USB TLS tunnel.
+4. Open **`http://127.0.0.1:8765/`** on your PC to customize themes, clocks, shortcuts, weather, and Wi-Fi TLS pairing (`General › Wi-Fi & Tailscale`).
 
 ---
 
-## Security & Attack Surface
+## Security, Privacy & Attack Surface
 
-Nuvra Dock is built for **local-only operation**, isolating PC configuration from the network:
+Nuvra Dock operates **without a proprietary cloud, accounts, or telemetry**, isolating PC configuration from the network:
 
 - **Studio (`127.0.0.1:8765`):** binds **exclusively to loopback (`127.0.0.1`)**, validates `Host` headers against DNS rebinding, and enforces same-origin `Origin` / `Sec-Fetch-*` checks against CSRF.
-- **USB Tunnel (`UsbLink`):** uses TLS with certificate pinning and an app-specific key exchanged over ADB.
-- **Wi-Fi TLS & LAN Web (`8770`):** paired Wi-Fi connections use TLS + a secret token; the optional LAN HTTP port (`8770`) only accepts private LAN IPs, blocks `/settings` routes, and enforces `Bearer` token authentication on `/api/*` when enabled.
-- **Wi-Fi ADB Notice:** ADB over TCP/IP keeps network debugging active on your phone while enabled. If you prefer not to keep network ADB open, use **QR Code Wi-Fi TLS Pairing** in Studio (`General › Wi-Fi`) and turn off USB/Wireless Debugging in Android Developer Options once the app is installed.
+- **USB Tunnel (`UsbLink`):** uses **HTTPS/TLS with certificate pinning** and an app-specific key exchanged over ADB.
+- **Wi-Fi & Tailscale (`8766`, configurable):** recommended wireless mode; uses **HTTPS/TLS with certificate pinning** + secret Bearer token on LAN or over Tailscale (`100.64.0.0/10`).
+- **LAN Web Panel (`8770`, HTTP):** **requires a token by default (`webRequireToken: true`)** on `/api/*` (disabling it is at your own risk), accepts only private IPs (RFC1918, link-local, Tailscale, IPv6 ULA), and blocks `/settings`. Binds to `0.0.0.0` by default (including Tailscale/Docker/WSL virtual interfaces) — set `lan.webBindAddress` to pin a single interface. **Note:** port `8770` uses **plain HTTP** (no TLS); for encrypted transport, use USB TLS or Wi-Fi TLS (`8766`).
+- **Wi-Fi ADB (`adb tcpip 5555` — opt-in):** **disabled by default (`lan.adbWifiAuto: false`)** because `adb tcpip` exposes Android's debugging port on the local network without TLS (though it still requires an authorized ADB key). Prefer **QR Code Wi-Fi TLS Pairing (`8766`)** for cable-free use.
+- **Android App (`com.nuvradock.app`):** hardened WebView with `allowFileAccess(false)`, `allowContentAccess(false)`, and a strict local-origin allowlist.
 
-See [SECURITY.md](SECURITY.md) for details and [CHANGELOG.md](CHANGELOG.md) for release notes.
+### Outbound Network Requests (What leaves your machine)
+- **Weather & alerts:** `api.met.no` (MET Norway / Yr.no) and `api.open-meteo.com` (`wttr.in` fallback).
+- **Calendars & RSS Feeds:** only `.ics` / RSS URLs you explicitly configure.
+- **Update checks:** `api.github.com` / `github.com` to check for new releases.
+- **Auto-ADB bootstrap (optional):** `dl.google.com` (one-time download of Google's official `platform-tools` if `adb` is missing).
+
+See [SECURITY.md](SECURITY.md) for the full security policy and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ---
 

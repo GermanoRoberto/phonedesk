@@ -1292,8 +1292,12 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
           <div class="field"><label data-i18n="s.wifi.port">Port</label><input type="number" min="1024" max="65535" data-bind="lan.port" data-type="int"></div>
           <div class="field"><label data-i18n="s.wifi.addresses">Addresses offered to the phone</label><div id="lanHosts" class="hint">—</div></div>
         </div>
+        <div class="grid2" style="margin-top:8px">
+          <div class="field"><label>Interface da porta Web HTTP (8770)</label><input type="text" data-bind="lan.webBindAddress" placeholder="0.0.0.0 (todas as interfaces)"></div>
+          <div class="field"><label>ADB Wi-Fi automático (opt-in)</label><div class="row" style="margin-top:4px"><label class="switch"><input type="checkbox" data-bind="lan.adbWifiAuto"><span></span></label> <span class="hint" style="margin:0">Provisionar <code>adb tcpip 5555</code> ao conectar USB</span></div></div>
+        </div>
         <div class="row"><button class="btn primary" id="lanPair" data-i18n="s.wifi.pair">Pair a phone over Wi-Fi</button><button class="btn" id="lanRegen" data-i18n="s.wifi.newKey">New key (unpair phones)</button><span class="hint" id="lanStatus"></span></div>
-        <p class="hint" style="margin:10px 0 0"><b>Segurança:</b> O pareamento por QR Code acima usa HTTPS com certificado próprio e token secreto. Se preferir não manter a depuração ADB por Wi-Fi ativa no celular, você pode desativar a Depuração USB/Sem Fio no Android após instalar o app e usar apenas o modo pareado.</p>
+        <p class="hint" style="margin:10px 0 0"><b>Segurança:</b> O pareamento por QR Code usa HTTPS com certificado próprio e token secreto (porta <code>8766</code>). A porta web <code>8770</code> exige token por padrão (<code>webRequireToken: true</code>), mas trafega em HTTP puro na rede local. O fallback <code>adb tcpip 5555</code> vem <b>desativado por padrão</b> porque mantém a porta de depuração ADB aberta na rede local (sem TLS).</p>
       </div>
       <div class="card">
         <h3 data-i18n="s.updates.title">Updates</h3>
