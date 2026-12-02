@@ -10,18 +10,50 @@ param(
     [switch]$Purge,
     [string]$VerifyFile,
     [string]$VerifySums,
-    [string]$VerifyAssetName
+    [string]$VerifyAssetName,
+    [string]$TestSafeRemovePath
 )
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Repo = 'GermanoRoberto/phonedesk'
+if ([string]::IsNullOrWhiteSpace($env:LOCALAPPDATA) -or [string]::IsNullOrWhiteSpace($env:APPDATA)) {
+    throw "Variaveis LOCALAPPDATA/APPDATA ausentes. Abortando por seguranca."
+}
 $LocalDir = Join-Path $env:LOCALAPPDATA 'NuvraDock'
 $ConfigDir = Join-Path $env:APPDATA 'NuvraDock'
 $InstallDir = Join-Path $LocalDir 'app'
 $PtDir = Join-Path $LocalDir 'platform-tools'
+# Pinado por SHA-256 calculado em 2026-12-02 a partir de platform-tools_r37.0.3-win.zip (SHA-1 conferido no repository2-3.xml do Google)
 $PtUrl = 'https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip'
 $PtSha256 = '89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d'
+
+function Assert-SafeNuvraPath {
+    param([string]$TargetPath)
+    if ([string]::IsNullOrWhiteSpace($TargetPath)) {
+        throw "Caminho vazio recusado na remocao."
+    }
+    $full = [System.IO.Path]::GetFullPath($TargetPath).TrimEnd('\', '/')
+    $allowedExact = @(
+        [System.IO.Path]::GetFullPath($InstallDir).TrimEnd('\', '/'),
+        [System.IO.Path]::GetFullPath($PtDir).TrimEnd('\', '/'),
+        [System.IO.Path]::GetFullPath($LocalDir).TrimEnd('\', '/'),
+        [System.IO.Path]::GetFullPath($ConfigDir).TrimEnd('\', '/')
+    )
+    if ($allowedExact -notcontains $full) {
+        throw "Caminho fora das pastas oficiais do Nuvra Dock recusado: $full"
+    }
+    return $full
+}
+
+function Remove-SafeNuvraDir {
+    param([string]$TargetPath)
+    $safe = Assert-SafeNuvraPath -TargetPath $TargetPath
+    if (Test-Path $safe) {
+        Remove-Item -Recurse -Force -LiteralPath $safe
+        Write-Host "Removido: $safe"
+    }
+}
 
 function Assert-Sha256File {
     param(
@@ -63,6 +95,13 @@ if ($VerifyFile -or $VerifySums -or $VerifyAssetName) {
     exit 0
 }
 
+# Modo de teste de seguranca do desinstalador (nao remove nada, apenas valida o path)
+if ($PSBoundParameters.ContainsKey('TestSafeRemovePath')) {
+    $validated = Assert-SafeNuvraPath -TargetPath $TestSafeRemovePath
+    Write-Host "OK: caminho permitido: $validated"
+    exit 0
+}
+
 # Modo de desinstalacao
 if ($Uninstall) {
     Write-Host ''
@@ -70,15 +109,17 @@ if ($Uninstall) {
     Get-Process -Name 'NuvraDockAgent','PhoneDeskAgent' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Milliseconds 600
     $startupDir = [Environment]::GetFolderPath('Startup')
-    foreach ($lnkName in @('NuvraDock.lnk', 'PhoneDesk.lnk')) {
-        $lnkPath = Join-Path $startupDir $lnkName
-        if (Test-Path $lnkPath) { Remove-Item -Force $lnkPath; Write-Host "Removido autostart: $lnkPath" }
+    if (-not [string]::IsNullOrWhiteSpace($startupDir)) {
+        foreach ($lnkName in @('NuvraDock.lnk', 'PhoneDesk.lnk')) {
+            $lnkPath = Join-Path $startupDir $lnkName
+            if (Test-Path -LiteralPath $lnkPath) { Remove-Item -Force -LiteralPath $lnkPath; Write-Host "Removido autostart: $lnkPath" }
+        }
     }
-    if (Test-Path $InstallDir) { Remove-Item -Recurse -Force $InstallDir; Write-Host "Removido: $InstallDir" }
-    if (Test-Path $PtDir) { Remove-Item -Recurse -Force $PtDir; Write-Host "Removido: $PtDir" }
+    Remove-SafeNuvraDir -TargetPath $InstallDir
+    Remove-SafeNuvraDir -TargetPath $PtDir
     if ($Purge) {
-        if (Test-Path $LocalDir) { Remove-Item -Recurse -Force $LocalDir }
-        if (Test-Path $ConfigDir) { Remove-Item -Recurse -Force $ConfigDir; Write-Host "Removido: $ConfigDir" }
+        Remove-SafeNuvraDir -TargetPath $LocalDir
+        Remove-SafeNuvraDir -TargetPath $ConfigDir
     } else {
         Write-Host "Configuracoes preservadas em: $ConfigDir (use -Purge para remover tambem)."
     }

@@ -92,8 +92,35 @@ internal static class Uninstall
         }
     }
 
+    internal static bool IsAllowedUninstallDirectory(string? path, string localDir, string configDir, string installDir)
+    {
+        if (string.IsNullOrWhiteSpace(path) || string.IsNullOrWhiteSpace(localDir) || string.IsNullOrWhiteSpace(configDir) || string.IsNullOrWhiteSpace(installDir))
+            return false;
+        var norm = Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var root = Path.GetPathRoot(norm)?.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        if (string.IsNullOrEmpty(norm) || string.Equals(norm, root, StringComparison.OrdinalIgnoreCase) || string.Equals(norm, home, StringComparison.OrdinalIgnoreCase))
+            return false;
+        var cmp = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        var allowed = new[]
+        {
+            Path.GetFullPath(installDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+            Path.GetFullPath(Path.Combine(localDir, "platform-tools")).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+            Path.GetFullPath(localDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+            Path.GetFullPath(configDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+        };
+        if (!allowed.Any(a => string.Equals(a, norm, cmp))) return false;
+        var leaf = Path.GetFileName(norm);
+        return leaf is AppPaths.AppName or "app" or "platform-tools";
+    }
+
     private static void TryDeleteDirectory(string path)
     {
+        if (!IsAllowedUninstallDirectory(path, AppPaths.LocalDir, AppPaths.ConfigDir, AppPaths.InstallDir))
+        {
+            Console.WriteLine($"Caminho fora das pastas oficiais recusado por seguranca: {path}");
+            return;
+        }
         if (!Directory.Exists(path)) return;
         try
         {

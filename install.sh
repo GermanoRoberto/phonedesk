@@ -5,38 +5,6 @@
 set -euo pipefail
 
 REPO="GermanoRoberto/phonedesk"
-OS="$(uname -s)"
-ARCH="$(uname -m)"
-
-case "$OS" in
-  Darwin)
-    OS_KEY="osx"
-    LOCAL_DIR="$HOME/Library/Application Support/NuvraDock"
-    CONFIG_DIR="$LOCAL_DIR"
-    ;;
-  Linux)
-    OS_KEY="linux"
-    LOCAL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/NuvraDock"
-    CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/NuvraDock"
-    ;;
-  *)
-    echo "Sistema nao suportado: $OS" >&2
-    exit 1
-    ;;
-esac
-
-case "$ARCH" in
-  arm64|aarch64) ARCH_KEY="arm64" ;;
-  x86_64|amd64)  ARCH_KEY="x64" ;;
-  *)
-    echo "Arquitetura nao suportada: $ARCH" >&2
-    exit 1
-    ;;
-esac
-
-RID="${OS_KEY}-${ARCH_KEY}"
-INSTALL_DIR="$LOCAL_DIR/app"
-PT_DIR="$LOCAL_DIR/platform-tools"
 
 sha256_file() {
   local file="$1"
@@ -84,12 +52,99 @@ verify_sha256_from_sums() {
   verify_sha256_value "$file" "$expected" "$asset"
 }
 
-# Modo de teste de verificacao de hash (usado em testes automatizados)
+assert_safe_nuvra_dir() {
+  local target="${1:-}"
+  local local_dir="${2:-}"
+  local config_dir="${3:-}"
+  if [ -z "${HOME:-}" ] || [ -z "$target" ] || [ -z "$local_dir" ] || [ -z "$config_dir" ]; then
+    echo "Erro: variavel de caminho vazia recusada na remocao." >&2
+    return 1
+  fi
+  local clean="${target%/}"
+  local home_clean="${HOME%/}"
+  if [ -z "$clean" ] || [ "$clean" = "/" ] || [ "$clean" = "$home_clean" ]; then
+    echo "Erro: caminho raiz/home recusado: $target" >&2
+    return 1
+  fi
+  case "$clean" in
+    *"/.."*|*"../"*)
+      echo "Erro: path traversal recusado: $target" >&2
+      return 1
+      ;;
+  esac
+  if [ "$clean" = "${local_dir%/}/app" ] \
+    || [ "$clean" = "${local_dir%/}/platform-tools" ] \
+    || [ "$clean" = "${local_dir%/}" ] \
+    || [ "$clean" = "${config_dir%/}" ]; then
+    case "$clean" in
+      */NuvraDock|*/NuvraDock/app|*/NuvraDock/platform-tools)
+        return 0
+        ;;
+    esac
+  fi
+  echo "Erro: caminho fora das pastas oficiais do Nuvra Dock recusado: $target" >&2
+  return 1
+}
+
+safe_rm_dir() {
+  local target="${1:-}"
+  assert_safe_nuvra_dir "$target" "$LOCAL_DIR" "$CONFIG_DIR"
+  if [ -d "$target" ]; then
+    rm -rf -- "$target"
+    echo "Removido: $target"
+  fi
+}
+
+# Modos de teste automatizado (nao alteram o sistema)
 if [ "${1:-}" = "--verify-test" ]; then
   verify_sha256_from_sums "${2:-}" "${3:-}" "${4:-}"
   echo "OK: SHA-256 verificado para ${4:-}"
   exit 0
 fi
+
+if [ "${1:-}" = "--test-safe-rm" ]; then
+  assert_safe_nuvra_dir "${2:-}" "${3:-}" "${4:-}"
+  echo "OK: caminho permitido: ${2:-}"
+  exit 0
+fi
+
+if [ -z "${HOME:-}" ]; then
+  echo "Erro: HOME nao definida. Abortando." >&2
+  exit 1
+fi
+
+OS="$(uname -s)"
+ARCH="$(uname -m)"
+
+case "$OS" in
+  Darwin)
+    OS_KEY="osx"
+    LOCAL_DIR="$HOME/Library/Application Support/NuvraDock"
+    CONFIG_DIR="$LOCAL_DIR"
+    ;;
+  Linux)
+    OS_KEY="linux"
+    LOCAL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/NuvraDock"
+    CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/NuvraDock"
+    ;;
+  *)
+    echo "Sistema nao suportado: $OS" >&2
+    exit 1
+    ;;
+esac
+
+case "$ARCH" in
+  arm64|aarch64) ARCH_KEY="arm64" ;;
+  x86_64|amd64)  ARCH_KEY="x64" ;;
+  *)
+    echo "Arquitetura nao suportada: $ARCH" >&2
+    exit 1
+    ;;
+esac
+
+RID="${OS_KEY}-${ARCH_KEY}"
+INSTALL_DIR="$LOCAL_DIR/app"
+PT_DIR="$LOCAL_DIR/platform-tools"
 
 # Modo de desinstalacao
 if [ "${1:-}" = "--uninstall" ]; then
@@ -103,20 +158,24 @@ if [ "${1:-}" = "--uninstall" ]; then
   if [ "$OS" = "Darwin" ]; then
     PLIST="$HOME/Library/LaunchAgents/com.nuvradock.agent.plist"
     launchctl unload "$PLIST" 2>/dev/null || true
-    rm -f "$PLIST"
+    rm -f -- "$PLIST"
   else
     UNIT="$HOME/.config/systemd/user/nuvradock.service"
     if command -v systemctl >/dev/null 2>&1; then
       systemctl --user disable --now nuvradock.service 2>/dev/null || true
     fi
-    rm -f "$UNIT"
+    rm -f -- "$UNIT"
     if command -v systemctl >/dev/null 2>&1; then
       systemctl --user daemon-reload 2>/dev/null || true
     fi
   fi
-  rm -rf "$INSTALL_DIR" "$PT_DIR"
+  safe_rm_dir "$INSTALL_DIR"
+  safe_rm_dir "$PT_DIR"
   if [ "$PURGE" -eq 1 ]; then
-    rm -rf "$LOCAL_DIR" "$CONFIG_DIR"
+    safe_rm_dir "$LOCAL_DIR"
+    if [ "$CONFIG_DIR" != "$LOCAL_DIR" ]; then
+      safe_rm_dir "$CONFIG_DIR"
+    fi
     echo "Configuracoes e dados locais removidos (--purge)."
   else
     echo "Configuracoes preservadas em: $CONFIG_DIR (use --uninstall --purge para remover tambem)."
@@ -170,7 +229,7 @@ if [ "$OS" = "Darwin" ]; then
 fi
 echo "Instalado em: $INSTALL_DIR"
 
-# 4. Garantir ADB (Android Platform Tools r37.0.3 com verificacao obrigatoria de SHA-256)
+# 4. Garantir ADB (platform-tools r37.0.3 pinado por SHA-256 calculado em 2026-12-02; SHA-1 conferido no repository2-3.xml do Google)
 if ! command -v adb >/dev/null 2>&1 && [ ! -x "$PT_DIR/adb" ]; then
   PT_URL=""
   PT_SHA256=""
@@ -185,12 +244,12 @@ if ! command -v adb >/dev/null 2>&1 && [ ! -x "$PT_DIR/adb" ]; then
     PT_LABEL="platform-tools_r37.0.3-linux.zip"
   fi
   if [ -n "$PT_URL" ] && command -v unzip >/dev/null 2>&1; then
-    echo "ADB nao encontrado. Baixando Android Platform Tools r37.0.3 oficial do Google..."
+    echo "ADB nao encontrado. Baixando Android Platform Tools r37.0.3..."
     curl -fsSL "$PT_URL" -o "$TMP_DIR/pt.zip"
     verify_sha256_value "$TMP_DIR/pt.zip" "$PT_SHA256" "$PT_LABEL"
     echo "Integridade SHA-256 do ADB verificada."
     unzip -qo "$TMP_DIR/pt.zip" -d "$TMP_DIR/pt"
-    rm -rf "$PT_DIR"
+    safe_rm_dir "$PT_DIR"
     mv "$TMP_DIR/pt/platform-tools" "$PT_DIR"
     chmod +x "$PT_DIR/adb"
     echo "ADB instalado em: $PT_DIR"

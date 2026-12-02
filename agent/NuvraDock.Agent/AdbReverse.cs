@@ -1124,7 +1124,8 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         if (_lastAdbDownloadAttemptMs != 0 && now - _lastAdbDownloadAttemptMs < 600_000) return null;
         _lastAdbDownloadAttemptMs = now;
 
-        // Versao fixa (r37.0.3) + SHA-256 oficial verificado do Google: aborta se houver qualquer divergencia de hash.
+        // Versao fixa (r37.0.3) pinada por SHA-256 calculado em 2026-12-02 (SHA-1 conferido em repository2-3.xml do Google).
+        // Aborta e apaga o arquivo se houver qualquer divergencia de hash.
         (string Url, string ExpectedSha256)? pkg = OperatingSystem.IsWindows()
             ? ("https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip",
                "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d")
