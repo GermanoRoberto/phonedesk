@@ -22,7 +22,7 @@ import android.widget.TextView;
 public class MainActivity extends Activity {
     private WebView webView;
     private TextView loadingOverlay;
-    private static final String APP_VERSION = "1.0.5";
+    private static final String APP_VERSION = "1.0.6";
     private static final String TARGET_USB_URL = "http://127.0.0.1:8770/";
     private static final String PREFS_NAME = "nuvradock_prefs";
     private static final String KEY_LAN_URL = "lan_fallback_url";
