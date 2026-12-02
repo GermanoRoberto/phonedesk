@@ -310,6 +310,12 @@ app.Use(async (ctx, next) =>
                 ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
                 return;
             }
+            // Mesmo via loopback (incl. adb reverse tcp:8770 do celular), a porta 8770 nunca expoe rotas administrativas (/api/settings, /api/update, /api/restart).
+            if (!Lan.AllowedOverLanWeb(ctx.Request.Path) && ctx.Request.Path != "/api/phonedesk/lan-hint")
+            {
+                ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+                return;
+            }
         }
         else
         {
