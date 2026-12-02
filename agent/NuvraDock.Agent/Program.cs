@@ -10,6 +10,7 @@ string[] SameOrigins = [$"http://127.0.0.1:{Port}", $"http://localhost:{Port}"];
 
 // Install scripts ask where the agent belongs (it differs per OS), then copy it there.
 if (args.Contains("--print-install-dir")) { Console.WriteLine(AppPaths.InstallDir); return; }
+if (args.Contains("--uninstall")) { Uninstall.Run(purge: args.Contains("--purge")); return; }
 
 // Single instance: a second launch opens the running instance's settings page and exits.
 // After a restart the previous instance may still be shutting down, so wait for it briefly.
