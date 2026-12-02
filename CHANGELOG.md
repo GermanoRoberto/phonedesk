@@ -4,6 +4,37 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
+## [1.0.7] (em preparação)
+
+### Segurança
+- **Bloqueio de rotas administrativas e token obrigatório em loopback na porta `8770` (afeta versões `1.0.1` a `1.0.6`; recomenda-se atualizar):** corrigida a falha presente desde a introdução do `adb reverse tcp:8770` na `1.0.1`, em que conexões em loopback na porta `8770` podiam chamar `PUT /api/settings` e demais rotas administrativas sem restrição. A porta `8770` agora aplica `Lan.AllowedOverLanWeb` (bloqueando `/api/settings`, `/api/update/*` e `/api/restart` com `403`) e exige o token Bearer de 256 bits também em loopback, entregue ao app Android via extra `auth_token` da intent (`am start`).
+- **Validação obrigatória de SHA-256 nos instaladores (`install.ps1` e `install.sh`):** removido o `catch` permissivo no `install.ps1` e o fallback silencioso no `install.sh`. Qualquer falha ao baixar `SHA256SUMS-*.txt`, entrada ausente ou hash divergente agora aborta a instalação com exit code diferente de zero.
+- **ADB `platform-tools` pinado com SHA-256:** `AdbReverse.cs`, `install.ps1` e `install.sh` agora baixam a versão fixa `platform-tools_r37.0.3` validada por SHA-256 (pinado por hash calculado em 2026-12-02, com SHA-1 conferido no `repository2-3.xml` do Google), abortando em qualquer divergência.
+- **Rate limit contra força bruta (`AuthRateLimiter`):** bloqueio HTTP `429` por 5 minutos após 10 falhas de token em 60 s por IP nas portas `8766` e `8770`, permitindo a passagem de requisições com token válido durante o bloqueio para evitar DoS em loopback (`adb reverse`).
+- **Privacidade e padrões opt-in:** `lan.adbWifiAuto` (`adb tcpip 5555`) e `codexBar.enabled` (`QuotaMonitor`, que lê `~/.claude/.credentials.json` e consulta `api.anthropic.com/api/oauth/usage`) passam a vir **desativados por padrão**, com aviso explícito no Studio. Adicionada opção `lan.webBindAddress` para restringir o bind da porta `8770` a uma única interface.
+- **Endurecimento do app Android (`com.nuvradock.app`):** `android:allowBackup="false"`, `network_security_config.xml` limitando as CAs confiáveis às do sistema (o tráfego cleartext continua permitido pelo SO para suportar IPs privados na LAN) e restrição exata de faixas de IP feita em `isTrustedPanelUrl` (`127.0.0.1`, `10/8`, `172.16/12`, `192.168/16`, `100.64/10` e `*.local` de rótulo único).
+
+### Atenção ao atualizar
+- **Novos padrões em `config.json` existente:** ao atualizar a partir de `1.0.6` ou anterior, um `config.json` que não contenha os campos `lan.adbWifiAuto` nem `codexBar.enabled` assume automaticamente os novos padrões seguros (`false` para ambos).
+- **Como reativar se você usava esses recursos:**
+  - **ADB Wi-Fi automático (`adb tcpip 5555`):** no Studio (`http://127.0.0.1:8765/`), vá em **Geral › Wi-Fi & Tailscale** e ative *Provisionar `adb tcpip 5555` ao conectar USB* (ou defina `"adbWifiAuto": true` em `lan` no `config.json`).
+  - **Monitoramento de cotas de IA (`QuotaMonitor`):** no Studio, vá em **Geral** e ative *Ativar monitoramento de cotas de IA* (ou defina `"enabled": true` em `codexBar` no `config.json`).
+
+### Novidades & Melhorias
+- **Desinstalação oficial nas 3 plataformas:** `NuvraDockAgent --uninstall [--purge]`, `install.ps1 -Uninstall [-Purge]` e `install.sh --uninstall [--purge]`, com trava de segurança contra caminhos vazios ou fora das pastas oficiais do Nuvra Dock.
+- **Documentação alinhada ao código:** `README.md`, `README.en.md` e `SECURITY.md` atualizados com o comportamento real de cada porta/protocolo, lista completa de conexões externas e integrações opt-in, e registro da limitação conhecida do `?token=` na URL LAN.
+
+---
+
+## [1.0.6]
+
+### Novidades & Melhorias
+- **Clima reconciliado (`MET.NO + Open-Meteo`):** consulta paralela ao MET Norway (Yr.no) + Open-Meteo, filtrando ruído numérico de chuvisco (`< 0.15 mm`), exibindo velocidade real do vento (`wind_speed_10m` em vez de rajadas) e removendo falsos alertas de tempestade severa.
+- **Papel de parede com redução de zoom (`50%` a `250%`) e enquadramento:** suporte a zoom-out abaixo de `100%` e seletor `Preencher tela (Cover)` / `Inteiro sem corte (Contain)` sincronizado na miniatura do Studio e no celular.
+- **Auto-update blindado:** agente instalado prioriza `www/index.html` embutido, limpa arquivos web/APK órfãos na atualização, sobrescreve conflito/downgrade no Android (`versionCode` crescente) e sincroniza todos os 24 temas, 8 relógios e 4 layouts em `General › Display`.
+
+---
+
 ## [1.0.5]
 
 ### Novidades & Melhorias
