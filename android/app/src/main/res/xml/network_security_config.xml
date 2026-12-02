@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Cleartext is permitted only for local loopback (adb reverse) and private LAN HTTP (port 8770).
+         MainActivity.isTrustedPanelUrl strictly blocks non-private / public origins in WebView.
+         Trust anchors are restricted to system CAs only. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

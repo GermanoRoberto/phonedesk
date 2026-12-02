@@ -83,6 +83,28 @@ public class MainActivity extends Activity {
         }
     }
 
+    private static boolean isPrivateIpv4(String host) {
+        String[] parts = host.split("\\.", -1);
+        if (parts.length != 4) return false;
+        int[] o = new int[4];
+        for (int i = 0; i < 4; i++) {
+            if (parts[i].isEmpty() || parts[i].length() > 3) return false;
+            int v = 0;
+            for (int j = 0; j < parts[i].length(); j++) {
+                char c = parts[i].charAt(j);
+                if (c < '0' || c > '9') return false;
+                v = v * 10 + (c - '0');
+            }
+            if (v < 0 || v > 255) return false;
+            o[i] = v;
+        }
+        return (o[0] == 127 && o[1] == 0 && o[2] == 0 && o[3] == 1)
+            || (o[0] == 10)
+            || (o[0] == 172 && o[1] >= 16 && o[1] <= 31)
+            || (o[0] == 192 && o[1] == 168)
+            || (o[0] == 100 && o[1] >= 64 && o[1] <= 127); // Tailscale CGNAT (100.64.0.0/10)
+    }
+
     private static boolean isTrustedPanelUrl(String url) {
         if (url == null) return false;
         try {
@@ -91,12 +113,10 @@ public class MainActivity extends Activity {
             String host = uri.getHost();
             if (scheme == null || host == null) return false;
             if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) return false;
-            return "127.0.0.1".equals(host)
-                || "localhost".equalsIgnoreCase(host)
-                || host.startsWith("192.168.")
-                || host.startsWith("10.")
-                || host.startsWith("100.")
-                || host.endsWith(".local");
+            String lower = host.toLowerCase(java.util.Locale.ROOT);
+            if ("localhost".equals(lower) || isPrivateIpv4(lower)) return true;
+            // Allow single-label mDNS hostnames (*.local) without dots before .local
+            return lower.endsWith(".local") && lower.length() > 6 && lower.indexOf('.') == lower.length() - 6;
         } catch (Exception e) {
             return false;
         }
