@@ -334,6 +334,31 @@ app.Use(async (ctx, next) =>
                 ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
                 return;
             }
+            // Exige o mesmo token Bearer tambem em loopback na 8770 (entregue ao app Android via pareamento USB)
+            var lanLoop = configStore.Get().Lan;
+            if (lanLoop.WebRequireToken && ctx.Request.Path.StartsWithSegments("/api") && !string.IsNullOrEmpty(lanLoop.Token))
+            {
+                var retryAfter = authLimiter.RetryAfterSeconds(ctx.Connection.RemoteIpAddress);
+                if (retryAfter > 0)
+                {
+                    ctx.Response.Headers.RetryAfter = retryAfter.ToString(CultureInfo.InvariantCulture);
+                    ctx.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                    return;
+                }
+                if (!Lan.Matches(ctx.Request.Headers.Authorization, lanLoop.Token) && !Lan.MatchesQuery(ctx.Request.Query["token"], lanLoop.Token))
+                {
+                    var lockout = authLimiter.RecordFailure(ctx.Connection.RemoteIpAddress);
+                    if (lockout > 0)
+                    {
+                        ctx.Response.Headers.RetryAfter = lockout.ToString(CultureInfo.InvariantCulture);
+                        ctx.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                        return;
+                    }
+                    ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                    return;
+                }
+                authLimiter.RecordSuccess(ctx.Connection.RemoteIpAddress);
+            }
         }
         else
         {

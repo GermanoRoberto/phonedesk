@@ -33,6 +33,22 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
     private string TargetRule => $"tcp:{usb?.Port ?? endpoint?.Port ?? 8765}";
     private string? WebRule => cfg.Get().Lan is { WebEnabled: true, WebPort: >= 1024 and <= 65535 } lan ? $"tcp:{lan.WebPort}" : null;
     private string ActivityFor(string device) => _deviceActivity.TryGetValue(device, out var act) ? act : PhoneDeskActivity;
+
+    /// <summary>
+    /// Builds the <c>am start</c> arguments for launching the panel over USB, handing the pairing token
+    /// to <c>com.nuvradock.app</c> when <see cref="LanConfig.WebRequireToken"/> is enabled.
+    /// </summary>
+    private string StartPanelCommand(string device)
+    {
+        var act = ActivityFor(device);
+        var lan = cfg.Get().Lan;
+        if (act == PhoneDeskActivity && lan.WebEnabled && lan.WebRequireToken && !string.IsNullOrWhiteSpace(lan.Token))
+        {
+            var url = $"http://127.0.0.1:{lan.WebPort}/?token={Uri.EscapeDataString(lan.Token)}";
+            return $"am start -n {act} --es url \"{url}\"";
+        }
+        return $"am start -n {act}";
+    }
     private readonly Dictionary<string, long> _keyTriedAt = []; // serial -> when its key was last asked for (Ensure only)
     private readonly HashSet<string> _oldApp = [];              // phones already told that their app is too old
     private readonly HashSet<string> _reverseSet = [];          // phones whose reverse rule this agent set (read only for Android 5 and 6)
@@ -450,7 +466,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         foreach (var d in _devices)
         {
             await Adb(adb, $"-s {d} shell input keyevent KEYCODE_WAKEUP", CancellationToken.None);
-            await Adb(adb, $"-s {d} shell am start -n {ActivityFor(d)}", CancellationToken.None);
+            await Adb(adb, $"-s {d} shell {StartPanelCommand(d)}", CancellationToken.None);
         }
     }
 
@@ -471,7 +487,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
             await Adb(adb, $"-s {device} shell input keyevent KEYCODE_WAKEUP", ct);
             // A secure PIN/password keyguard still needs the user's unlock.
             await Adb(adb, $"-s {device} shell wm dismiss-keyguard", ct);
-            await Adb(adb, $"-s {device} shell am start -n {ActivityFor(device)}", ct);
+            await Adb(adb, $"-s {device} shell {StartPanelCommand(device)}", ct);
         }
         log.LogInformation("{Device}: phone screen {State}", device, locked ? "asleep" : "awake");
     }
@@ -694,7 +710,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                         log.LogInformation("{Device}: removing legacy PhoneDesk Android packages...", d);
                         await Adb(adb, $"-s {d} uninstall com.phonedesk.app", ct, anyExit: true);
                         await Adb(adb, $"-s {d} uninstall br.com.camilo.phonedesk", ct, anyExit: true);
-                        await Adb(adb, $"-s {d} shell am start -n {PhoneDeskActivity}", ct, anyExit: true);
+                        await Adb(adb, $"-s {d} shell {StartPanelCommand(d)}", ct, anyExit: true);
                         log.LogInformation("{Device}: removed legacy PhoneDesk Android package and started Nuvra Dock", d);
                     }
                     catch (Exception ex) when (ex is IOException or TimeoutException) { }
@@ -758,7 +774,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                     catch (Exception ex) when (ex is IOException or TimeoutException or OperationCanceledException or System.ComponentModel.Win32Exception)
                     { log.LogInformation("{Device}: the lock screen could not be stepped over ({Why})", d, ex.Message); }
                 }
-                await Adb(adb, $"-s {d} shell am start -n {ActivityFor(d)}", ct);
+                await Adb(adb, $"-s {d} shell {StartPanelCommand(d)}", ct);
                 log.LogInformation("{Device}: adb reverse set up, panel opened", d);
             }
             // Settings › Display › open on connect is off: the phone stays as it is (the panel opens when the user starts it).
