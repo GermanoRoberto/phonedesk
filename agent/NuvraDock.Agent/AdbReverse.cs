@@ -1124,14 +1124,19 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         if (_lastAdbDownloadAttemptMs != 0 && now - _lastAdbDownloadAttemptMs < 600_000) return null;
         _lastAdbDownloadAttemptMs = now;
 
-        var url = OperatingSystem.IsWindows()
-            ? "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
+        // Versao fixa (r37.0.3) + SHA-256 oficial verificado do Google: aborta se houver qualquer divergencia de hash.
+        (string Url, string ExpectedSha256)? pkg = OperatingSystem.IsWindows()
+            ? ("https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip",
+               "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d")
             : OperatingSystem.IsMacOS()
-                ? "https://dl.google.com/android/repository/platform-tools-latest-darwin.zip"
+                ? ("https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip",
+                   "df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6")
                 : OperatingSystem.IsLinux() && System.Runtime.InteropServices.RuntimeInformation.OSArchitecture == System.Runtime.InteropServices.Architecture.X64
-                    ? "https://dl.google.com/android/repository/platform-tools-latest-linux.zip"
+                    ? ("https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip",
+                       "214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1")
                     : null;
-        if (url is null) return null;
+        if (pkg is null) return null;
+        var (url, expectedSha256) = pkg.Value;
 
         _downloadingAdb = true;
         StateChanged?.Invoke();
@@ -1142,7 +1147,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
             var adbTarget = Path.Combine(ptRoot, adbName);
             if (File.Exists(adbTarget)) return adbTarget;
 
-            log.LogInformation("adb not found on system — downloading official Android Platform Tools from Google...");
+            log.LogInformation("adb not found on system; downloading pinned Android Platform Tools r37.0.3 from Google...");
             Directory.CreateDirectory(AppPaths.LocalDir);
             var zipPath = Path.Combine(AppPaths.LocalDir, "platform-tools.zip.part");
             using (var http = new HttpClient { Timeout = TimeSpan.FromMinutes(3) })
@@ -1154,6 +1159,19 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                 await using var dst = File.Create(zipPath);
                 await src.CopyToAsync(dst, ct);
             }
+
+            string actualSha256;
+            await using (var verifyStream = File.OpenRead(zipPath))
+            {
+                var hashBytes = await System.Security.Cryptography.SHA256.HashDataAsync(verifyStream, ct);
+                actualSha256 = Convert.ToHexString(hashBytes).ToLowerInvariant();
+            }
+            if (!string.Equals(actualSha256, expectedSha256, StringComparison.Ordinal))
+            {
+                try { File.Delete(zipPath); } catch { }
+                throw new InvalidDataException($"Android Platform Tools SHA-256 mismatch (expected {expectedSha256}, got {actualSha256})");
+            }
+            log.LogInformation("Android Platform Tools SHA-256 verified ({Hash})", actualSha256);
 
             var staging = Path.Combine(AppPaths.LocalDir, "platform-tools-staging");
             if (Directory.Exists(staging)) Directory.Delete(staging, true);
