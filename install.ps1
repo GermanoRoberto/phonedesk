@@ -1,22 +1,97 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-  Instalador oficial do Nuvra Dock para Windows (x64).
-  Uso: irm https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.ps1 | iex
+  Instalador e desinstalador oficial do Nuvra Dock para Windows (x64).
+  Instalar:    irm https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.ps1 | iex
+  Desinstalar: .\install.ps1 -Uninstall [-Purge]
 #>
+param(
+    [switch]$Uninstall,
+    [switch]$Purge,
+    [string]$VerifyFile,
+    [string]$VerifySums,
+    [string]$VerifyAssetName
+)
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Repo = 'GermanoRoberto/phonedesk'
 $LocalDir = Join-Path $env:LOCALAPPDATA 'NuvraDock'
+$ConfigDir = Join-Path $env:APPDATA 'NuvraDock'
 $InstallDir = Join-Path $LocalDir 'app'
 $PtDir = Join-Path $LocalDir 'platform-tools'
+$PtUrl = 'https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip'
+$PtSha256 = '89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d'
+
+function Assert-Sha256File {
+    param(
+        [Parameter(Mandatory)][string]$FilePath,
+        [Parameter(Mandatory)][string]$ExpectedSha256,
+        [Parameter(Mandatory)][string]$Label
+    )
+    if ([string]::IsNullOrWhiteSpace($ExpectedSha256) -or $ExpectedSha256 -notmatch '^[0-9a-fA-F]{64}$') {
+        throw "Checksum SHA-256 ausente ou invalido para $Label."
+    }
+    $expected = $ExpectedSha256.ToLowerInvariant()
+    $actual = (Get-FileHash -Path $FilePath -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actual -ne $expected) {
+        throw "Checksum SHA-256 divergente para $Label (esperado $expected, obtido $actual). Instalacao abortada."
+    }
+}
+
+function Assert-Sha256FromSums {
+    param(
+        [Parameter(Mandatory)][string]$FilePath,
+        [Parameter(Mandatory)][string]$SumsPath,
+        [Parameter(Mandatory)][string]$AssetName
+    )
+    if (-not (Test-Path $SumsPath)) {
+        throw "Arquivo de checksums ausente: $SumsPath. Instalacao abortada."
+    }
+    $pattern = '^\s*([0-9a-fA-F]{64})\s+\*?' + [regex]::Escape($AssetName) + '\s*$'
+    $match = Get-Content $SumsPath | ForEach-Object { if ($_ -match $pattern) { $Matches[1] } } | Select-Object -First 1
+    if (-not $match) {
+        throw "Entrada SHA-256 nao encontrada para $AssetName em $SumsPath. Instalacao abortada."
+    }
+    Assert-Sha256File -FilePath $FilePath -ExpectedSha256 $match -Label $AssetName
+}
+
+# Modo de teste de verificacao de hash (usado em testes automatizados)
+if ($VerifyFile -or $VerifySums -or $VerifyAssetName) {
+    Assert-Sha256FromSums -FilePath $VerifyFile -SumsPath $VerifySums -AssetName $VerifyAssetName
+    Write-Host "OK: SHA-256 verificado para $VerifyAssetName"
+    exit 0
+}
+
+# Modo de desinstalacao
+if ($Uninstall) {
+    Write-Host ''
+    Write-Host '=== Desinstalador Nuvra Dock (Windows) ===' -ForegroundColor Yellow
+    Get-Process -Name 'NuvraDockAgent','PhoneDeskAgent' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Milliseconds 600
+    $startupDir = [Environment]::GetFolderPath('Startup')
+    foreach ($lnkName in @('NuvraDock.lnk', 'PhoneDesk.lnk')) {
+        $lnkPath = Join-Path $startupDir $lnkName
+        if (Test-Path $lnkPath) { Remove-Item -Force $lnkPath; Write-Host "Removido autostart: $lnkPath" }
+    }
+    if (Test-Path $InstallDir) { Remove-Item -Recurse -Force $InstallDir; Write-Host "Removido: $InstallDir" }
+    if (Test-Path $PtDir) { Remove-Item -Recurse -Force $PtDir; Write-Host "Removido: $PtDir" }
+    if ($Purge) {
+        if (Test-Path $LocalDir) { Remove-Item -Recurse -Force $LocalDir }
+        if (Test-Path $ConfigDir) { Remove-Item -Recurse -Force $ConfigDir; Write-Host "Removido: $ConfigDir" }
+    } else {
+        Write-Host "Configuracoes preservadas em: $ConfigDir (use -Purge para remover tambem)."
+    }
+    Write-Host 'Nuvra Dock desinstalado.' -ForegroundColor Green
+    exit 0
+}
+
 $TmpDir = Join-Path $env:TEMP ('nuvradock-install-' + [guid]::NewGuid().ToString('N'))
 
 Write-Host ''
 Write-Host '=== Instalador Nuvra Dock (Windows) ===' -ForegroundColor Cyan
 
-# 1. Descobrir última tag via redirect web (sem cota de REST API)
+# 1. Descobrir ultima tag via redirect web (sem cota de REST API)
 $latestUrl = "https://github.com/$Repo/releases/latest"
 $req = [System.Net.HttpWebRequest]::Create($latestUrl)
 $req.AllowAutoRedirect = $false
@@ -42,20 +117,10 @@ try {
 
     Write-Host "Baixando $zipName..."
     Invoke-WebRequest -Uri "$dlBase/$zipName" -OutFile $zipPath -UseBasicParsing
-    try {
-        Invoke-WebRequest -Uri "$dlBase/$sumsName" -OutFile $sumsPath -UseBasicParsing
-        $expectedLine = Get-Content $sumsPath | Where-Object { $_ -match ([regex]::Escape($zipName) + '$') } | Select-Object -First 1
-        if ($expectedLine) {
-            $expectedHash = ($expectedLine.Trim() -split '\s+')[0].ToLowerInvariant()
-            $actualHash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
-            if ($actualHash -ne $expectedHash) {
-                throw "Checksum SHA-256 divergente para $zipName (esperado $expectedHash, obtido $actualHash)"
-            }
-            Write-Host 'Integridade SHA-256 verificada.' -ForegroundColor Green
-        }
-    } catch {
-        Write-Warning "Aviso na verificacao de checksum: $($_.Exception.Message)"
-    }
+    Write-Host "Baixando $sumsName..."
+    Invoke-WebRequest -Uri "$dlBase/$sumsName" -OutFile $sumsPath -UseBasicParsing
+    Assert-Sha256FromSums -FilePath $zipPath -SumsPath $sumsPath -AssetName $zipName
+    Write-Host 'Integridade SHA-256 verificada.' -ForegroundColor Green
 
     # 2. Encerrar instancias em execucao
     Get-Process -Name 'NuvraDockAgent','PhoneDeskAgent' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
@@ -66,15 +131,17 @@ try {
     Expand-Archive -Path $zipPath -DestinationPath $InstallDir -Force
     Write-Host "Instalado em: $InstallDir" -ForegroundColor Green
 
-    # 4. Garantir ADB (Android Platform Tools)
+    # 4. Garantir ADB (Android Platform Tools r37.0.3 com verificacao obrigatoria de SHA-256)
     $hasAdb = $null -ne (Get-Command adb.exe -ErrorAction SilentlyContinue) `
         -or (Test-Path (Join-Path $PtDir 'adb.exe')) `
         -or (Test-Path (Join-Path $env:LOCALAPPDATA 'Android\Sdk\platform-tools\adb.exe'))
     if (-not $hasAdb) {
-        Write-Host 'ADB nao encontrado no PC — baixando Android Platform Tools oficial do Google...' -ForegroundColor Yellow
+        Write-Host 'ADB nao encontrado no PC. Baixando Android Platform Tools r37.0.3 oficial do Google...' -ForegroundColor Yellow
         $ptZip = Join-Path $TmpDir 'platform-tools.zip'
         $ptStage = Join-Path $TmpDir 'pt'
-        Invoke-WebRequest -Uri 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip' -OutFile $ptZip -UseBasicParsing
+        Invoke-WebRequest -Uri $PtUrl -OutFile $ptZip -UseBasicParsing
+        Assert-Sha256File -FilePath $ptZip -ExpectedSha256 $PtSha256 -Label 'platform-tools_r37.0.3-win.zip'
+        Write-Host 'Integridade SHA-256 do ADB verificada.' -ForegroundColor Green
         Expand-Archive -Path $ptZip -DestinationPath $ptStage -Force
         if (Test-Path $PtDir) { Remove-Item -Recurse -Force $PtDir }
         Move-Item -Path (Join-Path $ptStage 'platform-tools') -Destination $PtDir
@@ -106,7 +173,8 @@ try {
     Write-Host '  Proximo passo no Android:'
     Write-Host '    1. Ative Depuracao USB nas Opcoes do Desenvolvedor.'
     Write-Host '    2. Conecte o cabo USB e toque em "Permitir depuracao USB" na tela do celular.'
-    Write-Host '    3. O Nuvra Dock instala o app automaticamente e configura o Wi-Fi sozinho!'
+    Write-Host '    3. O Nuvra Dock instala o app automaticamente e abre o painel via USB.'
+    Write-Host '    4. Para uso sem cabo, configure em Geral > Wi-Fi & Tailscale no Studio.'
     Write-Host ''
 } finally {
     Remove-Item -Recurse -Force $TmpDir -ErrorAction SilentlyContinue
