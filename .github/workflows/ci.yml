@@ -1,0 +1,82 @@
+name: CI & Security Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  agent-and-security-unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check index.html and panel/index.html parity
+        run: cmp -s index.html panel/index.html
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build NuvraDock.Agent (net10.0)
+        run: dotnet build agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0
+
+      - name: Run port 8770 security & rate-limit tests
+        run: python3 tests/security/test_8770_security.py
+
+      - name: Run install.sh SHA-256 & uninstall safe-rm tests
+        run: bash tests/security/test_install_sh.sh
+
+  agent-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build NuvraDock.Agent (Windows TFM)
+        run: dotnet build agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0-windows10.0.19041.0
+
+      - name: Run port 8770 security & rate-limit tests
+        run: python tests/security/test_8770_security.py
+
+      - name: Run install.ps1 SHA-256 & uninstall safe-rm tests
+        shell: pwsh
+        run: ./tests/security/test_install_ps1.ps1
+
+  android-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Compile Android app (aapt2 + javac + d8)
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -n 1)"
+          AJAR="$(ls -d "$SDK"/platforms/android-*/android.jar | sort -V | tail -n 1)"
+          mkdir -p /tmp/apkci/{gen,classes,dex}
+          "$BT/aapt2" compile --dir android/app/src/main/res -o /tmp/apkci/res.zip
+          "$BT/aapt2" link -o /tmp/apkci/linked.apk -I "$AJAR" --manifest android/app/src/main/AndroidManifest.xml --java /tmp/apkci/gen /tmp/apkci/res.zip
+          javac -source 1.8 -target 1.8 -classpath "$AJAR" -d /tmp/apkci/classes $(find android/app/src/main/java /tmp/apkci/gen -name '*.java')
+          "$BT/d8" --min-api 24 --lib "$AJAR" --output /tmp/apkci/dex $(find /tmp/apkci/classes -name '*.class')
