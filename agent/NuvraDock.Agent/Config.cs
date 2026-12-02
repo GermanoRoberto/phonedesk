@@ -1533,6 +1533,11 @@ public sealed partial class ConfigStore(string path)
 
 public sealed class CodexBarConfig
 {
+    /// <summary>
+    /// Opt-in AI quota monitoring (disabled by default). When enabled, reads ~/.claude/.credentials.json
+    /// (and macOS Keychain on macOS) and sends GET requests to https://api.anthropic.com/api/oauth/usage.
+    /// </summary>
+    public bool Enabled { get; set; } = false;
     public string[] Providers { get; set; } = ["claude", "codex", "antigravity"];
     public bool Rotate { get; set; } = true;
     public int PageSize { get; set; } = 2;
