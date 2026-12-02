@@ -654,7 +654,9 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                     {
                         using var installing = Installing();
                         var installOut = await Adb(adb, ["-s", d, "install", "-r", bundledApk], ct, anyExit: true, timeoutSec: 45);
-                        if (installOut.Contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE", StringComparison.OrdinalIgnoreCase))
+                        if (installOut.Contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE", StringComparison.OrdinalIgnoreCase)
+                            || installOut.Contains("INSTALL_FAILED_VERSION_DOWNGRADE", StringComparison.OrdinalIgnoreCase)
+                            || installOut.Contains("INSTALL_FAILED_ALREADY_EXISTS", StringComparison.OrdinalIgnoreCase))
                         {
                             await Adb(adb, $"-s {d} uninstall br.com.camilo.phonedesk", ct, anyExit: true);
                             await Adb(adb, $"-s {d} uninstall com.phonedesk.app", ct, anyExit: true);

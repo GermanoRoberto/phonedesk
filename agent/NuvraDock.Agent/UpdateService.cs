@@ -831,9 +831,11 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         string[] args = replace ? ["-s", serial, "install", "-r"] : ["-s", serial, "install"];
         using var installing = adb.Installing(); // the USB loop doesn't restart the adb server meanwhile (it would end this)
         var output = await Run(adbExe, [.. args, apk], ct);
-        if (output.Contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE", StringComparison.OrdinalIgnoreCase))
+        if (output.Contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE", StringComparison.OrdinalIgnoreCase)
+            || output.Contains("INSTALL_FAILED_VERSION_DOWNGRADE", StringComparison.OrdinalIgnoreCase)
+            || output.Contains("INSTALL_FAILED_ALREADY_EXISTS", StringComparison.OrdinalIgnoreCase))
         {
-            log.LogWarning("{Serial}: signature incompatibility detected. Removing legacy packages and performing clean install...", serial);
+            log.LogWarning("{Serial}: package conflict/downgrade detected. Removing existing packages and performing clean install...", serial);
             await Run(adbExe, ["-s", serial, "uninstall", "br.com.camilo.phonedesk"], ct);
             await Run(adbExe, ["-s", serial, "uninstall", "com.phonedesk.app"], ct);
             await Run(adbExe, ["-s", serial, "uninstall", "com.nuvradock.app"], ct);

@@ -9,21 +9,68 @@ permissions:
   contents: write
 
 jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Build and sign NuvraDock.apk from tag version
+        run: |
+          set -euo pipefail
+          VER="${GITHUB_REF_NAME#v}"
+          IFS='.' read -r MAJ MIN PAT <<< "${VER%%-*}"
+          VCODE=$(( ${MAJ:-1} * 10000 + ${MIN:-0} * 100 + ${PAT:-0} ))
+          echo "Building APK versionName=${VER} versionCode=${VCODE}"
+
+          sed -i "s/android:versionCode=\"[^\"]*\"/android:versionCode=\"${VCODE}\"/" android/app/src/main/AndroidManifest.xml
+          sed -i "s/android:versionName=\"[^\"]*\"/android:versionName=\"${VER}\"/" android/app/src/main/AndroidManifest.xml
+          sed -i "s/APP_VERSION = \"[^\"]*\"/APP_VERSION = \"${VER}\"/" android/app/src/main/java/com/nuvradock/app/MainActivity.java
+
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -n 1)"
+          AJAR="$(ls -d "$SDK"/platforms/android-*/android.jar | sort -V | tail -n 1)"
+          echo "Using build-tools: $BT | android.jar: $AJAR"
+
+          rm -rf /tmp/apkbuild && mkdir -p /tmp/apkbuild/{gen,classes,dex}
+          "$BT/aapt2" compile --dir android/app/src/main/res -o /tmp/apkbuild/res.zip
+          "$BT/aapt2" link -o /tmp/apkbuild/linked.apk -I "$AJAR" --manifest android/app/src/main/AndroidManifest.xml --java /tmp/apkbuild/gen /tmp/apkbuild/res.zip
+          javac -source 1.8 -target 1.8 -classpath "$AJAR" -d /tmp/apkbuild/classes \
+            $(find android/app/src/main/java /tmp/apkbuild/gen -name '*.java')
+          "$BT/d8" --min-api 24 --lib "$AJAR" --output /tmp/apkbuild/dex \
+            $(find /tmp/apkbuild/classes -name '*.class')
+          cp /tmp/apkbuild/linked.apk /tmp/apkbuild/unaligned.apk
+          jar -uf /tmp/apkbuild/unaligned.apk -C /tmp/apkbuild/dex classes.dex
+          "$BT/zipalign" -f -p 4 /tmp/apkbuild/unaligned.apk /tmp/apkbuild/NuvraDock.apk
+          "$BT/apksigner" sign --ks android/app/debug.keystore --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey /tmp/apkbuild/NuvraDock.apk
+          "$BT/apksigner" verify --verbose /tmp/apkbuild/NuvraDock.apk
+          "$BT/aapt2" dump badging /tmp/apkbuild/NuvraDock.apk | grep "^package:"
+          cp /tmp/apkbuild/NuvraDock.apk NuvraDock.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: NuvraDock.apk
+
   build-windows:
+    needs: [build-android]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Copy embedded APK
-        shell: pwsh
-        run: Copy-Item android/app/build/NuvraDock.apk NuvraDock.apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: .
       - name: Publish win-x64
         shell: pwsh
         run: |
           $ver = "${{ github.ref_name }}".TrimStart('v')
-          dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0-windows10.0.19041.0 -r win-x64 --self-contained true -o out/win-x64
+          dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0-windows10.0.19041.0 -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$ver -o out/win-x64
+          foreach ($f in @('index.html','manifest.json','sw.js','icon.svg','NuvraDock.apk')) { Copy-Item $f out/win-x64/ -Force }
           Compress-Archive -Path out/win-x64/* -DestinationPath "NuvraDockAgent-$ver-win-x64.zip"
       - uses: actions/upload-artifact@v4
         with:
@@ -31,6 +78,7 @@ jobs:
           path: NuvraDockAgent-*-win-x64.zip
 
   build-macos:
+    needs: [build-android]
     runs-on: macos-latest
     strategy:
       matrix:
@@ -40,12 +88,15 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Copy embedded APK
-        run: cp android/app/build/NuvraDock.apk NuvraDock.apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: .
       - name: Publish ${{ matrix.rid }}
         run: |
           VER="${GITHUB_REF_NAME#v}"
-          dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0 -r "${{ matrix.rid }}" --self-contained true -o "out/${{ matrix.rid }}"
+          dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0 -r "${{ matrix.rid }}" --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version="${VER}" -o "out/${{ matrix.rid }}"
+          cp index.html manifest.json sw.js icon.svg NuvraDock.apk "out/${{ matrix.rid }}/"
           tar -czf "NuvraDockAgent-${VER}-${{ matrix.rid }}.tar.gz" -C "out/${{ matrix.rid }}" .
       - uses: actions/upload-artifact@v4
         with:
@@ -53,6 +104,7 @@ jobs:
           path: NuvraDockAgent-*.tar.gz
 
   build-linux:
+    needs: [build-android]
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -62,12 +114,15 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Copy embedded APK
-        run: cp android/app/build/NuvraDock.apk NuvraDock.apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: .
       - name: Publish ${{ matrix.rid }}
         run: |
           VER="${GITHUB_REF_NAME#v}"
-          dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0 -r "${{ matrix.rid }}" --self-contained true -o "out/${{ matrix.rid }}"
+          dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0 -r "${{ matrix.rid }}" --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version="${VER}" -o "out/${{ matrix.rid }}"
+          cp index.html manifest.json sw.js icon.svg NuvraDock.apk "out/${{ matrix.rid }}/"
           tar -czf "NuvraDockAgent-${VER}-${{ matrix.rid }}.tar.gz" -C "out/${{ matrix.rid }}" .
       - uses: actions/upload-artifact@v4
         with:
@@ -75,7 +130,7 @@ jobs:
           path: NuvraDockAgent-*.tar.gz
 
   publish-release:
-    needs: [build-windows, build-macos, build-linux]
+    needs: [build-android, build-windows, build-macos, build-linux]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -86,7 +141,7 @@ jobs:
       - name: Prepare APK and SHA256SUMS
         run: |
           VER="${GITHUB_REF_NAME#v}"
-          cp android/app/build/NuvraDock.apk "artifacts/NuvraDock-${VER}.apk"
+          mv artifacts/NuvraDock.apk "artifacts/NuvraDock-${VER}.apk"
           (cd artifacts && sha256sum NuvraDockAgent-${VER}-* NuvraDock-${VER}.apk > "SHA256SUMS-${VER}.txt")
           ls -lh artifacts
       - name: Publish GitHub Release
