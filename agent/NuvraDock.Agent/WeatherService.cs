@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 
 namespace PhoneBox.Agent;
 
-/// <summary>Cached Open-Meteo weather forecast proxy and city geocoding service for StandBy &amp; Settings.</summary>
+/// <summary>Cached multi-source weather service (MET.NO / Yr.no + Open-Meteo + wttr.in fallback) and city geocoding for StandBy &amp; Settings.</summary>
 public sealed class WeatherService
 {
     private static readonly HttpClient Http = CreateClient();
@@ -14,7 +14,7 @@ public sealed class WeatherService
     private static HttpClient CreateClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("NuvraDockAgent/" + AppPaths.Version);
+        client.DefaultRequestHeaders.UserAgent.ParseAdd($"NuvraDockAgent/{AppPaths.Version} (+https://github.com/GermanoRoberto/phonedesk)");
         return client;
     }
 
@@ -57,7 +57,7 @@ public sealed class WeatherService
         }
 
         var baseUrl = string.Create(CultureInfo.InvariantCulture,
-            $"https://api.open-meteo.com/v1/forecast?latitude={lat:F4}&longitude={lon:F4}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m,wind_gusts_10m,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=7");
+            $"https://api.open-meteo.com/v1/forecast?latitude={lat:F4}&longitude={lon:F4}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=7");
         if (unit == "fahrenheit")
             baseUrl += "&temperature_unit=fahrenheit";
 
@@ -67,6 +67,12 @@ public sealed class WeatherService
 
         try
         {
+            // Em modo Auto (sem modelo fixo), consulta MET.NO (Yr.no) em paralelo para evitar o falso "Chuvisco"
+            // por ruído numérico (ex.: 0.03 mm) do Open-Meteo best_match e melhorar a precisão da condição atual.
+            Task<MetNoObservation?>? metNoTask = string.IsNullOrEmpty(model)
+                ? TryFetchMetNoCurrentAsync(lat, lon, unit, ct)
+                : null;
+
             JsonObject node;
             try
             {
@@ -86,7 +92,7 @@ public sealed class WeatherService
                         catch (HttpRequestException)
                         {
                             var liteUrl = string.Create(CultureInfo.InvariantCulture,
-                                $"https://api.open-meteo.com/v1/forecast?latitude={lat:F4}&longitude={lon:F4}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m,wind_gusts_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=3")
+                                $"https://api.open-meteo.com/v1/forecast?latitude={lat:F4}&longitude={lon:F4}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=3")
                                 + (unit == "fahrenheit" ? "&temperature_unit=fahrenheit" : "");
                             raw = await Http.GetStringAsync(liteUrl, ct);
                         }
@@ -94,33 +100,43 @@ public sealed class WeatherService
                     else
                     {
                         var liteUrl = string.Create(CultureInfo.InvariantCulture,
-                            $"https://api.open-meteo.com/v1/forecast?latitude={lat:F4}&longitude={lon:F4}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m,wind_gusts_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=3")
+                            $"https://api.open-meteo.com/v1/forecast?latitude={lat:F4}&longitude={lon:F4}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=3")
                             + (unit == "fahrenheit" ? "&temperature_unit=fahrenheit" : "");
                         raw = await Http.GetStringAsync(liteUrl, ct);
                     }
                 }
                 node = JsonNode.Parse(raw)?.AsObject() ?? throw new JsonException("Invalid weather payload");
-                if (string.IsNullOrEmpty(model))
+                node["provider"] = string.IsNullOrEmpty(model) ? "open-meteo" : $"open-meteo:{model}";
+
+                var metNo = metNoTask is not null ? await metNoTask : null;
+                var curObj = node["current"]?.AsObject();
+                if (curObj is not null)
                 {
-                    var curObj = node["current"]?.AsObject();
-                    var curCode = curObj?["weather_code"]?.GetValue<int>() ?? 0;
-                    var curPrecip = curObj?["precipitation"]?.GetValue<double>() ?? 0.0;
-                    if (curCode < 51 && curPrecip <= 0.01)
+                    if (metNo is not null)
                     {
-                        try
+                        var omTemp = curObj["temperature_2m"]?.GetValue<double>() ?? metNo.Temp;
+                        var omFeels = curObj["apparent_temperature"]?.GetValue<double>() ?? omTemp;
+                        var feelsDelta = Math.Clamp(omFeels - omTemp, -6.0, 8.0);
+                        curObj["temperature_2m"] = Math.Round(metNo.Temp, 1);
+                        curObj["apparent_temperature"] = Math.Round(metNo.Temp + feelsDelta, 1);
+                        curObj["relative_humidity_2m"] = (int)Math.Round(metNo.Humidity);
+                        curObj["wind_speed_10m"] = Math.Round(metNo.WindKmh, 1);
+                        curObj["precipitation"] = Math.Round(metNo.Precip1h, 2);
+                        curObj["weather_code"] = metNo.WmoCode;
+                        curObj["cloud_cover"] = (int)Math.Round(metNo.CloudFraction);
+                        node["provider"] = "met.no+open-meteo";
+                    }
+                    else
+                    {
+                        // Filtra ruído numérico de garoa/chuvisco (< 0.15 mm e rain < 0.10 mm) quando só Open-Meteo está ativo
+                        var curCode = curObj["weather_code"]?.GetValue<int>() ?? 0;
+                        var curPrecip = curObj["precipitation"]?.GetValue<double>() ?? 0.0;
+                        var curRain = curObj["rain"]?.GetValue<double>() ?? 0.0;
+                        if (curCode is >= 51 and <= 55 && curPrecip < 0.15 && curRain < 0.10)
                         {
-                            var iconRaw = await Http.GetStringAsync(baseUrl + "&models=icon_seamless", ct);
-                            var iconNode = JsonNode.Parse(iconRaw)?.AsObject();
-                            var iconCur = iconNode?["current"]?.AsObject();
-                            var iconCode = iconCur?["weather_code"]?.GetValue<int>() ?? 0;
-                            var iconPrecip = iconCur?["precipitation"]?.GetValue<double>() ?? 0.0;
-                            if (iconNode is not null && (iconCode >= 51 || iconPrecip > 0.05))
-                            {
-                                node = iconNode;
-                                node["model"] = "icon_seamless";
-                            }
+                            var cloud = curObj["cloud_cover"]?.GetValue<double>() ?? 50.0;
+                            curObj["weather_code"] = CloudFractionToWmo(cloud);
                         }
-                        catch { }
                     }
                 }
             }
@@ -137,89 +153,91 @@ public sealed class WeatherService
             node["updated"] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             node["stale"] = false;
 
-            // Intelligent Meteorological Alert Detection (El Niño, Severe Storms, Heatwaves)
+            // Alertas meteorológicos realistas (sem falsos positivos por pancada leve/isolada)
             var cur = node["current"]?.AsObject();
-            var daily = node["daily"]?.AsObject();
             var hourly = node["hourly"]?.AsObject();
 
             var temp = cur?["temperature_2m"]?.GetValue<double>() ?? 25.0;
             var feels = cur?["apparent_temperature"]?.GetValue<double>() ?? temp;
+            var tempC = unit == "fahrenheit" ? (temp - 32.0) * 5.0 / 9.0 : temp;
+            var feelsC = unit == "fahrenheit" ? (feels - 32.0) * 5.0 / 9.0 : feels;
             var code = cur?["weather_code"]?.GetValue<int>() ?? 0;
             var windGusts = cur?["wind_gusts_10m"]?.GetValue<double>() ?? 0.0;
             var precip = cur?["precipitation"]?.GetValue<double>() ?? 0.0;
             var humidity = cur?["relative_humidity_2m"]?.GetValue<int>() ?? 60;
 
-            var precipProbMax = 0;
-            if (daily?["precipitation_probability_max"] is JsonArray pa && pa.Count > 0)
-                precipProbMax = pa[0]?.GetValue<int>() ?? 0;
-
-            var dailyCode = 0;
-            if (daily?["weather_code"] is JsonArray dCodes && dCodes.Count > 0)
-                dailyCode = dCodes[0]?.GetValue<int>() ?? 0;
-
-            var hasStormToday = code is 80 or 81 or 82 or 95 or 96 or 99 || dailyCode is 80 or 81 or 82 or 95 or 96 or 99;
-            if (!hasStormToday && hourly?["weather_code"] is JsonArray ha)
+            var next3hThunder = false;
+            var next3hHeavyRain = false;
+            if (hourly?["weather_code"] is JsonArray ha && ha.Count > 0)
             {
-                for (var i = 0; i < Math.Min(ha.Count, 24); i++)
+                var startIdx = 0;
+                if (hourly["time"] is JsonArray ht && ht.Count == ha.Count)
+                {
+                    var nowPrefix = DateTime.Now.ToString("yyyy-MM-dd'T'HH", CultureInfo.InvariantCulture);
+                    for (var i = 0; i < ht.Count; i++)
+                    {
+                        var ts = ht[i]?.ToString() ?? "";
+                        if (string.CompareOrdinal(ts, nowPrefix) >= 0) { startIdx = i; break; }
+                    }
+                }
+                var endIdx = Math.Min(ha.Count, startIdx + 3);
+                for (var i = startIdx; i < endIdx; i++)
                 {
                     var hc = ha[i]?.GetValue<int>() ?? 0;
-                    if (hc is 80 or 81 or 82 or 95 or 96 or 99)
-                    {
-                        hasStormToday = true;
-                        break;
-                    }
+                    if (hc is 95 or 96 or 99) next3hThunder = true;
+                    if (hc is 65 or 82) next3hHeavyRain = true;
                 }
             }
 
             JsonObject? alertObj = null;
-            if (hasStormToday || (precipProbMax >= 70 && (windGusts >= 28 || code >= 50)) || windGusts >= 45)
+            if (code is 95 or 96 or 99 || next3hThunder || windGusts >= 65 || precip >= 20)
             {
                 alertObj = new JsonObject
                 {
                     ["level"] = "danger",
                     ["icon"] = "⚠️",
-                    ["title"] = "Alerta de Tempestade Severa",
-                    ["desc"] = "Risco de temporal com pancadas fortes de chuva e rajadas de vento na região."
+                    ["title"] = "Alerta de Tempestade",
+                    ["desc"] = "Tempestade com trovoadas, chuva intensa ou rajadas fortes nas próximas horas."
                 };
             }
-            else if (precip >= 10 || code is 65 or 82 || precipProbMax >= 80)
+            else if (precip >= 8 || code is 65 or 82 || next3hHeavyRain)
             {
                 alertObj = new JsonObject
                 {
                     ["level"] = "warning",
                     ["icon"] = "🌧️",
-                    ["title"] = "Alerta de Chuva Torrencial",
-                    ["desc"] = "Chuva forte acumulada com risco de alagamentos."
+                    ["title"] = "Alerta de Chuva Forte",
+                    ["desc"] = "Previsão de chuva forte nas próximas horas na região."
                 };
             }
-            else if (feels >= 33 || temp >= 32)
+            else if (feelsC >= 37 || tempC >= 35)
             {
                 alertObj = new JsonObject
                 {
                     ["level"] = "warning",
                     ["icon"] = "🔥",
-                    ["title"] = "Alerta de Calor Extremo (El Niño)",
-                    ["desc"] = $"Sensação de {Math.Round(feels)}°C. Hidrate-se e evite exposição solar."
+                    ["title"] = "Alerta de Calor Intenso",
+                    ["desc"] = $"Sensação térmica de {Math.Round(feels)}°{(unit == "fahrenheit" ? "F" : "C")}. Hidrate-se e evite exposição solar."
                 };
             }
-            else if (humidity <= 25)
+            else if (humidity <= 22)
             {
                 alertObj = new JsonObject
                 {
                     ["level"] = "warning",
                     ["icon"] = "💧",
-                    ["title"] = "Alerta de Baixa Umidade do Ar",
-                    ["desc"] = $"Umidade em nível crítico de {humidity}%. Beba bastante água."
+                    ["title"] = "Baixa Umidade do Ar",
+                    ["desc"] = $"Umidade em nível de atenção ({humidity}%). Beba bastante água."
                 };
             }
-            else if (temp <= 8)
+            else if (tempC <= 6)
             {
                 alertObj = new JsonObject
                 {
                     ["level"] = "info",
                     ["icon"] = "❄️",
-                    ["title"] = "Alerta de Frio Intenso",
-                    ["desc"] = $"Temperatura de {Math.Round(temp)}°C registrada na região."
+                    ["title"] = "Frio Intenso",
+                    ["desc"] = $"Temperatura de {Math.Round(temp)}°{(unit == "fahrenheit" ? "F" : "C")} registrada na região."
                 };
             }
 
@@ -291,6 +309,95 @@ public sealed class WeatherService
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
         catch { }
         return null;
+    }
+
+    private sealed record MetNoObservation(double Temp, double Humidity, double WindKmh, double CloudFraction, double Precip1h, int WmoCode);
+
+    private static async Task<MetNoObservation?> TryFetchMetNoCurrentAsync(double lat, double lon, string unit, CancellationToken ct)
+    {
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        cts.CancelAfter(TimeSpan.FromSeconds(4));
+        var url = string.Create(CultureInfo.InvariantCulture,
+            $"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={lat:F4}&lon={lon:F4}");
+        try
+        {
+            var raw = await Http.GetStringAsync(url, cts.Token);
+            using var doc = JsonDocument.Parse(raw);
+            if (!doc.RootElement.TryGetProperty("properties", out var props)
+                || !props.TryGetProperty("timeseries", out var series)
+                || series.ValueKind != JsonValueKind.Array
+                || series.GetArrayLength() == 0)
+                return null;
+
+            var nowUtc = DateTimeOffset.UtcNow;
+            var best = series[0];
+            var bestDiff = TimeSpan.MaxValue;
+            var limit = Math.Min(series.GetArrayLength(), 4);
+            for (var i = 0; i < limit; i++)
+            {
+                var item = series[i];
+                if (item.TryGetProperty("time", out var tEl) && DateTimeOffset.TryParse(tEl.GetString(), out var dt))
+                {
+                    var diff = (dt - nowUtc).Duration();
+                    if (diff < bestDiff) { bestDiff = diff; best = item; }
+                }
+            }
+
+            if (!best.TryGetProperty("data", out var data)
+                || !data.TryGetProperty("instant", out var instant)
+                || !instant.TryGetProperty("details", out var det))
+                return null;
+
+            if (!det.TryGetProperty("air_temperature", out var tempEl)) return null;
+            var tempC = tempEl.GetDouble();
+            var temp = unit == "fahrenheit" ? (tempC * 9.0 / 5.0) + 32.0 : tempC;
+            var humidity = det.TryGetProperty("relative_humidity", out var humEl) ? humEl.GetDouble() : 60.0;
+            var windMs = det.TryGetProperty("wind_speed", out var wsEl) ? wsEl.GetDouble() : 0.0;
+            var cloud = det.TryGetProperty("cloud_area_fraction", out var clEl) ? clEl.GetDouble() : 50.0;
+
+            string? symbol = null;
+            var precip1h = 0.0;
+            if (data.TryGetProperty("next_1_hours", out var n1))
+            {
+                if (n1.TryGetProperty("summary", out var sum) && sum.TryGetProperty("symbol_code", out var symEl))
+                    symbol = symEl.GetString();
+                if (n1.TryGetProperty("details", out var n1d) && n1d.TryGetProperty("precipitation_amount", out var pEl))
+                    precip1h = pEl.GetDouble();
+            }
+
+            var wmo = MapMetNoSymbolToWmo(symbol, cloud, precip1h);
+            return new MetNoObservation(temp, humidity, windMs * 3.6, cloud, precip1h, wmo);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        catch { return null; }
+    }
+
+    private static int CloudFractionToWmo(double cloudPct) => cloudPct switch
+    {
+        < 20 => 0,
+        < 45 => 1,
+        < 75 => 2,
+        _ => 3
+    };
+
+    private static int MapMetNoSymbolToWmo(string? symbol, double cloudPct, double precip1h)
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return CloudFractionToWmo(cloudPct);
+        var s = symbol.ToLowerInvariant();
+        if (s.Contains("thunder")) return 95;
+        if (s.Contains("snow") || s.Contains("sleet")) return 71;
+        if (s.Contains("fog")) return 45;
+        if (s.Contains("heavyrainshowers")) return 82;
+        if (s.Contains("lightrainshowers")) return precip1h < 0.1 ? CloudFractionToWmo(cloudPct) : 80;
+        if (s.Contains("rainshowers")) return precip1h < 0.1 ? CloudFractionToWmo(cloudPct) : 81;
+        if (s.Contains("heavyrain")) return 65;
+        if (s.Contains("lightrain")) return precip1h < 0.1 ? CloudFractionToWmo(cloudPct) : 51;
+        if (s.Contains("rain")) return precip1h < 0.1 ? CloudFractionToWmo(cloudPct) : 63;
+        if (s.StartsWith("clearsky")) return 0;
+        if (s.StartsWith("fair")) return 1;
+        if (s.StartsWith("partlycloudy")) return 2;
+        if (s.StartsWith("cloudy")) return 3;
+        return CloudFractionToWmo(cloudPct);
     }
 
     private static async Task<JsonObject> FetchWttrFallbackAsync(double lat, double lon, string unit, CancellationToken ct)

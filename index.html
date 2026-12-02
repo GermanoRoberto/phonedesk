@@ -46,6 +46,7 @@
       z-index: 0;
       background-position: center;
       background-size: cover;
+      background-repeat: no-repeat;
       pointer-events: none;
       display: none;
     }
@@ -2135,7 +2136,10 @@
           wp.style.backgroundImage = `url('/api/wallpaper?v=${encodeURIComponent(wallpaperRev)}')`;
           const posX = Math.max(0, Math.min(100, Number(d.wallpaper?.posX ?? 50)));
           const posY = Math.max(0, Math.min(100, Number(d.wallpaper?.posY ?? 50)));
-          const zoomPct = Math.max(100, Math.min(250, Number(d.wallpaper?.zoom ?? 100)));
+          const zoomPct = Math.max(50, Math.min(250, Number(d.wallpaper?.zoom ?? 100)));
+          const fit = d.wallpaper?.fit === 'contain' ? 'contain' : 'cover';
+          wp.style.backgroundSize = fit;
+          wp.style.backgroundRepeat = 'no-repeat';
           wp.style.backgroundPosition = `${posX}% ${posY}%`;
           wp.style.transformOrigin = `${posX}% ${posY}%`;
           const blurPx = Math.max(0, Math.min(20, Number(d.wallpaper?.blur ?? 0)));

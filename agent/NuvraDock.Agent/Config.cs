@@ -216,8 +216,10 @@ public sealed class WallpaperConfig
     public int PosX { get; set; } = 50;
     /// <summary>Vertical focal position in percent (0–100, default 50 = center).</summary>
     public int PosY { get; set; } = 50;
-    /// <summary>Zoom scale in percent (100–250, default 100 = cover).</summary>
+    /// <summary>Zoom scale in percent (50–250, default 100).</summary>
     public int Zoom { get; set; } = 100;
+    /// <summary>Image framing mode: "cover" (fill screen) or "contain" (show full image without cropping).</summary>
+    public string Fit { get; set; } = "cover";
 }
 
 public sealed class DisplayConfig
@@ -1009,7 +1011,8 @@ public sealed partial class ConfigStore(string path)
         c.Display.Wallpaper.Blur = Math.Clamp(c.Display.Wallpaper.Blur, 0, 20);
         c.Display.Wallpaper.PosX = Math.Clamp(c.Display.Wallpaper.PosX, 0, 100);
         c.Display.Wallpaper.PosY = Math.Clamp(c.Display.Wallpaper.PosY, 0, 100);
-        c.Display.Wallpaper.Zoom = Math.Clamp(c.Display.Wallpaper.Zoom, 100, 250);
+        c.Display.Wallpaper.Zoom = Math.Clamp(c.Display.Wallpaper.Zoom, 50, 250);
+        c.Display.Wallpaper.Fit = string.Equals(c.Display.Wallpaper.Fit, "contain", StringComparison.OrdinalIgnoreCase) ? "contain" : "cover";
         c.Display.UnreachableNightDelayMin = Math.Clamp(c.Display.UnreachableNightDelayMin, 1, 30);
         // a language the panel does not have falls back to following the phone / browser. Matched case-insensitively
         // so "PT-br" still resolves, but stored in its canonical casing: i18n.js looks pt-BR up by exact code.

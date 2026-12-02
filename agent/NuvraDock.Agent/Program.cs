@@ -553,12 +553,13 @@ app.MapGet("/panel/{*file}", (string? file, HttpRequest req) =>
 app.MapGet("/favicon.ico", () => AppPaths.Resource("nuvradock.ico") is { } s ? Results.Stream(s, "image/x-icon") : Results.NotFound());
 
 // PhoneDesk web panel helpers + loopback-only Windows installed-app discovery
-app.MapGet("/api/phonedesk/weather", async (ConfigStore cfg, WeatherService weather, CancellationToken ct) =>
+app.MapGet("/api/phonedesk/weather", async (HttpRequest req, ConfigStore cfg, WeatherService weather, CancellationToken ct) =>
 {
     var wCfg = cfg.Get().Weather;
     var city = string.IsNullOrWhiteSpace(wCfg.City) ? "Juiz de Fora" : wCfg.City.Trim();
     if (string.Equals(city, "JF", StringComparison.OrdinalIgnoreCase)) city = "Juiz de Fora";
-    var (status, rawJson) = await weather.GetForecastAsync(wCfg, false, ct);
+    var force = req.Query["force"] == "1" || req.Query["force"] == "true";
+    var (status, rawJson) = await weather.GetForecastAsync(wCfg, force, ct);
     if (status != 200)
         return Results.Json(new { city, temp = (int?)null, feelsLike = (int?)null, code = 0, isDay = true, alert = (object?)null });
     try
@@ -570,7 +571,11 @@ app.MapGet("/api/phonedesk/weather", async (ConfigStore cfg, WeatherService weat
         var code = cur.TryGetProperty("weather_code", out var wc) ? wc.GetInt32() : 0;
         var isDay = !cur.TryGetProperty("is_day", out var id) || id.GetInt32() != 0;
         var humidity = cur.TryGetProperty("relative_humidity_2m", out var hm) ? hm.GetInt32() : 0;
-        var wind = cur.TryGetProperty("wind_gusts_10m", out var wg) ? (int)Math.Round(wg.GetDouble()) : 0;
+        var wind = cur.TryGetProperty("wind_speed_10m", out var ws)
+            ? (int)Math.Round(ws.GetDouble())
+            : (cur.TryGetProperty("wind_gusts_10m", out var wg) ? (int)Math.Round(wg.GetDouble()) : 0);
+        var windGusts = cur.TryGetProperty("wind_gusts_10m", out var wg2) ? (int)Math.Round(wg2.GetDouble()) : wind;
+        var provider = doc.RootElement.TryGetProperty("provider", out var pr) ? pr.GetString() : null;
         var minTemp = (int?)null;
         var maxTemp = (int?)null;
         if (doc.RootElement.TryGetProperty("daily", out var dy))
@@ -591,7 +596,7 @@ app.MapGet("/api/phonedesk/weather", async (ConfigStore cfg, WeatherService weat
                 desc = al.TryGetProperty("desc", out var ds) ? ds.GetString() : ""
             };
         }
-        return Results.Json(new { city, temp, feelsLike = feels, minTemp, maxTemp, code, isDay, humidity, wind, alert });
+        return Results.Json(new { city, temp, feelsLike = feels, minTemp, maxTemp, code, isDay, humidity, wind, windGusts, provider, alert });
     }
     catch
     {
