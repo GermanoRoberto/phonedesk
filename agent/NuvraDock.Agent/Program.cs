@@ -863,6 +863,12 @@ app.MapPost("/api/refresh", (bool? reload, PushStore push) =>
     return Results.Json(push.Emit(reload == true ? "reload" : "refresh"));
 });
 
+app.MapPost("/api/open-settings", () =>
+{
+    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"http://127.0.0.1:{Port}/") { UseShellExecute = true }); } catch { }
+    return Results.Ok(new { ok = true });
+});
+
 // ---------------------------------------------------------------- phone panel API
 object State(IServiceProvider sp, long? ev)
 {

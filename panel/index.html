@@ -278,7 +278,7 @@
       text-transform: uppercase;
       color: var(--pd-muted);
       text-align: center;
-      margin-top: 2px;
+      margin-top: 8px;
     }
 
     .standby-clock-container {
@@ -543,11 +543,12 @@
     .clock-stacked .stack-m { color: var(--pd-accent); text-shadow: 0 0 24px var(--pd-accent-glow); }
 
     /* 7. Editorial Clássico */
-    .clock-editorial { display: flex; align-items: baseline; line-height: 0.86; }
+    .clock-editorial { display: flex; align-items: baseline; line-height: 1.08; padding: 6px 4px; }
     .clock-editorial .standby-num {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 700;
       letter-spacing: -0.02em;
+      line-height: 1.08;
     }
 
     /* 9. Matriz LED */
@@ -571,15 +572,16 @@
     }
     .standby-page[data-layout="minimal-corner"] {
       align-items: flex-end !important;
-      padding-bottom: clamp(20px, 5vh, 38px);
+      padding-bottom: clamp(44px, 9vh, 58px);
     }
     .standby-page[data-layout="minimal-corner"] .standby-clock-container {
       justify-content: flex-start;
       align-items: flex-end;
     }
     .standby-page[data-layout="minimal-corner"] .standby-num {
-      font-size: clamp(50px, 11vw, 92px) !important;
+      font-size: clamp(58px, 12.5vw, 102px) !important;
       font-weight: 700;
+      line-height: 0.9;
     }
     .standby-page[data-layout="minimal-corner"] .clock-stacked .stack-h,
     .standby-page[data-layout="minimal-corner"] .clock-stacked .stack-m {
@@ -1720,6 +1722,22 @@
       try { localStorage.setItem('nuvra_clock_layout', layout); } catch (_) {}
       const p = document.querySelector('.page[data-page="home"]');
       if (p) p.setAttribute('data-layout', layout);
+    }
+
+    async function toggleScreenCustomizer() {
+      haptic();
+      try {
+        const r = await fetch('/api/open-settings', { method: 'POST' });
+        if (r.ok) {
+          showToast('Abrindo Nuvra Dock Studio no computador...');
+          return;
+        }
+      } catch (_) {}
+      if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+        window.open('http://127.0.0.1:8765/', '_blank');
+      } else {
+        showToast('Abra http://127.0.0.1:8765 no navegador do PC');
+      }
     }
 
     function cycleClockStyle() {
