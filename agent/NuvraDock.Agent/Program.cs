@@ -259,6 +259,7 @@ app.MapGet("/api/latency", () => Results.Json(timings.Summary()));
 //  - The optional Wi-Fi port only serves the phone API, only over TLS, and only with the paired token.
 app.UseWebSockets();
 app.UseRouting();
+var authLimiter = new AuthRateLimiter();
 app.Use(async (ctx, next) =>
 {
     var origin = ctx.Request.Headers.Origin.ToString();
@@ -274,6 +275,13 @@ app.Use(async (ctx, next) =>
     }
     else if (lanCert is not null && ctx.Connection.LocalPort == lanCfg.Port && ctx.Request.IsHttps)
     {
+        var retryAfter = authLimiter.RetryAfterSeconds(ctx.Connection.RemoteIpAddress);
+        if (retryAfter > 0)
+        {
+            ctx.Response.Headers.RetryAfter = retryAfter.ToString(CultureInfo.InvariantCulture);
+            ctx.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+            return;
+        }
         // The phone's key opens the panel API; the separate webhook key opens only the webhook endpoints, in a header
         // or, for senders that cannot set headers, in ?token= (URLs end up in logs, so it must not be the phone's key).
         var lan = configStore.Get().Lan;
@@ -281,9 +289,18 @@ app.Use(async (ctx, next) =>
             ctx.Request.Headers.Authorization, ctx.Request.Query["token"]);
         if (access == Lan.LanAccess.Denied)
         {
+            var lockout = authLimiter.RecordFailure(ctx.Connection.RemoteIpAddress);
+            if (lockout > 0)
+            {
+                ctx.Response.Headers.RetryAfter = lockout.ToString(CultureInfo.InvariantCulture);
+                ctx.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                return;
+            }
             ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
             return;
         }
+        if (access is Lan.LanAccess.Phone or Lan.LanAccess.Webhook)
+            authLimiter.RecordSuccess(ctx.Connection.RemoteIpAddress);
         if (access is Lan.LanAccess.PairingClaim or Lan.LanAccess.Webhook)
         {
             // pairing claims and webhooks must not touch phone registry, app version or "phone connected" updates
@@ -352,11 +369,26 @@ app.Use(async (ctx, next) =>
             var lan = configStore.Get().Lan;
             if (lan.WebRequireToken && ctx.Request.Path.StartsWithSegments("/api") && !string.IsNullOrEmpty(lan.Token))
             {
+                var retryAfter = authLimiter.RetryAfterSeconds(ctx.Connection.RemoteIpAddress);
+                if (retryAfter > 0)
+                {
+                    ctx.Response.Headers.RetryAfter = retryAfter.ToString(CultureInfo.InvariantCulture);
+                    ctx.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                    return;
+                }
                 if (!Lan.Matches(ctx.Request.Headers.Authorization, lan.Token) && !Lan.MatchesQuery(ctx.Request.Query["token"], lan.Token))
                 {
+                    var lockout = authLimiter.RecordFailure(ctx.Connection.RemoteIpAddress);
+                    if (lockout > 0)
+                    {
+                        ctx.Response.Headers.RetryAfter = lockout.ToString(CultureInfo.InvariantCulture);
+                        ctx.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                        return;
+                    }
                     ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
                     return;
                 }
+                authLimiter.RecordSuccess(ctx.Connection.RemoteIpAddress);
             }
         }
     }
