@@ -86,11 +86,16 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
    - **macOS:** `shasum -a 256 NuvraDockAgent-*.tar.gz`
    - **Linux:** `sha256sum NuvraDockAgent-*.tar.gz`
 3. **Extraia e execute conforme o seu sistema:**
-   - **Windows 10 / 11:**
-     1. Extraia o `.zip` para `%LOCALAPPDATA%\NuvraDock\app`.
-     2. Execute `NuvraDockAgent.exe` (ele fica na bandeja do sistema ao lado do relógio e abre o Studio).
-     3. Se o Firewall do Windows perguntar, permita acesso em **Redes Privadas**.
-     4. Se o Windows 11 bloquear o executável por política de controle de aplicativo, desative o **Controle Inteligente de Aplicativos** em **Segurança do Windows › Controle de Aplicativos e do Navegador** (ou compile direto do código-fonte com `.NET 10 SDK`).
+   - **Windows 10 / 11 (PowerShell):**
+     ```powershell
+     Unblock-File .\NuvraDockAgent-*-win-x64.zip
+     New-Item -ItemType Directory -Force -Path "$env:LOCALAPPDATA\NuvraDock\app" | Out-Null
+     Expand-Archive -Path .\NuvraDockAgent-*-win-x64.zip -DestinationPath "$env:LOCALAPPDATA\NuvraDock\app" -Force
+     Get-ChildItem "$env:LOCALAPPDATA\NuvraDock\app" -Recurse -File | Unblock-File
+     Start-Process "$env:LOCALAPPDATA\NuvraDock\app\NuvraDockAgent.exe" -WorkingDirectory "$env:LOCALAPPDATA\NuvraDock\app"
+     ```
+     - Se o Firewall do Windows perguntar, permita acesso em **Redes Privadas**.
+     - Se o Windows 11 bloquear o executável com *"Uma política de Controle de Aplicativo bloqueou este arquivo"*, desative o **Controle Inteligente de Aplicativos** em **Segurança do Windows › Controle de Aplicativos e do Navegador › Configurações de Controle Inteligente de Aplicativos › Desativado** *(lembrando que no Windows 11 só pode ser reativado reinstalando o sistema; como alternativa, compile e execute direto do código-fonte com o `.NET 10 SDK` via `dotnet run --project agent/NuvraDock.Agent`)*.
    - **macOS (Apple Silicon, Intel e Hackintosh):**
      ```bash
      mkdir -p "$HOME/Library/Application Support/NuvraDock/app"

@@ -58,11 +58,16 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
    - **macOS:** `shasum -a 256 NuvraDockAgent-*.tar.gz`
    - **Linux:** `sha256sum NuvraDockAgent-*.tar.gz`
 3. **Extract and run for your OS:**
-   - **Windows 10 / 11:**
-     1. Extract the `.zip` into `%LOCALAPPDATA%\NuvraDock\app`.
-     2. Run `NuvraDockAgent.exe` (it runs in the system tray and opens Studio).
-     3. Allow **Private Networks** if Windows Firewall prompts.
-     4. If Windows 11 blocks the executable with an Application Control policy, turn off **Smart App Control** under **Windows Security › App & browser control** (or build from source with the `.NET 10 SDK`).
+   - **Windows 10 / 11 (PowerShell):**
+     ```powershell
+     Unblock-File .\NuvraDockAgent-*-win-x64.zip
+     New-Item -ItemType Directory -Force -Path "$env:LOCALAPPDATA\NuvraDock\app" | Out-Null
+     Expand-Archive -Path .\NuvraDockAgent-*-win-x64.zip -DestinationPath "$env:LOCALAPPDATA\NuvraDock\app" -Force
+     Get-ChildItem "$env:LOCALAPPDATA\NuvraDock\app" -Recurse -File | Unblock-File
+     Start-Process "$env:LOCALAPPDATA\NuvraDock\app\NuvraDockAgent.exe" -WorkingDirectory "$env:LOCALAPPDATA\NuvraDock\app"
+     ```
+     - Allow **Private Networks** if Windows Firewall prompts.
+     - If Windows 11 blocks the executable with *"An Application Control policy has blocked this file"*, turn off **Smart App Control** under **Windows Security › App & browser control › Smart App Control settings › Off** *(note: on Windows 11 it cannot be re-enabled without reinstalling Windows; alternatively, build and run from source with the `.NET 10 SDK` via `dotnet run --project agent/NuvraDock.Agent`)*.
    - **macOS (Apple Silicon, Intel, and Hackintosh):**
      ```bash
      mkdir -p "$HOME/Library/Application Support/NuvraDock/app"
