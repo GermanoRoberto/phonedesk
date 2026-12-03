@@ -37,12 +37,13 @@
 
 > **No manual .NET SDK or ADB setup required.** Release packages are self-contained, embed `NuvraDock.apk`, and configure ADB automatically when needed.
 
-### Option A — Quick One-Line Installer
+### Option A: Quick One-Line Installer
 
 **Windows 10 / 11 (PowerShell):**
 ```powershell
 irm https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.ps1 | iex
 ```
+> **Windows 11 Notice (Smart App Control):** because `NuvraDockAgent.exe` is an open-source binary without a paid Authenticode signature, Windows 11 may block it with *"An Application Control policy has blocked this file"*. To run the prebuilt binary, turn off **Smart App Control** under **Windows Security › App & browser control › Smart App Control settings › Off** *(note: on Windows 11, turning Smart App Control off cannot be reversed without reinstalling Windows; if you prefer keeping it enabled, build and run directly from source using the .NET 10 SDK)*.
 
 **macOS & Linux:**
 ```bash
@@ -61,6 +62,7 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
      1. Extract the `.zip` into `%LOCALAPPDATA%\NuvraDock\app`.
      2. Run `NuvraDockAgent.exe` (it runs in the system tray and opens Studio).
      3. Allow **Private Networks** if Windows Firewall prompts.
+     4. If Windows 11 blocks the executable with an Application Control policy, turn off **Smart App Control** under **Windows Security › App & browser control** (or build from source with the `.NET 10 SDK`).
    - **macOS (Apple Silicon, Intel, and Hackintosh):**
      ```bash
      mkdir -p "$HOME/Library/Application Support/NuvraDock/app"

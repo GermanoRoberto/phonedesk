@@ -65,12 +65,13 @@
 
 > **Não precisa instalar .NET SDK nem ADB manualmente.** Os pacotes de release já são autocontidos, trazem o `NuvraDock.apk` embutido e configuram o ADB quando necessário.
 
-### Opção A — Instalação Rápida (1 comando)
+### Opção A: Instalação Rápida (1 comando)
 
 **Windows 10 / 11 (PowerShell):**
 ```powershell
 irm https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.ps1 | iex
 ```
+> **Aviso no Windows 11 (Controle Inteligente de Aplicativos):** como o `NuvraDockAgent.exe` é um executável open-source sem assinatura paga Authenticode, o Windows 11 pode bloquear a execução com *"Uma política de Controle de Aplicativo bloqueou este arquivo"*. Para executar o binário pronto, é necessário desativar o **Controle Inteligente de Aplicativos** em **Segurança do Windows › Controle de Aplicativos e do Navegador › Configurações de Controle Inteligente de Aplicativos › Desativado** *(atenção: no Windows 11 esse recurso só pode ser reativado reinstalando o sistema; se preferir mantê-lo ligado, compile e execute localmente a partir do código-fonte com o .NET 10 SDK)*.
 
 **macOS & Linux:**
 ```bash
@@ -89,6 +90,7 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
      1. Extraia o `.zip` para `%LOCALAPPDATA%\NuvraDock\app`.
      2. Execute `NuvraDockAgent.exe` (ele fica na bandeja do sistema ao lado do relógio e abre o Studio).
      3. Se o Firewall do Windows perguntar, permita acesso em **Redes Privadas**.
+     4. Se o Windows 11 bloquear o executável por política de controle de aplicativo, desative o **Controle Inteligente de Aplicativos** em **Segurança do Windows › Controle de Aplicativos e do Navegador** (ou compile direto do código-fonte com `.NET 10 SDK`).
    - **macOS (Apple Silicon, Intel e Hackintosh):**
      ```bash
      mkdir -p "$HOME/Library/Application Support/NuvraDock/app"
