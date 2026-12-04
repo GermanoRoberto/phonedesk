@@ -32,3 +32,6 @@ SHA256SUMS-*.txt
 # config.json pessoal usado em testes locais; o padrão fica em agent/NuvraDock.Agent/config.default*.json
 /config.json
 config.json.bak
+# Signing keys (never commit)
+*.keystore
+*.jks
