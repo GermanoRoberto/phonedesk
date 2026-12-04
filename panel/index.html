@@ -17,7 +17,15 @@
       --pd-soft: #cbd5e1;
       --pd-clock: #86efac;
       --pd-clock-glow: rgba(134, 239, 172, 0.24);
+      --pd-clock-soft: rgba(134, 239, 172, 0.16);
+      --pd-clock-border: rgba(134, 239, 172, 0.36);
+      --pd-on-clock: #0b1220;
       --pd-accent: #2dd4bf;
+      --pd-accent-glow: rgba(45, 212, 191, 0.28);
+      --pd-accent-soft: rgba(45, 212, 191, 0.16);
+      --pd-accent-border: rgba(45, 212, 191, 0.36);
+      --pd-on-accent: #0b1220;
+      --pd-track: rgba(255, 255, 255, 0.11);
       --pd-card-bg: rgba(255, 255, 255, 0.06);
       --pd-card-border: rgba(255, 255, 255, 0.13);
       --pd-divider: rgba(255, 255, 255, 0.14);
@@ -107,12 +115,13 @@
     .dot.active { background: var(--pd-accent) !important; }
     .vol-fill { background: linear-gradient(90deg, var(--pd-accent), var(--pd-clock)) !important; }
     .page-head-title { color: var(--pd-soft) !important; }
-    #fullDay, #wTemp, #mediaTitle, #cpuVal, #ramUsed, #diskFree, #pcUptime, #gpuMain, #gpuVram, #gCpuVal, #gRam, #netDown, #gPing, #gPingHost { color: var(--pd-text); }
+    #fullDay, #wTemp, #mediaTitle, #cpuVal, #ramUsed, #diskFree, #gpuMain, #gCpuVal, #netDown, #gPing { color: var(--pd-text); }
     #fullMonth, #wCity, #mediaArtist, #mediaPos, #mediaDur, #deckCountHint { color: var(--pd-muted); }
 
     html[data-light="1"] {
       --pd-item-bg: rgba(15, 23, 42, 0.04) !important;
       --pd-item-border: rgba(15, 23, 42, 0.12) !important;
+      --pd-track: rgba(15, 23, 42, 0.12) !important;
       --pd-text: #0f172a !important;
       --pd-muted: #475569 !important;
       --pd-soft: #0f172a !important;
@@ -144,9 +153,8 @@
     }
     html[data-light="1"] #fullDay, html[data-light="1"] #wTemp, html[data-light="1"] #mediaTitle,
     html[data-light="1"] #audioVolPct, html[data-light="1"] #cpuVal, html[data-light="1"] #ramUsed,
-    html[data-light="1"] #diskFree, html[data-light="1"] #pcUptime, html[data-light="1"] #gpuMain,
-    html[data-light="1"] #gpuVram, html[data-light="1"] #gCpuVal, html[data-light="1"] #gRam,
-    html[data-light="1"] #netDown, html[data-light="1"] #gPing, html[data-light="1"] #gPingHost,
+    html[data-light="1"] #diskFree, html[data-light="1"] #gpuMain,
+    html[data-light="1"] #gCpuVal, html[data-light="1"] #netDown, html[data-light="1"] #gPing,
     html[data-light="1"] #btnToggleMode, html[data-light="1"] .page button.tactile { color: #0f172a !important; }
     html[data-light="1"] #btnToggleMode { background: rgba(15, 23, 42, 0.06) !important; border-color: rgba(15, 23, 42, 0.16) !important; }
     html[data-light="1"] #fullMonth, html[data-light="1"] #wCity, html[data-light="1"] #mediaArtist,
@@ -1151,6 +1159,499 @@
       .ms-right { width: 100%; height: auto; gap: 12px; }
       .ms-vol-pill { max-width: 100%; }
     }
+
+    /* Tela 5: Telemetria do Computador (100% guiada pelas variáveis e identidade do tema ativo) */
+    .hw-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 38px 0 2px;
+      flex-shrink: 0;
+    }
+    .hw-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .hw-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pd-clock);
+      box-shadow: 0 0 10px var(--pd-clock-glow);
+      flex-shrink: 0;
+    }
+    .hw-head-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--pd-clock);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hw-mode-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--pd-card-bg);
+      border: 1px solid var(--pd-card-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      flex-shrink: 0;
+    }
+    .hw-seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: var(--pd-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+    }
+    .hw-seg-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .hw-seg-btn.on {
+      background: var(--pd-clock);
+      color: var(--pd-on-clock);
+      box-shadow: 0 3px 12px var(--pd-clock-glow);
+    }
+    html[data-light="1"] .page button.hw-seg-btn { color: var(--pd-muted) !important; }
+    html[data-light="1"] .page button.hw-seg-btn.on { color: var(--pd-on-clock) !important; box-shadow: none !important; }
+
+    .hw-card {
+      padding: clamp(12px, 2vh, 16px) clamp(12px, 1.6vw, 16px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hw-card.hw-high {
+      border-color: var(--pd-clock-border);
+      box-shadow: var(--pd-shadow), 0 0 22px var(--pd-clock-glow);
+    }
+
+    .hw-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .hw-card-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .hw-ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--pd-clock-soft);
+      border: 1px solid var(--pd-clock-border);
+      color: var(--pd-clock);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hw-ico svg { width: 13px; height: 13px; }
+    .hw-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--pd-clock);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hw-tag {
+      font-size: 10px;
+      font-weight: 800;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: var(--pd-muted);
+      background: var(--pd-item-bg);
+      border: 1px solid var(--pd-item-border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hw-tag.accent {
+      color: var(--pd-accent);
+      background: var(--pd-accent-soft);
+      border-color: var(--pd-accent-border);
+    }
+
+    .hw-card-mid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+      margin: auto 0;
+      padding: 6px 0;
+    }
+    .hw-val {
+      font-size: clamp(24px, 3.8vw, 34px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--pd-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hw-val.status-ok {
+      color: var(--pd-clock);
+      text-shadow: 0 0 22px var(--pd-clock-glow);
+    }
+    .hw-val.status-off {
+      color: #ef4444;
+      text-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
+    }
+    .hw-bar-track {
+      width: 100%;
+      height: 7px;
+      background: var(--pd-track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .hw-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--pd-clock);
+      box-shadow: 0 0 10px var(--pd-clock-glow);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+    .hw-bar-fill.is-accent {
+      background: var(--pd-accent);
+      box-shadow: 0 0 10px var(--pd-accent-glow);
+    }
+    .hw-bar-fill.is-off {
+      background: #ef4444;
+      box-shadow: none;
+    }
+    .hw-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pd-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hw-card-foot {
+      border-top: 1px solid var(--pd-divider);
+      padding-top: 7px;
+      font-size: 10.5px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: var(--pd-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .hw-foot-val {
+      color: var(--pd-accent);
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Tela 6: Agenda & Feeds (100% guiada pelas variáveis e identidade do tema ativo) */
+    .af-head-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 38px 0 2px;
+      flex-shrink: 0;
+    }
+    .af-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .af-wall {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pd-muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .af-panel {
+      padding: clamp(12px, 2vh, 16px);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .af-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--pd-divider);
+      flex-shrink: 0;
+    }
+    .af-panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .af-panel-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--pd-clock);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .af-pill {
+      font-size: 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--pd-clock-soft);
+      border: 1px solid var(--pd-clock-border);
+      color: var(--pd-clock);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .af-pill.accent {
+      background: var(--pd-accent-soft);
+      border-color: var(--pd-accent-border);
+      color: var(--pd-accent);
+    }
+    .af-today-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      border-radius: calc(var(--pd-radius) - 8px);
+      background: var(--pd-item-bg);
+      border: 1px solid var(--pd-item-border);
+      flex-shrink: 0;
+    }
+    .af-today-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pd-muted);
+    }
+    .af-today-date {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pd-text);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .af-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+    .af-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 16px 10px;
+    }
+    .af-empty-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--pd-clock-soft);
+      border: 1px solid var(--pd-clock-border);
+      color: var(--pd-clock);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .af-empty-ico svg { width: 20px; height: 20px; }
+    .af-empty-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--pd-text);
+    }
+    .af-empty-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pd-muted);
+    }
+
+    .cal-item {
+      padding: 9px 11px;
+      border-radius: calc(var(--pd-radius) - 6px);
+      background: var(--pd-item-bg);
+      border: 1px solid var(--pd-item-border);
+      border-left: 3px solid var(--pd-accent);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .cal-item.is-next {
+      background: var(--pd-clock-soft);
+      border-color: var(--pd-clock-border);
+      border-left: 3px solid var(--pd-clock);
+    }
+    .cal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-time {
+      color: var(--pd-accent);
+      letter-spacing: 0.04em;
+    }
+    .cal-item.is-next .cal-time { color: var(--pd-clock); }
+    .cal-badge {
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--pd-clock);
+      color: var(--pd-on-clock);
+      letter-spacing: 0.06em;
+    }
+    .cal-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--pd-text);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cal-loc {
+      font-size: 10.5px;
+      color: var(--pd-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .feed-item {
+      padding: 10px 12px;
+      border-radius: calc(var(--pd-radius) - 6px);
+      background: var(--pd-item-bg);
+      border: 1px solid var(--pd-item-border);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.1s ease;
+    }
+    .feed-item.tactile:hover { border-color: var(--pd-accent-border); }
+    .feed-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .feed-src {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--pd-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .feed-src::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--pd-accent);
+      flex-shrink: 0;
+    }
+    .feed-time {
+      color: var(--pd-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .feed-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--pd-text);
+      margin-top: 4px;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Detalhes finos específicos por família de tema */
+    html[data-light="1"] .hw-bar-fill,
+    html[data-light="1"] .hw-val.status-ok,
+    html[data-light="1"] .hw-live-dot { box-shadow: none !important; text-shadow: none !important; }
+    html[data-light="1"] .hw-card.hw-high { box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08) !important; }
+    html[data-theme="crt-terminal"] .hw-val,
+    html[data-theme="crt-terminal"] .hw-kicker,
+    html[data-theme="crt-terminal"] .af-panel-title,
+    html[data-theme="crt-terminal"] .af-today-date,
+    html[data-theme="crt-terminal"] .cal-time,
+    html[data-theme="crt-terminal"] .feed-src {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    html[data-theme="nothing-led"] .hw-kicker,
+    html[data-theme="nothing-led"] .af-panel-title,
+    html[data-theme="nothing-led"] .hw-head-title,
+    html[data-theme="nothing-led"] .af-pill {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      letter-spacing: 0.14em;
+    }
+    html[data-theme="gaming-hud"] .hw-card,
+    html[data-theme="gaming-hud"] .af-panel {
+      box-shadow: var(--pd-shadow), inset 0 1px 0 var(--pd-accent-border);
+    }
   </style>
 </head>
 <body>
@@ -1383,139 +1884,217 @@
       </div>
     </div>
 
-    <!-- TELA 5: HARDWARE PC (100% REAL, SEM IP) -->
+    <!-- TELA 5: HARDWARE PC (100% REAL, INTEGRADA AO TEMA ATIVO) -->
     <div class="page" data-page="hardware">
-      <div class="page-head">
-        <span class="page-head-title" id="hwModeTitle">Telemetria do Computador</span>
-        <button type="button" onclick="toggleTelemetryMode()" class="tactile" id="btnToggleMode" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #ffffff; border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 700;">
-          <svg id="modeIcoWork" viewBox="0 0 24 24" style="width: 13px; height: 13px;" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-          <svg id="modeIcoGamer" viewBox="0 0 24 24" style="width: 13px; height: 13px; display: none;" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
-          <span id="modeLabel">Modo Trabalho</span>
-        </button>
+      <div class="hw-head">
+        <div class="hw-head-left">
+          <span class="hw-live-dot" id="hwLiveDot"></span>
+          <span class="hw-head-title" id="hwModeTitle">Telemetria do Computador</span>
+        </div>
+        <div class="hw-mode-switch" role="tablist" aria-label="Modo de Telemetria">
+          <button type="button" onclick="applyTeleMode('workstation'); haptic();" class="hw-seg-btn tactile on" id="btnModeWork" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Trabalho</span>
+          </button>
+          <button type="button" onclick="applyTeleMode('gamer'); haptic();" class="hw-seg-btn tactile" id="btnModeGamer" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+            <span>Gamer</span>
+          </button>
+        </div>
       </div>
 
       <!-- Modo Trabalho -->
       <div id="viewWorkstation" class="hw-grid">
-        <div class="glass" style="padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-color: rgba(56,189,248,0.32);">
-          <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;"><span style="color: #38bdf8;">Processador</span><span style="color: #94a3b8; font-family: monospace;">CPU</span></div>
-          <div>
-            <div style="font-size: clamp(22px, 3.8vw, 30px); font-weight: 900; font-variant-numeric: tabular-nums;" id="cpuVal">--%</div>
-            <div class="bar-bg"><div class="bar-fill" id="cpuBar" style="width: 0%; background: #38bdf8;"></div></div>
-            <div style="font-size: 10px; color: #cbd5e1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="cpuModel">--</div>
+        <div class="glass hw-card" id="cardCpu">
+          <div class="hw-card-top">
+            <div class="hw-card-label">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+              <span class="hw-kicker">CPU</span>
+            </div>
+            <span class="hw-tag">USO</span>
           </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 5px; font-size: 10px; font-family: monospace; color: #94a3b8; display: flex; justify-content: space-between;">
-            <span>Host</span><span id="cpuHost" style="color: #38bdf8; font-weight: 700;">--</span>
+          <div class="hw-card-mid">
+            <div class="hw-val" id="cpuVal">--%</div>
+            <div class="hw-bar-track"><div class="hw-bar-fill" id="cpuBar"></div></div>
+            <div class="hw-sub" id="cpuModel">--</div>
           </div>
-        </div>
-
-        <div class="glass" style="padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-color: rgba(16,185,129,0.32);">
-          <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;"><span style="color: #10b981;">Memória RAM</span><span style="color: #94a3b8; font-family: monospace;" id="ramLoad">--%</span></div>
-          <div>
-            <div style="font-size: clamp(22px, 3.8vw, 30px); font-weight: 900; font-variant-numeric: tabular-nums;" id="ramUsed">-- GB</div>
-            <div class="bar-bg"><div class="bar-fill" id="ramBar" style="width: 0%; background: #10b981;"></div></div>
-            <div style="font-size: 10px; color: #cbd5e1; font-weight: 600;" id="ramTotal">De -- GB Total</div>
-          </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 5px; font-size: 10px; font-family: monospace; color: #94a3b8; display: flex; justify-content: space-between;">
-            <span>Disponível</span><span id="ramAvail" style="color: #10b981; font-weight: 700;">-- GB</span>
+          <div class="hw-card-foot">
+            <span>Host</span><span class="hw-foot-val" id="cpuHost">--</span>
           </div>
         </div>
 
-        <div class="glass" style="padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-color: rgba(245,158,11,0.32);">
-          <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;"><span style="color: #f59e0b;">Armazenamento</span><span style="color: #94a3b8; font-family: monospace;" id="diskName">Disco C:</span></div>
-          <div>
-            <div style="font-size: clamp(22px, 3.8vw, 30px); font-weight: 900; font-variant-numeric: tabular-nums;" id="diskFree">-- GB</div>
-            <div class="bar-bg"><div class="bar-fill" id="diskBar" style="width: 0%; background: #f59e0b;"></div></div>
-            <div style="font-size: 10px; color: #cbd5e1; font-weight: 600;" id="diskTotal">Livres de -- GB</div>
+        <div class="glass hw-card" id="cardRam">
+          <div class="hw-card-top">
+            <div class="hw-card-label">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4M10 10v4M14 10v4M18 10v4"/></svg></span>
+              <span class="hw-kicker">Memória</span>
+            </div>
+            <span class="hw-tag accent" id="ramLoad">--%</span>
           </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 5px; font-size: 10px; font-family: monospace; color: #94a3b8; display: flex; justify-content: space-between;">
-            <span>Uso</span><span id="diskPct" style="color: #f59e0b; font-weight: 700;">--%</span>
+          <div class="hw-card-mid">
+            <div class="hw-val" id="ramUsed">-- GB</div>
+            <div class="hw-bar-track"><div class="hw-bar-fill" id="ramBar"></div></div>
+            <div class="hw-sub" id="ramTotal">De -- GB Total</div>
+          </div>
+          <div class="hw-card-foot">
+            <span>Disponível</span><span class="hw-foot-val" id="ramAvail">-- GB</span>
           </div>
         </div>
 
-        <div class="glass" style="padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-color: rgba(168,85,247,0.32);">
-          <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;"><span style="color: #c084fc;">Rede & Sistema</span><span id="netLoss" style="color: #10b981; font-family: monospace;">--</span></div>
-          <div>
-            <div style="font-size: clamp(20px, 3.4vw, 28px); font-weight: 900; color: #10b981;" id="netStatus">ONLINE</div>
-            <div class="bar-bg"><div class="bar-fill" style="width: 100%; background: #10b981;"></div></div>
-            <div style="font-size: 10px; color: #cbd5e1; font-weight: 600;" id="netPing">Latência -- ms</div>
+        <div class="glass hw-card" id="cardDisk">
+          <div class="hw-card-top">
+            <div class="hw-card-label">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></span>
+              <span class="hw-kicker">Disco</span>
+            </div>
+            <span class="hw-tag" id="diskName">C:</span>
           </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 5px; font-size: 10px; font-family: monospace; color: #94a3b8; display: flex; justify-content: space-between;">
-            <span>Ativo há</span><span id="pcUptime" style="color: #ffffff; font-weight: 700;">--</span>
+          <div class="hw-card-mid">
+            <div class="hw-val" id="diskFree">-- GB</div>
+            <div class="hw-bar-track"><div class="hw-bar-fill" id="diskBar"></div></div>
+            <div class="hw-sub" id="diskTotal">Livres de -- GB</div>
+          </div>
+          <div class="hw-card-foot">
+            <span>Uso</span><span class="hw-foot-val" id="diskPct">--%</span>
+          </div>
+        </div>
+
+        <div class="glass hw-card" id="cardNet">
+          <div class="hw-card-top">
+            <div class="hw-card-label">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+              <span class="hw-kicker">Rede</span>
+            </div>
+            <span class="hw-tag accent" id="netLoss">--</span>
+          </div>
+          <div class="hw-card-mid">
+            <div class="hw-val status-ok" id="netStatus">ONLINE</div>
+            <div class="hw-bar-track"><div class="hw-bar-fill is-accent" id="netBar" style="width: 100%;"></div></div>
+            <div class="hw-sub" id="netPing">Latência -- ms</div>
+          </div>
+          <div class="hw-card-foot">
+            <span>Ativo há</span><span class="hw-foot-val" id="pcUptime">--</span>
           </div>
         </div>
       </div>
 
       <!-- Modo Gamer (100% REAL) -->
       <div id="viewGamer" class="hw-grid" style="display: none;">
-        <div class="glass" style="padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-color: rgba(16,185,129,0.32);">
-          <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;"><span style="color: #10b981;">GPU</span><span id="gpuKind" style="color: #94a3b8; font-family: monospace;">--</span></div>
-          <div>
-            <div style="font-size: clamp(20px, 3.5vw, 28px); font-weight: 900; font-variant-numeric: tabular-nums;" id="gpuMain">--</div>
-            <div class="bar-bg"><div class="bar-fill" id="gpuBar" style="width: 0%; background: #10b981;"></div></div>
-            <div style="font-size: 10px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="gpuName">--</div>
+        <div class="glass hw-card" id="cardGpu">
+          <div class="hw-card-top">
+            <div class="hw-card-label">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="12" r="3"/><path d="M15 9h3M15 12h3M15 15h3"/></svg></span>
+              <span class="hw-kicker">GPU</span>
+            </div>
+            <span class="hw-tag" id="gpuKind">--</span>
           </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 5px; font-size: 10px; font-family: monospace; color: #94a3b8; display: flex; justify-content: space-between;">
-            <span>VRAM</span><span id="gpuVram" style="color: #ffffff;">--</span>
+          <div class="hw-card-mid">
+            <div class="hw-val" id="gpuMain">--</div>
+            <div class="hw-bar-track"><div class="hw-bar-fill" id="gpuBar"></div></div>
+            <div class="hw-sub" id="gpuName">--</div>
           </div>
-        </div>
-
-        <div class="glass" style="padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-color: rgba(56,189,248,0.32);">
-          <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;"><span style="color: #38bdf8;">CPU</span><span style="color: #94a3b8; font-family: monospace;">REALTIME</span></div>
-          <div>
-            <div style="font-size: clamp(22px, 3.8vw, 30px); font-weight: 900; font-variant-numeric: tabular-nums;" id="gCpuVal">--%</div>
-            <div class="bar-bg"><div class="bar-fill" id="gCpuBar" style="width: 0%; background: #38bdf8;"></div></div>
-            <div style="font-size: 10px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="gCpuName">--</div>
-          </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 5px; font-size: 10px; font-family: monospace; color: #94a3b8; display: flex; justify-content: space-between;">
-            <span>RAM</span><span id="gRam" style="color: #ffffff;">--</span>
+          <div class="hw-card-foot">
+            <span>VRAM</span><span class="hw-foot-val" id="gpuVram">--</span>
           </div>
         </div>
 
-        <div class="glass" style="padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-color: rgba(245,158,11,0.32);">
-          <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;"><span style="color: #f59e0b;">Tráfego Rede</span><span style="color: #10b981; font-family: monospace;">RX/TX</span></div>
-          <div>
-            <div style="font-size: clamp(18px, 3vw, 24px); font-weight: 900; font-variant-numeric: tabular-nums;" id="netDown">--</div>
-            <div style="font-size: 10px; color: #94a3b8; margin-top: 4px;">Download</div>
+        <div class="glass hw-card" id="cardGCpu">
+          <div class="hw-card-top">
+            <div class="hw-card-label">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+              <span class="hw-kicker">CPU</span>
+            </div>
+            <span class="hw-tag accent">REALTIME</span>
           </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 5px; font-size: 10px; font-family: monospace; color: #94a3b8; display: flex; justify-content: space-between;">
-            <span>Upload</span><span id="netUp" style="color: #f59e0b; font-weight: 700;">--</span>
+          <div class="hw-card-mid">
+            <div class="hw-val" id="gCpuVal">--%</div>
+            <div class="hw-bar-track"><div class="hw-bar-fill" id="gCpuBar"></div></div>
+            <div class="hw-sub" id="gCpuName">--</div>
+          </div>
+          <div class="hw-card-foot">
+            <span>RAM</span><span class="hw-foot-val" id="gRam">--</span>
           </div>
         </div>
 
-        <div class="glass" style="padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-color: rgba(168,85,247,0.32);">
-          <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;"><span style="color: #c084fc;">Latência</span><span id="gLoss" style="color: #10b981; font-family: monospace;">--</span></div>
-          <div>
-            <div style="font-size: clamp(22px, 3.8vw, 30px); font-weight: 900; font-variant-numeric: tabular-nums;" id="gPing">-- ms</div>
-            <div class="bar-bg"><div class="bar-fill" id="gPingBar" style="width: 0%; background: #c084fc;"></div></div>
-            <div style="font-size: 10px; color: #cbd5e1;" id="gPingAvg">Média -- ms</div>
+        <div class="glass hw-card">
+          <div class="hw-card-top">
+            <div class="hw-card-label">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+              <span class="hw-kicker">Rede</span>
+            </div>
+            <span class="hw-tag accent">RX/TX</span>
           </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 5px; font-size: 10px; font-family: monospace; color: #94a3b8; display: flex; justify-content: space-between;">
-            <span>Host</span><span id="gPingHost" style="color: #ffffff;">--</span>
+          <div class="hw-card-mid">
+            <div class="hw-val" id="netDown">--</div>
+            <div class="hw-bar-track"><div class="hw-bar-fill is-accent" id="netRateBar"></div></div>
+            <div class="hw-sub">Download atual</div>
+          </div>
+          <div class="hw-card-foot">
+            <span>Upload</span><span class="hw-foot-val" id="netUp">--</span>
+          </div>
+        </div>
+
+        <div class="glass hw-card" id="cardGPing">
+          <div class="hw-card-top">
+            <div class="hw-card-label">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+              <span class="hw-kicker">Ping</span>
+            </div>
+            <span class="hw-tag accent" id="gLoss">--</span>
+          </div>
+          <div class="hw-card-mid">
+            <div class="hw-val" id="gPing">-- ms</div>
+            <div class="hw-bar-track"><div class="hw-bar-fill" id="gPingBar"></div></div>
+            <div class="hw-sub" id="gPingAvg">Média -- ms</div>
+          </div>
+          <div class="hw-card-foot">
+            <span>Host</span><span class="hw-foot-val" id="gPingHost">--</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TELA 6: AGENDA & FEEDS (100% REAL) -->
+    <!-- TELA 6: AGENDA & FEEDS (100% REAL, INTEGRADA AO TEMA ATIVO) -->
     <div class="page" data-page="feeds">
+      <div class="af-head-bar">
+        <div class="af-head-left">
+          <span class="hw-live-dot"></span>
+          <span class="hw-head-title">Agenda &amp; Notícias</span>
+        </div>
+        <span class="af-wall" id="afWall">--:--</span>
+      </div>
       <div class="split-5-7">
-        <div class="glass" style="padding: 14px; display: flex; flex-direction: column; min-height: 0;">
-          <div class="page-head" style="margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 0 2px 6px 2px;">
-            <span class="page-head-title">Agenda</span>
-            <span id="calCount" style="font-size: 10px; color: #86efac; font-weight: 700;">--</span>
+        <div class="glass af-panel">
+          <div class="af-panel-head">
+            <div class="af-panel-title-wrap">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+              <span class="af-panel-title">Agenda</span>
+            </div>
+            <span id="calCount" class="af-pill">--</span>
           </div>
-          <div id="agendaList" class="scroll-y" style="flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 0;">
-            <div style="color: #94a3b8; font-size: 12px;">Carregando agenda...</div>
+          <div class="af-today-strip">
+            <span class="af-today-label">Hoje</span>
+            <span class="af-today-date" id="agendaTodayDate">---</span>
+          </div>
+          <div id="agendaList" class="scroll-y af-list">
+            <div class="af-empty">
+              <div class="af-empty-sub">Carregando agenda...</div>
+            </div>
           </div>
         </div>
 
-        <div class="glass" style="padding: 14px; display: flex; flex-direction: column; min-height: 0;">
-          <div class="page-head" style="margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
-            <span class="page-head-title" id="feedsTitle">Notícias & Feeds</span>
-            <span id="feedsCount" style="font-size: 10px; color: #38bdf8; font-weight: 700;">--</span>
+        <div class="glass af-panel">
+          <div class="af-panel-head">
+            <div class="af-panel-title-wrap">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+              <span class="af-panel-title" id="feedsTitle">Notícias &amp; Feeds</span>
+            </div>
+            <span id="feedsCount" class="af-pill accent">--</span>
           </div>
-          <div id="feedsList" class="scroll-y" style="flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 0;">
-            <div style="color: #94a3b8; font-size: 12px;">Carregando notícias...</div>
+          <div id="feedsList" class="scroll-y af-list">
+            <div class="af-empty">
+              <div class="af-empty-sub">Carregando notícias...</div>
+            </div>
           </div>
         </div>
       </div>
@@ -1843,6 +2422,10 @@
 
       const pw = document.getElementById('pomoWall');
       if (pw) pw.textContent = `${hh}:${mm}`;
+      const afw = document.getElementById('afWall');
+      if (afw) afw.textContent = `${hh}:${mm}`;
+      const atd = document.getElementById('agendaTodayDate');
+      if (atd) atd.textContent = `${DIAS[d.getDay()]} • ${String(d.getDate()).padStart(2, '0')} ${MESES[d.getMonth()].slice(0, 3).toUpperCase()}`;
 
       // StandBy Puro (Overlay exclusivo completo como no Mac)
       const sbH = document.getElementById('sbH');
@@ -2122,13 +2705,18 @@
       r.style.setProperty('--pd-soft', light ? (pal.text || '#0f172a') : '#cbd5e1');
       r.style.setProperty('--pd-clock', pal.clock || '#86efac');
       r.style.setProperty('--pd-clock-glow', rgbaFromHex(pal.clock || '#86efac', 0.24, 'rgba(134,239,172,0.24)'));
+      r.style.setProperty('--pd-clock-soft', rgbaFromHex(pal.clock || '#86efac', light ? 0.13 : 0.16, 'rgba(134,239,172,0.16)'));
+      r.style.setProperty('--pd-clock-border', rgbaFromHex(pal.clock || '#86efac', light ? 0.34 : 0.38, 'rgba(134,239,172,0.38)'));
       r.style.setProperty('--pd-on-clock', isLightHex(pal.clock || '#86efac') ? '#0b1220' : '#ffffff');
       r.style.setProperty('--pd-accent', pal.accent || '#2dd4bf');
       r.style.setProperty('--pd-accent-glow', rgbaFromHex(pal.accent || '#2dd4bf', 0.28, 'rgba(45,212,191,0.28)'));
+      r.style.setProperty('--pd-accent-soft', rgbaFromHex(pal.accent || '#2dd4bf', light ? 0.13 : 0.16, 'rgba(45,212,191,0.16)'));
+      r.style.setProperty('--pd-accent-border', rgbaFromHex(pal.accent || '#2dd4bf', light ? 0.34 : 0.38, 'rgba(45,212,191,0.38)'));
       r.style.setProperty('--pd-on-accent', isLightHex(pal.accent || '#2dd4bf') ? '#0b1220' : '#ffffff');
       r.style.setProperty('--pd-card-bg', rgbaFromHex(pal.cardBg || '#ffffff', op, 'rgba(255,255,255,0.06)'));
       r.style.setProperty('--pd-card-border', rgbaFromHex(pal.cardBorder || '#ffffff', light ? 0.65 : 0.24, 'rgba(255,255,255,0.13)'));
       r.style.setProperty('--pd-divider', light ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.14)');
+      r.style.setProperty('--pd-track', light ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.11)');
       r.style.setProperty('--pd-item-bg', light ? 'rgba(15,23,42,0.04)' : 'rgba(255,255,255,0.04)');
       r.style.setProperty('--pd-item-border', light ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.08)');
       r.style.setProperty('--pd-radius', radius + 'px');
@@ -2587,10 +3175,11 @@
       const isWork = teleMode === 'workstation';
       document.getElementById('viewWorkstation').style.display = isWork ? 'grid' : 'none';
       document.getElementById('viewGamer').style.display = isWork ? 'none' : 'grid';
-      document.getElementById('modeIcoWork').style.display = isWork ? 'block' : 'none';
-      document.getElementById('modeIcoGamer').style.display = isWork ? 'none' : 'block';
-      document.getElementById('modeLabel').textContent = isWork ? 'Modo Trabalho' : 'Modo Gamer';
-      document.getElementById('hwModeTitle').textContent = isWork ? 'Telemetria do Computador' : 'Desempenho & GPU (Modo Gamer)';
+      const bw = document.getElementById('btnModeWork');
+      const bg = document.getElementById('btnModeGamer');
+      if (bw) { bw.classList.toggle('on', isWork); bw.setAttribute('aria-selected', String(isWork)); }
+      if (bg) { bg.classList.toggle('on', !isWork); bg.setAttribute('aria-selected', String(!isWork)); }
+      document.getElementById('hwModeTitle').textContent = isWork ? 'Telemetria do Computador' : 'Desempenho & GPU';
     }
     applyTeleMode(teleMode);
 
@@ -2629,12 +3218,15 @@
 
         const pc = d.pc || {};
         const ping = d.ping || {};
+        const setHigh = (id, high) => { const el = document.getElementById(id); if (el) el.classList.toggle('hw-high', !!high); };
         const cpuPct = pc.cpu !== undefined ? Math.round(pc.cpu) : null;
         if (cpuPct !== null) {
           document.getElementById('cpuVal').textContent = `${cpuPct}%`;
           document.getElementById('cpuBar').style.width = `${Math.min(100, cpuPct)}%`;
           document.getElementById('gCpuVal').textContent = `${cpuPct}%`;
           document.getElementById('gCpuBar').style.width = `${Math.min(100, cpuPct)}%`;
+          setHigh('cardCpu', cpuPct >= 85);
+          setHigh('cardGCpu', cpuPct >= 85);
         }
         document.getElementById('cpuModel').textContent = pc.cpuName || '--';
         document.getElementById('gCpuName').textContent = pc.cpuName || '--';
@@ -2651,6 +3243,7 @@
           document.getElementById('ramTotal').textContent = `De ${tot.toFixed(1)} GB Total`;
           document.getElementById('ramAvail').textContent = `${avail} GB`;
           document.getElementById('gRam').textContent = `${used.toFixed(1)}/${tot.toFixed(1)} GB`;
+          setHigh('cardRam', pct >= 85);
         }
 
         if (pc.disks && pc.disks.length) {
@@ -2659,18 +3252,28 @@
           const used = Number(dk.usedGb || 0);
           const free = Math.max(0, tot - used);
           const pct = tot > 0 ? Math.round((used / tot) * 100) : 0;
-          document.getElementById('diskName').textContent = `Disco ${dk.name || 'C:'}`;
+          document.getElementById('diskName').textContent = `${dk.name || 'C:'}`;
           document.getElementById('diskFree').textContent = `${free} GB`;
           document.getElementById('diskBar').style.width = `${pct}%`;
           document.getElementById('diskTotal').textContent = `Livres de ${tot} GB`;
           document.getElementById('diskPct').textContent = `${pct}% Ocupado`;
+          setHigh('cardDisk', pct >= 90);
         }
 
         document.getElementById('pcUptime').textContent = fmtUptime(pc.uptimeSec);
-        document.getElementById('netStatus').textContent = 'ONLINE';
+        const netStatusEl = document.getElementById('netStatus');
+        netStatusEl.textContent = 'ONLINE';
+        netStatusEl.classList.remove('status-off');
+        netStatusEl.classList.add('status-ok');
         const ms = ping.ms !== undefined && ping.ms !== null ? Math.round(ping.ms) : null;
         document.getElementById('netPing').textContent = ms !== null ? `Latência ${ms} ms` : 'Rede local ativa';
         document.getElementById('netLoss').textContent = ping.lossPct !== undefined ? `${ping.lossPct}% LOSS` : 'OK';
+        const netBarEl = document.getElementById('netBar');
+        if (netBarEl) {
+          netBarEl.classList.remove('is-off');
+          const healthPct = ms !== null ? Math.max(18, Math.min(100, Math.round(100 - ms * 0.45))) : 100;
+          netBarEl.style.width = `${healthPct}%`;
+        }
 
         // Gamer view (100% real)
         const gpu = pc.gpu || {};
@@ -2679,15 +3282,24 @@
         if (gpu.temp !== null && gpu.temp !== undefined) gpuParts.push(`${Math.round(gpu.temp)}°C`);
         if (gpu.util !== null && gpu.util !== undefined) gpuParts.push(`${Math.round(gpu.util)}%`);
         document.getElementById('gpuMain').textContent = gpuParts.length ? gpuParts.join(' • ') : '--';
-        document.getElementById('gpuBar').style.width = `${Math.min(100, Math.round(gpu.util || 0))}%`;
+        const gpuUtil = Math.min(100, Math.round(gpu.util || 0));
+        document.getElementById('gpuBar').style.width = `${gpuUtil}%`;
+        setHigh('cardGpu', gpuUtil >= 85 || (gpu.temp !== null && gpu.temp !== undefined && gpu.temp >= 82));
         document.getElementById('gpuName').textContent = gpu.name || 'Sem GPU detectada';
         document.getElementById('gpuVram').textContent = gpu.vramTotal ? `${Number(gpu.vramUsed || 0).toFixed(2)} / ${Number(gpu.vramTotal).toFixed(2)} GB` : '--';
 
         document.getElementById('netDown').textContent = fmtRate(pc.netDownBps);
         document.getElementById('netUp').textContent = fmtRate(pc.netUpBps);
+        const netRateBar = document.getElementById('netRateBar');
+        if (netRateBar) {
+          const bps = Math.max(0, Number(pc.netDownBps || 0));
+          const ratePct = bps <= 0 ? 4 : Math.min(100, Math.max(8, Math.round((Math.log10(bps / 1024 + 1) / 5) * 100)));
+          netRateBar.style.width = `${ratePct}%`;
+        }
 
         document.getElementById('gPing').textContent = ms !== null ? `${ms} ms` : '--';
         document.getElementById('gPingBar').style.width = ms !== null ? `${Math.min(100, ms)}%` : '0%';
+        setHigh('cardGPing', ms !== null && ms >= 100);
         document.getElementById('gPingAvg').textContent = ping.avgMs !== undefined ? `Média ${Math.round(ping.avgMs)} ms` : '--';
         document.getElementById('gLoss').textContent = ping.lossPct !== undefined ? `${ping.lossPct}% LOSS` : '--';
         document.getElementById('gPingHost').textContent = ping.host || '--';
@@ -2696,7 +3308,12 @@
         offlineSeconds = 0;
         evaluateStandby();
       } catch (_) {
-        document.getElementById('netStatus').textContent = 'OFFLINE';
+        const netStatusEl = document.getElementById('netStatus');
+        netStatusEl.textContent = 'OFFLINE';
+        netStatusEl.classList.remove('status-ok');
+        netStatusEl.classList.add('status-off');
+        const netBarEl = document.getElementById('netBar');
+        if (netBarEl) { netBarEl.classList.add('is-off'); netBarEl.style.width = '100%'; }
         offlineSeconds += 1.5;
         evaluateStandby();
       }
@@ -2882,48 +3499,60 @@
           if (statusBox) statusBox.style.display = 'none';
         }
 
-        // Atualiza coluna Agenda (Tela 5) — Lista os compromissos futuros com destaque ao mais próximo
+        // Atualiza coluna Agenda (Tela 6) — Lista os compromissos futuros no estilo do tema ativo
         document.getElementById('calCount').textContent = `${events.length} evento${events.length === 1 ? '' : 's'}`;
         const list = document.getElementById('agendaList');
         list.textContent = '';
         if (!events.length) {
           const empty = document.createElement('div');
-          empty.style.cssText = 'color:var(--pd-muted);font-size:12px;padding:12px 0;';
-          empty.textContent = 'Nenhum compromisso próximo na agenda.';
+          empty.className = 'af-empty';
+          const ico = document.createElement('div');
+          ico.className = 'af-empty-ico';
+          ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 15l2 2 4-4"/></svg>';
+          const et = document.createElement('div');
+          et.className = 'af-empty-title';
+          et.textContent = 'Agenda livre';
+          const es = document.createElement('div');
+          es.className = 'af-empty-sub';
+          es.textContent = 'Nenhum compromisso próximo';
+          empty.appendChild(ico);
+          empty.appendChild(et);
+          empty.appendChild(es);
           list.appendChild(empty);
           return;
         }
         for (let i = 0; i < Math.min(events.length, 25); i++) {
           const ev = events[i];
           const isNext = (i === 0);
+          const isOngoing = !ev.allDay && ev.start <= now && (ev.end || ev.start) > now;
           const rel = getEventRelative(ev.start, ev.allDay);
           const row = document.createElement('div');
-          row.style.cssText = 'padding:9px 11px;border-radius:10px;background:var(--pd-item-bg);border:1px solid ' + (isNext ? 'var(--pd-accent)' : 'var(--pd-item-border)') + ';position:relative;transition:border-color .2s;';
+          row.className = 'cal-item' + (isNext ? ' is-next' : '');
 
           const meta = document.createElement('div');
-          meta.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;';
+          meta.className = 'cal-meta';
 
           const dateTag = document.createElement('span');
-          dateTag.style.cssText = 'color:var(--pd-accent);letter-spacing:0.3px;';
+          dateTag.className = 'cal-time';
           dateTag.textContent = `${rel.tag} • ${rel.timeStr}`;
           meta.appendChild(dateTag);
 
           if (isNext) {
             const nextBadge = document.createElement('span');
-            nextBadge.style.cssText = 'font-size:9px;font-weight:800;padding:1px 5px;border-radius:4px;background:rgba(59,130,246,0.18);color:var(--pd-accent);letter-spacing:0.5px;';
-            nextBadge.textContent = 'PRÓXIMO';
+            nextBadge.className = 'cal-badge';
+            nextBadge.textContent = isOngoing ? 'AGORA' : 'PRÓXIMO';
             meta.appendChild(nextBadge);
           }
 
           const title = document.createElement('div');
-          title.style.cssText = 'font-size:12px;font-weight:700;color:var(--pd-text);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+          title.className = 'cal-title';
           title.textContent = ev.title;
 
           row.appendChild(meta);
           row.appendChild(title);
           if (ev.location) {
             const loc = document.createElement('div');
-            loc.style.cssText = 'font-size:10px;color:var(--pd-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+            loc.className = 'cal-loc';
             loc.textContent = ev.location;
             row.appendChild(loc);
           }
@@ -2934,7 +3563,7 @@
     fetchCalendar();
     setInterval(fetchCalendar, 60000);
 
-    // Tela 5: Feeds & Notícias Reais (/api/feeds)
+    // Tela 6: Feeds & Notícias Reais (/api/feeds)
     function fmtRel(ms) {
       if (!ms) return '';
       const diffMin = Math.max(0, Math.floor((Date.now() - ms) / 60000));
@@ -2955,27 +3584,39 @@
         list.textContent = '';
         if (!items.length) {
           const empty = document.createElement('div');
-          empty.style.cssText = 'color:var(--pd-muted);font-size:12px;padding:12px 0;';
-          empty.textContent = 'Nenhum feed carregado.';
+          empty.className = 'af-empty';
+          const ico = document.createElement('div');
+          ico.className = 'af-empty-ico';
+          ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>';
+          const et = document.createElement('div');
+          et.className = 'af-empty-title';
+          et.textContent = 'Sem notícias';
+          const es = document.createElement('div');
+          es.className = 'af-empty-sub';
+          es.textContent = 'Nenhum feed carregado';
+          empty.appendChild(ico);
+          empty.appendChild(et);
+          empty.appendChild(es);
           list.appendChild(empty);
           return;
         }
         for (const it of items.slice(0, 15)) {
           const row = document.createElement('div');
-          row.className = it.openable ? 'tactile' : '';
-          row.style.cssText = 'padding:9px 10px;border-radius:10px;background:var(--pd-item-bg);border:1px solid var(--pd-item-border);';
+          row.className = 'feed-item' + (it.openable ? ' tactile' : '');
           const meta = document.createElement('div');
-          meta.style.cssText = 'display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:var(--pd-accent);';
+          meta.className = 'feed-meta';
           const src = document.createElement('span');
+          src.className = 'feed-src';
           src.textContent = it.source || it.category || 'Feed';
           const tm = document.createElement('span');
-          tm.style.color = 'var(--pd-muted)';
-          tm.textContent = fmtRel(it.published);
+          tm.className = 'feed-time';
+          const relTime = fmtRel(it.published);
+          tm.textContent = it.openable ? `${relTime}${relTime ? ' ' : ''}↗` : relTime;
           meta.appendChild(src);
           meta.appendChild(tm);
 
           const title = document.createElement('div');
-          title.style.cssText = 'font-size:12px;font-weight:700;color:var(--pd-text);margin-top:3px;line-height:1.3;';
+          title.className = 'feed-title';
           title.textContent = it.title;
           row.appendChild(meta);
           row.appendChild(title);
