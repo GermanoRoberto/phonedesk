@@ -13,7 +13,7 @@
     <Product>Nuvra Dock</Product>
     <Company>Nuvra Dock</Company>
     <Description>Nuvra Dock desktop agent: Smart Desk Panel and Control Deck.</Description>
-    <Version>1.0.7</Version>
+    <Version>1.0.8</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
@@ -51,8 +51,9 @@
 
   <!--
     NOTA DE MANUTENÇÃO (CHECKLIST OBRIGATÓRIO DE RELEASE / ATUALIZAÇÃO):
-    1. Sempre manter index.html (raiz) e panel/index.html 100% IDÊNTICOS antes de compilar ou subir tag:
-       este .csproj embute panel/index.html como "www/index.html" dentro do binário NuvraDockAgent.
+    1. A fonte única do painel é panel/index.html: este .csproj o embute como "www/index.html" no binário
+       NuvraDockAgent e o target SyncRootIndexHtml copia para index.html na raiz a cada build (a cópia da raiz
+       não é versionada; ela serve o modo de desenvolvimento e os pacotes de release). Edite só panel/index.html.
     2. Em produção (agente instalado), Program.cs prioriza o "www/index.html" embutido no executável para
        impedir que um index.html órfão de versão antiga no disco congele os temas/relógios após auto-update.
     3. O APK Android (NuvraDock.apk) também é embutido aqui e compilado automaticamente a partir da tag
@@ -82,4 +83,11 @@
   <ItemGroup>
     <InternalsVisibleTo Include="PhoneBox.Agent.Tests" />
   </ItemGroup>
+
+  <!-- Gera index.html na raiz do repositório a partir de panel/index.html (não editar a cópia da raiz). -->
+  <Target Name="SyncRootIndexHtml" BeforeTargets="BeforeBuild"
+          Inputs="..\..\panel\index.html" Outputs="..\..\index.html"
+          Condition="Exists('..\..\panel\index.html')">
+    <Copy SourceFiles="..\..\panel\index.html" DestinationFiles="..\..\index.html" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

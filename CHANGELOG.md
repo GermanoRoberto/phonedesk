@@ -4,6 +4,43 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
+## [1.0.8]
+
+### Segurança
+- **Rotas liberadas pela rede local** limitadas às que o painel usa.
+- **APK assinado com chave de release privada:** o `release.yml` deixou de assinar o `NuvraDock.apk` com o `android/app/debug.keystore` commitado (senha pública `android`), que permitia a qualquer pessoa gerar APKs com a mesma assinatura. A chave agora vem dos secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`, e o `debug.keystore` foi removido do repositório. Veja `docs/ANDROID_SIGNING.md`.
+
+### Correções
+- **Tela preta ao abrir pelo ADB Wi-Fi:** com o celular conectado só por ADB Wi-Fi não existe `adb reverse`, então o app abria `127.0.0.1` e ficava escuro. Agora o agente abre o app pelo IP do PC na rede (`http://<IP do PC>:8770/`), já com o token, e reconhece o celular pelo serial (`ro.serialno`) também no Wi-Fi; se o mesmo aparelho estiver no cabo, o cabo tem preferência.
+- **Ícones dos atalhos e capa do álbum:** `/api/shortcuts/icon` e `/api/art` eram carregados por `<img>` sem o token e davam `401` na porta `8770`; agora são buscados com o token.
+- **Relógio Flip ilegível nos temas claros** e formato 12h "automático" ignorado (agora com selo AM/PM e sem zero à esquerda).
+- **Papel de parede** que falhava ao carregar agora tenta de novo; **CSS personalizado** passa a valer em qualquer tema.
+- **Brilho do modo StandBy** não fica mais preso depois de recarregar a página.
+- **Papel de parede com token no painel:** a imagem de `/api/wallpaper` agora é buscada com o token Bearer (via `fetch`) em vez de um `url()` CSS sem autenticação, que passou a falhar desde que a `1.0.7` tornou o token obrigatório também em loopback na porta `8770`.
+- **Instalador do Windows (`install.ps1`) no PowerShell 5.1:** removido o BOM UTF-8 e o script foi envolvido em um scriptblock para funcionar com `irm | iex`; os arquivos extraídos passam por `Unblock-File` e o instalador explica o bloqueio do Controle Inteligente de Aplicativos do Windows 11.
+- **Reconexão do ADB por Wi-Fi após reiniciar o PC:** aparelhos já memorizados em `wifi-adb-devices.json` voltam a ser reconectados (`adb connect IP:5555`) mesmo com `lan.adbWifiAuto` desligado. O provisionamento de um celular novo via `adb tcpip 5555` continua sendo opt-in.
+- **Lista de celulares no Studio:** a lista é recarregada sozinha quando um aparelho conecta ou desconecta.
+
+### Novidades & Melhorias
+- **Reconexão automática do painel:** após 30 s sem resposta do PC o painel tenta reconectar sozinho (alternando entre USB e o endereço da rede).
+- **Deck com botões quadrados** e grade centralizada.
+- **Studio:** as opções de tema repetidas em Geral › Display foram escondidas; ficam só em Temas.
+- **Painel abre ao conectar:** `display.openOnConnect` passa a vir **ativado por padrão**, acordando o celular e abrindo o Nuvra Dock quando ele conecta por USB ou ADB Wi-Fi.
+- **Telemetria e Agenda/Feeds com o tema ativo:** as duas páginas do painel agora seguem as cores, a tipografia e o layout do tema selecionado.
+- **Documentação do Windows 11:** `README.md` e `README.en.md` explicam o aviso do Controle Inteligente de Aplicativos e trazem a instalação manual com `Unblock-File`.
+- **Guia macOS & Linux atualizado:** `docs/MAC_LINUX_IMPLEMENTATION_GUIDE.md` corrigido para a versão atual e para o comportamento real das portas (token obrigatório também em loopback na `8770`).
+
+### Atenção ao atualizar
+- **Reinstalação única do app Android:** como a assinatura mudou, quem instalou o APK manualmente precisa desinstalar o Nuvra Dock do celular antes de instalar esta versão. Pelo cabo USB o agente faz isso sozinho.
+- **ADB Wi-Fi sem cabo:** o celular precisa alcançar a porta `8770` do PC pela rede; se o firewall bloquear, libere a porta na rede privada.
+- **`openOnConnect`:** o novo padrão só vale para um `config.json` que ainda não tenha o campo `display.openOnConnect`. Se você prefere que o painel não abra sozinho, desligue a opção no Studio ou defina `"openOnConnect": false` em `display`.
+- **ADB Wi-Fi:** se você não quer que o agente reconecte aparelhos memorizados, remova-os de `wifi-adb-devices.json` (na pasta de configuração) ou desative a LAN.
+
+### Interno
+- `ci.yml` passa a rodar apenas manualmente (`workflow_dispatch`) enquanto o faturamento do GitHub Actions estiver desativado.
+
+---
+
 ## [1.0.7]
 
 ### Segurança

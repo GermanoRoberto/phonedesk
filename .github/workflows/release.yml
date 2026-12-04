@@ -18,8 +18,24 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - name: Build and sign NuvraDock.apk from tag version
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
+          for v in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS; do
+            if [ -z "${!v:-}" ]; then
+              echo "::error::Secret $v is not set. See docs/ANDROID_SIGNING.md."
+              exit 1
+            fi
+          done
+          KEYSTORE="$RUNNER_TEMP/release.keystore"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
+          chmod 600 "$KEYSTORE"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          export ANDROID_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
           VER="${GITHUB_REF_NAME#v}"
           IFS='.' read -r MAJ MIN PAT <<< "${VER%%-*}"
           VCODE=$(( ${MAJ:-1} * 10000 + ${MIN:-0} * 100 + ${PAT:-0} ))
@@ -44,8 +60,8 @@ jobs:
           cp /tmp/apkbuild/linked.apk /tmp/apkbuild/unaligned.apk
           jar -uf /tmp/apkbuild/unaligned.apk -C /tmp/apkbuild/dex classes.dex
           "$BT/zipalign" -f -p 4 /tmp/apkbuild/unaligned.apk /tmp/apkbuild/NuvraDock.apk
-          "$BT/apksigner" sign --ks android/app/debug.keystore --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey /tmp/apkbuild/NuvraDock.apk
-          "$BT/apksigner" verify --verbose /tmp/apkbuild/NuvraDock.apk
+          "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --ks-key-alias "$ANDROID_KEY_ALIAS" /tmp/apkbuild/NuvraDock.apk
+          "$BT/apksigner" verify --verbose --print-certs /tmp/apkbuild/NuvraDock.apk
           "$BT/aapt2" dump badging /tmp/apkbuild/NuvraDock.apk | grep "^package:"
           cp /tmp/apkbuild/NuvraDock.apk NuvraDock.apk
       - uses: actions/upload-artifact@v4
@@ -70,7 +86,8 @@ jobs:
         run: |
           $ver = "${{ github.ref_name }}".TrimStart('v')
           dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0-windows10.0.19041.0 -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$ver -o out/win-x64
-          foreach ($f in @('index.html','manifest.json','sw.js','icon.svg','NuvraDock.apk')) { Copy-Item $f out/win-x64/ -Force }
+          Copy-Item panel/index.html out/win-x64/index.html -Force
+          foreach ($f in @('manifest.json','sw.js','icon.svg','NuvraDock.apk')) { Copy-Item $f out/win-x64/ -Force }
           Compress-Archive -Path out/win-x64/* -DestinationPath "NuvraDockAgent-$ver-win-x64.zip"
       - uses: actions/upload-artifact@v4
         with:
@@ -96,7 +113,8 @@ jobs:
         run: |
           VER="${GITHUB_REF_NAME#v}"
           dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0 -r "${{ matrix.rid }}" --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version="${VER}" -o "out/${{ matrix.rid }}"
-          cp index.html manifest.json sw.js icon.svg NuvraDock.apk "out/${{ matrix.rid }}/"
+          cp panel/index.html "out/${{ matrix.rid }}/index.html"
+          cp manifest.json sw.js icon.svg NuvraDock.apk "out/${{ matrix.rid }}/"
           tar -czf "NuvraDockAgent-${VER}-${{ matrix.rid }}.tar.gz" -C "out/${{ matrix.rid }}" .
       - uses: actions/upload-artifact@v4
         with:
@@ -122,7 +140,8 @@ jobs:
         run: |
           VER="${GITHUB_REF_NAME#v}"
           dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0 -r "${{ matrix.rid }}" --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version="${VER}" -o "out/${{ matrix.rid }}"
-          cp index.html manifest.json sw.js icon.svg NuvraDock.apk "out/${{ matrix.rid }}/"
+          cp panel/index.html "out/${{ matrix.rid }}/index.html"
+          cp manifest.json sw.js icon.svg NuvraDock.apk "out/${{ matrix.rid }}/"
           tar -czf "NuvraDockAgent-${VER}-${{ matrix.rid }}.tar.gz" -C "out/${{ matrix.rid }}" .
       - uses: actions/upload-artifact@v4
         with:

@@ -13,9 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check index.html and panel/index.html parity
-        run: cmp -s index.html panel/index.html
-
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'

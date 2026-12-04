@@ -9,9 +9,8 @@ __pycache__/
 *$py.class
 *.log
 
-# Upstream reference checkout & local scratch / tests
+# Upstream reference checkout & local scratch
 upstream/
-tests/
 *.apk
 
 # OS / Editor
@@ -19,13 +18,20 @@ tests/
 Thumbs.db
 .vscode/
 .idea/
-android/app/build/classes/
-android/app/build/dex_new/
-android/app/build/*unaligned*
-android/app/build/*aligned*
+android/app/build/
 dist/
 publish/
 *.zip
 *.tar.gz
 *.idsig
 SHA256SUMS-*.txt
+
+# Arquivos gerados ou locais (não versionar)
+# /index.html é copiado de panel/index.html pelo build do agente (NuvraDock.Agent.csproj)
+/index.html
+# config.json pessoal usado em testes locais; o padrão fica em agent/NuvraDock.Agent/config.default*.json
+/config.json
+config.json.bak
+# Signing keys (never commit)
+*.keystore
+*.jks
