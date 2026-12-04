@@ -29,3 +29,7 @@ publish/
 *.tar.gz
 *.idsig
 SHA256SUMS-*.txt
+
+# Signing keys (never commit)
+*.keystore
+*.jks

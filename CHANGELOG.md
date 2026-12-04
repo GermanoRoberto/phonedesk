@@ -4,6 +4,16 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
+## [Não lançado]
+
+### Segurança
+- **APK assinado com chave de release privada:** o `release.yml` deixou de assinar o `NuvraDock.apk` com o `android/app/debug.keystore` commitado (senha pública `android`), que permitia a qualquer pessoa gerar APKs com a mesma assinatura. A chave agora vem dos secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`, e o `debug.keystore` foi removido do repositório. Veja `docs/ANDROID_SIGNING.md`.
+
+### Atenção ao atualizar
+- **Reinstalação única do app Android:** como a assinatura mudou, quem instalou o APK manualmente precisa desinstalar o Nuvra Dock do celular antes de instalar esta versão. Pelo cabo USB o agente faz isso sozinho.
+
+---
+
 ## [1.0.7]
 
 ### Segurança
