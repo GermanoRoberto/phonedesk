@@ -1,4 +1,4 @@
-# Nuvra Dock v1.0.4 — Guia de Arquitetura e Compilação (macOS & Linux)
+# Nuvra Dock v1.0.8 — Guia de Arquitetura e Compilação (macOS & Linux)
 
 Este documento descreve a arquitetura cross-platform do **Nuvra Dock** (`NuvraDockAgent`) e como compilar a partir do código-fonte no **macOS** (Apple Silicon, Intel e Hackintosh) e **Linux** (x64 e ARM64).
 
@@ -14,8 +14,9 @@ Este documento descreve a arquitetura cross-platform do **Nuvra Dock** (`NuvraDo
 | Porta | Interface | Função |
 | :--- | :--- | :--- |
 | `8765` | `127.0.0.1` (somente local) | **Nuvra Dock Studio** (`settings.html` embutido) e API administrativa |
-| `8770` | `0.0.0.0` (LAN + `adb reverse`) | **Painel Web do Celular** (`index.html`) + APIs do painel (protegidas por token na LAN; livres em `127.0.0.1` via USB) |
-| `8766` | `0.0.0.0` (HTTPS LAN) | API segura com certificado fixado |
+| `8770` | `0.0.0.0` por padrão, ou a interface de `lan.webBindAddress` (LAN + `adb reverse`) | **Painel Web do Celular** (`index.html`) + APIs do painel, em **HTTP puro**. Exige o token Bearer de 256 bits em `/api/*` **na LAN e também em loopback** (`127.0.0.1` via `adb reverse`); no USB o token chega ao app pelo extra `auth_token` da intent. Rotas administrativas (`/settings`, `PUT /api/settings`, `/api/update/*`, `/api/restart`) são bloqueadas com `403` em qualquer origem, e há rate limit (`429` por 5 min após 10 tokens inválidos em 60 s). Só sobe com `lan.webEnabled`. |
+| `8766` | `0.0.0.0` (HTTPS LAN) | API TLS com certificado autoassinado fixado (pinning) e token. Só sobe com `lan.enabled`. |
+| porta livre | `127.0.0.1` (TLS) | `UsbLink`: ponta do túnel USB para clientes nativos, com o mesmo certificado fixado. |
 
 ---
 
@@ -55,4 +56,4 @@ dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -f net10.0 -r linux-
 dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -f net10.0 -r linux-arm64 --self-contained -p:PublishSingleFile=true -c Release -o dist/linux-arm64
 ```
 
-O `NuvraDock.apk`, `settings.html` e `panel/index.html` já são embutidos automaticamente no executável no momento do `dotnet publish`.
+O `settings.html` e os arquivos de `panel/` são embutidos automaticamente no executável no momento do `dotnet publish`. O `NuvraDock.apk` só é embutido se existir na raiz do repositório (`./NuvraDock.apk`) antes do publish; o workflow de release gera esse arquivo a partir de `android/`. Sem ele, o agente compila normalmente, mas não consegue instalar o app no celular sozinho.
