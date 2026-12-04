@@ -893,14 +893,15 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         .Any(p => p.Length >= 2 && p[^2] == webRule && p[^1] == webRule);
 
     /// <summary>
-    /// Opt-in automatic ADB-over-Wi-Fi provisioning and reconnection (Windows, macOS &amp; Linux):
-    /// Only runs when <see cref="LanConfig.AdbWifiAuto"/> is explicitly enabled by the user (disabled by default
-    /// so TCP port 5555 is never opened on the phone without consent).
+    /// Wireless ADB reconciliation (Windows, macOS &amp; Linux):
+    /// - Provisioning a USB-attached phone with <c>adb tcpip 5555</c> is strictly opt-in via <see cref="LanConfig.AdbWifiAuto"/>
+    ///   (disabled by default so TCP port 5555 is never opened on a phone without user consent).
+    /// - Reconnecting already-remembered wireless devices in <c>wifi-adb-devices.json</c> (and remembering active
+    ///   <c>IP:5555</c> sessions) always runs when LAN is enabled so existing Wi-Fi ADB setups survive PC reboots.
     /// </summary>
     private async Task<string> ReconcileWirelessAdbAsync(string adb, string listed, CancellationToken ct)
     {
         var lan = cfg.Get().Lan;
-        if (!lan.AdbWifiAuto) return listed;
         if (!lan.Enabled && !lan.WebEnabled) return listed;
 
         var rows = listed.Split('\n').Skip(1)
@@ -918,35 +919,38 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         var mapDirty = false;
         var changed = false;
 
-        foreach (var usbSerial in usbDevices)
+        if (lan.AdbWifiAuto)
         {
-            if (!_wifiProvisioned.Add(usbSerial)) continue;
-            try
+            foreach (var usbSerial in usbDevices)
             {
-                var ipOut = await Adb(adb, $"-s {usbSerial} shell ip -f inet addr show", ct, anyExit: true);
-                var phoneIp = ExtractAndroidWifiIpv4(ipOut);
-                if (phoneIp is null) continue;
+                if (!_wifiProvisioned.Add(usbSerial)) continue;
+                try
+                {
+                    var ipOut = await Adb(adb, $"-s {usbSerial} shell ip -f inet addr show", ct, anyExit: true);
+                    var phoneIp = ExtractAndroidWifiIpv4(ipOut);
+                    if (phoneIp is null) continue;
 
-                if (!savedMap.TryGetValue(usbSerial, out var prevIp) || prevIp != phoneIp)
-                {
-                    savedMap[usbSerial] = phoneIp;
-                    mapDirty = true;
-                }
+                    if (!savedMap.TryGetValue(usbSerial, out var prevIp) || prevIp != phoneIp)
+                    {
+                        savedMap[usbSerial] = phoneIp;
+                        mapDirty = true;
+                    }
 
-                var curPort = (await Adb(adb, $"-s {usbSerial} shell getprop service.adb.tcp.port", ct, anyExit: true)).Trim();
-                if (curPort != WifiAdbPort.ToString())
-                {
-                    await Adb(adb, $"-s {usbSerial} tcpip {WifiAdbPort}", ct, anyExit: true);
-                    await Task.Delay(1500, ct);
+                    var curPort = (await Adb(adb, $"-s {usbSerial} shell getprop service.adb.tcp.port", ct, anyExit: true)).Trim();
+                    if (curPort != WifiAdbPort.ToString())
+                    {
+                        await Adb(adb, $"-s {usbSerial} tcpip {WifiAdbPort}", ct, anyExit: true);
+                        await Task.Delay(1500, ct);
+                    }
+                    var target = $"{phoneIp}:{WifiAdbPort}";
+                    if (!rows.Any(p => p[0] == target && p[1] == "device"))
+                    {
+                        await Adb(adb, $"connect {target}", ct, anyExit: true);
+                        changed = true;
+                    }
                 }
-                var target = $"{phoneIp}:{WifiAdbPort}";
-                if (!rows.Any(p => p[0] == target && p[1] == "device"))
-                {
-                    await Adb(adb, $"connect {target}", ct, anyExit: true);
-                    changed = true;
-                }
+                catch (Exception ex) when (ex is IOException or TimeoutException) { }
             }
-            catch (Exception ex) when (ex is IOException or TimeoutException) { }
         }
 
         // Also learn any already-connected wireless IP:5555 device so existing wireless sessions survive PC reboots automatically

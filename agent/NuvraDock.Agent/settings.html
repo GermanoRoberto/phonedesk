@@ -4262,6 +4262,7 @@ function renderLanStatus() {
     : lanInfo.active ? t('s.wifi.listening', { port: lanInfo.port }) : t('s.wifi.restartToListen');
 }
 
+let _lastInfoConnKey = null;
 async function loadInfo() {
   try {
     const i = await (await fetch('/api/info')).json();
@@ -4272,6 +4273,9 @@ async function loadInfo() {
       ? ((i.phoneModel && !i.phoneModel.startsWith('Web Panel')) ? `${i.phoneModel} · ${i.via || 'Wi-Fi'}` : t('s.conn.connected') + (i.via ? ' · ' + i.via : ''))
       : t('s.conn.notConnected');
     pill.querySelector('span').textContent = connLabel;
+    const connKey = `${!!i.connected}|${(i.devices || []).join(',')}`;
+    if (_lastInfoConnKey !== null && _lastInfoConnKey !== connKey) loadPhones();
+    _lastInfoConnKey = connKey;
     if (window.pdSyncDashboard) window.pdSyncDashboard(i, null);
     osName = i.os || 'windows';
     if ($('phoneMicCard')) { $('phoneMicCard').hidden = osName !== 'windows'; if (osName === 'windows') renderPhoneMicState(); }
