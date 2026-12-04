@@ -70,7 +70,8 @@ jobs:
         run: |
           $ver = "${{ github.ref_name }}".TrimStart('v')
           dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0-windows10.0.19041.0 -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$ver -o out/win-x64
-          foreach ($f in @('index.html','manifest.json','sw.js','icon.svg','NuvraDock.apk')) { Copy-Item $f out/win-x64/ -Force }
+          Copy-Item panel/index.html out/win-x64/index.html -Force
+          foreach ($f in @('manifest.json','sw.js','icon.svg','NuvraDock.apk')) { Copy-Item $f out/win-x64/ -Force }
           Compress-Archive -Path out/win-x64/* -DestinationPath "NuvraDockAgent-$ver-win-x64.zip"
       - uses: actions/upload-artifact@v4
         with:
@@ -96,7 +97,8 @@ jobs:
         run: |
           VER="${GITHUB_REF_NAME#v}"
           dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0 -r "${{ matrix.rid }}" --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version="${VER}" -o "out/${{ matrix.rid }}"
-          cp index.html manifest.json sw.js icon.svg NuvraDock.apk "out/${{ matrix.rid }}/"
+          cp panel/index.html "out/${{ matrix.rid }}/index.html"
+          cp manifest.json sw.js icon.svg NuvraDock.apk "out/${{ matrix.rid }}/"
           tar -czf "NuvraDockAgent-${VER}-${{ matrix.rid }}.tar.gz" -C "out/${{ matrix.rid }}" .
       - uses: actions/upload-artifact@v4
         with:
@@ -122,7 +124,8 @@ jobs:
         run: |
           VER="${GITHUB_REF_NAME#v}"
           dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -c Release -f net10.0 -r "${{ matrix.rid }}" --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version="${VER}" -o "out/${{ matrix.rid }}"
-          cp index.html manifest.json sw.js icon.svg NuvraDock.apk "out/${{ matrix.rid }}/"
+          cp panel/index.html "out/${{ matrix.rid }}/index.html"
+          cp manifest.json sw.js icon.svg NuvraDock.apk "out/${{ matrix.rid }}/"
           tar -czf "NuvraDockAgent-${VER}-${{ matrix.rid }}.tar.gz" -C "out/${{ matrix.rid }}" .
       - uses: actions/upload-artifact@v4
         with:
