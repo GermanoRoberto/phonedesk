@@ -42,13 +42,62 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
     {
         var act = ActivityFor(device);
         var lan = cfg.Get().Lan;
-        if (act == PhoneDeskActivity && lan.WebEnabled && lan.WebRequireToken && !string.IsNullOrWhiteSpace(lan.Token))
-        {
-            var url = $"http://127.0.0.1:{lan.WebPort}/";
-            return $"am start -n {act} --es url \"{url}\" --es auth_token \"{lan.Token}\"";
-        }
-        return $"am start -n {act}";
+        if (act != PhoneDeskActivity || !lan.WebEnabled) return $"am start -n {act}";
+        // Over USB the phone reaches the agent through the adb reverse tunnel (127.0.0.1 on the phone). Over Wi-Fi ADB
+        // "adb reverse" is not available on many phones, so the app is pointed straight at this computer's LAN address.
+        var host = IsWireless(device) ? LanHostFor(device) : "127.0.0.1";
+        if (host is null) return $"am start -n {act}";
+        var url = $"http://{host}:{lan.WebPort}/";
+        var token = lan.WebRequireToken && !string.IsNullOrWhiteSpace(lan.Token) ? $" --es auth_token \"{lan.Token}\"" : "";
+        return $"am start -n {act} --es url \"{url}\"{token}";
     }
+
+    /// <summary>An adb transport over TCP (Wi-Fi ADB, "IP:port"), not a USB serial or an emulator.</summary>
+    internal static bool IsWireless(string device) =>
+        device.Contains(':') && !device.StartsWith("emulator-", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>This computer's LAN address for a phone on Wi-Fi ADB: the one on the phone's own /24 when there is one.</summary>
+    private static string? LanHostFor(string device) => PickLanHost(device, Lan.Addresses());
+
+    internal static string? PickLanHost(string device, IReadOnlyList<string> hosts)
+    {
+        if (hosts.Count == 0) return null;
+        var ip = device[..device.LastIndexOf(':')];
+        var prefix = ip.LastIndexOf('.') is var dot and > 0 ? ip[..(dot + 1)] : null;
+        return (prefix is null ? null : hosts.FirstOrDefault(h => h.StartsWith(prefix, StringComparison.Ordinal))) ?? hosts[0];
+    }
+
+    /// <summary>
+    /// Applies Settings › Phone connection (deviceSerial) to the attached transports. A phone on Wi-Fi ADB is listed as
+    /// "IP:5555", not by its serial, so its real serial (ro.serialno) is compared too: the chosen phone is kept over
+    /// Wi-Fi as well. When the same phone is attached over USB and Wi-Fi, only the USB transport is kept.
+    /// </summary>
+    internal static string[] SelectDevices(IReadOnlyList<(string Transport, string? Serial)> attached, string? chosen)
+    {
+        var picked = attached.Where(a => string.IsNullOrEmpty(chosen) || a.Transport == chosen || a.Serial == chosen).ToList();
+        var usbSerials = picked.Where(a => !IsWireless(a.Transport)).Select(a => a.Transport).ToHashSet(StringComparer.Ordinal);
+        return picked.Where(a => !IsWireless(a.Transport) || a.Serial is null || !usbSerials.Contains(a.Serial))
+            .Select(a => a.Transport).ToArray();
+    }
+
+    private readonly Dictionary<string, string?> _hwSerial = [];        // Wi-Fi ADB transport -> the phone's ro.serialno
+    private readonly HashSet<string> _wirelessOpened = [];               // Wi-Fi ADB transports the panel was opened on
+
+    private async Task<string?> HardwareSerialAsync(string adb, string transport, CancellationToken ct)
+    {
+        if (!IsWireless(transport)) return transport;
+        if (_hwSerial.TryGetValue(transport, out var known)) return known;
+        string? serial = null;
+        try
+        {
+            var answer = (await Adb(adb, ["-s", transport, "shell", "getprop", "ro.serialno"], ct, anyExit: true)).Trim();
+            if (answer.Length is > 0 and < 64 && answer.All(char.IsAsciiLetterOrDigit)) serial = answer;
+        }
+        catch (Exception ex) when (ex is IOException or TimeoutException) { return null; } // asked again next round
+        _hwSerial[transport] = serial;
+        return serial;
+    }
+
     private readonly Dictionary<string, long> _keyTriedAt = []; // serial -> when its key was last asked for (Ensure only)
     private readonly HashSet<string> _oldApp = [];              // phones already told that their app is too old
     private readonly HashSet<string> _reverseSet = [];          // phones whose reverse rule this agent set (read only for Android 5 and 6)
@@ -570,7 +619,11 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
             .ToArray();
         _all = devices;
         foreach (var gone in _setHere.Keys.Except(devices).ToList()) _setHere.Remove(gone); // unplugged: adb dropped its rule
-        devices = devices.Where(s => string.IsNullOrEmpty(serial) || s == serial).ToArray();
+        foreach (var gone in _hwSerial.Keys.Except(devices).ToList()) _hwSerial.Remove(gone);
+        var attached = new List<(string, string?)>();
+        foreach (var d in devices) attached.Add((d, await HardwareSerialAsync(adb, d, ct)));
+        devices = SelectDevices(attached, serial);
+        _wirelessOpened.IntersectWith(devices);
 
         SetDevices(devices);
         usb?.Retain(devices);
@@ -594,6 +647,26 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         Dictionary<string, string>? transports = null; // read at most once a round, only for Android 5 and 6
         foreach (var d in devices)
         {
+            // Wi-Fi ADB: no reverse tunnel (adb reverse fails over TCP on many phones). The app talks to this computer's
+            // LAN address instead (StartPanelCommand); the panel is opened once per connection when open on connect is on.
+            if (IsWireless(d))
+            {
+                if (_wirelessOpened.Add(d) && cfg.Get().Display.OpenOnConnect && !cfg.Get().Display.FollowComputerLock)
+                {
+                    try
+                    {
+                        await Adb(adb, $"-s {d} shell input keyevent KEYCODE_WAKEUP", ct, anyExit: true);
+                        await Adb(adb, $"-s {d} shell {StartPanelCommand(d)}", ct, anyExit: true);
+                        log.LogInformation("{Device}: panel opened over Wi-Fi ADB (LAN address)", d);
+                    }
+                    catch (Exception ex) when (ex is IOException or TimeoutException)
+                    {
+                        _wirelessOpened.Remove(d);
+                        log.LogWarning("{Device}: could not open the panel over Wi-Fi ADB ({Message})", d, ex.Message);
+                    }
+                }
+                continue;
+            }
             // adbd on Android 5 and 6 (API 21-23) answers "reverse --list" with "protocol fault", and adb then drops and
             // re-attaches the phone (the phone's own USB dialog covers the panel); later calls list nothing although the
             // rule is there. Those phones are never asked: the agent remembers the rule it set on them instead.
@@ -953,8 +1026,9 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
             }
         }
 
-        // Also learn any already-connected wireless IP:5555 device so existing wireless sessions survive PC reboots automatically
-        foreach (var row in rows.Where(p => p[1] == "device" && p[0].EndsWith($":{WifiAdbPort}", StringComparison.Ordinal)))
+        // With Wi-Fi ADB provisioning on, also learn an already-connected wireless IP:5555 device so a session the user
+        // started by hand survives a PC reboot. Off: only phones remembered earlier are reconnected (below).
+        foreach (var row in rows.Where(p => lan.AdbWifiAuto && p[1] == "device" && p[0].EndsWith($":{WifiAdbPort}", StringComparison.Ordinal)))
         {
             var hostPart = row[0][..^(WifiAdbPort.ToString().Length + 1)];
             if (System.Net.IPAddress.TryParse(hostPart, out _) && !savedMap.Values.Contains(hostPart, StringComparer.Ordinal))
@@ -970,7 +1044,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         if (!changed && savedMap.Count > 0 && now - _lastWifiProbeMs >= WifiProbeIntervalMs)
         {
             _lastWifiProbeMs = now;
-            foreach (var savedIp in savedMap.Values.Distinct(StringComparer.Ordinal))
+            foreach (var (savedKey, savedIp) in savedMap.GroupBy(kv => kv.Value, StringComparer.Ordinal).Select(g => (g.First().Key, g.Key)).ToList())
             {
                 if (!System.Net.IPAddress.TryParse(savedIp, out _)) continue;
                 var target = $"{savedIp}:{WifiAdbPort}";
@@ -985,6 +1059,20 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                     try
                     {
                         await Adb(adb, $"connect {target}", ct, anyExit: true);
+                        // the address may belong to another device now (DHCP): a phone remembered by its serial must answer
+                        // with that serial, or the connection is dropped and the address forgotten
+                        if (!savedKey.StartsWith("wifi-", StringComparison.Ordinal))
+                        {
+                            var answer = (await Adb(adb, ["-s", target, "shell", "getprop", "ro.serialno"], ct, anyExit: true)).Trim();
+                            if (answer.Length > 0 && !string.Equals(answer, savedKey, StringComparison.Ordinal))
+                            {
+                                try { await Adb(adb, $"disconnect {target}", ct, anyExit: true); } catch { }
+                                savedMap.Remove(savedKey);
+                                SaveWifiDevices(savedMap);
+                                log.LogWarning("{Target}: another device answers at this address now; it was forgotten", target);
+                                continue;
+                            }
+                        }
                         log.LogInformation("{Target}: reconnected automatically over Wi-Fi ADB", target);
                         changed = true;
                     }

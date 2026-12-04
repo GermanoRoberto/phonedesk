@@ -788,7 +788,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
         <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px">
           <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
             <h3 style="margin:0;font-size:14px">Imagem de Fundo (Papel de Parede)</h3>
-            <span class="hint" style="margin:0">JPEG, PNG ou WEBP até 4 MB — ajusta direto na prévia acima</span>
+            <span class="hint" style="margin:0">JPEG, PNG ou WEBP até 4 MB, aparece na tela inicial — ajusta direto na prévia acima</span>
           </div>
           <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap">
             <div style="width:96px;height:54px;overflow:hidden;border-radius:8px;border:1px solid var(--line);background:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0"><img id="thWpPreview" alt="" style="width:100%;height:100%;object-fit:cover;display:none"></div>
@@ -833,7 +833,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
         </div>
         <div class="pd-theme-builder" id="themeBuilder"></div>
         <div class="field" style="margin-top:14px">
-          <label for="thCustomCss">CSS adicional opcional (aplicado sobre o painel)</label>
+          <label for="thCustomCss">CSS adicional opcional (aplicado sobre o painel em qualquer tema)</label>
           <textarea id="thCustomCss" rows="3" spellcheck="false" placeholder="/* Ex: .standby-num { letter-spacing: -0.06em; } */" style="font-family:Consolas,monospace;font-size:12.5px"></textarea>
         </div>
       </div>
@@ -1056,8 +1056,11 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 
       <div class="card">
         <h3 data-i18n="s.display.title">Display</h3>
-        <!-- NOTA DE MANUTENÇÃO: manter estes 3 <select> sincronizados com PD_PRESETS, PD_CLOCK_STYLES e PD_CLOCK_LAYOUTS (final deste arquivo) e com index.html -->
-        <div class="row" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
+        <!-- NOTA DE MANUTENÇÃO: tema, relógio, layout, cor de destaque e papel de parede são editados só em Temas.
+             Os campos abaixo ficam ocultos (pd-legacy) mas continuam no DOM porque o código do Studio os sincroniza;
+             manter os 3 <select> alinhados com PD_PRESETS, PD_CLOCK_STYLES e PD_CLOCK_LAYOUTS (final deste arquivo) e com index.html -->
+        <p class="hint" style="margin:0 0 12px">Tema, relógio, layout da tela inicial, cor de destaque e papel de parede ficam em <a href="#themes">Temas</a>.</p>
+        <div class="row pd-legacy" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
           <div class="field" style="margin:0"><label>Estilo do Relógio</label>
             <select data-bind="display.clockStyle">
               <option value="standard">Padrão Mint (Original)</option>
@@ -1082,7 +1085,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
         <div class="row" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
           <div class="field pd-legacy" style="margin:0"><label data-i18n="lang.label">Language</label>
             <select data-bind="display.language" id="displayLangSel"></select></div>
-          <div class="field" style="margin:0"><label data-i18n="s.display.theme">Theme</label>
+          <div class="field pd-legacy" style="margin:0"><label data-i18n="s.display.theme">Theme</label>
             <select data-bind="display.theme">
               <option value="standby-oled">OLED StandBy (Preto Absoluto)</option>
               <option value="cobalt-desk">Cobalt Desk (Azul Executivo)</option>
@@ -1110,10 +1113,10 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
               <option value="tahoe-glass">Tahoe Glass</option>
               <option value="custom">Personalizado (Workspace › Temas)</option>
             </select></div>
-          <div class="field" style="margin:0"><label data-i18n="s.display.accent">Accent colour</label><input type="color" data-bind="display.accent" style="width:56px;height:36px;padding:2px"></div>
+          <div class="field pd-legacy" style="margin:0"><label data-i18n="s.display.accent">Accent colour</label><input type="color" data-bind="display.accent" style="width:56px;height:36px;padding:2px"></div>
           <label class="check pd-legacy" style="margin-bottom:8px"><input type="checkbox" data-bind="display.artTint"> <span data-i18n="s.display.artTint">Tint the background with the album art</span></label>
         </div>
-        <div class="field" style="max-width:640px"><label data-i18n="s.display.wallpaper">Wallpaper</label>
+        <div class="field pd-legacy" style="max-width:640px"><label data-i18n="s.display.wallpaper">Wallpaper</label>
           <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
             <img id="wallpaperPreview" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:none">
             <input type="file" id="wallpaperFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none">

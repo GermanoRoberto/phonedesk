@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
     private static final String PREFS_NAME = "nuvradock_prefs";
     private static final String KEY_LAN_URL = "lan_fallback_url";
     private static final String KEY_AUTH_TOKEN = "usb_auth_token";
+    private static final String KEY_TOKEN_HOST = "auth_token_host";
     private String activeUrl = TARGET_USB_URL;
     private volatile String currentLoadedUrl = TARGET_USB_URL;
     private int usbFailCount = 0;
@@ -72,9 +73,50 @@ public class MainActivity extends Activity {
 
         @android.webkit.JavascriptInterface
         public String getAuthToken() {
-            if (!isTrustedPanelUrl(currentLoadedUrl)) return null;
+            // Only the agent itself gets the key: the USB tunnel (127.0.0.1), the address the agent opened us at together
+            // with the key, or the Wi-Fi fallback the agent handed over. Another app could open us at any private address.
+            if (!isTokenHost(currentLoadedUrl)) return null;
             return getSavedAuthToken();
         }
+
+        /** The panel lost the computer for a while: try the other way in (USB tunnel or the saved Wi-Fi address). */
+        @android.webkit.JavascriptInterface
+        public void reconnect() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    String lan = getSavedLanFallbackUrl();
+                    String current = currentLoadedUrl;
+                    String next = (current != null && isLoopbackUrl(current)) ? lan : TARGET_USB_URL;
+                    if (next == null || next.equals(current)) return;
+                    activeUrl = next;
+                    loadAppUrl(next);
+                }
+            });
+        }
+    }
+
+    private static String hostOf(String url) {
+        try {
+            String h = url == null ? null : Uri.parse(url).getHost();
+            return h == null ? null : h.toLowerCase(java.util.Locale.ROOT);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static boolean isLoopbackUrl(String url) {
+        String h = hostOf(url);
+        return "127.0.0.1".equals(h) || "localhost".equals(h);
+    }
+
+    private boolean isTokenHost(String url) {
+        if (!isTrustedPanelUrl(url)) return false;
+        if (isLoopbackUrl(url)) return true;
+        String h = hostOf(url);
+        if (h == null) return false;
+        String tokenHost = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getString(KEY_TOKEN_HOST, null);
+        return h.equals(tokenHost) || h.equals(hostOf(getSavedLanFallbackUrl()));
     }
 
     private static boolean isValidTokenFormat(String t) {
@@ -91,7 +133,10 @@ public class MainActivity extends Activity {
         if (intent == null || !intent.hasExtra("auth_token")) return;
         String t = intent.getStringExtra("auth_token");
         if (isValidTokenFormat(t)) {
-            getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().putString(KEY_AUTH_TOKEN, t).apply();
+            // the address that came with the key is the agent's own (Wi-Fi ADB opens us at the computer's LAN address)
+            String u = extractTrustedIntentUrl(intent);
+            String h = u != null && !isLoopbackUrl(u) ? hostOf(u) : null;
+            getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().putString(KEY_AUTH_TOKEN, t).putString(KEY_TOKEN_HOST, h).apply();
         }
     }
 
@@ -178,7 +223,6 @@ public class MainActivity extends Activity {
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
-        ws.setDatabaseEnabled(true);
         // Hardened: never allow file:// or content:// access inside WebView
         ws.setAllowFileAccess(false);
         ws.setAllowContentAccess(false);
@@ -227,6 +271,8 @@ public class MainActivity extends Activity {
                 if (isTrustedPanelUrl(url)) {
                     lastLoadHadError = false;
                 }
+                // a new page starts at the normal brightness: a StandBy dim from the page before must not stick
+                resetWindowBrightness();
             }
 
             @Override
@@ -296,6 +342,16 @@ public class MainActivity extends Activity {
         } else if (!hasLoadedPage && !isRetrying && webView != null) {
             loadAppUrl(activeUrl);
         }
+    }
+
+    private void resetWindowBrightness() {
+        try {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            if (lp.screenBrightness != WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE) {
+                lp.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
+                getWindow().setAttributes(lp);
+            }
+        } catch (Exception e) {}
     }
 
     private String getSavedLanFallbackUrl() {

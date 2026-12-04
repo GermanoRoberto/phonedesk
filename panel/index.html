@@ -122,26 +122,20 @@
       --pd-item-bg: rgba(15, 23, 42, 0.04) !important;
       --pd-item-border: rgba(15, 23, 42, 0.12) !important;
       --pd-track: rgba(15, 23, 42, 0.12) !important;
-      --pd-text: #0f172a !important;
-      --pd-muted: #475569 !important;
-      --pd-soft: #0f172a !important;
-      --pd-card-bg: #ffffff !important;
-      --pd-card-border: #cbd5e1 !important;
       --pd-divider: rgba(15, 23, 42, 0.12) !important;
       --pd-shadow: 0 4px 20px rgba(15, 23, 42, 0.08) !important;
     }
     html[data-light="1"] body {
-      color: #0f172a !important;
+      color: var(--pd-text) !important;
     }
     html[data-light="1"] .glass {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
+      background: var(--pd-card-bg) !important;
+      border-color: var(--pd-card-border) !important;
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07) !important;
     }
     html[data-light="1"] .pager { background: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.16); }
     html[data-light="1"] .dot { background: rgba(15, 23, 42, 0.25); }
-    html[data-light="1"] .btn-settings,
-    html[data-light="1"] .btn-fullscreen { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.16); color: var(--pd-text); }
+    html[data-light="1"] .btn-settings { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.16); color: var(--pd-text); }
     html[data-light="1"] .bar-bg, html[data-light="1"] .vol-track { background: rgba(15, 23, 42, 0.12); border-color: rgba(15, 23, 42, 0.12); }
     html[data-light="1"] .standby-num { text-shadow: none !important; }
     html[data-light="1"] .deck-label { color: var(--pd-text) !important; text-shadow: none !important; }
@@ -149,22 +143,21 @@
     /* Universal high-contrast text and labels in light theme */
     html[data-light="1"] .page-head-title,
     html[data-light="1"] .page-head span:first-child {
-      color: #0f172a !important;
+      color: var(--pd-text) !important;
     }
     html[data-light="1"] #fullDay, html[data-light="1"] #wTemp, html[data-light="1"] #mediaTitle,
     html[data-light="1"] #audioVolPct, html[data-light="1"] #cpuVal, html[data-light="1"] #ramUsed,
     html[data-light="1"] #diskFree, html[data-light="1"] #gpuMain,
     html[data-light="1"] #gCpuVal, html[data-light="1"] #netDown, html[data-light="1"] #gPing,
-    html[data-light="1"] #btnToggleMode, html[data-light="1"] .page button.tactile { color: #0f172a !important; }
-    html[data-light="1"] #btnToggleMode { background: rgba(15, 23, 42, 0.06) !important; border-color: rgba(15, 23, 42, 0.16) !important; }
+    html[data-light="1"] .page button.tactile { color: var(--pd-text) !important; }
     html[data-light="1"] #fullMonth, html[data-light="1"] #wCity, html[data-light="1"] #mediaArtist,
     html[data-light="1"] #cpuModel, html[data-light="1"] #ramTotal, html[data-light="1"] #diskTotal,
     html[data-light="1"] #netPing, html[data-light="1"] #gpuName, html[data-light="1"] #gCpuName,
     html[data-light="1"] #gPingAvg, html[data-light="1"] #mediaPos, html[data-light="1"] #mediaDur,
-    html[data-light="1"] #deckCountHint { color: #475569 !important; }
+    html[data-light="1"] #deckCountHint { color: var(--pd-muted) !important; }
     html[data-light="1"] #btnMute { color: #dc2626 !important; border-color: rgba(220, 38, 38, 0.35) !important; }
     html[data-light="1"] #standbyStatus { border-top-color: rgba(15, 23, 42, 0.12) !important; }
-    html[data-light="1"] #standbyStatusText { color: #475569 !important; }
+    html[data-light="1"] #standbyStatusText { color: var(--pd-muted) !important; }
 
     /* Override inline whites/lights on cards and buttons */
     html[data-light="1"] [style*="color: #ffffff"],
@@ -173,13 +166,13 @@
     html[data-light="1"] [style*="color:#cbd5e1"],
     html[data-light="1"] [style*="color: #f8fafc"],
     html[data-light="1"] [style*="color:#f8fafc"] {
-      color: #0f172a !important;
+      color: var(--pd-text) !important;
     }
     html[data-light="1"] [style*="color: #94a3b8"],
     html[data-light="1"] [style*="color:#94a3b8"],
     html[data-light="1"] [style*="color: #64748b"],
     html[data-light="1"] [style*="color:#64748b"] {
-      color: #475569 !important;
+      color: var(--pd-muted) !important;
     }
     html[data-light="1"] svg[style*="color: #cbd5e1"],
     html[data-light="1"] svg[style*="color:#cbd5e1"],
@@ -300,6 +293,17 @@
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+    .clk-ampm {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: clamp(11px, 1.6vw, 15px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--pd-muted);
+      display: none;
     }
     .standby-page[data-layout="center"] .standby-clock-container {
       flex: 0 0 auto;
@@ -389,6 +393,8 @@
     .standby-page[data-layout="center"] .flip-num {
       font-size: clamp(86px, 15.8vw, 144px);
     }
+    /* Placas escuras em qualquer tema: em tema claro (relógio escuro) o número usa o texto claro para não sumir. */
+    html[data-light="1"] .flip-num { color: #f8fafc; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75); }
     .flip-colon {
       font-size: clamp(32px, 5.5vw, 52px);
       font-weight: 900;
@@ -662,7 +668,8 @@
       flex: 1;
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      grid-auto-rows: minmax(0, 1fr);
+      grid-auto-rows: auto;
+      align-content: center;
       gap: clamp(8px, 1.4vw, 12px);
       min-height: 0;
       overflow-y: auto;
@@ -676,6 +683,7 @@
       gap: clamp(6px, 1.2vh, 10px);
       padding: clamp(6px, 1vh, 10px);
       min-height: 0;
+      aspect-ratio: 1 / 1;
     }
 
     .deck-icon-box {
@@ -806,26 +814,6 @@
       width: 16px;
       background: #ffffff;
     }
-
-    .btn-fullscreen {
-      position: fixed;
-      top: 8px;
-      right: 44px;
-      z-index: 120;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .btn-fullscreen:active { transform: scale(0.9); background: rgba(255, 255, 255, 0.18); }
 
     .btn-settings {
       position: fixed;
@@ -1681,6 +1669,7 @@
       <div id="pdWallpaperDim"></div>
       <div class="standby-left-col">
       <div class="standby-clock-container" id="standbyClockBox" onclick="cycleClockStyle()" title="Toque para alternar o estilo do relógio">
+        <span class="clk-ampm" id="clkAmPm"></span>
         <!-- 1. Standard Mint -->
         <div class="clock-element clock-standard" id="clkStyleStandard">
           <span class="standby-num" id="clkH">--</span>
@@ -1784,10 +1773,10 @@
     <div class="page" data-page="deck">
       <div class="page-head">
         <span class="page-head-title">Controles & Aplicativos</span>
-        <span id="deckCountHint" style="font-size: 10px; color: #64748b;">Deslize para trocar de tela</span>
+        <span id="deckCountHint" style="font-size: 10px;">Deslize para trocar de tela</span>
       </div>
       <div class="deck-grid scroll-y" id="deckGrid">
-        <div class="glass" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 13px; font-weight: 600;">
+        <div class="glass" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; color: var(--pd-muted); font-size: 13px; font-weight: 600;">
           Carregando atalhos...
         </div>
       </div>
@@ -2261,16 +2250,6 @@
       toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
     }
 
-    function openSettingsOnPC() {
-      haptic();
-      showToast('Abrindo configurações no navegador do PC...');
-      fetch('/api/action', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'launch', payload: { target: 'http://localhost:8770/settings' } })
-      }).catch(() => {});
-    }
-
     // Relógio e Data em Português (Modular)
     const DIAS = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
     const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -2326,7 +2305,10 @@
       }
     }
 
+    let longPressFired = false;
     function cycleClockStyle() {
+      // o toque longo já trocou o layout: o clique que vem ao soltar não troca também o estilo
+      if (longPressFired) { longPressFired = false; return; }
       haptic();
       const idx = CLOCK_STYLES.indexOf(currentClockStyle);
       const next = CLOCK_STYLES[(idx + 1) % CLOCK_STYLES.length];
@@ -2348,13 +2330,23 @@
     function isHour12() {
       const h12 = currentCfg?.display?.hour12;
       if (h12 === true || h12 === 'true') return true;
+      if (h12 === 'auto') {
+        // "Seguir o celular": o formato do idioma/região do aparelho
+        try { return new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hour12 === true; } catch (_) {}
+      }
       return false;
     }
     function updateClock() {
       const d = new Date();
       let hVal = d.getHours();
-      if (isHour12()) { hVal = hVal % 12; if (hVal === 0) hVal = 12; }
-      const hh = String(hVal).padStart(2, '0');
+      const h12 = isHour12();
+      if (h12) { hVal = hVal % 12; if (hVal === 0) hVal = 12; }
+      const hh = h12 ? String(hVal) : String(hVal).padStart(2, '0');
+      const ampm = document.getElementById('clkAmPm');
+      if (ampm) {
+        ampm.textContent = h12 ? (d.getHours() < 12 ? 'AM' : 'PM') : '';
+        ampm.style.display = h12 && currentClockStyle !== 'analog' ? 'block' : 'none';
+      }
       const mm = String(d.getMinutes()).padStart(2, '0');
 
       // 1. Standard Mint
@@ -2392,8 +2384,8 @@
       if (wH) wH.textContent = hh;
       if (wM) wM.textContent = mm;
 
-      // 6-9. Empilhado / Neon / Editorial / Matriz
-      for (const [hId, mId] of [['stackH', 'stackM'], ['neonH', 'neonM'], ['editH', 'editM'], ['matH', 'matM']]) {
+      // 6-8. Empilhado / Editorial / Matriz
+      for (const [hId, mId] of [['stackH', 'stackM'], ['editH', 'editM'], ['matH', 'matM']]) {
         const eh = document.getElementById(hId), em = document.getElementById(mId);
         if (eh) eh.textContent = hh;
         if (em) em.textContent = mm;
@@ -2562,12 +2554,26 @@
     ];
     const FALLBACK_SVG = '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>';
 
+    // Ícone e cor por palavra inteira do id/nome ("barcode" não vira VS Code). A cor escolhida no Studio sempre vence.
+    const ICON_WORDS = ICON_THEMES.map((t) => new RegExp(`(^|[^a-z0-9])(${t.match.source})($|[^a-z0-9])`));
     function themeForShortcut(sc) {
       const key = `${sc.id || ''} ${sc.label || ''}`.toLowerCase();
-      for (const t of ICON_THEMES) {
-        if (t.match.test(key)) return t;
+      const userColor = sc.color && String(sc.color).toLowerCase() !== '#262b34' ? sc.color : null;
+      for (let i = 0; i < ICON_THEMES.length; i++) {
+        if (ICON_WORDS[i].test(key)) return userColor ? { ...ICON_THEMES[i], bg: userColor } : ICON_THEMES[i];
       }
-      return { bg: sc.color && sc.color !== '#262b34' ? sc.color : 'linear-gradient(135deg,#334155,#475569)', svg: FALLBACK_SVG };
+      return { bg: userColor || 'linear-gradient(135deg,#334155,#475569)', svg: FALLBACK_SVG };
+    }
+
+    // <img> não manda o token (Authorization) que a porta 8770 exige: imagens da API vêm por fetch e viram blob.
+    const _authImgCache = new Map();
+    async function authImageUrl(url) {
+      if (_authImgCache.has(url)) return _authImgCache.get(url);
+      const r = await fetch(url);
+      if (!r.ok) return null;
+      const u = URL.createObjectURL(await r.blob());
+      _authImgCache.set(url, u);
+      return u;
     }
 
     let lastShortcutsSig = '';
@@ -2580,7 +2586,7 @@
       if (!shortcuts || !shortcuts.length) {
         const empty = document.createElement('div');
         empty.className = 'glass';
-        empty.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;justify-content:center;padding:20px;color:#94a3b8;font-size:13px;font-weight:600;text-align:center;';
+        empty.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;justify-content:center;padding:20px;color:var(--pd-muted);font-size:13px;font-weight:600;text-align:center;';
         empty.textContent = 'Nenhum atalho configurado. Use as configurações no computador para adicionar aplicativos.';
         grid.appendChild(empty);
         return;
@@ -2610,7 +2616,6 @@
 
         if (sc.id) {
           const img = document.createElement('img');
-          img.src = `/api/shortcuts/icon?id=${encodeURIComponent(sc.id)}&v=${Date.now()}`;
           img.alt = sc.label || '';
           img.style.cssText = 'position: absolute; width: 62%; height: 62%; object-fit: contain; pointer-events: none; display: none;';
           img.onload = () => {
@@ -2621,6 +2626,9 @@
             img.remove();
           };
           sq.appendChild(img);
+          authImageUrl(`/api/shortcuts/icon?id=${encodeURIComponent(sc.id)}&v=${encodeURIComponent(sc.iconRev ?? '0')}`)
+            .then((u) => { if (u) img.src = u; else img.remove(); })
+            .catch(() => img.remove());
         }
 
         const lbl = document.createElement('span');
@@ -2691,11 +2699,18 @@
         pal.accent = d.accent;
         if (mapped === 'standby-oled') pal.clock = d.accent;
       }
+      const light = isLightHex(pal.bgStart) && (!wallpaperRev || Number(d.wallpaper?.dim ?? 45) < 50);
+      if (isLightHex(pal.bgStart) && !light) {
+        // Tema claro com papel de parede escurecido: o fundo fica escuro, então textos e cards passam para a versão clara/escura.
+        const dark = (hex) => { const rgb = hexToRgb(hex); return !!rgb && (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255 < 0.35; };
+        pal = { ...pal, text: '#f8fafc', muted: '#cbd5e1', cardBg: '#0f172a', cardOpacity: 42, cardBorder: '#ffffff' };
+        if (dark(pal.clock)) pal.clock = '#f8fafc';
+        if (dark(pal.accent)) pal.accent = '#38bdf8';
+      }
       const r = document.documentElement;
       const bg = pal.bgStart === pal.bgEnd ? pal.bgStart : `linear-gradient(${Number(pal.bgAngle ?? 135)}deg, ${pal.bgStart} 0%, ${pal.bgEnd} 100%)`;
       const op = Math.max(0.02, Math.min(0.95, Number(pal.cardOpacity ?? 6) / 100));
       const radius = Math.max(8, Math.min(30, Number(pal.cardRadius ?? d.appearance?.radius ?? 18)));
-      const light = isLightHex(pal.bgStart) && (!wallpaperRev || Number(d.wallpaper?.dim ?? 45) < 50);
       r.dataset.theme = mapped;
       r.dataset.light = light ? '1' : '0';
       r.style.setProperty('--pd-bg', bg);
@@ -2728,7 +2743,8 @@
         cssEl.id = 'pdUserCss';
         document.head.appendChild(cssEl);
       }
-      cssEl.textContent = pal.customCss || '';
+      // o CSS adicional do Studio vale em qualquer tema, não só no Personalizado
+      cssEl.textContent = pal.customCss || d.customTheme?.customCss || '';
 
       const wp = document.getElementById('pdWallpaper');
       const wd = document.getElementById('pdWallpaperDim');
@@ -2736,17 +2752,21 @@
         if (wallpaperRev) {
           wp.style.display = 'block';
           const revStr = String(wallpaperRev);
-          if (window._wpLoadedRev !== revStr) {
-            window._wpLoadedRev = revStr;
+          window._wpWantedRev = revStr;
+          // só conta como carregado depois que a imagem chega: uma falha tenta de novo na próxima leitura da config
+          if (window._wpLoadedRev !== revStr && window._wpLoadingRev !== revStr) {
+            window._wpLoadingRev = revStr;
             fetch('/api/wallpaper?v=' + encodeURIComponent(revStr), { cache: 'no-store' })
               .then(r => r.ok ? r.blob() : null)
               .then(blob => {
-                if (!blob || window._wpLoadedRev !== revStr) return;
+                if (window._wpLoadingRev === revStr) window._wpLoadingRev = null;
+                if (!blob || window._wpWantedRev !== revStr) return;
+                window._wpLoadedRev = revStr;
                 if (window._wpBlobUrl) URL.revokeObjectURL(window._wpBlobUrl);
                 window._wpBlobUrl = URL.createObjectURL(blob);
                 wp.style.backgroundImage = `url('${window._wpBlobUrl}')`;
               })
-              .catch(() => {});
+              .catch(() => { if (window._wpLoadingRev === revStr) window._wpLoadingRev = null; });
           } else if (window._wpBlobUrl) {
             wp.style.backgroundImage = `url('${window._wpBlobUrl}')`;
           }
@@ -2766,6 +2786,7 @@
           wd.style.opacity = String(Math.max(0, Math.min(0.9, Number(d.wallpaper?.dim ?? 45) / 100)));
         } else {
           window._wpLoadedRev = null;
+          window._wpWantedRev = null;
           wp.style.display = 'none';
           wd.style.display = 'none';
         }
@@ -2849,8 +2870,8 @@
       const weather = ov.querySelector('.sb-weather');
       const dateEl = document.getElementById('sbDate');
       if (clock) clock.style.opacity = visualOpacity.toFixed(3);
-      if (weather) weather.style.opacity = Math.max(0.14, visualOpacity * 0.92).toFixed(3);
-      if (dateEl) dateEl.style.opacity = Math.max(0.14, visualOpacity * 0.85).toFixed(3);
+      if (weather) weather.style.opacity = Math.max(0.3, visualOpacity * 0.92).toFixed(3);
+      if (dateEl) dateEl.style.opacity = Math.max(0.35, visualOpacity * 0.85).toFixed(3);
     }
     function applyStandbyBrightness(v) {
       applyStandbyVisualDim(v);
@@ -2958,7 +2979,9 @@
       let pressTimer = null;
       homeEl.addEventListener('touchstart', (e) => {
         if (e.target.closest('#volSlider') || e.target.closest('button')) return;
+        longPressFired = false;
         pressTimer = setTimeout(() => {
+          longPressFired = true;
           toggleClockLayout();
         }, 800);
       }, { passive: true });
@@ -3060,9 +3083,20 @@
       if (m.artId && m.artId > 0) {
         if (lastArtId !== m.artId) {
           lastArtId = m.artId;
-          img.onerror = () => { img.style.display = 'none'; fb.style.display = 'flex'; };
+          const want = m.artId;
+          const noArt = () => { img.style.display = 'none'; fb.style.display = 'flex'; };
+          img.onerror = noArt;
           img.onload = () => { img.style.display = 'block'; fb.style.display = 'none'; };
-          img.src = `/api/art?id=${encodeURIComponent(m.artId)}`;
+          fetch(`/api/art?id=${encodeURIComponent(want)}`)
+            .then((r) => (r.ok ? r.blob() : null))
+            .then((blob) => {
+              if (lastArtId !== want) return;
+              if (!blob) { noArt(); return; }
+              if (window._artBlobUrl) URL.revokeObjectURL(window._artBlobUrl);
+              window._artBlobUrl = URL.createObjectURL(blob);
+              img.src = window._artBlobUrl;
+            })
+            .catch(noArt);
         }
       } else {
         lastArtId = null;
@@ -3144,6 +3178,7 @@
           fetch(`/api/volume?level=${pct}`, { method: 'POST' }).catch(() => {});
         }
       });
+      slider.addEventListener('pointercancel', () => { dragging = false; });
       slider.addEventListener('pointerup', (e) => {
         if (!dragging) return;
         dragging = false;
@@ -3183,11 +3218,6 @@
     }
     applyTeleMode(teleMode);
 
-    function toggleTelemetryMode() {
-      haptic();
-      applyTeleMode(teleMode === 'workstation' ? 'gamer' : 'workstation');
-    }
-
     function fmtUptime(sec) {
       if (!sec && sec !== 0) return '--';
       const h = Math.floor(sec / 3600);
@@ -3202,11 +3232,37 @@
     }
 
     let lastCfgVer = null;
+    let stateBusy = false;
+    let lastStateOkAt = Date.now();
+    let lastReconnectAt = 0;
+    function markStateFailure() {
+      const netStatusEl = document.getElementById('netStatus');
+      netStatusEl.textContent = 'OFFLINE';
+      netStatusEl.classList.remove('status-ok');
+      netStatusEl.classList.add('status-off');
+      const netBarEl = document.getElementById('netBar');
+      if (netBarEl) { netBarEl.classList.add('is-off'); netBarEl.style.width = '100%'; }
+      // conta pelo relógio desde a última resposta boa (antes somava 1,5 s por falha, e uma falha podia levar 20 s)
+      offlineSeconds = (Date.now() - lastStateOkAt) / 1000;
+      evaluateStandby();
+      // 30 s sem o PC: o app tenta o outro caminho (cabo USB <-> Wi-Fi), no máximo uma vez por minuto
+      const nb = nativeBridge();
+      if (!IS_PREVIEW && offlineSeconds >= 30 && nb && typeof nb.reconnect === 'function' && Date.now() - lastReconnectAt > 60000) {
+        lastReconnectAt = Date.now();
+        try { nb.reconnect(); } catch (_) {}
+      }
+    }
     async function fetchState() {
+      // uma consulta por vez, e nenhuma com a tela apagada (economiza bateria)
+      if (stateBusy || (document.hidden && !IS_PREVIEW)) return;
+      stateBusy = true;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4000);
       try {
-        const res = await fetch('/api/state');
-        if (!res.ok) return;
+        const res = await fetch('/api/state', { signal: ctrl.signal });
+        if (!res.ok) { markStateFailure(); return; }
         const d = await res.json();
+        lastStateOkAt = Date.now();
 
         if (d.cfgVersion && d.cfgVersion !== lastCfgVer) {
           lastCfgVer = d.cfgVersion;
@@ -3253,9 +3309,9 @@
           const free = Math.max(0, tot - used);
           const pct = tot > 0 ? Math.round((used / tot) * 100) : 0;
           document.getElementById('diskName').textContent = `${dk.name || 'C:'}`;
-          document.getElementById('diskFree').textContent = `${free} GB`;
+          document.getElementById('diskFree').textContent = `${Math.round(free)} GB`;
           document.getElementById('diskBar').style.width = `${pct}%`;
-          document.getElementById('diskTotal').textContent = `Livres de ${tot} GB`;
+          document.getElementById('diskTotal').textContent = `Livres de ${Math.round(tot)} GB`;
           document.getElementById('diskPct').textContent = `${pct}% Ocupado`;
           setHigh('cardDisk', pct >= 90);
         }
@@ -3308,16 +3364,16 @@
         offlineSeconds = 0;
         evaluateStandby();
       } catch (_) {
-        const netStatusEl = document.getElementById('netStatus');
-        netStatusEl.textContent = 'OFFLINE';
-        netStatusEl.classList.remove('status-ok');
-        netStatusEl.classList.add('status-off');
-        const netBarEl = document.getElementById('netBar');
-        if (netBarEl) { netBarEl.classList.add('is-off'); netBarEl.style.width = '100%'; }
-        offlineSeconds += 1.5;
-        evaluateStandby();
+        markStateFailure();
+      } finally {
+        clearTimeout(timer);
+        stateBusy = false;
       }
     }
+    // voltando de tela apagada: o tempo parado não conta como PC fora do ar
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') { lastStateOkAt = Date.now(); fetchState(); }
+    });
 
     // ---------------------------------------------------------------- Pomodoro & Foco
     const POMO_C = 326.73;
@@ -3579,7 +3635,7 @@
         if (!r.ok) return;
         const d = await r.json();
         const items = d.items || [];
-        document.getElementById('feedsCount').textContent = `${items.length} itens`;
+        document.getElementById('feedsCount').textContent = `${items.length} ${items.length === 1 ? 'item' : 'itens'}`;
         const list = document.getElementById('feedsList');
         list.textContent = '';
         if (!items.length) {
