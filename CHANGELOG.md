@@ -8,7 +8,7 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ### Segurança
 - **Rotas liberadas pela rede local** limitadas às que o painel usa.
-- **APK assinado com chave de release privada:** o `release.yml` deixou de assinar o `NuvraDock.apk` com o `android/app/debug.keystore` commitado (senha pública `android`), que permitia a qualquer pessoa gerar APKs com a mesma assinatura. A chave agora vem dos secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`, e o `debug.keystore` foi removido do repositório. Veja `docs/ANDROID_SIGNING.md`.
+- **APK assinado com chave de release privada:** o `release.yml` deixou de assinar o `NuvraDock.apk` com o `android/app/debug.keystore` commitado (senha pública `android`), que permitia a qualquer pessoa gerar APKs com a mesma assinatura. A chave agora vem dos secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`, e o `debug.keystore` foi removido do repositório. A troca usa **rotação de chave** (APK Signature Scheme v3, com a linhagem nos secrets `ANDROID_OLD_KEYSTORE_BASE64` e `ANDROID_SIGNING_LINEAGE_BASE64`): no Android 9+ o app passa a confiar na chave nova, e no Android 7–8 continua valendo a assinatura anterior. Veja `docs/ANDROID_SIGNING.md`.
 
 ### Correções
 - **Tela preta ao abrir pelo ADB Wi-Fi:** com o celular conectado só por ADB Wi-Fi não existe `adb reverse`, então o app abria `127.0.0.1` e ficava escuro. Agora o agente abre o app pelo IP do PC na rede (`http://<IP do PC>:8770/`), já com o token, e reconhece o celular pelo serial (`ro.serialno`) também no Wi-Fi; se o mesmo aparelho estiver no cabo, o cabo tem preferência.
@@ -31,7 +31,7 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 - **Guia macOS & Linux atualizado:** `docs/MAC_LINUX_IMPLEMENTATION_GUIDE.md` corrigido para a versão atual e para o comportamento real das portas (token obrigatório também em loopback na `8770`).
 
 ### Atenção ao atualizar
-- **Reinstalação única do app Android:** como a assinatura mudou, quem instalou o APK manualmente precisa desinstalar o Nuvra Dock do celular antes de instalar esta versão. Pelo cabo USB o agente faz isso sozinho.
+- **App Android atualiza sem desinstalar:** a 1.0.8 usa uma chave de assinatura nova com rotação (APK Signature Scheme v3, linhagem a partir da chave anterior), então atualiza por cima da 1.0.7 sem desinstalar.
 - **ADB Wi-Fi sem cabo:** o celular precisa alcançar a porta `8770` do PC pela rede; se o firewall bloquear, libere a porta na rede privada.
 - **`openOnConnect`:** o novo padrão só vale para um `config.json` que ainda não tenha o campo `display.openOnConnect`. Se você prefere que o painel não abra sozinho, desligue a opção no Studio ou defina `"openOnConnect": false` em `display`.
 - **ADB Wi-Fi:** se você não quer que o agente reconecte aparelhos memorizados, remova-os de `wifi-adb-devices.json` (na pasta de configuração) ou desative a LAN.

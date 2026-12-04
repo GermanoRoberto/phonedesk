@@ -23,19 +23,31 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          # Key rotation (APK Signature Scheme v3): the previous signing key plus the old -> new lineage,
+          # so the app updates over 1.0.7 and earlier without being uninstalled. See docs/ANDROID_SIGNING.md.
+          ANDROID_OLD_KEYSTORE_BASE64: ${{ secrets.ANDROID_OLD_KEYSTORE_BASE64 }}
+          ANDROID_OLD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_OLD_KEYSTORE_PASSWORD }}
+          ANDROID_OLD_KEY_ALIAS: ${{ secrets.ANDROID_OLD_KEY_ALIAS }}
+          ANDROID_SIGNING_LINEAGE_BASE64: ${{ secrets.ANDROID_SIGNING_LINEAGE_BASE64 }}
         run: |
           set -euo pipefail
-          for v in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS; do
+          for v in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_OLD_KEYSTORE_BASE64 ANDROID_SIGNING_LINEAGE_BASE64; do
             if [ -z "${!v:-}" ]; then
               echo "::error::Secret $v is not set. See docs/ANDROID_SIGNING.md."
               exit 1
             fi
           done
           KEYSTORE="$RUNNER_TEMP/release.keystore"
+          OLD_KEYSTORE="$RUNNER_TEMP/previous.keystore"
+          LINEAGE="$RUNNER_TEMP/signing.lineage"
+          trap 'rm -f "$KEYSTORE" "$OLD_KEYSTORE" "$LINEAGE"' EXIT
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
-          chmod 600 "$KEYSTORE"
-          trap 'rm -f "$KEYSTORE"' EXIT
+          echo "$ANDROID_OLD_KEYSTORE_BASE64" | base64 -d > "$OLD_KEYSTORE"
+          echo "$ANDROID_SIGNING_LINEAGE_BASE64" | base64 -d > "$LINEAGE"
+          chmod 600 "$KEYSTORE" "$OLD_KEYSTORE" "$LINEAGE"
           export ANDROID_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+          export ANDROID_OLD_KEYSTORE_PASSWORD="${ANDROID_OLD_KEYSTORE_PASSWORD:-android}"
+          ANDROID_OLD_KEY_ALIAS="${ANDROID_OLD_KEY_ALIAS:-androiddebugkey}"
           VER="${GITHUB_REF_NAME#v}"
           IFS='.' read -r MAJ MIN PAT <<< "${VER%%-*}"
           VCODE=$(( ${MAJ:-1} * 10000 + ${MIN:-0} * 100 + ${PAT:-0} ))
@@ -60,8 +72,18 @@ jobs:
           cp /tmp/apkbuild/linked.apk /tmp/apkbuild/unaligned.apk
           jar -uf /tmp/apkbuild/unaligned.apk -C /tmp/apkbuild/dex classes.dex
           "$BT/zipalign" -f -p 4 /tmp/apkbuild/unaligned.apk /tmp/apkbuild/NuvraDock.apk
-          "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --ks-key-alias "$ANDROID_KEY_ALIAS" /tmp/apkbuild/NuvraDock.apk
+          # v2 is signed with the previous key (Android 7-8 keep updating); v3 carries the lineage and the
+          # new key from API 28 (Android 9+). Without --rotation-min-sdk-version, apksigner defaults to 33.
+          "$BT/apksigner" sign \
+            --ks "$OLD_KEYSTORE" --ks-pass env:ANDROID_OLD_KEYSTORE_PASSWORD --key-pass env:ANDROID_OLD_KEYSTORE_PASSWORD --ks-key-alias "$ANDROID_OLD_KEY_ALIAS" \
+            --next-signer --ks "$KEYSTORE" --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --lineage "$LINEAGE" --rotation-min-sdk-version 28 \
+            /tmp/apkbuild/NuvraDock.apk
           "$BT/apksigner" verify --verbose --print-certs /tmp/apkbuild/NuvraDock.apk
+          echo "Signer seen by Android 7-8 (API 24-27):"
+          "$BT/apksigner" verify --print-certs --min-sdk-version 24 --max-sdk-version 27 /tmp/apkbuild/NuvraDock.apk | grep "SHA-256"
+          echo "Signer seen by Android 9+ (API 28+):"
+          "$BT/apksigner" verify --print-certs --min-sdk-version 28 /tmp/apkbuild/NuvraDock.apk | grep "SHA-256"
           "$BT/aapt2" dump badging /tmp/apkbuild/NuvraDock.apk | grep "^package:"
           cp /tmp/apkbuild/NuvraDock.apk NuvraDock.apk
       - uses: actions/upload-artifact@v4
