@@ -3245,11 +3245,13 @@
       // conta pelo relógio desde a última resposta boa (antes somava 1,5 s por falha, e uma falha podia levar 20 s)
       offlineSeconds = (Date.now() - lastStateOkAt) / 1000;
       evaluateStandby();
-      // 30 s sem o PC: o app tenta o outro caminho (cabo USB <-> Wi-Fi), no máximo uma vez por minuto
+      // 30 s sem o PC: o app tenta o outro caminho (cabo USB <-> Wi-Fi), no máximo uma vez por minuto.
+      // Só com apps que antes testam se o PC responde lá (reconnectIfReachable, 1.0.9+): com o PC desligado,
+      // recarregar trocaria o painel e o StandBy por uma página de erro escura.
       const nb = nativeBridge();
-      if (!IS_PREVIEW && offlineSeconds >= 30 && nb && typeof nb.reconnect === 'function' && Date.now() - lastReconnectAt > 60000) {
+      if (!IS_PREVIEW && offlineSeconds >= 30 && nb && typeof nb.reconnectIfReachable === 'function' && Date.now() - lastReconnectAt > 60000) {
         lastReconnectAt = Date.now();
-        try { nb.reconnect(); } catch (_) {}
+        try { nb.reconnectIfReachable(); } catch (_) {}
       }
     }
     async function fetchState() {

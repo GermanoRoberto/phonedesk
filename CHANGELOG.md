@@ -4,6 +4,13 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
+## [1.0.9]
+
+### Correções
+- **Tela escura em vez do StandBy com o PC desligado:** a reconexão automática da `1.0.8` recarregava a página pelo outro caminho (cabo ↔ Wi-Fi) após 30 s sem resposta. Com o PC desligado, nenhum caminho responde, e o app ficava numa página de erro escura, sem o painel e sem o StandBy. Agora o app só troca de caminho se o PC responder lá (teste de 2,5 s em `/api/state`, pela nova função nativa `reconnectIfReachable`). O painel só pede a reconexão a apps que fazem esse teste, então com o agente `1.0.9` nem o app `1.0.8` fica mais com a tela escura.
+
+---
+
 ## [1.0.8]
 
 ### Segurança
