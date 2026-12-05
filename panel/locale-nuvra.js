@@ -38,7 +38,8 @@
   "s.display.volumeKeysMode.off": "Off (phone volume)",
   "s.display.volumeKeysModeHint": "Handy on a phone whose screen is hard to tap: volume down goes to the next screen, volume up goes back.",
   "s.nv.moveBack": "← Move left",
-  "s.nv.moveFwd": "Move right →"
+  "s.nv.moveFwd": "Move right →",
+  "s.nv.liquidGlass": "Liquid glass effect on every theme (glass cards in the theme's colours)"
  },
  "pt-BR": {
   "s.nv.phonePreview": "Prévia no celular",
@@ -75,7 +76,8 @@
   "s.display.volumeKeysMode.off": "Desligado (volume do celular)",
   "s.display.volumeKeysModeHint": "Útil em celular com a tela ruim de tocar: o botão de baixar vai para a próxima tela e o de aumentar volta.",
   "s.nv.moveBack": "← Para a esquerda",
-  "s.nv.moveFwd": "Para a direita →"
+  "s.nv.moveFwd": "Para a direita →",
+  "s.nv.liquidGlass": "Efeito vidro líquido em todos os temas (cards de vidro com as cores do tema)"
  },
  "ar": {
   "s.nv.phonePreview": "المعاينة على الهاتف",
@@ -112,7 +114,8 @@
   "s.display.volumeKeysMode.off": "متوقف (صوت الهاتف)",
   "s.display.volumeKeysModeHint": "مفيد في هاتف يصعب لمس شاشته: خفض الصوت ينتقل إلى الشاشة التالية، ورفعه يعود للخلف.",
   "s.nv.moveBack": "نقل إلى السابق",
-  "s.nv.moveFwd": "نقل إلى التالي"
+  "s.nv.moveFwd": "نقل إلى التالي",
+  "s.nv.liquidGlass": "تأثير الزجاج السائل في كل السمات (بطاقات زجاجية بألوان السمة)"
  },
  "cs": {
   "s.nv.phonePreview": "Náhled v telefonu",
@@ -149,7 +152,8 @@
   "s.display.volumeKeysMode.off": "Vypnuto (hlasitost telefonu)",
   "s.display.volumeKeysModeHint": "Užitečné u telefonu se špatně reagující obrazovkou: ztlumení přejde na další obrazovku, zesílení zpět.",
   "s.nv.moveBack": "← Doleva",
-  "s.nv.moveFwd": "Doprava →"
+  "s.nv.moveFwd": "Doprava →",
+  "s.nv.liquidGlass": "Efekt tekutého skla ve všech motivech (skleněné karty v barvách motivu)"
  },
  "de": {
   "s.nv.phonePreview": "Vorschau auf dem Handy",
@@ -186,7 +190,8 @@
   "s.display.volumeKeysMode.off": "Aus (Handylautstärke)",
   "s.display.volumeKeysModeHint": "Praktisch bei einem Handy mit schwer bedienbarem Bildschirm: leiser geht zum nächsten Bildschirm, lauter zurück.",
   "s.nv.moveBack": "← Nach links",
-  "s.nv.moveFwd": "Nach rechts →"
+  "s.nv.moveFwd": "Nach rechts →",
+  "s.nv.liquidGlass": "Flüssigglas-Effekt in allen Designs (Glaskarten in den Farben des Designs)"
  },
  "el": {
   "s.nv.phonePreview": "Προεπισκόπηση στο κινητό",
@@ -223,7 +228,8 @@
   "s.display.volumeKeysMode.off": "Ανενεργά (ένταση κινητού)",
   "s.display.volumeKeysModeHint": "Χρήσιμο σε κινητό με οθόνη που δύσκολα ανταποκρίνεται: η μείωση έντασης πάει στην επόμενη οθόνη, η αύξηση επιστρέφει.",
   "s.nv.moveBack": "← Αριστερά",
-  "s.nv.moveFwd": "Δεξιά →"
+  "s.nv.moveFwd": "Δεξιά →",
+  "s.nv.liquidGlass": "Εφέ υγρού γυαλιού σε όλα τα θέματα (γυάλινες κάρτες στα χρώματα του θέματος)"
  },
  "es": {
   "s.nv.phonePreview": "Vista previa en el móvil",
@@ -260,7 +266,8 @@
   "s.display.volumeKeysMode.off": "Desactivado (volumen del móvil)",
   "s.display.volumeKeysModeHint": "Útil en un móvil con la pantalla difícil de tocar: bajar volumen va a la siguiente pantalla y subir vuelve atrás.",
   "s.nv.moveBack": "← Mover a la izquierda",
-  "s.nv.moveFwd": "Mover a la derecha →"
+  "s.nv.moveFwd": "Mover a la derecha →",
+  "s.nv.liquidGlass": "Efecto vidrio líquido en todos los temas (tarjetas de vidrio con los colores del tema)"
  },
  "fr": {
   "s.nv.phonePreview": "Aperçu sur le téléphone",
@@ -297,7 +304,8 @@
   "s.display.volumeKeysMode.off": "Désactivé (volume du téléphone)",
   "s.display.volumeKeysModeHint": "Pratique sur un téléphone à l’écran difficile à toucher : volume bas passe à l’écran suivant, volume haut revient en arrière.",
   "s.nv.moveBack": "← Vers la gauche",
-  "s.nv.moveFwd": "Vers la droite →"
+  "s.nv.moveFwd": "Vers la droite →",
+  "s.nv.liquidGlass": "Effet verre liquide sur tous les thèmes (cartes en verre aux couleurs du thème)"
  },
  "hi": {
   "s.nv.phonePreview": "फ़ोन पर प्रीव्यू",
@@ -334,7 +342,8 @@
   "s.display.volumeKeysMode.off": "बंद (फ़ोन वॉल्यूम)",
   "s.display.volumeKeysModeHint": "ऐसे फ़ोन पर उपयोगी जिसकी स्क्रीन ठीक से टच नहीं होती: वॉल्यूम कम अगली स्क्रीन पर, वॉल्यूम ज़्यादा वापस।",
   "s.nv.moveBack": "← बाएँ ले जाएँ",
-  "s.nv.moveFwd": "दाएँ ले जाएँ →"
+  "s.nv.moveFwd": "दाएँ ले जाएँ →",
+  "s.nv.liquidGlass": "सभी थीम में लिक्विड ग्लास इफ़ेक्ट (थीम के रंगों में काँच के कार्ड)"
  },
  "id": {
   "s.nv.phonePreview": "Pratinjau di ponsel",
@@ -371,7 +380,8 @@
   "s.display.volumeKeysMode.off": "Mati (volume ponsel)",
   "s.display.volumeKeysModeHint": "Berguna di ponsel yang layarnya sulit disentuh: volume turun ke layar berikutnya, volume naik kembali.",
   "s.nv.moveBack": "← Geser kiri",
-  "s.nv.moveFwd": "Geser kanan →"
+  "s.nv.moveFwd": "Geser kanan →",
+  "s.nv.liquidGlass": "Efek kaca cair di semua tema (kartu kaca dengan warna tema)"
  },
  "it": {
   "s.nv.phonePreview": "Anteprima sul telefono",
@@ -408,7 +418,8 @@
   "s.display.volumeKeysMode.off": "Disattivati (volume del telefono)",
   "s.display.volumeKeysModeHint": "Comodo su un telefono con lo schermo difficile da toccare: volume giù va alla schermata successiva, volume su torna indietro.",
   "s.nv.moveBack": "← Sposta a sinistra",
-  "s.nv.moveFwd": "Sposta a destra →"
+  "s.nv.moveFwd": "Sposta a destra →",
+  "s.nv.liquidGlass": "Effetto vetro liquido su tutti i temi (schede di vetro con i colori del tema)"
  },
  "ja": {
   "s.nv.phonePreview": "スマホでのプレビュー",
@@ -445,7 +456,8 @@
   "s.display.volumeKeysMode.off": "オフ（スマホの音量）",
   "s.display.volumeKeysModeHint": "画面がタップしにくいスマホに便利: 音量ダウンで次の画面、音量アップで前の画面へ。",
   "s.nv.moveBack": "← 左へ移動",
-  "s.nv.moveFwd": "右へ移動 →"
+  "s.nv.moveFwd": "右へ移動 →",
+  "s.nv.liquidGlass": "すべてのテーマでリキッドガラス効果（テーマの色のガラスカード）"
  },
  "ko": {
   "s.nv.phonePreview": "휴대폰 미리 보기",
@@ -482,7 +494,8 @@
   "s.display.volumeKeysMode.off": "끄기(휴대폰 볼륨)",
   "s.display.volumeKeysModeHint": "화면 터치가 잘 안 되는 휴대폰에 유용: 볼륨 내리기는 다음 화면, 볼륨 올리기는 이전 화면.",
   "s.nv.moveBack": "← 왼쪽으로",
-  "s.nv.moveFwd": "오른쪽으로 →"
+  "s.nv.moveFwd": "오른쪽으로 →",
+  "s.nv.liquidGlass": "모든 테마에 리퀴드 글래스 효과(테마 색상의 유리 카드)"
  },
  "nl": {
   "s.nv.phonePreview": "Voorvertoning op de telefoon",
@@ -519,7 +532,8 @@
   "s.display.volumeKeysMode.off": "Uit (volume van de telefoon)",
   "s.display.volumeKeysModeHint": "Handig op een telefoon met een scherm dat lastig te bedienen is: volume omlaag gaat naar het volgende scherm, volume omhoog terug.",
   "s.nv.moveBack": "← Naar links",
-  "s.nv.moveFwd": "Naar rechts →"
+  "s.nv.moveFwd": "Naar rechts →",
+  "s.nv.liquidGlass": "Vloeibaar-glaseffect in alle thema's (glazen kaarten in de kleuren van het thema)"
  },
  "pl": {
   "s.nv.phonePreview": "Podgląd na telefonie",
@@ -556,7 +570,8 @@
   "s.display.volumeKeysMode.off": "Wyłączone (głośność telefonu)",
   "s.display.volumeKeysModeHint": "Przydatne w telefonie z ekranem trudnym w dotyku: ciszej przechodzi do następnego ekranu, głośniej wraca.",
   "s.nv.moveBack": "← W lewo",
-  "s.nv.moveFwd": "W prawo →"
+  "s.nv.moveFwd": "W prawo →",
+  "s.nv.liquidGlass": "Efekt płynnego szkła we wszystkich motywach (szklane karty w kolorach motywu)"
  },
  "ru": {
   "s.nv.phonePreview": "Предпросмотр на телефоне",
@@ -593,7 +608,8 @@
   "s.display.volumeKeysMode.off": "Выключено (громкость телефона)",
   "s.display.volumeKeysModeHint": "Удобно на телефоне с плохо реагирующим экраном: громкость вниз — следующий экран, вверх — назад.",
   "s.nv.moveBack": "← Влево",
-  "s.nv.moveFwd": "Вправо →"
+  "s.nv.moveFwd": "Вправо →",
+  "s.nv.liquidGlass": "Эффект жидкого стекла во всех темах (стеклянные карточки в цветах темы)"
  },
  "th": {
   "s.nv.phonePreview": "ตัวอย่างบนโทรศัพท์",
@@ -630,7 +646,8 @@
   "s.display.volumeKeysMode.off": "ปิด (ระดับเสียงโทรศัพท์)",
   "s.display.volumeKeysModeHint": "สะดวกสำหรับโทรศัพท์ที่หน้าจอแตะยาก: ลดเสียงไปหน้าจอถัดไป เพิ่มเสียงย้อนกลับ",
   "s.nv.moveBack": "← ย้ายไปซ้าย",
-  "s.nv.moveFwd": "ย้ายไปขวา →"
+  "s.nv.moveFwd": "ย้ายไปขวา →",
+  "s.nv.liquidGlass": "เอฟเฟกต์กระจกเหลวในทุกธีม (การ์ดกระจกตามสีของธีม)"
  },
  "tr": {
   "s.nv.phonePreview": "Telefonda önizleme",
@@ -667,7 +684,8 @@
   "s.display.volumeKeysMode.off": "Kapalı (telefon sesi)",
   "s.display.volumeKeysModeHint": "Ekranına dokunması zor bir telefonda kullanışlı: ses kısma sonraki ekrana geçer, ses açma geri döner.",
   "s.nv.moveBack": "← Sola taşı",
-  "s.nv.moveFwd": "Sağa taşı →"
+  "s.nv.moveFwd": "Sağa taşı →",
+  "s.nv.liquidGlass": "Tüm temalarda sıvı cam efekti (temanın renklerinde cam kartlar)"
  },
  "uk": {
   "s.nv.phonePreview": "Перегляд на телефоні",
@@ -704,7 +722,8 @@
   "s.display.volumeKeysMode.off": "Вимкнено (гучність телефона)",
   "s.display.volumeKeysModeHint": "Зручно на телефоні, екран якого погано реагує: гучність вниз — наступний екран, вгору — назад.",
   "s.nv.moveBack": "← Ліворуч",
-  "s.nv.moveFwd": "Праворуч →"
+  "s.nv.moveFwd": "Праворуч →",
+  "s.nv.liquidGlass": "Ефект рідкого скла в усіх темах (скляні картки в кольорах теми)"
  },
  "vi": {
   "s.nv.phonePreview": "Xem trước trên điện thoại",
@@ -741,7 +760,8 @@
   "s.display.volumeKeysMode.off": "Tắt (âm lượng điện thoại)",
   "s.display.volumeKeysModeHint": "Tiện cho điện thoại có màn hình khó chạm: giảm âm lượng sang màn hình tiếp theo, tăng âm lượng quay lại.",
   "s.nv.moveBack": "← Sang trái",
-  "s.nv.moveFwd": "Sang phải →"
+  "s.nv.moveFwd": "Sang phải →",
+  "s.nv.liquidGlass": "Hiệu ứng kính lỏng cho mọi chủ đề (thẻ kính theo màu của chủ đề)"
  },
  "zh-Hant": {
   "s.nv.phonePreview": "手機預覽",
@@ -778,7 +798,8 @@
   "s.display.volumeKeysMode.off": "關閉（手機音量）",
   "s.display.volumeKeysModeHint": "適合螢幕不靈敏的手機：音量減切到下一個畫面，音量加返回。",
   "s.nv.moveBack": "← 左移",
-  "s.nv.moveFwd": "右移 →"
+  "s.nv.moveFwd": "右移 →",
+  "s.nv.liquidGlass": "所有主題使用液態玻璃效果（玻璃卡片沿用主題顏色）"
  },
  "zh": {
   "s.nv.phonePreview": "手机预览",
@@ -815,7 +836,8 @@
   "s.display.volumeKeysMode.off": "关闭（手机音量）",
   "s.display.volumeKeysModeHint": "适合屏幕不灵敏的手机：音量减切到下一个屏幕，音量加返回。",
   "s.nv.moveBack": "← 左移",
-  "s.nv.moveFwd": "右移 →"
+  "s.nv.moveFwd": "右移 →",
+  "s.nv.liquidGlass": "所有主题使用液态玻璃效果（玻璃卡片沿用主题颜色）"
  },
  "pt": {
   "s.nv.phonePreview": "Prévia no celular",
@@ -852,7 +874,8 @@
   "s.display.volumeKeysMode.off": "Desligado (volume do celular)",
   "s.display.volumeKeysModeHint": "Útil em celular com a tela ruim de tocar: o botão de baixar vai para a próxima tela e o de aumentar volta.",
   "s.nv.moveBack": "← Para a esquerda",
-  "s.nv.moveFwd": "Para a direita →"
+  "s.nv.moveFwd": "Para a direita →",
+  "s.nv.liquidGlass": "Efeito vidro líquido em todos os temas (cards de vidro com as cores do tema)"
  }
 };
   Object.keys(ADD).forEach(function (l) {

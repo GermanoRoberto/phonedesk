@@ -4,6 +4,16 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
+## [1.0.10]
+
+### Design
+- **Relógio de volta ao tamanho e ao negrito do original** em todos os temas e layouts. Na 1.0.9 ele tinha ficado fino e até 30% menor no Minimalista e no Painel Glass.
+- **Relógio empilhado centralizado** com a data embaixo nos 4 layouts, como no original.
+- **Painel Glass:** o vidro agora abraça o relógio e o clima, sem caixa vazia em volta e sem cortar o texto do clima.
+
+### Novidades
+- **Efeito vidro líquido em qualquer tema** (Studio › Temas › Relógio & Layout): cards translúcidos com desfoque e brilho na borda, usando as cores do tema escolhido. O tema Vidro Líquido continua existindo. No modo leve, o desfoque dá lugar a um fundo fixo.
+
 ## [1.0.9]
 
 ### Correções
