@@ -3101,6 +3101,29 @@
       return u;
     }
 
+    // nome padrão dos atalhos prontos (Navegador, Arquivos…) no idioma escolhido no Studio ou, em "auto",
+    // no idioma do celular. Nome digitado pelo usuário fica como está. Mapa gerado junto com o locale-nuvra.js.
+    const NV_DEFAULT_LABELS = /*NV_LABELS*/{"en":{"Navegador":"Browser","Arquivos":"Files","Calculadora":"Calculator","Bloco de Notas":"Notepad","Tarefas":"Task Manager","Configurações":"Settings","Captura de Tela":"Screenshot","Mudo Geral":"Mute all","Bloquear PC":"Lock PC","Notas":"Notes","Ajustes":"Settings","Bloquear Mac":"Lock Mac"},"es":{"Arquivos":"Archivos","Bloco de Notas":"Bloc de notas","Tarefas":"Tareas","Configurações":"Configuración","Captura de Tela":"Captura","Mudo Geral":"Silenciar todo"},"fr":{"Navegador":"Navigateur","Arquivos":"Fichiers","Calculadora":"Calculatrice","Bloco de Notas":"Bloc-notes","Tarefas":"Tâches","Configurações":"Paramètres","Captura de Tela":"Capture d'écran","Mudo Geral":"Tout couper","Bloquear PC":"Verrouiller le PC","Notas":"Notes","Ajustes":"Réglages","Bloquear Mac":"Verrouiller le Mac","Editor":"Éditeur","Monitor":"Moniteur"},"de":{"Navegador":"Browser","Arquivos":"Dateien","Calculadora":"Rechner","Bloco de Notas":"Editor","Tarefas":"Task-Manager","Configurações":"Einstellungen","Captura de Tela":"Bildschirmfoto","Mudo Geral":"Alles stumm","Bloquear PC":"PC sperren","Notas":"Notizen","Ajustes":"Einstellungen","Bloquear Mac":"Mac sperren"},"it":{"Navegador":"Browser","Arquivos":"File","Calculadora":"Calcolatrice","Bloco de Notas":"Blocco note","Tarefas":"Attività","Configurações":"Impostazioni","Captura de Tela":"Screenshot","Mudo Geral":"Muto generale","Bloquear PC":"Blocca PC","Notas":"Note","Ajustes":"Impostazioni","Bloquear Mac":"Blocca Mac"},"nl":{"Navegador":"Browser","Arquivos":"Bestanden","Calculadora":"Rekenmachine","Bloco de Notas":"Kladblok","Tarefas":"Taken","Configurações":"Instellingen","Captura de Tela":"Schermafbeelding","Mudo Geral":"Alles dempen","Bloquear PC":"Pc vergrendelen","Notas":"Notities","Ajustes":"Instellingen","Bloquear Mac":"Mac vergrendelen"},"pl":{"Navegador":"Przeglądarka","Arquivos":"Pliki","Calculadora":"Kalkulator","Bloco de Notas":"Notatnik","Tarefas":"Zadania","Configurações":"Ustawienia","Captura de Tela":"Zrzut ekranu","Mudo Geral":"Wycisz wszystko","Bloquear PC":"Zablokuj PC","Notas":"Notatki","Ajustes":"Ustawienia","Bloquear Mac":"Zablokuj Maca","Editor":"Edytor"},"tr":{"Navegador":"Tarayıcı","Arquivos":"Dosyalar","Calculadora":"Hesap Makinesi","Bloco de Notas":"Not Defteri","Tarefas":"Görevler","Configurações":"Ayarlar","Captura de Tela":"Ekran Görüntüsü","Mudo Geral":"Tümünü Sessize Al","Bloquear PC":"PC'yi Kilitle","Notas":"Notlar","Ajustes":"Ayarlar","Bloquear Mac":"Mac'i Kilitle","Editor":"Düzenleyici","Monitor":"İzleyici"},"ru":{"Navegador":"Браузер","Arquivos":"Файлы","Calculadora":"Калькулятор","Bloco de Notas":"Блокнот","Tarefas":"Диспетчер задач","Configurações":"Параметры","Captura de Tela":"Снимок экрана","Mudo Geral":"Без звука","Bloquear PC":"Заблокировать ПК","Notas":"Заметки","Ajustes":"Настройки","Bloquear Mac":"Заблокировать Mac","Editor":"Редактор","Monitor":"Монитор"},"uk":{"Navegador":"Браузер","Arquivos":"Файли","Calculadora":"Калькулятор","Bloco de Notas":"Блокнот","Tarefas":"Диспетчер завдань","Configurações":"Параметри","Captura de Tela":"Знімок екрана","Mudo Geral":"Без звуку","Bloquear PC":"Заблокувати ПК","Notas":"Нотатки","Ajustes":"Налаштування","Bloquear Mac":"Заблокувати Mac","Editor":"Редактор","Monitor":"Монітор"},"el":{"Navegador":"Πρόγραμμα περιήγησης","Arquivos":"Αρχεία","Calculadora":"Αριθμομηχανή","Bloco de Notas":"Σημειωματάριο","Tarefas":"Εργασίες","Configurações":"Ρυθμίσεις","Captura de Tela":"Στιγμιότυπο οθόνης","Mudo Geral":"Σίγαση όλων","Bloquear PC":"Κλείδωμα PC","Notas":"Σημειώσεις","Ajustes":"Ρυθμίσεις","Bloquear Mac":"Κλείδωμα Mac","Editor":"Επεξεργαστής","Monitor":"Παρακολούθηση"},"vi":{"Navegador":"Trình duyệt","Arquivos":"Tệp","Calculadora":"Máy tính","Bloco de Notas":"Notepad","Tarefas":"Tác vụ","Configurações":"Cài đặt","Captura de Tela":"Chụp màn hình","Mudo Geral":"Tắt tiếng","Bloquear PC":"Khóa máy","Notas":"Ghi chú","Ajustes":"Cài đặt","Bloquear Mac":"Khóa Mac","Editor":"Trình soạn thảo","Monitor":"Giám sát"},"zh":{"Navegador":"浏览器","Arquivos":"文件","Calculadora":"计算器","Bloco de Notas":"记事本","Tarefas":"任务管理器","Configurações":"设置","Captura de Tela":"截图","Mudo Geral":"全部静音","Bloquear PC":"锁定电脑","Notas":"备忘录","Ajustes":"设置","Bloquear Mac":"锁定 Mac","Editor":"编辑器","Monitor":"监视器"},"zh-Hant":{"Navegador":"瀏覽器","Arquivos":"檔案","Calculadora":"小算盤","Bloco de Notas":"記事本","Tarefas":"工作管理員","Configurações":"設定","Captura de Tela":"截圖","Mudo Geral":"全部靜音","Bloquear PC":"鎖定電腦","Notas":"備忘錄","Ajustes":"設定","Bloquear Mac":"鎖定 Mac","Editor":"編輯器","Monitor":"監視器"},"ja":{"Navegador":"ブラウザー","Arquivos":"ファイル","Calculadora":"電卓","Bloco de Notas":"メモ帳","Tarefas":"タスク","Configurações":"設定","Captura de Tela":"スクリーンショット","Mudo Geral":"すべてミュート","Bloquear PC":"PC をロック","Notas":"メモ","Ajustes":"設定","Bloquear Mac":"Mac をロック","Editor":"エディター","Monitor":"モニター"},"ko":{"Navegador":"브라우저","Arquivos":"파일","Calculadora":"계산기","Bloco de Notas":"메모장","Tarefas":"작업 관리자","Configurações":"설정","Captura de Tela":"스크린샷","Mudo Geral":"전체 음소거","Bloquear PC":"PC 잠금","Notas":"메모","Ajustes":"설정","Bloquear Mac":"Mac 잠금","Editor":"편집기","Monitor":"모니터"},"id":{"Navegador":"Browser","Arquivos":"File","Calculadora":"Kalkulator","Bloco de Notas":"Notepad","Tarefas":"Tugas","Configurações":"Pengaturan","Captura de Tela":"Tangkapan Layar","Mudo Geral":"Bisukan Semua","Bloquear PC":"Kunci PC","Notas":"Catatan","Ajustes":"Pengaturan","Bloquear Mac":"Kunci Mac"},"th":{"Navegador":"เบราว์เซอร์","Arquivos":"ไฟล์","Calculadora":"เครื่องคิดเลข","Bloco de Notas":"Notepad","Tarefas":"งาน","Configurações":"การตั้งค่า","Captura de Tela":"จับภาพหน้าจอ","Mudo Geral":"ปิดเสียงทั้งหมด","Bloquear PC":"ล็อก PC","Notas":"โน้ต","Ajustes":"การตั้งค่า","Bloquear Mac":"ล็อก Mac","Editor":"ตัวแก้ไข","Monitor":"ตัวตรวจสอบ"},"hi":{"Navegador":"ब्राउज़र","Arquivos":"फ़ाइलें","Calculadora":"कैलकुलेटर","Bloco de Notas":"नोटपैड","Tarefas":"टास्क","Configurações":"सेटिंग्स","Captura de Tela":"स्क्रीनशॉट","Mudo Geral":"सब म्यूट","Bloquear PC":"PC लॉक करें","Notas":"नोट्स","Ajustes":"सेटिंग्स","Bloquear Mac":"Mac लॉक करें","Editor":"एडिटर","Monitor":"मॉनिटर"},"cs":{"Navegador":"Prohlížeč","Arquivos":"Soubory","Calculadora":"Kalkulačka","Bloco de Notas":"Poznámkový blok","Tarefas":"Úlohy","Configurações":"Nastavení","Captura de Tela":"Snímek obrazovky","Mudo Geral":"Ztlumit vše","Bloquear PC":"Zamknout PC","Notas":"Poznámky","Ajustes":"Nastavení","Bloquear Mac":"Zamknout Mac"},"ar":{"Navegador":"المتصفح","Arquivos":"الملفات","Calculadora":"الآلة الحاسبة","Bloco de Notas":"المفكرة","Tarefas":"المهام","Configurações":"الإعدادات","Captura de Tela":"لقطة شاشة","Mudo Geral":"كتم الكل","Bloquear PC":"قفل الكمبيوتر","Notas":"الملاحظات","Ajustes":"الإعدادات","Bloquear Mac":"قفل Mac","Editor":"المحرر","Monitor":"المراقب"}}/*END_NV_LABELS*/;
+    let nvPanelLang = 'auto';
+    function nvLangOf(pref) {
+      const cands = pref && pref !== 'auto' ? [pref] : (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pt-BR']);
+      for (const c of cands) {
+        const l = String(c || '');
+        if (/^pt/i.test(l)) return 'pt';
+        if (/^zh[-_](hant|tw|hk|mo)/i.test(l)) return 'zh-Hant';
+        const base = l.split(/[-_]/)[0].toLowerCase();
+        if (base === 'zh' || NV_DEFAULT_LABELS[base]) return base;
+      }
+      return 'en';
+    }
+    function deckLabel(sc) {
+      const l = (sc && (sc.label || sc.id)) || '';
+      const lang = nvLangOf(nvPanelLang);
+      if (lang === 'pt') return l;
+      const m = NV_DEFAULT_LABELS[lang] || NV_DEFAULT_LABELS.en;
+      return (m && m[l]) || l;
+    }
+
     let lastShortcutsSig = '';
     function renderDeck(shortcuts) {
       const sig = JSON.stringify(shortcuts || []);
@@ -3118,7 +3141,7 @@
         return;
       }
       for (const sc of shortcuts) {
-        grid.appendChild(buildKey(sc, () => runShortcut(sc.id, sc.label)));
+        grid.appendChild(buildKey(sc, () => runShortcut(sc.id, deckLabel(sc))));
       }
       const sub = document.getElementById('deckSub');
       if (sub) sub.textContent = `${shortcuts.length} ${shortcuts.length === 1 ? 'tecla' : 'teclas'} · toque para executar no PC`;
@@ -3142,7 +3165,7 @@
       sq.appendChild(svgWrap);
       if (sc.id) {
         const img = document.createElement('img');
-        img.alt = sc.label || '';
+        img.alt = deckLabel(sc);
         img.style.cssText = 'position:absolute;width:62%;height:62%;object-fit:contain;pointer-events:none;display:none;';
         sq.style.position = 'relative';
         img.onload = () => { svgWrap.style.display = 'none'; img.style.display = 'block'; };
@@ -3165,7 +3188,7 @@
       txt.className = 'rd-key-txt';
       const lbl = document.createElement('span');
       lbl.className = 'rd-key-l deck-label';
-      lbl.textContent = sc.label || sc.id;
+      lbl.textContent = deckLabel(sc);
       txt.appendChild(lbl);
       if (sc.hint) {
         const hs = document.createElement('span');
@@ -3189,11 +3212,11 @@
         const th = themeForShortcut(sc);
         const b = document.createElement('div');
         b.className = 'rd-card rd-qk tactile';
-        b.onclick = () => runShortcut(sc.id, sc.label);
+        b.onclick = () => runShortcut(sc.id, deckLabel(sc));
         b.appendChild(keyIcon(sc, th));
         const t = document.createElement('div');
         t.style.minWidth = '0';
-        const bb = document.createElement('b'); bb.textContent = sc.label || sc.id;
+        const bb = document.createElement('b'); bb.textContent = deckLabel(sc);
         const sm = document.createElement('small'); sm.textContent = sc.hint || 'Abrir no PC';
         t.appendChild(bb); t.appendChild(sm);
         b.appendChild(t);
@@ -3289,6 +3312,10 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       return lum > 0.62;
     }
     function applyPhoneDeskTheme(display, wallpaperRev, applyClockFromServer = true) {
+      if (display && typeof display.language === 'string' && display.language !== nvPanelLang) {
+        nvPanelLang = display.language;
+        if (deckShortcuts.length) { lastShortcutsSig = ''; renderDeck(deckShortcuts); }
+      }
       const d = display || {};
       const rawName = String(d.theme || 'standby-oled').toLowerCase();
       const mapped = LEGACY_THEME_MAP[rawName] || rawName;

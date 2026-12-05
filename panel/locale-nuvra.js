@@ -36,7 +36,9 @@
   "s.display.volumeKeysMode.pages": "Switch screens",
   "s.display.volumeKeysMode.pcvolume": "Computer volume",
   "s.display.volumeKeysMode.off": "Off (phone volume)",
-  "s.display.volumeKeysModeHint": "Handy on a phone whose screen is hard to tap: volume down goes to the next screen, volume up goes back."
+  "s.display.volumeKeysModeHint": "Handy on a phone whose screen is hard to tap: volume down goes to the next screen, volume up goes back.",
+  "s.nv.moveBack": "← Move left",
+  "s.nv.moveFwd": "Move right →"
  },
  "pt-BR": {
   "s.nv.phonePreview": "Prévia no celular",
@@ -71,7 +73,9 @@
   "s.display.volumeKeysMode.pages": "Trocar de tela",
   "s.display.volumeKeysMode.pcvolume": "Volume do PC",
   "s.display.volumeKeysMode.off": "Desligado (volume do celular)",
-  "s.display.volumeKeysModeHint": "Útil em celular com a tela ruim de tocar: o botão de baixar vai para a próxima tela e o de aumentar volta."
+  "s.display.volumeKeysModeHint": "Útil em celular com a tela ruim de tocar: o botão de baixar vai para a próxima tela e o de aumentar volta.",
+  "s.nv.moveBack": "← Para a esquerda",
+  "s.nv.moveFwd": "Para a direita →"
  },
  "ar": {
   "s.nv.phonePreview": "المعاينة على الهاتف",
@@ -106,7 +110,9 @@
   "s.display.volumeKeysMode.pages": "تبديل الشاشات",
   "s.display.volumeKeysMode.pcvolume": "صوت الكمبيوتر",
   "s.display.volumeKeysMode.off": "متوقف (صوت الهاتف)",
-  "s.display.volumeKeysModeHint": "مفيد في هاتف يصعب لمس شاشته: خفض الصوت ينتقل إلى الشاشة التالية، ورفعه يعود للخلف."
+  "s.display.volumeKeysModeHint": "مفيد في هاتف يصعب لمس شاشته: خفض الصوت ينتقل إلى الشاشة التالية، ورفعه يعود للخلف.",
+  "s.nv.moveBack": "نقل إلى السابق",
+  "s.nv.moveFwd": "نقل إلى التالي"
  },
  "cs": {
   "s.nv.phonePreview": "Náhled v telefonu",
@@ -141,7 +147,9 @@
   "s.display.volumeKeysMode.pages": "Přepínat obrazovky",
   "s.display.volumeKeysMode.pcvolume": "Hlasitost počítače",
   "s.display.volumeKeysMode.off": "Vypnuto (hlasitost telefonu)",
-  "s.display.volumeKeysModeHint": "Užitečné u telefonu se špatně reagující obrazovkou: ztlumení přejde na další obrazovku, zesílení zpět."
+  "s.display.volumeKeysModeHint": "Užitečné u telefonu se špatně reagující obrazovkou: ztlumení přejde na další obrazovku, zesílení zpět.",
+  "s.nv.moveBack": "← Doleva",
+  "s.nv.moveFwd": "Doprava →"
  },
  "de": {
   "s.nv.phonePreview": "Vorschau auf dem Handy",
@@ -176,7 +184,9 @@
   "s.display.volumeKeysMode.pages": "Bildschirm wechseln",
   "s.display.volumeKeysMode.pcvolume": "Lautstärke des Computers",
   "s.display.volumeKeysMode.off": "Aus (Handylautstärke)",
-  "s.display.volumeKeysModeHint": "Praktisch bei einem Handy mit schwer bedienbarem Bildschirm: leiser geht zum nächsten Bildschirm, lauter zurück."
+  "s.display.volumeKeysModeHint": "Praktisch bei einem Handy mit schwer bedienbarem Bildschirm: leiser geht zum nächsten Bildschirm, lauter zurück.",
+  "s.nv.moveBack": "← Nach links",
+  "s.nv.moveFwd": "Nach rechts →"
  },
  "el": {
   "s.nv.phonePreview": "Προεπισκόπηση στο κινητό",
@@ -211,7 +221,9 @@
   "s.display.volumeKeysMode.pages": "Εναλλαγή οθονών",
   "s.display.volumeKeysMode.pcvolume": "Ένταση υπολογιστή",
   "s.display.volumeKeysMode.off": "Ανενεργά (ένταση κινητού)",
-  "s.display.volumeKeysModeHint": "Χρήσιμο σε κινητό με οθόνη που δύσκολα ανταποκρίνεται: η μείωση έντασης πάει στην επόμενη οθόνη, η αύξηση επιστρέφει."
+  "s.display.volumeKeysModeHint": "Χρήσιμο σε κινητό με οθόνη που δύσκολα ανταποκρίνεται: η μείωση έντασης πάει στην επόμενη οθόνη, η αύξηση επιστρέφει.",
+  "s.nv.moveBack": "← Αριστερά",
+  "s.nv.moveFwd": "Δεξιά →"
  },
  "es": {
   "s.nv.phonePreview": "Vista previa en el móvil",
@@ -246,7 +258,9 @@
   "s.display.volumeKeysMode.pages": "Cambiar de pantalla",
   "s.display.volumeKeysMode.pcvolume": "Volumen del ordenador",
   "s.display.volumeKeysMode.off": "Desactivado (volumen del móvil)",
-  "s.display.volumeKeysModeHint": "Útil en un móvil con la pantalla difícil de tocar: bajar volumen va a la siguiente pantalla y subir vuelve atrás."
+  "s.display.volumeKeysModeHint": "Útil en un móvil con la pantalla difícil de tocar: bajar volumen va a la siguiente pantalla y subir vuelve atrás.",
+  "s.nv.moveBack": "← Mover a la izquierda",
+  "s.nv.moveFwd": "Mover a la derecha →"
  },
  "fr": {
   "s.nv.phonePreview": "Aperçu sur le téléphone",
@@ -281,7 +295,9 @@
   "s.display.volumeKeysMode.pages": "Changer d’écran",
   "s.display.volumeKeysMode.pcvolume": "Volume de l’ordinateur",
   "s.display.volumeKeysMode.off": "Désactivé (volume du téléphone)",
-  "s.display.volumeKeysModeHint": "Pratique sur un téléphone à l’écran difficile à toucher : volume bas passe à l’écran suivant, volume haut revient en arrière."
+  "s.display.volumeKeysModeHint": "Pratique sur un téléphone à l’écran difficile à toucher : volume bas passe à l’écran suivant, volume haut revient en arrière.",
+  "s.nv.moveBack": "← Vers la gauche",
+  "s.nv.moveFwd": "Vers la droite →"
  },
  "hi": {
   "s.nv.phonePreview": "फ़ोन पर प्रीव्यू",
@@ -316,7 +332,9 @@
   "s.display.volumeKeysMode.pages": "स्क्रीन बदलें",
   "s.display.volumeKeysMode.pcvolume": "कंप्यूटर वॉल्यूम",
   "s.display.volumeKeysMode.off": "बंद (फ़ोन वॉल्यूम)",
-  "s.display.volumeKeysModeHint": "ऐसे फ़ोन पर उपयोगी जिसकी स्क्रीन ठीक से टच नहीं होती: वॉल्यूम कम अगली स्क्रीन पर, वॉल्यूम ज़्यादा वापस।"
+  "s.display.volumeKeysModeHint": "ऐसे फ़ोन पर उपयोगी जिसकी स्क्रीन ठीक से टच नहीं होती: वॉल्यूम कम अगली स्क्रीन पर, वॉल्यूम ज़्यादा वापस।",
+  "s.nv.moveBack": "← बाएँ ले जाएँ",
+  "s.nv.moveFwd": "दाएँ ले जाएँ →"
  },
  "id": {
   "s.nv.phonePreview": "Pratinjau di ponsel",
@@ -351,7 +369,9 @@
   "s.display.volumeKeysMode.pages": "Ganti layar",
   "s.display.volumeKeysMode.pcvolume": "Volume komputer",
   "s.display.volumeKeysMode.off": "Mati (volume ponsel)",
-  "s.display.volumeKeysModeHint": "Berguna di ponsel yang layarnya sulit disentuh: volume turun ke layar berikutnya, volume naik kembali."
+  "s.display.volumeKeysModeHint": "Berguna di ponsel yang layarnya sulit disentuh: volume turun ke layar berikutnya, volume naik kembali.",
+  "s.nv.moveBack": "← Geser kiri",
+  "s.nv.moveFwd": "Geser kanan →"
  },
  "it": {
   "s.nv.phonePreview": "Anteprima sul telefono",
@@ -386,7 +406,9 @@
   "s.display.volumeKeysMode.pages": "Cambia schermata",
   "s.display.volumeKeysMode.pcvolume": "Volume del computer",
   "s.display.volumeKeysMode.off": "Disattivati (volume del telefono)",
-  "s.display.volumeKeysModeHint": "Comodo su un telefono con lo schermo difficile da toccare: volume giù va alla schermata successiva, volume su torna indietro."
+  "s.display.volumeKeysModeHint": "Comodo su un telefono con lo schermo difficile da toccare: volume giù va alla schermata successiva, volume su torna indietro.",
+  "s.nv.moveBack": "← Sposta a sinistra",
+  "s.nv.moveFwd": "Sposta a destra →"
  },
  "ja": {
   "s.nv.phonePreview": "スマホでのプレビュー",
@@ -421,7 +443,9 @@
   "s.display.volumeKeysMode.pages": "画面を切り替える",
   "s.display.volumeKeysMode.pcvolume": "PC の音量",
   "s.display.volumeKeysMode.off": "オフ（スマホの音量）",
-  "s.display.volumeKeysModeHint": "画面がタップしにくいスマホに便利: 音量ダウンで次の画面、音量アップで前の画面へ。"
+  "s.display.volumeKeysModeHint": "画面がタップしにくいスマホに便利: 音量ダウンで次の画面、音量アップで前の画面へ。",
+  "s.nv.moveBack": "← 左へ移動",
+  "s.nv.moveFwd": "右へ移動 →"
  },
  "ko": {
   "s.nv.phonePreview": "휴대폰 미리 보기",
@@ -456,7 +480,9 @@
   "s.display.volumeKeysMode.pages": "화면 전환",
   "s.display.volumeKeysMode.pcvolume": "PC 볼륨",
   "s.display.volumeKeysMode.off": "끄기(휴대폰 볼륨)",
-  "s.display.volumeKeysModeHint": "화면 터치가 잘 안 되는 휴대폰에 유용: 볼륨 내리기는 다음 화면, 볼륨 올리기는 이전 화면."
+  "s.display.volumeKeysModeHint": "화면 터치가 잘 안 되는 휴대폰에 유용: 볼륨 내리기는 다음 화면, 볼륨 올리기는 이전 화면.",
+  "s.nv.moveBack": "← 왼쪽으로",
+  "s.nv.moveFwd": "오른쪽으로 →"
  },
  "nl": {
   "s.nv.phonePreview": "Voorvertoning op de telefoon",
@@ -491,7 +517,9 @@
   "s.display.volumeKeysMode.pages": "Van scherm wisselen",
   "s.display.volumeKeysMode.pcvolume": "Volume van de computer",
   "s.display.volumeKeysMode.off": "Uit (volume van de telefoon)",
-  "s.display.volumeKeysModeHint": "Handig op een telefoon met een scherm dat lastig te bedienen is: volume omlaag gaat naar het volgende scherm, volume omhoog terug."
+  "s.display.volumeKeysModeHint": "Handig op een telefoon met een scherm dat lastig te bedienen is: volume omlaag gaat naar het volgende scherm, volume omhoog terug.",
+  "s.nv.moveBack": "← Naar links",
+  "s.nv.moveFwd": "Naar rechts →"
  },
  "pl": {
   "s.nv.phonePreview": "Podgląd na telefonie",
@@ -526,7 +554,9 @@
   "s.display.volumeKeysMode.pages": "Przełączanie ekranów",
   "s.display.volumeKeysMode.pcvolume": "Głośność komputera",
   "s.display.volumeKeysMode.off": "Wyłączone (głośność telefonu)",
-  "s.display.volumeKeysModeHint": "Przydatne w telefonie z ekranem trudnym w dotyku: ciszej przechodzi do następnego ekranu, głośniej wraca."
+  "s.display.volumeKeysModeHint": "Przydatne w telefonie z ekranem trudnym w dotyku: ciszej przechodzi do następnego ekranu, głośniej wraca.",
+  "s.nv.moveBack": "← W lewo",
+  "s.nv.moveFwd": "W prawo →"
  },
  "ru": {
   "s.nv.phonePreview": "Предпросмотр на телефоне",
@@ -561,7 +591,9 @@
   "s.display.volumeKeysMode.pages": "Переключать экраны",
   "s.display.volumeKeysMode.pcvolume": "Громкость компьютера",
   "s.display.volumeKeysMode.off": "Выключено (громкость телефона)",
-  "s.display.volumeKeysModeHint": "Удобно на телефоне с плохо реагирующим экраном: громкость вниз — следующий экран, вверх — назад."
+  "s.display.volumeKeysModeHint": "Удобно на телефоне с плохо реагирующим экраном: громкость вниз — следующий экран, вверх — назад.",
+  "s.nv.moveBack": "← Влево",
+  "s.nv.moveFwd": "Вправо →"
  },
  "th": {
   "s.nv.phonePreview": "ตัวอย่างบนโทรศัพท์",
@@ -596,7 +628,9 @@
   "s.display.volumeKeysMode.pages": "สลับหน้าจอ",
   "s.display.volumeKeysMode.pcvolume": "ระดับเสียงคอมพิวเตอร์",
   "s.display.volumeKeysMode.off": "ปิด (ระดับเสียงโทรศัพท์)",
-  "s.display.volumeKeysModeHint": "สะดวกสำหรับโทรศัพท์ที่หน้าจอแตะยาก: ลดเสียงไปหน้าจอถัดไป เพิ่มเสียงย้อนกลับ"
+  "s.display.volumeKeysModeHint": "สะดวกสำหรับโทรศัพท์ที่หน้าจอแตะยาก: ลดเสียงไปหน้าจอถัดไป เพิ่มเสียงย้อนกลับ",
+  "s.nv.moveBack": "← ย้ายไปซ้าย",
+  "s.nv.moveFwd": "ย้ายไปขวา →"
  },
  "tr": {
   "s.nv.phonePreview": "Telefonda önizleme",
@@ -631,7 +665,9 @@
   "s.display.volumeKeysMode.pages": "Ekran değiştir",
   "s.display.volumeKeysMode.pcvolume": "Bilgisayar sesi",
   "s.display.volumeKeysMode.off": "Kapalı (telefon sesi)",
-  "s.display.volumeKeysModeHint": "Ekranına dokunması zor bir telefonda kullanışlı: ses kısma sonraki ekrana geçer, ses açma geri döner."
+  "s.display.volumeKeysModeHint": "Ekranına dokunması zor bir telefonda kullanışlı: ses kısma sonraki ekrana geçer, ses açma geri döner.",
+  "s.nv.moveBack": "← Sola taşı",
+  "s.nv.moveFwd": "Sağa taşı →"
  },
  "uk": {
   "s.nv.phonePreview": "Перегляд на телефоні",
@@ -666,7 +702,9 @@
   "s.display.volumeKeysMode.pages": "Перемикати екрани",
   "s.display.volumeKeysMode.pcvolume": "Гучність комп'ютера",
   "s.display.volumeKeysMode.off": "Вимкнено (гучність телефона)",
-  "s.display.volumeKeysModeHint": "Зручно на телефоні, екран якого погано реагує: гучність вниз — наступний екран, вгору — назад."
+  "s.display.volumeKeysModeHint": "Зручно на телефоні, екран якого погано реагує: гучність вниз — наступний екран, вгору — назад.",
+  "s.nv.moveBack": "← Ліворуч",
+  "s.nv.moveFwd": "Праворуч →"
  },
  "vi": {
   "s.nv.phonePreview": "Xem trước trên điện thoại",
@@ -701,7 +739,9 @@
   "s.display.volumeKeysMode.pages": "Chuyển màn hình",
   "s.display.volumeKeysMode.pcvolume": "Âm lượng máy tính",
   "s.display.volumeKeysMode.off": "Tắt (âm lượng điện thoại)",
-  "s.display.volumeKeysModeHint": "Tiện cho điện thoại có màn hình khó chạm: giảm âm lượng sang màn hình tiếp theo, tăng âm lượng quay lại."
+  "s.display.volumeKeysModeHint": "Tiện cho điện thoại có màn hình khó chạm: giảm âm lượng sang màn hình tiếp theo, tăng âm lượng quay lại.",
+  "s.nv.moveBack": "← Sang trái",
+  "s.nv.moveFwd": "Sang phải →"
  },
  "zh-Hant": {
   "s.nv.phonePreview": "手機預覽",
@@ -736,7 +776,9 @@
   "s.display.volumeKeysMode.pages": "切換畫面",
   "s.display.volumeKeysMode.pcvolume": "電腦音量",
   "s.display.volumeKeysMode.off": "關閉（手機音量）",
-  "s.display.volumeKeysModeHint": "適合螢幕不靈敏的手機：音量減切到下一個畫面，音量加返回。"
+  "s.display.volumeKeysModeHint": "適合螢幕不靈敏的手機：音量減切到下一個畫面，音量加返回。",
+  "s.nv.moveBack": "← 左移",
+  "s.nv.moveFwd": "右移 →"
  },
  "zh": {
   "s.nv.phonePreview": "手机预览",
@@ -771,7 +813,9 @@
   "s.display.volumeKeysMode.pages": "切换屏幕",
   "s.display.volumeKeysMode.pcvolume": "电脑音量",
   "s.display.volumeKeysMode.off": "关闭（手机音量）",
-  "s.display.volumeKeysModeHint": "适合屏幕不灵敏的手机：音量减切到下一个屏幕，音量加返回。"
+  "s.display.volumeKeysModeHint": "适合屏幕不灵敏的手机：音量减切到下一个屏幕，音量加返回。",
+  "s.nv.moveBack": "← 左移",
+  "s.nv.moveFwd": "右移 →"
  },
  "pt": {
   "s.nv.phonePreview": "Prévia no celular",
@@ -806,13 +850,18 @@
   "s.display.volumeKeysMode.pages": "Trocar de tela",
   "s.display.volumeKeysMode.pcvolume": "Volume do PC",
   "s.display.volumeKeysMode.off": "Desligado (volume do celular)",
-  "s.display.volumeKeysModeHint": "Útil em celular com a tela ruim de tocar: o botão de baixar vai para a próxima tela e o de aumentar volta."
+  "s.display.volumeKeysModeHint": "Útil em celular com a tela ruim de tocar: o botão de baixar vai para a próxima tela e o de aumentar volta.",
+  "s.nv.moveBack": "← Para a esquerda",
+  "s.nv.moveFwd": "Para a direita →"
  }
 };
   Object.keys(ADD).forEach(function (l) {
     D[l] = D[l] || {};
     D[l].strings = Object.assign(D[l].strings || {}, ADD[l]);
   });
+  window.NuvraDefaultLabels = {"en":{"Navegador":"Browser","Arquivos":"Files","Calculadora":"Calculator","Bloco de Notas":"Notepad","Tarefas":"Task Manager","Configurações":"Settings","Captura de Tela":"Screenshot","Mudo Geral":"Mute all","Bloquear PC":"Lock PC","Notas":"Notes","Ajustes":"Settings","Bloquear Mac":"Lock Mac"},"es":{"Arquivos":"Archivos","Bloco de Notas":"Bloc de notas","Tarefas":"Tareas","Configurações":"Configuración","Captura de Tela":"Captura","Mudo Geral":"Silenciar todo"},"fr":{"Navegador":"Navigateur","Arquivos":"Fichiers","Calculadora":"Calculatrice","Bloco de Notas":"Bloc-notes","Tarefas":"Tâches","Configurações":"Paramètres","Captura de Tela":"Capture d'écran","Mudo Geral":"Tout couper","Bloquear PC":"Verrouiller le PC","Notas":"Notes","Ajustes":"Réglages","Bloquear Mac":"Verrouiller le Mac","Editor":"Éditeur","Monitor":"Moniteur"},"de":{"Navegador":"Browser","Arquivos":"Dateien","Calculadora":"Rechner","Bloco de Notas":"Editor","Tarefas":"Task-Manager","Configurações":"Einstellungen","Captura de Tela":"Bildschirmfoto","Mudo Geral":"Alles stumm","Bloquear PC":"PC sperren","Notas":"Notizen","Ajustes":"Einstellungen","Bloquear Mac":"Mac sperren"},"it":{"Navegador":"Browser","Arquivos":"File","Calculadora":"Calcolatrice","Bloco de Notas":"Blocco note","Tarefas":"Attività","Configurações":"Impostazioni","Captura de Tela":"Screenshot","Mudo Geral":"Muto generale","Bloquear PC":"Blocca PC","Notas":"Note","Ajustes":"Impostazioni","Bloquear Mac":"Blocca Mac"},"nl":{"Navegador":"Browser","Arquivos":"Bestanden","Calculadora":"Rekenmachine","Bloco de Notas":"Kladblok","Tarefas":"Taken","Configurações":"Instellingen","Captura de Tela":"Schermafbeelding","Mudo Geral":"Alles dempen","Bloquear PC":"Pc vergrendelen","Notas":"Notities","Ajustes":"Instellingen","Bloquear Mac":"Mac vergrendelen"},"pl":{"Navegador":"Przeglądarka","Arquivos":"Pliki","Calculadora":"Kalkulator","Bloco de Notas":"Notatnik","Tarefas":"Zadania","Configurações":"Ustawienia","Captura de Tela":"Zrzut ekranu","Mudo Geral":"Wycisz wszystko","Bloquear PC":"Zablokuj PC","Notas":"Notatki","Ajustes":"Ustawienia","Bloquear Mac":"Zablokuj Maca","Editor":"Edytor"},"tr":{"Navegador":"Tarayıcı","Arquivos":"Dosyalar","Calculadora":"Hesap Makinesi","Bloco de Notas":"Not Defteri","Tarefas":"Görevler","Configurações":"Ayarlar","Captura de Tela":"Ekran Görüntüsü","Mudo Geral":"Tümünü Sessize Al","Bloquear PC":"PC'yi Kilitle","Notas":"Notlar","Ajustes":"Ayarlar","Bloquear Mac":"Mac'i Kilitle","Editor":"Düzenleyici","Monitor":"İzleyici"},"ru":{"Navegador":"Браузер","Arquivos":"Файлы","Calculadora":"Калькулятор","Bloco de Notas":"Блокнот","Tarefas":"Диспетчер задач","Configurações":"Параметры","Captura de Tela":"Снимок экрана","Mudo Geral":"Без звука","Bloquear PC":"Заблокировать ПК","Notas":"Заметки","Ajustes":"Настройки","Bloquear Mac":"Заблокировать Mac","Editor":"Редактор","Monitor":"Монитор"},"uk":{"Navegador":"Браузер","Arquivos":"Файли","Calculadora":"Калькулятор","Bloco de Notas":"Блокнот","Tarefas":"Диспетчер завдань","Configurações":"Параметри","Captura de Tela":"Знімок екрана","Mudo Geral":"Без звуку","Bloquear PC":"Заблокувати ПК","Notas":"Нотатки","Ajustes":"Налаштування","Bloquear Mac":"Заблокувати Mac","Editor":"Редактор","Monitor":"Монітор"},"el":{"Navegador":"Πρόγραμμα περιήγησης","Arquivos":"Αρχεία","Calculadora":"Αριθμομηχανή","Bloco de Notas":"Σημειωματάριο","Tarefas":"Εργασίες","Configurações":"Ρυθμίσεις","Captura de Tela":"Στιγμιότυπο οθόνης","Mudo Geral":"Σίγαση όλων","Bloquear PC":"Κλείδωμα PC","Notas":"Σημειώσεις","Ajustes":"Ρυθμίσεις","Bloquear Mac":"Κλείδωμα Mac","Editor":"Επεξεργαστής","Monitor":"Παρακολούθηση"},"vi":{"Navegador":"Trình duyệt","Arquivos":"Tệp","Calculadora":"Máy tính","Bloco de Notas":"Notepad","Tarefas":"Tác vụ","Configurações":"Cài đặt","Captura de Tela":"Chụp màn hình","Mudo Geral":"Tắt tiếng","Bloquear PC":"Khóa máy","Notas":"Ghi chú","Ajustes":"Cài đặt","Bloquear Mac":"Khóa Mac","Editor":"Trình soạn thảo","Monitor":"Giám sát"},"zh":{"Navegador":"浏览器","Arquivos":"文件","Calculadora":"计算器","Bloco de Notas":"记事本","Tarefas":"任务管理器","Configurações":"设置","Captura de Tela":"截图","Mudo Geral":"全部静音","Bloquear PC":"锁定电脑","Notas":"备忘录","Ajustes":"设置","Bloquear Mac":"锁定 Mac","Editor":"编辑器","Monitor":"监视器"},"zh-Hant":{"Navegador":"瀏覽器","Arquivos":"檔案","Calculadora":"小算盤","Bloco de Notas":"記事本","Tarefas":"工作管理員","Configurações":"設定","Captura de Tela":"截圖","Mudo Geral":"全部靜音","Bloquear PC":"鎖定電腦","Notas":"備忘錄","Ajustes":"設定","Bloquear Mac":"鎖定 Mac","Editor":"編輯器","Monitor":"監視器"},"ja":{"Navegador":"ブラウザー","Arquivos":"ファイル","Calculadora":"電卓","Bloco de Notas":"メモ帳","Tarefas":"タスク","Configurações":"設定","Captura de Tela":"スクリーンショット","Mudo Geral":"すべてミュート","Bloquear PC":"PC をロック","Notas":"メモ","Ajustes":"設定","Bloquear Mac":"Mac をロック","Editor":"エディター","Monitor":"モニター"},"ko":{"Navegador":"브라우저","Arquivos":"파일","Calculadora":"계산기","Bloco de Notas":"메모장","Tarefas":"작업 관리자","Configurações":"설정","Captura de Tela":"스크린샷","Mudo Geral":"전체 음소거","Bloquear PC":"PC 잠금","Notas":"메모","Ajustes":"설정","Bloquear Mac":"Mac 잠금","Editor":"편집기","Monitor":"모니터"},"id":{"Navegador":"Browser","Arquivos":"File","Calculadora":"Kalkulator","Bloco de Notas":"Notepad","Tarefas":"Tugas","Configurações":"Pengaturan","Captura de Tela":"Tangkapan Layar","Mudo Geral":"Bisukan Semua","Bloquear PC":"Kunci PC","Notas":"Catatan","Ajustes":"Pengaturan","Bloquear Mac":"Kunci Mac"},"th":{"Navegador":"เบราว์เซอร์","Arquivos":"ไฟล์","Calculadora":"เครื่องคิดเลข","Bloco de Notas":"Notepad","Tarefas":"งาน","Configurações":"การตั้งค่า","Captura de Tela":"จับภาพหน้าจอ","Mudo Geral":"ปิดเสียงทั้งหมด","Bloquear PC":"ล็อก PC","Notas":"โน้ต","Ajustes":"การตั้งค่า","Bloquear Mac":"ล็อก Mac","Editor":"ตัวแก้ไข","Monitor":"ตัวตรวจสอบ"},"hi":{"Navegador":"ब्राउज़र","Arquivos":"फ़ाइलें","Calculadora":"कैलकुलेटर","Bloco de Notas":"नोटपैड","Tarefas":"टास्क","Configurações":"सेटिंग्स","Captura de Tela":"स्क्रीनशॉट","Mudo Geral":"सब म्यूट","Bloquear PC":"PC लॉक करें","Notas":"नोट्स","Ajustes":"सेटिंग्स","Bloquear Mac":"Mac लॉक करें","Editor":"एडिटर","Monitor":"मॉनिटर"},"cs":{"Navegador":"Prohlížeč","Arquivos":"Soubory","Calculadora":"Kalkulačka","Bloco de Notas":"Poznámkový blok","Tarefas":"Úlohy","Configurações":"Nastavení","Captura de Tela":"Snímek obrazovky","Mudo Geral":"Ztlumit vše","Bloquear PC":"Zamknout PC","Notas":"Poznámky","Ajustes":"Nastavení","Bloquear Mac":"Zamknout Mac"},"ar":{"Navegador":"المتصفح","Arquivos":"الملفات","Calculadora":"الآلة الحاسبة","Bloco de Notas":"المفكرة","Tarefas":"المهام","Configurações":"الإعدادات","Captura de Tela":"لقطة شاشة","Mudo Geral":"كتم الكل","Bloquear PC":"قفل الكمبيوتر","Notas":"الملاحظات","Ajustes":"الإعدادات","Bloquear Mac":"قفل Mac","Editor":"المحرر","Monitor":"المراقب"}};
+  window.nvLabel = function (label) { var l = window.PhoneBoxI18n && PhoneBoxI18n.getLang ? PhoneBoxI18n.getLang() : 'en';
+    if (!label || /^pt/i.test(l)) return label; var m = window.NuvraDefaultLabels[l] || window.NuvraDefaultLabels.en; return (m && m[label]) || label; };
   var SRC = {
  "en": {
   "Dispositivo": "Device",
