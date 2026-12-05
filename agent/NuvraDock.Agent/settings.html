@@ -806,7 +806,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
     <main>
     <section id="pages" class="on">
       <h2>Telas do Painel</h2>
-      <p class="lead">As 7 telas do Nuvra Dock: ligue/desligue e mude a ordem do carrossel no celular. O <b>StandBy Puro</b> não faz parte do carrossel: ele entra sozinho quando o computador fica inacessível ou no horário noturno (Geral › StandBy Puro).</p>
+      <p class="lead">As 7 telas do Nuvra Dock: ligue/desligue e mude a ordem do carrossel no celular. O StandBy Puro não faz parte do carrossel: ele entra sozinho quando o computador fica inacessível ou no horário noturno (Geral › StandBy Puro).</p>
       <p class="lead pd-legacy">Each page is a 12 × 6 grid of widgets. Pick a page on the left, arrange its widgets on the phone below and set their options.
         Drag pages to reorder them; the first one is the home page the panel returns to when idle. On the phone, swipe, use the volume keys,
         or tap a dot to go to its page (or slide along the dots to pick one); tap the current dot or the grid button next to the dots, or long-press an empty part of a page, for an overview of all pages.</p>
@@ -1938,7 +1938,7 @@ function renderPageEditor() {
     h('h3', { style: { margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: '8px' } },
       icon(def ? def.icon : 'clock', 'm'), def ? def.title : 'StandBy Puro'),
     h('p', { class: 'hint', style: { margin: 0 } }, def
-      ? def.desc + (p.enabled === false ? ' (desligada: não aparece no celular)' : '')
+      ? def.desc + (p.enabled === false ? nvT(' (desligada: não aparece no celular)') : '')
       : 'Relógio branco e clima do dia sobre preto absoluto, sem as outras telas, pontos ou botões. Entra quando o computador fica inacessível ou no horário noturno; brilho em Geral › StandBy Puro.')));
   $('peRest').replaceChildren();
   queuePreview();
@@ -3196,7 +3196,7 @@ $('feedAdd').onclick = () => {
 };
 window.addFeedPreset = function(name, url, category) {
   cfg.feeds ??= [];
-  if (cfg.feeds.some(f => f.url === url)) { toast(name + ' já está na lista!', 'info'); return; }
+  if (cfg.feeds.some(f => f.url === url)) { toast(name + nvT(' já está na lista!'), 'info'); return; }
   cfg.feeds.push({ name, url, category });
   renderFeeds(); changed(); toast(name + ' adicionado!');
 };
@@ -3642,7 +3642,7 @@ function renderEditor() {
 
   preset.appendChild(h('option', { value: '' }, 'Escolha um programa ou comando…'));
   if (window.pdInstalledApps && window.pdInstalledApps.length > 0) {
-    const appGroup = h('optgroup', { label: `Programas instalados (${window.pdInstalledApps.length})` });
+    const appGroup = h('optgroup', { label: `${nvT('Programas instalados')} (${window.pdInstalledApps.length})` });
     window.pdInstalledApps.forEach(a => {
       appGroup.appendChild(h('option', { value: a.path }, a.name));
     });
@@ -4309,6 +4309,7 @@ function applyLanguageUi(langPref) {
   $('chargeRangeAnd').textContent = tc('and');
   if ($('advancedVersionLabel')) $('advancedVersionLabel').textContent = tc('Version');
   document.querySelector('[data-bind="adbPath"]').placeholder = tc('auto-detected');
+  if (window.nvTranslate) window.nvTranslate(document.body);
   fitLeads(); // translated intros can be shorter or longer than the old text
 }
 
@@ -4825,6 +4826,7 @@ window.addEventListener('hashchange', route);
 route();
 applyLanguageUi(window.PhoneBoxI18n?.getPref() || 'auto');
 fitLeads();
+if (window.nvTranslateWatch) window.nvTranslateWatch();
 load();
 setInterval(loadInfo, 5000);
 </script>
@@ -4903,7 +4905,7 @@ setInterval(loadInfo, 5000);
               renderDeckKeysOnly();
               renderEditor();
               changed();
-              toast('Programa selecionado: ' + a.name, 'ok');
+              toast(nvT('Programa selecionado: ') + a.name, 'ok');
               return;
             }
             if (!cfg) return;
@@ -4950,11 +4952,11 @@ setInterval(loadInfo, 5000);
       var calCount = (cfg.calendars || []).length;
       var feedCount = (cfg.feeds || []).length;
       var elSc = document.getElementById('pdKpiShortcuts');
-      if (elSc) elSc.textContent = String(scCount) + (scCount === 1 ? ' atalho' : ' atalhos');
+      if (elSc) elSc.textContent = String(scCount) + nvT(scCount === 1 ? ' atalho' : ' atalhos');
       var elPg = document.getElementById('pdKpiPages');
-      if (elPg) elPg.textContent = String(pgEnabled) + ' páginas';
+      if (elPg) elPg.textContent = String(pgEnabled) + nvT(' páginas');
       var elSrc = document.getElementById('pdKpiSources');
-      if (elSrc) elSrc.textContent = calCount + ' agenda(s) · ' + feedCount + ' feed(s)';
+      if (elSrc) elSrc.textContent = calCount + nvT(' agenda(s) · ') + feedCount + ' feed(s)';
       var navActive = document.querySelector('nav a.on');
       var titleEl = document.getElementById('pdSectionTitle');
       if (titleEl && navActive) titleEl.textContent = navActive.textContent.trim();
@@ -4985,7 +4987,7 @@ setInterval(loadInfo, 5000);
         var u = document.getElementById('pdKpiLanUrl')?.textContent || '';
         if (!u || u === '—') return;
         navigator.clipboard?.writeText(u).then(function () {
-          if (typeof toast === 'function') toast('Link copiado: ' + u);
+          if (typeof toast === 'function') toast(nvT('Link copiado: ') + u);
         }).catch(function () {});
       };
     }
@@ -5174,7 +5176,7 @@ function renderThemes() {
       })));
   }
   if ($('themeModeBadge')) {
-    $('themeModeBadge').textContent = activeId === 'custom' ? 'PERSONALIZADO ATIVO' : ('BASE: ' + (PD_PRESETS.find((x) => x.id === activeId)?.name || activeId).toUpperCase());
+    $('themeModeBadge').textContent = activeId === 'custom' ? nvT('PERSONALIZADO ATIVO') : (nvT('BASE: ') + (PD_PRESETS.find((x) => x.id === activeId)?.name || activeId).toUpperCase());
   }
   const commitCustom = (patch) => {
     const next = { ...activeThemeModel(), ...(cfg.display.customTheme || {}), ...patch };
@@ -5188,7 +5190,7 @@ function renderThemes() {
     cfg.display.accent = cfg.display.customTheme.accent;
     const sel = document.querySelector('[data-bind="display.theme"]');
     if (sel) sel.value = 'custom';
-    if ($('themeModeBadge')) $('themeModeBadge').textContent = 'PERSONALIZADO ATIVO';
+    if ($('themeModeBadge')) $('themeModeBadge').textContent = nvT('PERSONALIZADO ATIVO');
     document.querySelectorAll('#themePresetGrid .pd-theme-card').forEach((c) => c.classList.remove('on'));
     changed();
     queuePreview();
@@ -5231,7 +5233,7 @@ function renderThemes() {
           cfg.display.customTheme = JSON.parse(JSON.stringify(s.theme));
           cfg.display.theme = 'custom';
           cfg.display.accent = s.theme.accent || cfg.display.accent;
-          renderThemes(); changed(); queuePreview(); toast('Tema aplicado: ' + s.name);
+          renderThemes(); changed(); queuePreview(); toast(nvT('Tema aplicado: ') + s.name);
         }, () => {
           cfg.display.savedThemes.splice(idx, 1);
           renderThemes(); changed();
@@ -5250,7 +5252,7 @@ function renderThemes() {
         theme: { bgStart: snap.bgStart, bgEnd: snap.bgEnd, bgAngle: snap.bgAngle, text: snap.text, muted: snap.muted, clock: snap.clock, accent: snap.accent, cardBg: snap.cardBg, cardOpacity: snap.cardOpacity, cardBorder: snap.cardBorder, cardRadius: snap.cardRadius, customCss: cfg.display.customTheme?.customCss || '' }
       });
       $('thSaveName').value = '';
-      renderThemes(); changed(); toast('Tema salvo em Meus Temas: ' + name);
+      renderThemes(); changed(); toast(nvT('Tema salvo em Meus Temas: ') + name);
     };
   }
   if ($('thExportBtn')) {
