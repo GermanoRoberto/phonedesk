@@ -1235,10 +1235,11 @@ public sealed partial class ConfigStore(string path)
         return c;
     }
 
-    /// <summary>The six screens the Nuvra Dock panel actually has, in their default order.</summary>
+    /// <summary>The screens the Nuvra Dock panel actually has, in their default order.</summary>
     public static readonly (string Id, string Title, string Icon)[] NuvraScreens =
     [
         ("home", "Home", ""),
+        ("weather", "Clima", ""),
         ("deck", "Stream Deck", ""),
         ("media", "Mídia & Áudio", ""),
         ("pomodoro", "Pomodoro & Foco", ""),

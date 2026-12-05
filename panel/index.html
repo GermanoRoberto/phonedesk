@@ -1654,6 +1654,55 @@
     .pager { background: var(--pd-card-bg) !important; border-color: var(--pd-card-border) !important; backdrop-filter: none; padding: 5px 10px; }
     .dot { background: var(--rd-dim); }
 
+    /* ---------- Clima ---------- */
+    .rd-wx { --wx-tx: #fff; --wx-mu: rgba(255, 255, 255, 0.78); --wx-pop: #93c5fd; position: relative; overflow: hidden; color: var(--wx-tx); background: linear-gradient(180deg, #3b6fb6 0%, #5d8fcf 45%, #93b4d9 100%) !important; }
+    .rd-wx[data-sky="day-cloud"] { background: linear-gradient(180deg, #4f6785 0%, #7189a6 50%, #a3b3c6 100%) !important; }
+    .rd-wx[data-sky="day-rain"] { background: linear-gradient(180deg, #34404f 0%, #4b5a6d 55%, #6b7a8c 100%) !important; }
+    .rd-wx[data-sky="day-storm"], .rd-wx[data-sky="night-storm"] { background: linear-gradient(180deg, #151a26 0%, #262d3d 55%, #3a3f52 100%) !important; }
+    .rd-wx[data-sky="night-clear"] { background: linear-gradient(180deg, #070b1f 0%, #141c3d 55%, #232a4f 100%) !important; }
+    .rd-wx[data-sky="night-cloud"], .rd-wx[data-sky="night-rain"] { background: linear-gradient(180deg, #0b1026 0%, #1b2347 55%, #2a2f52 100%) !important; }
+    .rd-wx[data-sky^="day-clear"], .rd-wx[data-sky="day-cloud"] { --wx-pop: #1e3a8a; }
+    .rd-wx-fx { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .rd-wx[data-sky="day-clear"] .rd-wx-fx { background: radial-gradient(28% 40% at 82% 8%, rgba(255, 236, 179, 0.55), transparent 70%), radial-gradient(60% 40% at 90% 100%, rgba(255, 214, 170, 0.3), transparent 70%); }
+    .rd-wx[data-sky="day-cloud"] .rd-wx-fx { background: radial-gradient(30% 22% at 75% 18%, rgba(255, 255, 255, 0.35), transparent 70%), radial-gradient(25% 18% at 35% 12%, rgba(255, 255, 255, 0.25), transparent 70%), radial-gradient(60% 40% at 90% 100%, rgba(255, 214, 170, 0.25), transparent 70%); }
+    .rd-wx[data-sky$="-rain"] .rd-wx-fx, .rd-wx[data-sky$="-storm"] .rd-wx-fx { opacity: 0.32; background: repeating-linear-gradient(105deg, transparent 0 14px, rgba(173, 200, 255, 0.5) 14px 15px, transparent 15px 31px); }
+    .rd-wx[data-sky="night-clear"] .rd-wx-fx { background-image: radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 8%, rgba(255,255,255,.8), transparent), radial-gradient(1.5px 1.5px at 46% 22%, #fff, transparent), radial-gradient(1px 1px at 63% 12%, rgba(255,255,255,.7), transparent), radial-gradient(1px 1px at 78% 26%, #fff, transparent), radial-gradient(1.5px 1.5px at 90% 9%, rgba(255,255,255,.9), transparent), radial-gradient(1px 1px at 55% 4%, #fff, transparent); }
+    .rd-wx[data-sky="night-cloud"] .rd-wx-fx { background: radial-gradient(35% 25% at 75% 15%, rgba(148, 163, 184, 0.18), transparent 70%); }
+    .rd-wx .rd-bar, .rd-wx-g, .rd-wx-empty { position: relative; z-index: 1; }
+    .rd-wx .rd-t b, .rd-wx .rd-clk { color: var(--wx-tx); }
+    .rd-wx .rd-t span, .rd-wx .rd-r { color: var(--wx-mu); }
+    .rd-wx .rd-conn i { background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22); }
+    .rd-wx-g { flex: 1; display: flex; gap: 16px; min-height: 0; }
+    .rd-wx-l { width: 250px; flex: 0 0 250px; display: flex; flex-direction: column; min-height: 0; }
+    .rd-wx-t { font-size: 104px; font-weight: 200; letter-spacing: -5px; line-height: 0.95; margin-top: 2px; }
+    .rd-wx-c { font-size: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-wx-r { font-size: 14px; color: var(--wx-mu); margin-top: 3px; font-weight: 500; }
+    .rd-wx-m { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rd-wx-m div { background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 12px; padding: 7px 10px; }
+    .rd-wx-m small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--wx-mu); font-weight: 600; }
+    .rd-wx-m b { font-size: 16px; font-weight: 600; white-space: nowrap; }
+    .rd-wx-m b i { font-style: normal; font-size: 11px; color: var(--wx-mu); font-weight: 500; }
+    .rd-wx-rc { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+    .rd-wx-card { background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 16px; padding: 10px 12px; }
+    .rd-wx-h { font-size: 12.5px; color: var(--wx-mu); padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-wx-hrs { display: grid; grid-template-columns: repeat(10, 1fr); margin-top: 8px; }
+    .rd-wx-hrs div { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .rd-wx-hrs span { font-size: 12px; font-weight: 600; color: var(--wx-mu); }
+    .rd-wx-hrs em, .rd-wx-days em { font-style: normal; font-size: 10.5px; color: var(--wx-pop); font-weight: 700; height: 13px; }
+    .rd-wx-hrs b { font-size: 15px; font-weight: 600; }
+    .rd-wx-dy { flex: 1; min-height: 0; }
+    .rd-wx-days { display: grid; grid-template-columns: repeat(7, 1fr); height: 100%; }
+    .rd-wx-days > div { display: grid; grid-template-rows: auto auto auto 1fr auto auto; justify-items: center; gap: 3px; min-height: 0; }
+    .rd-wx-days span { font-size: 12px; font-weight: 600; }
+    .rd-wx-days b { font-size: 13.5px; font-weight: 600; }
+    .rd-wx-days small { font-size: 12.5px; color: var(--wx-mu); font-weight: 500; }
+    .rd-wx-rb { position: relative; width: 6px; min-height: 18px; border-radius: 9px; background: rgba(255, 255, 255, 0.18); }
+    .rd-wx-rb i { position: absolute; left: 0; right: 0; border-radius: 9px; background: linear-gradient(0deg, #7dd3fc, #fbbf24); }
+    .rd-wx-ic { display: block; }
+    .rd-wx-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+    .rd-wx-empty b { font-size: 22px; font-weight: 600; }
+    .rd-wx-empty span { font-size: 14px; color: var(--wx-mu); }
+
     /* ---------- Início ---------- */
     .rd-home { padding: 12px 26px 34px 26px !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; gap: 0 !important; }
     .rd-bar-home .rd-t { visibility: hidden; }
@@ -2011,6 +2060,30 @@
       </div>
     </div>
 
+    <!-- TELA 1b: CLIMA -->
+    <div class="page rd-page rd-wx" data-page="weather" id="pageWeather" data-sky="day-clear">
+      <div class="rd-wx-fx"></div>
+      <div class="rd-bar"><div class="rd-t"><b>Clima</b><span id="wxSub"></span></div><div class="rd-r"><span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk wall-clock">--:--</span></div></div>
+      <div class="rd-wx-g" id="wxBody">
+        <div class="rd-wx-l">
+          <div class="rd-wx-t" id="wxTemp">--°</div>
+          <div class="rd-wx-c" id="wxCond">Carregando clima...</div>
+          <div class="rd-wx-r" id="wxRange"></div>
+          <div class="rd-wx-m">
+            <div><small>Sensação</small><b id="wxFeels">--</b></div>
+            <div><small>Umidade</small><b id="wxHum">--</b></div>
+            <div><small>Vento</small><b id="wxWind">--</b></div>
+            <div><small>UV</small><b id="wxUv">--</b></div>
+          </div>
+        </div>
+        <div class="rd-wx-rc">
+          <div class="rd-wx-card"><div class="rd-wx-h" id="wxSummary"></div><div class="rd-wx-hrs" id="wxHours"></div></div>
+          <div class="rd-wx-card rd-wx-dy"><div class="rd-wx-days" id="wxDays"></div></div>
+        </div>
+      </div>
+      <div class="rd-wx-empty" id="wxEmpty" style="display:none;"><b id="wxEmptyT">Defina a cidade no Studio</b><span id="wxEmptyS">Abra o Studio no PC e escolha sua cidade em Geral › Clima.</span></div>
+    </div>
+
     <!-- TELA 2: ATALHOS (STREAM DECK) -->
     <div class="page rd-page" data-page="deck">
       <div class="rd-bar"><div class="rd-t"><b>Atalhos</b><span id="deckSub"></span></div><div class="rd-r"><span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk wall-clock">--:--</span></div></div>
@@ -2260,8 +2333,8 @@
       } catch (_) {}
     })();
 
-    // As 6 telas oficiais do Nuvra Dock. A ordem e quais aparecem vêm de cfg.pages (Nuvra Dock Studio › Páginas).
-    const SCREEN_IDS = ['home', 'deck', 'media', 'pomodoro', 'hardware', 'feeds'];
+    // As 7 telas oficiais do Nuvra Dock. A ordem e quais aparecem vêm de cfg.pages (Nuvra Dock Studio › Páginas).
+    const SCREEN_IDS = ['home', 'weather', 'deck', 'media', 'pomodoro', 'hardware', 'feeds'];
     let activeIds = SCREEN_IDS.slice();
     let TOTAL_PAGES = activeIds.length;
     let cur = 0;
@@ -2623,6 +2696,7 @@
         : reason === 'city-not-found' ? 'Cidade não encontrada'
         : 'Clima indisponível';
       _weatherOk = false;
+      renderWeatherScreen(null, reason);
       const city = document.getElementById('wCity');
       if (city) city.textContent = msg;
       const wcn = document.getElementById('wCityName');
@@ -2649,6 +2723,133 @@
         .replace(/\s+/g, ' ').trim();
     }
 
+    // Tela Clima: céu muda com o tempo e a hora; previsão por hora e 7 dias
+    const WX_ICONS = {
+      sun: '<circle cx="12" cy="12" r="4.5" fill="#fbbf24" stroke="none"/><g stroke="#fbbf24" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>',
+      cs: '<circle cx="9" cy="9" r="3.6" fill="#fbbf24"/><path d="M17.5 19H8.5a4 4 0 1 1 1-7.9A5 5 0 0 1 19 12.5a3.3 3.3 0 0 1-1.5 6.5z" fill="#e5e7eb"/>',
+      cn: '<path d="M13 9.5A4.5 4.5 0 1 1 7.6 4a3.6 3.6 0 0 0 5.4 5.5z" fill="#e0e7ff"/><path d="M17.5 19H8.5a4 4 0 1 1 1-7.9A5 5 0 0 1 19 12.5a3.3 3.3 0 0 1-1.5 6.5z" fill="#cbd5e1"/>',
+      cl: '<path d="M17.5 19H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8z" fill="#cbd5e1"/>',
+      fg: '<path d="M17.5 14H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20 6a4 4 0 0 1-2.5 8z" fill="#cbd5e1"/><path d="M4 17h16M6 20.5h12" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>',
+      rn: '<path d="M17.5 15H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20 7a4 4 0 0 1-2.5 8z" fill="#cbd5e1"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>',
+      mn: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="#e0e7ff"/>',
+      st: '<path d="M17.5 14H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20 6a4 4 0 0 1-2.5 8z" fill="#94a3b8"/><path d="M13 14l-3 5h3l-2 4" stroke="#fde047" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    };
+    function wxKind(code, isDay) {
+      code = Number(code || 0);
+      if (code >= 95) return 'st';
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 71 && code <= 77) || code === 85 || code === 86) return 'rn';
+      if (code >= 45 && code <= 48) return 'fg';
+      if (code === 3) return 'cl';
+      if (code === 2 || code === 1) return isDay ? 'cs' : 'cn';
+      return isDay ? 'sun' : 'mn';
+    }
+    function wxIcon(code, isDay, size) {
+      return `<svg class="rd-wx-ic" viewBox="0 0 24 24" style="width:${size}px;height:${size}px">${WX_ICONS[wxKind(code, isDay)]}</svg>`;
+    }
+    function wxSky(code, isDay) {
+      const k = wxKind(code, true);
+      const g = k === 'st' ? 'storm' : k === 'rn' ? 'rain' : (k === 'cl' || k === 'fg') ? 'cloud' : (k === 'cs' && isDay ? 'cloud' : 'clear');
+      return (isDay ? 'day-' : 'night-') + g;
+    }
+    function wxUvLabel(uv) {
+      if (uv < 3) return 'baixo';
+      if (uv < 6) return 'moderado';
+      if (uv < 8) return 'alto';
+      if (uv < 11) return 'muito alto';
+      return 'extremo';
+    }
+    function wxAt(h) {
+      h = Number(h);
+      return h === 0 ? 'da meia-noite' : h === 12 ? 'do meio-dia' : h === 1 ? 'da 1h' : `das ${h}h`;
+    }
+    function wxSummary(w, hours) {
+      const rainy = (c) => { const k = wxKind(c, true); return k === 'rn' || k === 'st'; };
+      const wet = (h) => rainy(h.code) || (h.pop !== null && h.pop !== undefined && h.pop >= 50);
+      if (!hours.length) return weatherDesc(Number(w.code || 0));
+      if (rainy(w.code)) {
+        const stop = hours.findIndex((h, i) => i > 0 && !wet(h));
+        return stop > 0 ? `Chuva até perto ${wxAt(hours[stop].h)}, depois tempo mais firme.` : 'Chuva nas próximas horas.';
+      }
+      const start = hours.findIndex((h, i) => i > 0 && wet(h));
+      if (start > 0) return `Chuva chegando por volta ${wxAt(hours[start].h)}.`;
+      const temps = hours.map((h) => h.temp).filter((t) => typeof t === 'number');
+      if (temps.length > 1) {
+        const d = temps[temps.length - 1] - temps[0];
+        if (d <= -4) return 'Sem chuva prevista. A temperatura cai nas próximas horas.';
+        if (d >= 4) return 'Sem chuva prevista. Esquenta nas próximas horas.';
+      }
+      return 'Sem chuva prevista nas próximas horas.';
+    }
+    function wxAgo(ms) {
+      if (!ms) return '';
+      const min = Math.max(0, Math.round((Date.now() - ms) / 60000));
+      return min < 1 ? 'atualizado agora' : min < 60 ? `atualizado há ${min} min` : `atualizado há ${Math.round(min / 60)} h`;
+    }
+    const WX_DOW = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    let _wxLast = null;
+    function renderWeatherScreen(w, reason) {
+      const page = document.getElementById('pageWeather');
+      if (!page) return;
+      const body = document.getElementById('wxBody');
+      const empty = document.getElementById('wxEmpty');
+      const sub = document.getElementById('wxSub');
+      if (!w) {
+        if (_wxLast && reason === 'error') return; // previsão já mostrada fica na tela
+        body.style.display = 'none';
+        empty.style.display = '';
+        page.dataset.sky = 'night-cloud';
+        document.getElementById('wxEmptyT').textContent = reason === 'no-city' ? 'Defina a cidade no Studio' : reason === 'city-not-found' ? 'Cidade não encontrada' : 'Clima indisponível';
+        document.getElementById('wxEmptyS').textContent = reason === 'no-city' || reason === 'city-not-found' ? 'Abra o Studio no PC e escolha sua cidade.' : 'O PC não conseguiu buscar a previsão. Tentando de novo...';
+        if (sub) sub.textContent = '';
+        return;
+      }
+      _wxLast = w;
+      body.style.display = '';
+      empty.style.display = 'none';
+      const code = Number(w.code || 0);
+      const isDay = w.isDay !== false;
+      page.dataset.sky = wxSky(code, isDay);
+      const has = (v) => v !== null && v !== undefined;
+      document.getElementById('wxTemp').textContent = `${w.temp}°`;
+      document.getElementById('wxCond').textContent = weatherDesc(code);
+      document.getElementById('wxRange').textContent = has(w.maxTemp) ? `Máx ${w.maxTemp}° · Mín ${w.minTemp}°` : '';
+      document.getElementById('wxFeels').textContent = has(w.feelsLike) ? `${w.feelsLike}°` : '--';
+      document.getElementById('wxHum').textContent = has(w.humidity) ? `${w.humidity}%` : '--';
+      document.getElementById('wxWind').textContent = has(w.wind) ? `${w.wind} km/h` : '--';
+      const uvEl = document.getElementById('wxUv');
+      uvEl.textContent = '';
+      if (has(w.uv)) {
+        const uv = Math.round(Number(w.uv));
+        uvEl.appendChild(document.createTextNode(`${uv} `));
+        const i = document.createElement('i');
+        i.textContent = wxUvLabel(uv);
+        uvEl.appendChild(i);
+      } else uvEl.textContent = '--';
+      if (sub) sub.textContent = [w.city, wxAgo(w.updated)].filter(Boolean).join(' · ');
+
+      const hours = Array.isArray(w.hours) ? w.hours.slice(0, 10) : [];
+      document.getElementById('wxSummary').textContent = wxSummary(w, hours);
+      document.getElementById('wxHours').innerHTML = hours.map((h, i) =>
+        `<div><span>${i === 0 ? 'Agora' : Number(h.h) + 'h'}</span>${wxIcon(i === 0 ? code : h.code, i === 0 ? isDay : h.isDay !== false, 24)}<em>${h.pop ? Math.round(h.pop) + '%' : ''}</em><b>${has(h.temp) ? (i === 0 ? w.temp : h.temp) + '°' : '--'}</b></div>`).join('');
+
+      const days = (Array.isArray(w.days) ? w.days : []).filter((d) => has(d.min) && has(d.max)).slice(0, 7);
+      const lo = Math.min(...days.map((d) => d.min));
+      const hi = Math.max(...days.map((d) => d.max));
+      const span = Math.max(1, hi - lo);
+      const today = new Date();
+      const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      document.getElementById('wxDays').innerHTML = days.map((d, i) => {
+        const p = String(d.date || '').split('-').map(Number);
+        const dt = p.length === 3 ? new Date(p[0], p[1] - 1, p[2]) : null;
+        const name = (i === 0 && (d.date === todayKey || !dt)) ? 'Hoje' : dt ? WX_DOW[dt.getDay()] : '';
+        const bottom = (d.min - lo) / span * 100;
+        const top = 100 - (d.max - lo) / span * 100;
+        return `<div><span>${name}</span>${wxIcon(d.code, true, 22)}<b>${d.max}°</b><i class="rd-wx-rb"><i style="bottom:${bottom.toFixed(1)}%;top:${top.toFixed(1)}%"></i></i><small>${d.min}°</small><em>${d.pop ? Math.round(d.pop) + '%' : ''}</em></div>`;
+      }).join('');
+    }
+    // atualiza o "atualizado há X min" sem buscar de novo
+    setInterval(() => { if (_wxLast) { const s = document.getElementById('wxSub'); if (s) s.textContent = [_wxLast.city, wxAgo(_wxLast.updated)].filter(Boolean).join(' · '); } }, 60000);
+
     async function fetchWeather() {
       try {
         const res = await fetch('/api/phonedesk/weather');
@@ -2670,6 +2871,7 @@
           const wr = document.getElementById('wRange');
           if (wr) wr.textContent = (w.maxTemp !== undefined && w.maxTemp !== null) ? `Máx ${w.maxTemp}° · Mín ${w.minTemp}°` + (w.feelsLike !== undefined && w.feelsLike !== null ? ` · Sensação ${w.feelsLike}°` : '') : '';
 
+          renderWeatherScreen(w);
           const svg = weatherSvg(code, isDay);
           document.getElementById('wIcon').innerHTML = svg;
           document.getElementById('sbTemp').textContent = `${w.temp}°`;

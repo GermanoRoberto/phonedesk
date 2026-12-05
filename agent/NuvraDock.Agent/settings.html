@@ -744,7 +744,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
     <main>
     <section id="pages" class="on">
       <h2>Telas do Painel</h2>
-      <p class="lead">As 6 telas do Nuvra Dock: ligue/desligue e mude a ordem do carrossel no celular. O <b>StandBy Puro</b> não faz parte do carrossel: ele entra sozinho quando o computador fica inacessível ou no horário noturno (Geral › StandBy Puro).</p>
+      <p class="lead">As 7 telas do Nuvra Dock: ligue/desligue e mude a ordem do carrossel no celular. O <b>StandBy Puro</b> não faz parte do carrossel: ele entra sozinho quando o computador fica inacessível ou no horário noturno (Geral › StandBy Puro).</p>
       <p class="lead pd-legacy">Each page is a 12 × 6 grid of widgets. Pick a page on the left, arrange its widgets on the phone below and set their options.
         Drag pages to reorder them; the first one is the home page the panel returns to when idle. On the phone, swipe, use the volume keys,
         or tap a dot to go to its page (or slide along the dots to pick one); tap the current dot or the grid button next to the dots, or long-press an empty part of a page, for an overview of all pages.</p>
@@ -1778,6 +1778,7 @@ function fitPages(pages) {
 
 const NV_SCREENS = [
   { id: 'home', title: 'Home', icon: 'house', desc: 'Relógio, data, clima, alertas e o próximo compromisso da agenda.' },
+  { id: 'weather', title: 'Clima', icon: 'cloud-sun', desc: 'Previsão das próximas horas e dos próximos 7 dias, com o céu mudando conforme o tempo.' },
   { id: 'deck', title: 'Stream Deck', icon: 'app-window', desc: 'Os atalhos configurados em Atalhos, com os ícones reais dos programas.' },
   { id: 'media', title: 'Mídia & Áudio', icon: 'music', desc: 'O que está tocando no computador, controles de faixa e volume do sistema.' },
   { id: 'pomodoro', title: 'Pomodoro & Foco', icon: 'alarm-clock', desc: 'Timer de foco (25/50 min) e pausas (5/15 min) com as cores do tema ativo.' },
@@ -1855,8 +1856,8 @@ function fillHomeSelect() {
 
 // ---------------------------------------------------------------- live preview
 // The real PhoneDesk 5-screen panel (/index.html) in an iframe, fed the unsaved settings live.
-const PD_SCREEN_IDS = ['home', 'deck', 'media', 'pomodoro', 'hardware', 'feeds', 'standby'];
-const PD_SCREENS = ['Home', 'Stream Deck', 'Mídia & Áudio', 'Pomodoro & Foco', 'Hardware', 'Agenda & Feeds', 'StandBy Puro'];
+const PD_SCREEN_IDS = ['home', 'weather', 'deck', 'media', 'pomodoro', 'hardware', 'feeds', 'standby'];
+const PD_SCREENS = ['Home', 'Clima', 'Stream Deck', 'Mídia & Áudio', 'Pomodoro & Foco', 'Hardware', 'Agenda & Feeds', 'StandBy Puro'];
 let stageMode = 'live', previewFrame = null, previewReady = false, previewTimer = 0, pdStagePage = 0;
 var themePreviewFrame = null, themePreviewReady = false, pdThemePage = 0;
 stageMode = 'live'; // Nuvra Dock: the panel has fixed screens, there is no widget grid to lay out
