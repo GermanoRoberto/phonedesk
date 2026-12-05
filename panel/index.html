@@ -116,7 +116,7 @@
     .vol-fill { background: linear-gradient(90deg, var(--pd-accent), var(--pd-clock)) !important; }
     .page-head-title { color: var(--pd-soft) !important; }
     #fullDay, #wTemp, #mediaTitle, #cpuVal, #ramUsed, #diskFree, #gpuMain, #gCpuVal, #netDown, #gPing { color: var(--pd-text); }
-    #fullMonth, #wCity, #mediaArtist, #mediaPos, #mediaDur, #deckCountHint { color: var(--pd-muted); }
+    #fullMonth, #wCity, #mediaArtist, #mediaPos, #mediaDur { color: var(--pd-muted); }
 
     html[data-light="1"] {
       --pd-item-bg: rgba(15, 23, 42, 0.04) !important;
@@ -154,7 +154,6 @@
     html[data-light="1"] #cpuModel, html[data-light="1"] #ramTotal, html[data-light="1"] #diskTotal,
     html[data-light="1"] #netPing, html[data-light="1"] #gpuName, html[data-light="1"] #gCpuName,
     html[data-light="1"] #gPingAvg, html[data-light="1"] #mediaPos, html[data-light="1"] #mediaDur,
-    html[data-light="1"] #deckCountHint { color: var(--pd-muted) !important; }
     html[data-light="1"] #btnMute { color: #dc2626 !important; border-color: rgba(220, 38, 38, 0.35) !important; }
     html[data-light="1"] #standbyStatus { border-top-color: rgba(15, 23, 42, 0.12) !important; }
     html[data-light="1"] #standbyStatusText { color: var(--pd-muted) !important; }
@@ -1158,6 +1157,7 @@
       padding: 0 38px 0 2px;
       flex-shrink: 0;
     }
+    .hw-head-right { display: flex; align-items: center; gap: 12px; }
     .hw-head-left {
       display: flex;
       align-items: center;
@@ -1311,6 +1311,7 @@
       color: var(--pd-clock);
       text-shadow: 0 0 22px var(--pd-clock-glow);
     }
+    #netStatus.status-off { font-size: clamp(18px, 2.6vw, 26px); letter-spacing: -0.01em; }
     .hw-val.status-off {
       color: #ef4444;
       text-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
@@ -1773,7 +1774,7 @@
     <div class="page" data-page="deck">
       <div class="page-head">
         <span class="page-head-title">Controles & Aplicativos</span>
-        <span id="deckCountHint" style="font-size: 10px;">Deslize para trocar de tela</span>
+        <span class="af-wall wall-clock">--:--</span>
       </div>
       <div class="deck-grid scroll-y" id="deckGrid">
         <div class="glass" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; color: var(--pd-muted); font-size: 13px; font-weight: 600;">
@@ -1784,6 +1785,7 @@
 
     <!-- TELA 3: MÍDIA & ÁUDIO -->
     <div class="page media-spotlight" data-page="media">
+      <div class="pomo-wall wall-clock">--:--</div>
       <div id="mediaArtBox" class="ms-art">
         <img id="mediaArtImg" alt="Capa" />
         <div id="mediaArtFallback" class="ms-art-fb">
@@ -1880,6 +1882,7 @@
           <span class="hw-live-dot" id="hwLiveDot"></span>
           <span class="hw-head-title" id="hwModeTitle">Telemetria do Computador</span>
         </div>
+        <div class="hw-head-right">
         <div class="hw-mode-switch" role="tablist" aria-label="Modo de Telemetria">
           <button type="button" onclick="applyTeleMode('workstation'); haptic();" class="hw-seg-btn tactile on" id="btnModeWork" role="tab" aria-selected="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
@@ -1889,6 +1892,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
             <span>Gamer</span>
           </button>
+        </div>
+        <span class="af-wall wall-clock">--:--</span>
         </div>
       </div>
 
@@ -2416,6 +2421,8 @@
       if (pw) pw.textContent = `${hh}:${mm}`;
       const afw = document.getElementById('afWall');
       if (afw) afw.textContent = `${hh}:${mm}`;
+      // Deck, Mídia e Hardware têm o mesmo relógio discreto do Pomodoro e da Agenda
+      document.querySelectorAll('.wall-clock').forEach((el) => { el.textContent = `${hh}:${mm}`; });
       const atd = document.getElementById('agendaTodayDate');
       if (atd) atd.textContent = `${DIAS[d.getDay()]} • ${String(d.getDate()).padStart(2, '0')} ${MESES[d.getMonth()].slice(0, 3).toUpperCase()}`;
 
@@ -2489,11 +2496,23 @@
       const city = document.getElementById('wCity');
       if (city) city.textContent = msg;
       const t = document.getElementById('wTemp');
-      if (t) t.textContent = '--°';
+      if (t) { t.textContent = '--°'; t.style.display = 'none'; }
+      const ic = document.getElementById('wIcon');
+      if (ic) ic.style.display = 'none';
       const sb = document.getElementById('sbTemp');
       if (sb) sb.textContent = '--°';
       const cw = document.getElementById('centerWText');
       if (cw) cw.textContent = '--°';
+    }
+
+    // "Intel(R) Core(TM) i7-9700 CPU @ 3.00GHz" -> "Intel Core i7-9700"
+    function cleanCpuName(name) {
+      return String(name || '')
+        .replace(/\((R|TM|C)\)|®|™/gi, '')
+        .replace(/@\s*[\d.]+\s*[GM]Hz/gi, '')
+        .replace(/\b(CPU|Processor|Processador)\b/gi, '')
+        .replace(/\b\d+-Core\b/gi, '')
+        .replace(/\s+/g, ' ').trim();
     }
 
     async function fetchWeather() {
@@ -2509,6 +2528,8 @@
           const isDay = w.isDay !== false;
           const cond = weatherDesc(code);
           document.getElementById('wTemp').textContent = `${w.temp}°`;
+          document.getElementById('wTemp').style.display = '';
+          document.getElementById('wIcon').style.display = '';
           document.getElementById('wCity').textContent = w.city ? `${w.city} • ${cond}` : cond;
 
           const svg = weatherSvg(code, isDay);
@@ -3273,7 +3294,7 @@
     let lastReconnectAt = 0;
     function markStateFailure() {
       const netStatusEl = document.getElementById('netStatus');
-      netStatusEl.textContent = 'OFFLINE';
+      netStatusEl.textContent = 'PC offline';
       netStatusEl.classList.remove('status-ok');
       netStatusEl.classList.add('status-off');
       const netBarEl = document.getElementById('netBar');
@@ -3322,8 +3343,9 @@
           setHigh('cardCpu', cpuPct >= 85);
           setHigh('cardGCpu', cpuPct >= 85);
         }
-        document.getElementById('cpuModel').textContent = pc.cpuName || '--';
-        document.getElementById('gCpuName').textContent = pc.cpuName || '--';
+        const cpuShort = cleanCpuName(pc.cpuName);
+        document.getElementById('cpuModel').textContent = cpuShort || '--';
+        document.getElementById('gCpuName').textContent = cpuShort || '--';
         document.getElementById('cpuHost').textContent = d.host || '--';
 
         if (pc.ramTotalGb) {
@@ -3356,15 +3378,18 @@
 
         document.getElementById('pcUptime').textContent = fmtUptime(pc.uptimeSec);
         const netStatusEl = document.getElementById('netStatus');
-        netStatusEl.textContent = 'ONLINE';
-        netStatusEl.classList.remove('status-off');
-        netStatusEl.classList.add('status-ok');
         const ms = ping.ms !== undefined && ping.ms !== null ? Math.round(ping.ms) : null;
-        document.getElementById('netPing').textContent = ms !== null ? `Latência ${ms} ms` : 'Rede local ativa';
-        document.getElementById('netLoss').textContent = ping.lossPct !== undefined ? `${ping.lossPct}% LOSS` : 'OK';
+        const lossPct = ping.lossPct !== undefined && ping.lossPct !== null ? Math.round(Number(ping.lossPct)) : null;
+        // O PC responde, mas o ping até a internet pode falhar: não mostrar "ONLINE" ao lado de "100% LOSS".
+        const noInternet = ms === null && lossPct !== null && lossPct >= 100;
+        netStatusEl.textContent = noInternet ? 'Sem internet' : 'Online';
+        netStatusEl.classList.toggle('status-off', noInternet);
+        netStatusEl.classList.toggle('status-ok', !noInternet);
+        document.getElementById('netPing').textContent = ms !== null ? `Internet ${ms} ms` : (noInternet ? 'Ping sem resposta' : 'Rede local ativa');
+        document.getElementById('netLoss').textContent = lossPct ? `${lossPct}% perda` : 'OK';
         const netBarEl = document.getElementById('netBar');
         if (netBarEl) {
-          netBarEl.classList.remove('is-off');
+          netBarEl.classList.toggle('is-off', noInternet);
           const healthPct = ms !== null ? Math.max(18, Math.min(100, Math.round(100 - ms * 0.45))) : 100;
           netBarEl.style.width = `${healthPct}%`;
         }
@@ -3395,7 +3420,7 @@
         document.getElementById('gPingBar').style.width = ms !== null ? `${Math.min(100, ms)}%` : '0%';
         setHigh('cardGPing', ms !== null && ms >= 100);
         document.getElementById('gPingAvg').textContent = ping.avgMs !== undefined ? `Média ${Math.round(ping.avgMs)} ms` : '--';
-        document.getElementById('gLoss').textContent = ping.lossPct !== undefined ? `${ping.lossPct}% LOSS` : '--';
+        document.getElementById('gLoss').textContent = lossPct !== null ? `${lossPct}% perda` : '--';
         document.getElementById('gPingHost').textContent = ping.host || '--';
 
         // PC online: sai do StandBy Puro (a menos que esteja no horário noturno)

@@ -16,6 +16,13 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 - **Sem cidade padrão:** instalações novas não vêm mais com Juiz de Fora fixo; o painel pede a cidade no Studio. Quem já tem uma cidade salva não muda nada. As coordenadas escolhidas na busca de cidade do Studio passam a ter prioridade sobre o nome.
 - **Bateria:** agenda, notícias e saída de áudio também deixam de consultar o PC com a tela do celular apagada e atualizam ao acender.
 
+### Design
+- **Home sem cidade:** some o sol e o "--°"; fica só o aviso "Defina a cidade no Studio". O ícone e a temperatura voltam quando o clima chega.
+- **Card Rede:** com o PC conectado mas sem internet, mostra "Sem internet" em vermelho em vez de "ONLINE" ao lado de "100% LOSS". A latência aparece como "Internet 12 ms", a perda como "x% perda", e o PC fora do ar como "PC offline".
+- **Nome da CPU mais curto:** "Intel(R) Core(TM) i7-9700 CPU @ 3.00GHz" vira "Intel Core i7-9700", sem cortar no meio.
+- **Studio › Atalhos com os mesmos ícones do celular:** as teclas do Studio usam a mesma regra de ícone e cor do Stream Deck do celular (e o ícone real do programa, quando houver). O campo de emoji saiu do editor, porque o celular nunca o usou.
+- **Relógio no topo de todas as telas:** Deck, Mídia e Hardware ganharam o mesmo relógio discreto que já existia no Pomodoro e na Agenda.
+
 ---
 
 ## [1.0.8]
