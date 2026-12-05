@@ -1709,9 +1709,6 @@
     .rd-home-wrap { flex: 1; display: flex; gap: 22px; align-items: center; min-height: 0; position: relative; z-index: 1; }
     .rd-clockcol { flex: 1.25; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding-left: 6px; }
     .rd-home .standby-clock-container { flex: 0 0 auto !important; justify-content: flex-start !important; overflow: visible; }
-    .rd-home .clock-standard .standby-num, .rd-home .clock-white .standby-num, .rd-home .clock-editorial .standby-num { font-size: clamp(90px, 16.5vw, 150px) !important; font-weight: 300 !important; letter-spacing: -0.045em !important; text-shadow: none !important; }
-    .rd-home .clock-standard .colon-char { color: var(--pd-accent) !important; opacity: 0.9 !important; }
-    .rd-home .clock-white .standby-num { font-weight: 700 !important; color: var(--pd-text) !important; }
     .rd-date { font-size: clamp(15px, 2.2vw, 20px); font-weight: 500; color: var(--pd-muted); margin-top: 14px; letter-spacing: -0.2px; white-space: nowrap; }
     .rd-date b { color: var(--pd-text); font-weight: 600; }
     .rd-side { flex: 1; display: flex; flex-direction: column; gap: 9px; justify-content: center; min-width: 0; max-width: 420px; }
@@ -1736,7 +1733,6 @@
     .rd-home[data-layout="center"] .rd-home-wrap { flex-direction: column; justify-content: center; gap: 16px; }
     .rd-home[data-layout="center"] .rd-clockcol { flex: 0 0 auto; align-items: center; padding: 0; }
     .rd-home[data-layout="center"] .standby-clock-container { justify-content: center !important; }
-    .rd-home[data-layout="center"] .clock-standard .standby-num, .rd-home[data-layout="center"] .clock-white .standby-num, .rd-home[data-layout="center"] .clock-editorial .standby-num { font-size: clamp(110px, 21vw, 190px) !important; }
     .rd-home[data-layout="center"] .rd-date { margin-top: 10px; text-align: center; }
     .rd-home[data-layout="center"] .rd-side { flex: 0 0 auto; flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: none; gap: 8px; }
     .rd-home[data-layout="center"] .rd-gl { padding: 6px 12px 6px 8px; gap: 8px; border-radius: 99px; }
@@ -1750,7 +1746,6 @@
     /* layout Minimalista no canto */
     .rd-home[data-layout="minimal-corner"] .rd-home-wrap { align-items: flex-end; }
     .rd-home[data-layout="minimal-corner"] .rd-clockcol { justify-content: flex-end; }
-    .rd-home[data-layout="minimal-corner"] .clock-standard .standby-num, .rd-home[data-layout="minimal-corner"] .clock-white .standby-num, .rd-home[data-layout="minimal-corner"] .clock-editorial .standby-num { font-size: clamp(64px, 11vw, 100px) !important; }
     .rd-home[data-layout="minimal-corner"] .rd-date { font-size: 15px; margin-top: 8px; }
     .rd-home[data-layout="minimal-corner"] .rd-side { justify-content: flex-end; align-items: flex-end; gap: 2px; max-width: 300px; }
     .rd-home[data-layout="minimal-corner"] .rd-gl { background: transparent; border: none; padding: 2px 0; flex-direction: row-reverse; text-align: right; gap: 8px; }
@@ -1763,11 +1758,138 @@
     .rd-home[data-layout="glass-card"] .rd-home-wrap { justify-content: center; }
     .rd-home[data-layout="glass-card"] .rd-home-wrap::before { content: ""; position: absolute; inset: 6% 8%; border-radius: 28px; background: var(--pd-card-bg); border: 1px solid var(--pd-card-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 50px -20px rgba(0, 0, 0, 0.6); z-index: -1; }
     .rd-home[data-layout="glass-card"] .rd-clockcol { flex: 0 0 auto; padding-left: 0; }
-    .rd-home[data-layout="glass-card"] .clock-standard .standby-num, .rd-home[data-layout="glass-card"] .clock-white .standby-num, .rd-home[data-layout="glass-card"] .clock-editorial .standby-num { font-size: clamp(72px, 12vw, 112px) !important; }
     .rd-home[data-layout="glass-card"] .rd-gl-weather .rd-k { display: none; }
     .rd-home[data-layout="glass-card"] .rd-side { flex: 0 0 250px; border-left: 1px solid var(--pd-card-border); padding-left: 22px; gap: 4px; }
     .rd-home[data-layout="glass-card"] .rd-gl { background: transparent; border: none; padding: 4px 0; }
     .rd-home[data-layout="glass-card"] #glMedia { display: none !important; }
+
+    /* Relógio Arredondado: só os dígitos da fonte Nunito 800 (SIL Open Font License 1.1, The Nunito Project Authors) */
+    @font-face { font-family: 'NuvraRound'; font-weight: 800; font-display: block; src: url(data:font/woff2;base64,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) format('woff2'); }
+    /* ---------- Relógios (todos no mesmo tamanho-base --rd-ck, peso vindo do tema em --rd-ck-w) ---------- */
+    .rd-home { --rd-ck: clamp(90px, 16.5vw, 150px); }
+    .rd-home[data-layout="center"] { --rd-ck: clamp(110px, 21vw, 190px); }
+    .rd-home[data-layout="minimal-corner"] { --rd-ck: clamp(64px, 11vw, 100px); }
+    .rd-home[data-layout="glass-card"] { --rd-ck: clamp(72px, 12vw, 112px); }
+    .rd-home .standby-num, .rd-home .stack-h, .rd-home .stack-m, .rd-home .flip-num { text-shadow: none !important; }
+    .rd-home .clock-standard .standby-num, .rd-home .clock-outline .standby-num, .rd-home .clock-white .standby-num, .rd-home .clock-editorial .standby-num,
+    .rd-home .clock-mono .standby-num, .rd-home .clock-round .standby-num, .rd-home .clock-gradient .standby-num { font-size: var(--rd-ck) !important; letter-spacing: -0.045em !important; line-height: 0.9 !important; }
+    .rd-home .clock-standard .standby-num { font-weight: var(--rd-ck-w, 300) !important; }
+    .rd-home .clock-standard .colon-char, .rd-home .clock-mono .colon-char { color: var(--pd-accent) !important; opacity: 0.9 !important; }
+    /* Branco pesado: na cor do texto do tema (preto nos temas claros) */
+    .rd-home .clock-white .standby-num { font-weight: 800 !important; color: var(--pd-text) !important; letter-spacing: -0.055em !important; }
+    .rd-home .clock-white .colon-char { color: var(--pd-accent) !important; opacity: 1 !important; }
+    /* Vazado: hora só no contorno, minutos cheios */
+    .rd-home .clock-outline .standby-num { font-weight: 700 !important; }
+    .rd-home .clock-outline .outline-h { -webkit-text-stroke: 2px var(--pd-clock) !important; color: transparent !important; }
+    .rd-home .clock-outline .colon-char { color: var(--pd-clock) !important; opacity: 0.5 !important; }
+    /* Editorial serifado */
+    .rd-home .clock-editorial .standby-num { font-family: Georgia, "Noto Serif", "DejaVu Serif", serif !important; font-weight: 400 !important; letter-spacing: -0.03em !important; font-size: calc(var(--rd-ck) * 1.04) !important; }
+    .rd-home .clock-editorial .colon-char { color: var(--pd-accent) !important; opacity: 1 !important; }
+    /* Empilhado: hora sobre minuto */
+    .rd-home .clock-stacked { align-items: flex-start !important; }
+    .rd-home .clock-stacked .stack-h, .rd-home .clock-stacked .stack-m { font-size: calc(var(--rd-ck) * 0.8) !important; font-weight: 700 !important; letter-spacing: -0.05em !important; line-height: 0.86 !important; }
+    .rd-home .clock-stacked .stack-m { color: var(--pd-text) !important; opacity: 0.92; }
+    /* Placas flip: placas na cor dos cartões do tema */
+    .rd-home .clock-flip { gap: calc(var(--rd-ck) * 0.08) !important; justify-content: flex-start !important; }
+    .rd-home .retro-flip-card { height: calc(var(--rd-ck) * 1.05) !important; width: auto !important; min-width: calc(var(--rd-ck) * 0.95); padding: 0 calc(var(--rd-ck) * 0.08); border-radius: calc(var(--pd-radius) - 2px) !important; background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0 50%, rgba(0, 0, 0, 0.12) 50% 100%), #15171c !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.7) !important; }
+    .rd-home .retro-flip-card::after { display: none; }
+    .rd-home .retro-flip-card::before { height: 1.5px !important; background: rgba(0, 0, 0, 0.55) !important; box-shadow: none !important; }
+    .rd-home .flip-num { font-size: calc(var(--rd-ck) * 0.74) !important; font-weight: 700 !important; letter-spacing: -0.03em !important; }
+    .rd-home .flip-colon { font-size: calc(var(--rd-ck) * 0.3) !important; font-weight: 600 !important; text-shadow: none !important; color: var(--pd-muted) !important; }
+    /* Analógico: mostrador do tema, ponteiro de segundos na cor de destaque */
+    .rd-home .clock-analog { justify-content: flex-start !important; margin-left: 0 !important; }
+    .rd-home .clock-analog-face { width: calc(var(--rd-ck) * 1.5) !important; height: calc(var(--rd-ck) * 1.5) !important; background: var(--pd-card-bg) !important; border: 1.5px solid var(--pd-card-border) !important; box-shadow: none !important; }
+    .rd-home .analog-mark { color: var(--pd-muted) !important; font-weight: 600 !important; }
+    .rd-home .analog-hand.hand-hour { background: var(--pd-text) !important; box-shadow: none !important; }
+    .rd-home .analog-hand.hand-min { background: var(--pd-text) !important; box-shadow: none !important; }
+    .rd-home .analog-hand.hand-sec { background: var(--pd-accent) !important; opacity: 1 !important; }
+    .rd-home .analog-pin { background: var(--pd-accent) !important; border-color: var(--pd-accent) !important; }
+    /* Matriz de pontos: números grossos vazados por uma grade de furos */
+    .rd-home .clock-matrix .standby-num { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", monospace !important; font-weight: 800 !important; letter-spacing: 0.02em !important; font-size: calc(var(--rd-ck) * 0.92) !important;
+      -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 62%); mask-image: radial-gradient(circle, #000 58%, transparent 62%); -webkit-mask-size: 0.07em 0.07em; mask-size: 0.07em 0.07em; }
+    .rd-home .clock-matrix .colon-char { color: var(--pd-accent) !important; }
+    /* Novos: Monoespaçado, Arredondado e Degradê */
+    .clock-mono, .clock-round, .clock-gradient { display: flex; align-items: baseline; line-height: 0.9; }
+    .rd-home .clock-mono .standby-num { font-family: ui-monospace, "JetBrains Mono", "Roboto Mono", "DejaVu Sans Mono", monospace !important; font-weight: 500 !important; letter-spacing: -0.04em !important; font-size: calc(var(--rd-ck) * 0.86) !important; }
+    .rd-home .clock-round .standby-num { font-family: "NuvraRound", "SF Pro Rounded", system-ui, sans-serif !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
+    .rd-home .clock-round .colon-char { color: var(--pd-muted) !important; opacity: 0.8 !important; }
+    .rd-home .clock-gradient .standby-num { font-weight: 600 !important; color: transparent !important; background: linear-gradient(135deg, var(--pd-clock) 10%, var(--pd-accent) 90%); -webkit-background-clip: text; background-clip: text; }
+    .rd-home .clock-gradient .colon-char { opacity: 0.7 !important; }
+    html[data-light="1"] .rd-home .retro-flip-card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0 50%, rgba(0, 0, 0, 0.1) 50% 100%), #1f2937 !important; }
+
+    /* ---------- Identidade dos temas ---------- */
+    #rdThemeFx { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none; }
+    html[data-theme="aurora-teal"] #rdThemeFx, html[data-theme="tahoe-glass"] #rdThemeFx, html[data-theme="vidro-liquido"] #rdThemeFx,
+    html[data-theme="malha-aurora"] #rdThemeFx, html[data-theme="crt-terminal"] #rdThemeFx, html[data-theme="expressivo"] #rdThemeFx,
+    html[data-vibrant="1"][data-theme="sunset-slate"] #rdThemeFx { display: block; }
+    /* OLED: cartões só com contorno (menos pixels acesos) */
+    html[data-theme="standby-oled"] .rd-gl, html[data-theme="standby-oled"] .rd-card, html[data-theme="standby-oled"] .rd-key { background: transparent; }
+    /* Cobalt: filete de luz azul em cima dos cartões */
+    html[data-theme="cobalt-desk"] .rd-gl, html[data-theme="cobalt-desk"] .rd-card, html[data-theme="cobalt-desk"] .rd-key { box-shadow: inset 0 1px 0 rgba(147, 197, 253, 0.35); }
+    /* Carbon e Gaming: rótulos técnicos em mono */
+    html[data-theme="carbon-pro"] .rd-k, html[data-theme="carbon-pro"] .rd-lbl, html[data-theme="carbon-pro"] .rd-t span,
+    html[data-theme="gaming-hud"] .rd-k, html[data-theme="gaming-hud"] .rd-lbl { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", monospace; letter-spacing: 0; }
+    /* Claros com sombra suave */
+    html[data-theme="nordic-light"] .rd-gl, html[data-theme="nordic-light"] .rd-card, html[data-theme="nordic-light"] .rd-key,
+    html[data-theme="nest-hub"] .rd-gl, html[data-theme="nest-hub"] .rd-card, html[data-theme="nest-hub"] .rd-key { box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.18); }
+    /* Serifados: títulos e data */
+    html[data-theme="crimson-studio"] .rd-v, html[data-theme="crimson-studio"] .rd-date, html[data-theme="crimson-studio"] .rd-t b,
+    html[data-theme="espresso-gold"] .rd-v, html[data-theme="espresso-gold"] .rd-date, html[data-theme="espresso-gold"] .rd-t b,
+    html[data-theme="matcha-cream"] .rd-v, html[data-theme="matcha-cream"] .rd-date, html[data-theme="matcha-cream"] .rd-t b,
+    html[data-theme="paper-eink"] .rd-v, html[data-theme="paper-eink"] .rd-date, html[data-theme="paper-eink"] .rd-t b { font-family: Georgia, "Noto Serif", "DejaVu Serif", serif; }
+    html[data-theme="espresso-gold"] .rd-gl, html[data-theme="espresso-gold"] .rd-card, html[data-theme="espresso-gold"] .rd-key { border-color: rgba(250, 204, 21, 0.35); }
+    /* Brilho que se move devagar no fundo */
+    html[data-theme="aurora-teal"] #rdThemeFx { background: radial-gradient(40% 60% at 30% 30%, rgba(45, 212, 191, 0.22), transparent 70%), radial-gradient(35% 55% at 75% 80%, rgba(56, 189, 248, 0.18), transparent 70%); animation: rdDrift 40s ease-in-out infinite alternate; }
+    html[data-theme="tahoe-glass"] #rdThemeFx { background: radial-gradient(35% 55% at 70% 25%, rgba(244, 114, 182, 0.35), transparent 70%), radial-gradient(40% 60% at 25% 80%, rgba(56, 189, 248, 0.35), transparent 70%); }
+    @keyframes rdDrift { from { transform: translate3d(-3%, -2%, 0); } to { transform: translate3d(3%, 2%, 0); } }
+    html[data-theme="tahoe-glass"] .rd-gl, html[data-theme="tahoe-glass"] .rd-card, html[data-theme="tahoe-glass"] .rd-key { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); }
+    html[data-theme="paper-eink"] .rd-gl, html[data-theme="paper-eink"] .rd-card, html[data-theme="paper-eink"] .rd-key, html[data-theme="paper-eink"] .rd-key-ic { box-shadow: none !important; }
+    html[data-theme="paper-eink"] .rd-key::before, html[data-theme="matcha-cream"] .rd-key::before { opacity: 0.08; }
+    html[data-theme="paper-eink"] .rd-key-ic, html[data-theme="monochrome-ink"] .rd-key-ic, html[data-theme="monochrome-ink"] .rd-gl-art, html[data-theme="monochrome-ink"] .rd-key::before { filter: grayscale(1); }
+    html[data-theme="matcha-cream"] .rd-gl, html[data-theme="matcha-cream"] .rd-card, html[data-theme="matcha-cream"] .rd-key { box-shadow: none; }
+    html[data-theme="nothing-led"] .rd-conn i { background: #ff2e2e; box-shadow: 0 0 0 3px rgba(255, 46, 46, 0.2); }
+    html[data-theme="nothing-led"] .rd-k, html[data-theme="nothing-led"] .rd-lbl { font-family: ui-monospace, "Roboto Mono", monospace; letter-spacing: 0.08em; }
+    /* CRT: tudo em mono verde com linhas de varredura */
+    html[data-theme="crt-terminal"] #rdThemeFx { z-index: 5; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px); }
+    html[data-theme="crt-terminal"] .page:not(.rd-wx) * { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", monospace !important; }
+    html[data-theme="crt-terminal"] .page:not(.rd-wx) .standby-num, html[data-theme="crt-terminal"] .rd-v, html[data-theme="crt-terminal"] .rd-t b { text-shadow: 0 0 8px rgba(74, 222, 128, 0.35) !important; }
+    /* Gaming: cantos cortados */
+    html[data-theme="gaming-hud"] .rd-gl, html[data-theme="gaming-hud"] .rd-card, html[data-theme="gaming-hud"] .rd-key { border-radius: 0; clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+    html[data-theme="tokyo-sakura"] .rd-gl, html[data-theme="tokyo-sakura"] .rd-card, html[data-theme="tokyo-sakura"] .rd-key,
+    html[data-theme="forest-moss"] .rd-gl, html[data-theme="forest-moss"] .rd-card, html[data-theme="forest-moss"] .rd-key { border-radius: 24px; }
+    html[data-theme="apple-standby"] .rd-gl, html[data-theme="apple-standby"] .rd-card, html[data-theme="apple-standby"] .rd-key { background: #1c1c1e; border-color: transparent; }
+    /* Vidro Líquido: vidro com reflexo nas bordas */
+    html[data-theme="vidro-liquido"] #rdThemeFx { background: radial-gradient(45% 70% at 15% 20%, rgba(100, 116, 139, 0.55), transparent 70%), radial-gradient(40% 60% at 85% 85%, rgba(71, 85, 105, 0.5), transparent 70%); }
+    html[data-vibrant="1"][data-theme="vidro-liquido"] #rdThemeFx { background: radial-gradient(40% 60% at 18% 22%, rgba(244, 114, 182, 0.55), transparent 70%), radial-gradient(45% 65% at 82% 80%, rgba(56, 189, 248, 0.5), transparent 70%), radial-gradient(35% 50% at 60% 10%, rgba(167, 139, 250, 0.45), transparent 70%); }
+    html[data-theme="vidro-liquido"] .rd-gl, html[data-theme="vidro-liquido"] .rd-card, html[data-theme="vidro-liquido"] .rd-key { background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06)); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.15), 0 12px 30px -12px rgba(0, 0, 0, 0.45); }
+    html[data-theme="vidro-liquido"] .rd-key::before { display: none; }
+    html[data-theme="vidro-liquido"] .pager { background: rgba(255, 255, 255, 0.18) !important; border-color: rgba(255, 255, 255, 0.35) !important; }
+    /* Expressivo: formas grandes e arredondadas */
+    html[data-theme="expressivo"] #rdThemeFx { background: radial-gradient(closest-side, rgba(76, 29, 149, 0.55), transparent) no-repeat 6% 30% / 360px 340px; }
+    html[data-theme="expressivo"] .rd-gl, html[data-theme="expressivo"] .rd-card { border: none; }
+    html[data-theme="expressivo"] .rd-key { border: none; background: #2a2138; }
+    html[data-theme="expressivo"] .rd-key::before { display: none; }
+    html[data-theme="expressivo"] .rd-gl-ic, html[data-theme="expressivo"] .rd-key-ic { border-radius: 50%; }
+    html[data-theme="expressivo"] .dot.active { width: 28px !important; }
+    /* Brutalista: bordas grossas e sombra sólida deslocada */
+    html[data-theme="brutalista"] .rd-gl, html[data-theme="brutalista"] .rd-card, html[data-theme="brutalista"] .rd-key { background: #fff; border: 2.5px solid #111; box-shadow: 5px 5px 0 #111; border-radius: 10px; }
+    html[data-theme="brutalista"] .rd-key::before { display: none; }
+    html[data-theme="brutalista"] .rd-key-ic, html[data-theme="brutalista"] .rd-gl-ic { box-shadow: none; border: 2px solid #111; border-radius: 8px; }
+    html[data-theme="brutalista"] .rd-k, html[data-theme="brutalista"] .rd-lbl { color: #111; }
+    html[data-theme="brutalista"] .pager { border: 2px solid #111 !important; background: #fff !important; box-shadow: 3px 3px 0 #111; }
+    html[data-theme="brutalista"] .dot { background: rgba(17, 17, 17, 0.3) !important; }
+    html[data-theme="brutalista"] .dot.active { background: #ff5a1f !important; }
+    /* Malha Aurora: degradê em malha com grão leve */
+    html[data-theme="malha-aurora"] #rdThemeFx { background: radial-gradient(55% 80% at 0% 100%, rgba(16, 185, 129, 0.22), transparent 65%), radial-gradient(50% 70% at 100% 0%, rgba(30, 64, 175, 0.25), transparent 65%); }
+    html[data-vibrant="1"][data-theme="malha-aurora"] #rdThemeFx { background: radial-gradient(55% 80% at 0% 100%, rgba(16, 185, 129, 0.45), transparent 65%), radial-gradient(50% 70% at 100% 0%, rgba(99, 102, 241, 0.5), transparent 65%), radial-gradient(40% 60% at 70% 90%, rgba(236, 72, 153, 0.35), transparent 65%); }
+    html[data-theme="malha-aurora"] #rdThemeFx::after { content: ""; position: absolute; inset: 0; opacity: 0.18; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    html[data-vibrant="1"][data-theme="sunset-slate"] #rdThemeFx { background: radial-gradient(45% 60% at 85% 15%, rgba(244, 114, 182, 0.25), transparent 70%); }
+    /* Modo leve (celular fraco): sem desfoque, sem animação, sem grão */
+    html.rd-lite *, html.rd-lite *::before, html.rd-lite *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; animation: none !important; transition: none !important; }
+    html.rd-lite #rdThemeFx::after { display: none; }
+    html.rd-lite[data-theme="vidro-liquido"] .rd-gl, html.rd-lite[data-theme="vidro-liquido"] .rd-card, html.rd-lite[data-theme="vidro-liquido"] .rd-key,
+    html.rd-lite[data-theme="tahoe-glass"] .rd-gl, html.rd-lite[data-theme="tahoe-glass"] .rd-card, html.rd-lite[data-theme="tahoe-glass"] .rd-key { background: rgba(30, 41, 59, 0.82); }
+    html.rd-lite .track { transition: transform 0.3s ease !important; }
 
     /* ---------- Atalhos ---------- */
     .rd-deck { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; min-height: 0; align-content: stretch; }
@@ -1940,6 +2062,7 @@
     <div id="sbDate"></div>
   </div>
 
+  <div id="rdThemeFx"></div>
   <div class="track" id="track">
 
     <!-- TELA 1: INÍCIO (relógio + resumo do dia; 4 layouts: split, center, minimal-corner, glass-card) -->
@@ -2015,6 +2138,17 @@
           <span class="standby-num" id="matH">--</span>
           <span class="standby-num colon-char" style="opacity: 0.85; padding: 0 2px;">:</span>
           <span class="standby-num" id="matM">--</span>
+        </div>
+
+        <!-- 10-12. Monoespaçado / Arredondado / Degradê -->
+        <div class="clock-element clock-mono" id="clkStyleMono" style="display: none;">
+          <span class="standby-num" id="monoH">--</span><span class="standby-num colon-char">:</span><span class="standby-num" id="monoM">--</span>
+        </div>
+        <div class="clock-element clock-round" id="clkStyleRound" style="display: none;">
+          <span class="standby-num" id="roundH">--</span><span class="standby-num colon-char">:</span><span class="standby-num" id="roundM">--</span>
+        </div>
+        <div class="clock-element clock-gradient" id="clkStyleGradient" style="display: none;">
+          <span class="standby-num" id="gradH">--</span><span class="standby-num colon-char">:</span><span class="standby-num" id="gradM">--</span>
         </div>
       </div>
           <div class="rd-date"><b id="rdDow">---</b><span id="rdDate"></span></div>
@@ -2458,7 +2592,7 @@
     const DIAS_NOME = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
     const DIAS_LONGOS = ['DOMINGO', 'SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'QUARTA-FEIRA', 'QUINTA-FEIRA', 'SEXTA-FEIRA', 'SÁBADO'];
 
-    const CLOCK_STYLES = ['standard', 'flip', 'outline', 'white', 'analog', 'stacked', 'editorial', 'matrix'];
+    const CLOCK_STYLES = ['standard', 'flip', 'outline', 'white', 'analog', 'stacked', 'editorial', 'matrix', 'mono', 'round', 'gradient'];
     const HOME_LAYOUTS = ['split', 'center', 'minimal-corner', 'glass-card'];
     let currentClockStyle = localStorage.getItem('nuvra_clock_style') || 'standard';
     let currentClockLayout = localStorage.getItem('nuvra_clock_layout') || 'split';
@@ -2476,7 +2610,10 @@
         analog: document.getElementById('clkStyleAnalog'),
         stacked: document.getElementById('clkStyleStacked'),
         editorial: document.getElementById('clkStyleEditorial'),
-        matrix: document.getElementById('clkStyleMatrix')
+        matrix: document.getElementById('clkStyleMatrix'),
+        mono: document.getElementById('clkStyleMono'),
+        round: document.getElementById('clkStyleRound'),
+        gradient: document.getElementById('clkStyleGradient')
       };
       for (const k in map) {
         if (map[k]) map[k].style.display = (k === style) ? 'flex' : 'none';
@@ -2516,7 +2653,7 @@
       const idx = CLOCK_STYLES.indexOf(currentClockStyle);
       const next = CLOCK_STYLES[(idx + 1) % CLOCK_STYLES.length];
       setClockStyle(next);
-      const names = { standard: 'Padrão', flip: 'Placas Flip', outline: 'Vazado Outline', white: 'Branco Puro', analog: 'Analógico Suíço', stacked: 'Empilhado', editorial: 'Editorial', matrix: 'Matriz LED' };
+      const names = { standard: 'Padrão', flip: 'Placas Flip', outline: 'Vazado Outline', white: 'Branco Puro', analog: 'Analógico Suíço', stacked: 'Empilhado', editorial: 'Editorial', matrix: 'Matriz LED', mono: 'Monoespaçado', round: 'Arredondado', gradient: 'Degradê' };
       showToast(`Relógio: ${names[next] || next}`);
     }
 
@@ -2588,7 +2725,7 @@
       if (wM) wM.textContent = mm;
 
       // 6-8. Empilhado / Editorial / Matriz
-      for (const [hId, mId] of [['stackH', 'stackM'], ['editH', 'editM'], ['matH', 'matM']]) {
+      for (const [hId, mId] of [['stackH', 'stackM'], ['editH', 'editM'], ['matH', 'matM'], ['monoH', 'monoM'], ['roundH', 'roundM'], ['gradH', 'gradM']]) {
         const eh = document.getElementById(hId), em = document.getElementById(mId);
         if (eh) eh.textContent = hh;
         if (em) em.textContent = mm;
@@ -3080,13 +3217,13 @@
       'nordic-light':  { bgStart: '#f1f5f9', bgEnd: '#e2e8f0', bgAngle: 135, text: '#0f172a', muted: '#475569', clock: '#0284c7', accent: '#0284c7', cardBg: '#ffffff', cardOpacity: 88, cardBorder: '#cbd5e1', cardRadius: 16 },
       'crimson-studio':{ bgStart: '#16070b', bgEnd: '#2d0c17', bgAngle: 135, text: '#fff1f2', muted: '#fda4af', clock: '#fb7185', accent: '#f43f5e', cardBg: '#881337', cardOpacity: 24, cardBorder: '#fb7185', cardRadius: 18 },
       'forest-moss':   { bgStart: '#06130e', bgEnd: '#0d261c', bgAngle: 135, text: '#ecfdf5', muted: '#6ee7b7', clock: '#6ee7b7', accent: '#10b981', cardBg: '#065f46', cardOpacity: 24, cardBorder: '#34d399', cardRadius: 18 },
-      'sunset-slate':  { bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 },
+      'sunset-slate':  { bgStart: '#0f172a', bgEnd: '#241a33', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f9a8d4', accent: '#f9a8d4', cardBg: '#1e293b', cardOpacity: 32, cardBorder: '#475569', cardRadius: 20 },
       'aurora-teal':   { bgStart: '#031316', bgEnd: '#082c2c', bgAngle: 135, text: '#ecfeff', muted: '#67e8f9', clock: '#2dd4bf', accent: '#14b8a6', cardBg: '#0d9488', cardOpacity: 18, cardBorder: '#2dd4bf', cardRadius: 18 },
-      'cyber-violet':  { bgStart: '#0c0617', bgEnd: '#200f3d', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c084fc', accent: '#a855f7', cardBg: '#6d28d9', cardOpacity: 22, cardBorder: '#c084fc', cardRadius: 18 },
+      'cyber-violet':  { bgStart: '#0e0b14', bgEnd: '#17121f', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c4b5fd', accent: '#c4b5fd', cardBg: '#2a2338', cardOpacity: 55, cardBorder: '#3b3350', cardRadius: 18 },
       'espresso-gold': { bgStart: '#0f0b08', bgEnd: '#241911', bgAngle: 135, text: '#fefce8', muted: '#d6bc98', clock: '#facc15', accent: '#eab308', cardBg: '#713f12', cardOpacity: 22, cardBorder: '#facc15', cardRadius: 18 },
       'tokyo-sakura':  { bgStart: '#141018', bgEnd: '#2a1829', bgAngle: 135, text: '#fdf2f8', muted: '#f9a8d4', clock: '#f472b6', accent: '#ec4899', cardBg: '#9d174d', cardOpacity: 20, cardBorder: '#f472b6', cardRadius: 18 },
-      'ocean-mint':    { bgStart: '#041221', bgEnd: '#0a2940', bgAngle: 135, text: '#f0f9ff', muted: '#7dd3fc', clock: '#5eead4', accent: '#38bdf8', cardBg: '#0369a1', cardOpacity: 20, cardBorder: '#5eead4', cardRadius: 18 },
-      'solar-coral':   { bgStart: '#170a09', bgEnd: '#301410', bgAngle: 135, text: '#fff7ed', muted: '#fdba74', clock: '#fb7185', accent: '#f97316', cardBg: '#9a3412', cardOpacity: 22, cardBorder: '#fb7185', cardRadius: 18 },
+      'ocean-mint':    { bgStart: '#06121f', bgEnd: '#0b1d2e', bgAngle: 135, text: '#f0f9ff', muted: '#94b8cc', clock: '#5eead4', accent: '#5eead4', cardBg: '#0f2a3f', cardOpacity: 55, cardBorder: '#1e3a52', cardRadius: 18 },
+      'solar-coral':   { bgStart: '#140c0a', bgEnd: '#1f1310', bgAngle: 135, text: '#fff7ed', muted: '#d6b8a3', clock: '#fb923c', accent: '#fb923c', cardBg: '#2a1a14', cardOpacity: 60, cardBorder: '#4a2c22', cardRadius: 18 },
       'monochrome-ink':{ bgStart: '#000000', bgEnd: '#141414', bgAngle: 135, text: '#ffffff', muted: '#a1a1aa', clock: '#e4e4e7', accent: '#d4d4d8', cardBg: '#ffffff', cardOpacity: 8,  cardBorder: '#ffffff', cardRadius: 16 },
       'matcha-cream':  { bgStart: '#f5f3ec', bgEnd: '#e7e4d8', bgAngle: 135, text: '#1c241b', muted: '#52634f', clock: '#15803d', accent: '#16a34a', cardBg: '#ffffff', cardOpacity: 86, cardBorder: '#cbd5c0', cardRadius: 16 },
       'apple-standby': { bgStart: '#000000', bgEnd: '#000000', bgAngle: 135, text: '#ffffff', muted: '#98989d', clock: '#ff453a', accent: '#ff9f0a', cardBg: '#1c1c1e', cardOpacity: 85, cardBorder: '#ffffff', cardRadius: 20 },
@@ -3095,10 +3232,46 @@
       'braun-desk':    { bgStart: '#1c1c1e', bgEnd: '#1c1c1e', bgAngle: 135, text: '#f5f5f4', muted: '#a8a29e', clock: '#f5f5f4', accent: '#ea580c', cardBg: '#27272a', cardOpacity: 75, cardBorder: '#52525b', cardRadius: 14 },
       'paper-eink':    { bgStart: '#f2efe9', bgEnd: '#e7e2d8', bgAngle: 135, text: '#18181b', muted: '#52525b', clock: '#18181b', accent: '#18181b', cardBg: '#e7e2d8', cardOpacity: 85, cardBorder: '#d4cfc4', cardRadius: 14 },
       'crt-terminal':  { bgStart: '#040a04', bgEnd: '#040a04', bgAngle: 135, text: '#86efac', muted: '#22c55e', clock: '#4ade80', accent: '#22c55e', cardBg: '#166534', cardOpacity: 18, cardBorder: '#4ade80', cardRadius: 12 },
-      'gaming-hud':    { bgStart: '#090514', bgEnd: '#1b0a2e', bgAngle: 135, text: '#f8fafc', muted: '#a78bfa', clock: '#22d3ee', accent: '#f43f5e', cardBg: '#1e1b4b', cardOpacity: 36, cardBorder: '#f43f5e', cardRadius: 14 },
-      'tahoe-glass':   { bgStart: '#0a1428', bgEnd: '#162b4d', bgAngle: 135, text: '#f8fafc', muted: '#93c5fd', clock: '#ffffff', accent: '#38bdf8', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 20 }
+      'gaming-hud':    { bgStart: '#0b0d12', bgEnd: '#121620', bgAngle: 135, text: '#f8fafc', muted: '#94a3b8', clock: '#e2e8f0', accent: '#22d3ee', cardBg: '#1e293b', cardOpacity: 36, cardBorder: '#334155', cardRadius: 14 },
+      'tahoe-glass':   { bgStart: '#0a1428', bgEnd: '#162b4d', bgAngle: 135, text: '#f8fafc', muted: '#93c5fd', clock: '#ffffff', accent: '#38bdf8', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 20 },
+      'vidro-liquido': { bgStart: '#111827', bgEnd: '#111827', bgAngle: 140, text: '#ffffff', muted: '#cbd5e1', clock: '#ffffff', accent: '#e2e8f0', cardBg: '#ffffff', cardOpacity: 10, cardBorder: '#ffffff', cardRadius: 26 },
+      'expressivo':    { bgStart: '#1a1523', bgEnd: '#1a1523', bgAngle: 135, text: '#f5eefc', muted: '#cbb8e6', clock: '#e9d5ff', accent: '#c084fc', cardBg: '#3b2b52', cardOpacity: 60, cardBorder: '#3b2b52', cardRadius: 28 },
+      'brutalista':    { bgStart: '#f4efe3', bgEnd: '#f4efe3', bgAngle: 135, text: '#111111', muted: '#3f3f3f', clock: '#111111', accent: '#ff5a1f', cardBg: '#ffffff', cardOpacity: 95, cardBorder: '#111111', cardRadius: 10 },
+      'malha-aurora':  { bgStart: '#070a14', bgEnd: '#070a14', bgAngle: 135, text: '#f8fafc', muted: '#a5b4fc', clock: '#f8fafc', accent: '#34d399', cardBg: '#0f172a', cardOpacity: 45, cardBorder: '#ffffff', cardRadius: 20 }
     };
-    const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midnight: 'cobalt-desk', graphite: 'carbon-pro', warm: 'amber-night' };
+        // Versões coloridas dos temas que, por padrão, vêm sóbrios (uma cor só). Ligadas pela chave "Cores vibrantes" do Studio.
+    const PHONEDESK_THEMES_VIBRANT = {
+      'sunset-slate':  { bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 },
+      'cyber-violet':  { bgStart: '#0c0617', bgEnd: '#200f3d', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c084fc', accent: '#a855f7', cardBg: '#6d28d9', cardOpacity: 22, cardBorder: '#c084fc', cardRadius: 18 },
+      'ocean-mint':    { bgStart: '#041221', bgEnd: '#0a2940', bgAngle: 135, text: '#f0f9ff', muted: '#7dd3fc', clock: '#5eead4', accent: '#38bdf8', cardBg: '#0369a1', cardOpacity: 20, cardBorder: '#5eead4', cardRadius: 18 },
+      'solar-coral':   { bgStart: '#170a09', bgEnd: '#301410', bgAngle: 135, text: '#fff7ed', muted: '#fdba74', clock: '#fb7185', accent: '#f97316', cardBg: '#9a3412', cardOpacity: 22, cardBorder: '#fb7185', cardRadius: 18 },
+      'gaming-hud':    { bgStart: '#090514', bgEnd: '#1b0a2e', bgAngle: 135, text: '#f8fafc', muted: '#a78bfa', clock: '#22d3ee', accent: '#f43f5e', cardBg: '#1e1b4b', cardOpacity: 36, cardBorder: '#f43f5e', cardRadius: 14 },
+      'vidro-liquido': { bgStart: '#1e1b4b', bgEnd: '#0e7490', bgAngle: 140, text: '#ffffff', muted: '#e0e7ff', clock: '#ffffff', accent: '#f0abfc', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 26 },
+      'malha-aurora':  { bgStart: '#070a14', bgEnd: '#070a14', bgAngle: 135, text: '#f8fafc', muted: '#c4b5fd', clock: '#f8fafc', accent: '#34d399', cardBg: '#0f172a', cardOpacity: 40, cardBorder: '#ffffff', cardRadius: 20 }
+    };
+    // Identidade de cada tema: relógio sugerido (o Studio aplica ao escolher o tema; continua trocável) e peso dos números
+    const THEME_IDENTITY = {
+      'standby-oled': { clock: 'standard', w: 300 }, 'cobalt-desk': { clock: 'standard', w: 500 }, 'carbon-pro': { clock: 'mono' },
+      'amber-night': { clock: 'flip' }, 'nordic-light': { clock: 'standard', w: 300 }, 'crimson-studio': { clock: 'editorial' },
+      'forest-moss': { clock: 'stacked' }, 'sunset-slate': { clock: 'standard', w: 500 }, 'aurora-teal': { clock: 'standard', w: 300 },
+      'cyber-violet': { clock: 'standard', w: 300 }, 'espresso-gold': { clock: 'editorial' }, 'tokyo-sakura': { clock: 'stacked' },
+      'ocean-mint': { clock: 'standard', w: 300 }, 'solar-coral': { clock: 'standard', w: 500 }, 'monochrome-ink': { clock: 'white' },
+      'matcha-cream': { clock: 'editorial' }, 'apple-standby': { clock: 'round' }, 'nest-hub': { clock: 'standard', w: 300 },
+      'nothing-led': { clock: 'matrix' }, 'braun-desk': { clock: 'analog' }, 'paper-eink': { clock: 'editorial' },
+      'crt-terminal': { clock: 'mono' }, 'gaming-hud': { clock: 'mono' }, 'tahoe-glass': { clock: 'standard', w: 300 },
+      'vidro-liquido': { clock: 'standard', w: 300 }, 'expressivo': { clock: 'round' }, 'brutalista': { clock: 'white' },
+      'malha-aurora': { clock: 'standard', w: 300 }
+    };
+    // Modo leve: celular fraco troca desfoque e animações por fundo fixo. "auto" decide pelo aparelho.
+    function liteModeOn(d) {
+      const m = String(d?.liteMode || 'auto').toLowerCase();
+      if (m === 'on') return true;
+      if (m === 'off') return false;
+      const cores = Number(navigator.hardwareConcurrency || 8);
+      const mem = Number(navigator.deviceMemory || 4);
+      return cores <= 4 || mem <= 2;
+    }
+const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midnight: 'cobalt-desk', graphite: 'carbon-pro', warm: 'amber-night' };
     function hexToRgb(hex) {
       const m = String(hex || '').trim().match(/^#?([0-9a-f]{6})$/i);
       if (!m) return null;
@@ -3119,10 +3292,13 @@
       const d = display || {};
       const rawName = String(d.theme || 'standby-oled').toLowerCase();
       const mapped = LEGACY_THEME_MAP[rawName] || rawName;
+      const vibrant = d.vibrant === true && !!PHONEDESK_THEMES_VIBRANT[mapped];
       let pal = mapped === 'custom' && d.customTheme
         ? { ...PHONEDESK_THEMES['standby-oled'], ...d.customTheme }
-        : { ...(PHONEDESK_THEMES[mapped] || PHONEDESK_THEMES['standby-oled']) };
-      if (mapped !== 'custom' && d.accent && String(d.accent).toLowerCase() !== '#2dd4bf') {
+        : { ...((vibrant && PHONEDESK_THEMES_VIBRANT[mapped]) || PHONEDESK_THEMES[mapped] || PHONEDESK_THEMES['standby-oled']) };
+      // o destaque salvo só vale se o usuário escolheu um diferente do tema (a cor antiga da versão colorida não conta)
+      const vAcc = PHONEDESK_THEMES_VIBRANT[mapped] && PHONEDESK_THEMES_VIBRANT[mapped].accent;
+      if (mapped !== 'custom' && d.accent && String(d.accent).toLowerCase() !== '#2dd4bf' && String(d.accent).toLowerCase() !== vAcc && String(d.accent).toLowerCase() !== String((PHONEDESK_THEMES[mapped] || {}).accent || '').toLowerCase()) {
         pal.accent = d.accent;
         if (mapped === 'standby-oled') pal.clock = d.accent;
       }
@@ -3139,6 +3315,9 @@
       const op = Math.max(0.02, Math.min(0.95, Number(pal.cardOpacity ?? 6) / 100));
       const radius = Math.max(8, Math.min(30, Number(pal.cardRadius ?? d.appearance?.radius ?? 18)));
       r.dataset.theme = mapped;
+      r.dataset.vibrant = vibrant ? '1' : '0';
+      r.classList.toggle('rd-lite', liteModeOn(d));
+      r.style.setProperty('--rd-ck-w', String((THEME_IDENTITY[mapped] && THEME_IDENTITY[mapped].w) || 300));
       r.dataset.light = light ? '1' : '0';
       r.style.setProperty('--pd-bg', bg);
       r.style.setProperty('--pd-bg-solid', pal.bgStart || (light ? '#f1f5f9' : '#000000'));

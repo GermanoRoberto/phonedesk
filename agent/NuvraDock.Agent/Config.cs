@@ -234,7 +234,7 @@ public sealed class DisplayConfig
     /// <summary>The codes the panel and the settings page are translated into (i18n.js). Casing matters for pt-BR:
     /// it is a distinct entry from pt, not a variant of it, so it must survive a save in this exact form.</summary>
     internal static readonly string[] Languages = ["auto", "en", "tr", "de", "fr", "es", "it", "pt", "pt-BR", "nl", "pl", "ru", "el", "vi", "zh", "ja", "ko", "id", "th", "uk", "hi", "cs", "ar", "zh-Hant"];
-    /// <summary>Modular clock style on Tela 1 / StandBy: standard, flip, outline, white, analog.</summary>
+    /// <summary>Clock style on the home screen: standard, flip, outline, white, analog, stacked, editorial, matrix, mono, round or gradient.</summary>
     public string ClockStyle { get; set; } = "standard";
     /// <summary>Modular screen layout on Tela 1 / StandBy: split (with Agenda/Weather) or center (centered desk clock).</summary>
     public string ClockLayout { get; set; } = "split";
@@ -262,6 +262,10 @@ public sealed class DisplayConfig
     public string Theme { get; set; } = "standby-oled";
     /// <summary>Accent colour (background glow, page dots), e.g. "#86efac".</summary>
     public string Accent { get; set; } = "#2dd4bf";
+    /// <summary>Colourful version of the themes that ship calm by default (Sunset, Ocean, Solar, Cyber Violet, Gaming HUD, Vidro Líquido, Malha Aurora).</summary>
+    public bool Vibrant { get; set; }
+    /// <summary>Light mode for weak phones (no blur or animations): auto (decided by the phone), on or off.</summary>
+    public string LiteMode { get; set; } = "auto";
     /// <summary>User-defined custom theme colors/typography/surface values when Theme == "custom" (or as live overrides).</summary>
     public CustomThemeConfig? CustomTheme { get; set; }
     /// <summary>Named custom theme presets saved by the user in PhoneDesk Studio.</summary>

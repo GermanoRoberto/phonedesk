@@ -824,6 +824,16 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 
       <div class="card">
         <h3>Temas prontos</h3>
+        <p class="hint" style="margin:0 0 10px">Cada tema já vem com um relógio que combina com ele. Você pode trocar o relógio depois, acima ou tocando nele no celular.</p>
+        <div class="row" style="gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+          <label class="check" style="margin:0"><input type="checkbox" data-bind="display.vibrant"> <span>Cores vibrantes (versão colorida de Sunset, Ocean, Solar, Cyber Violet, Gaming HUD, Vidro Líquido e Malha Aurora)</span></label>
+          <div class="field" style="margin:0"><label>Modo leve</label>
+            <select data-bind="display.liteMode">
+              <option value="auto">Automático (liga em celular fraco)</option>
+              <option value="on">Sempre ligado</option>
+              <option value="off">Desligado</option>
+            </select></div>
+        </div>
         <div class="pd-theme-grid" id="themePresetGrid"></div>
       </div>
 
@@ -1072,6 +1082,9 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
               <option value="stacked">Empilhado</option>
               <option value="editorial">Editorial</option>
               <option value="matrix">Matriz LED</option>
+              <option value="mono">Monoespaçado</option>
+              <option value="round">Arredondado</option>
+              <option value="gradient">Degradê</option>
             </select>
           </div>
           <div class="field" style="margin:0"><label>Layout da Tela Inicial</label>
@@ -1112,6 +1125,10 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
               <option value="crt-terminal">Retro CRT</option>
               <option value="gaming-hud">Gaming HUD</option>
               <option value="tahoe-glass">Tahoe Glass</option>
+              <option value="vidro-liquido">Vidro Líquido</option>
+              <option value="expressivo">Expressivo</option>
+              <option value="brutalista">Brutalista</option>
+              <option value="malha-aurora">Malha Aurora</option>
               <option value="custom">Personalizado (Workspace › Temas)</option>
             </select></div>
           <div class="field pd-legacy" style="margin:0"><label data-i18n="s.display.accent">Accent colour</label><input type="color" data-bind="display.accent" style="width:56px;height:36px;padding:2px"></div>
@@ -4246,7 +4263,7 @@ function bindForm() {
       if (p === 'charge.method') renderCharge();
       if (p === 'lan.enabled') renderLanStatus();
       if (p === 'photos.source' || p === 'photos.immichUrl' || p === 'photos.immichKey') renderPhotoSource();
-      if (p === 'display.theme' || p === 'display.accent' || p === 'display.clockStyle' || p === 'display.clockLayout' || p === 'display.hour12' || p === 'night.brightness' || p === 'night.autoCurve') {
+      if (p === 'display.theme' || p === 'display.accent' || p === 'display.vibrant' || p === 'display.liteMode' || p === 'display.clockStyle' || p === 'display.clockLayout' || p === 'display.hour12' || p === 'night.brightness' || p === 'night.autoCurve') {
         if (typeof renderThemes === 'function') renderThemes();
         queuePreview();
       }
@@ -4392,7 +4409,7 @@ function fillDefaults() {
   cfg.pages = fitPages(cfg.pages); cfg.shortcuts ??= []; cfg.rules ??= []; cfg.display ??= {}; cfg.display.wallpaper ??= { dim: 45, blur: 0 }; cfg.night = { enabled: true, start: '00:30', end: '07:30', brightness: 0.02, ...cfg.night }; cfg.weather ??= {}; cfg.weather.unit ??= 'celsius'; cfg.weather.model ??= ''; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.lan ??= { enabled: false, port: 8766 }; cfg.updates ??= { auto: false, repo: 'GermanoRoberto/phonedesk' }; cfg.claude ??= { phoneApprovals: true, timeoutSec: 90, onlyWhenAway: false, shareSessionTitles: false, shareConversation: false, watchWsl: false }; cfg.opencode ??= { phoneApprovals: false, timeoutSec: 90, onlyWhenAway: false, alwaysCountdownSec: 10, watchWsl: false, shareSessionTitles: false, sessions: false };
   cfg.codexBar ??= { providers: ['claude', 'codex', 'antigravity'], rotate: true, pageSize: 2, rotateInterval: 8 };
   for (const [k, v] of Object.entries({ language: 'auto', hour12: false, idleReturnSec: 90, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30, keepAwake: true, openOnConnect: true,
-    showSeconds: true, vibrate: true, finishToast: true, finishSound: false, finishSoundVolume: 70, volumeKeys: true, artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', theme: 'standby-oled', accent: '#2dd4bf' })) cfg.display[k] ??= v;
+    showSeconds: true, vibrate: true, finishToast: true, finishSound: false, finishSoundVolume: 70, volumeKeys: true, artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', theme: 'standby-oled', accent: '#2dd4bf', vibrant: false, liteMode: 'auto' })) cfg.display[k] ??= v;
   const legacyTheme = { default: 'standby-oled', amoled: 'standby-oled', midnight: 'cobalt-desk', graphite: 'carbon-pro', warm: 'amber-night' };
   if (legacyTheme[cfg.display.theme]) cfg.display.theme = legacyTheme[cfg.display.theme];
   cfg.display.savedThemes ??= [];
@@ -4892,13 +4909,13 @@ const PD_PRESETS = [
   { id: 'nordic-light',  name: 'Nordic Light',   tag: 'Claro',   bgStart: '#f1f5f9', bgEnd: '#e2e8f0', bgAngle: 135, text: '#0f172a', muted: '#475569', clock: '#0284c7', accent: '#0284c7', cardBg: '#ffffff', cardOpacity: 88, cardBorder: '#cbd5e1', cardRadius: 16 },
   { id: 'crimson-studio',name: 'Crimson Studio', tag: 'Rubi',    bgStart: '#16070b', bgEnd: '#2d0c17', bgAngle: 135, text: '#fff1f2', muted: '#fda4af', clock: '#fb7185', accent: '#f43f5e', cardBg: '#881337', cardOpacity: 24, cardBorder: '#fb7185', cardRadius: 18 },
   { id: 'forest-moss',   name: 'Forest Moss',    tag: 'Verde',   bgStart: '#06130e', bgEnd: '#0d261c', bgAngle: 135, text: '#ecfdf5', muted: '#6ee7b7', clock: '#6ee7b7', accent: '#10b981', cardBg: '#065f46', cardOpacity: 24, cardBorder: '#34d399', cardRadius: 18 },
-  { id: 'sunset-slate',  name: 'Sunset Slate',   tag: 'Gradiente', bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 },
+  { id: 'sunset-slate',  name: 'Sunset Slate',   tag: 'Ardósia', bgStart: '#0f172a', bgEnd: '#241a33', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f9a8d4', accent: '#f9a8d4', cardBg: '#1e293b', cardOpacity: 32, cardBorder: '#475569', cardRadius: 20 },
   { id: 'aurora-teal',   name: 'Aurora Boreal',  tag: 'Neon',    bgStart: '#031316', bgEnd: '#082c2c', bgAngle: 135, text: '#ecfeff', muted: '#67e8f9', clock: '#2dd4bf', accent: '#14b8a6', cardBg: '#0d9488', cardOpacity: 18, cardBorder: '#2dd4bf', cardRadius: 18 },
-  { id: 'cyber-violet',  name: 'Cyber Violet',   tag: 'Roxo',    bgStart: '#0c0617', bgEnd: '#200f3d', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c084fc', accent: '#a855f7', cardBg: '#6d28d9', cardOpacity: 22, cardBorder: '#c084fc', cardRadius: 18 },
+  { id: 'cyber-violet',  name: 'Cyber Violet',   tag: 'Roxo',    bgStart: '#0e0b14', bgEnd: '#17121f', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c4b5fd', accent: '#c4b5fd', cardBg: '#2a2338', cardOpacity: 55, cardBorder: '#3b3350', cardRadius: 18 },
   { id: 'espresso-gold', name: 'Espresso Gold',  tag: 'Luxo',    bgStart: '#0f0b08', bgEnd: '#241911', bgAngle: 135, text: '#fefce8', muted: '#d6bc98', clock: '#facc15', accent: '#eab308', cardBg: '#713f12', cardOpacity: 22, cardBorder: '#facc15', cardRadius: 18 },
   { id: 'tokyo-sakura',  name: 'Tokyo Sakura',   tag: 'Suave',   bgStart: '#141018', bgEnd: '#2a1829', bgAngle: 135, text: '#fdf2f8', muted: '#f9a8d4', clock: '#f472b6', accent: '#ec4899', cardBg: '#9d174d', cardOpacity: 20, cardBorder: '#f472b6', cardRadius: 18 },
-  { id: 'ocean-mint',    name: 'Ocean Mint',     tag: 'Frio',    bgStart: '#041221', bgEnd: '#0a2940', bgAngle: 135, text: '#f0f9ff', muted: '#7dd3fc', clock: '#5eead4', accent: '#38bdf8', cardBg: '#0369a1', cardOpacity: 20, cardBorder: '#5eead4', cardRadius: 18 },
-  { id: 'solar-coral',   name: 'Solar Coral',    tag: 'Quente',  bgStart: '#170a09', bgEnd: '#301410', bgAngle: 135, text: '#fff7ed', muted: '#fdba74', clock: '#fb7185', accent: '#f97316', cardBg: '#9a3412', cardOpacity: 22, cardBorder: '#fb7185', cardRadius: 18 },
+  { id: 'ocean-mint',    name: 'Ocean Mint',     tag: 'Frio',    bgStart: '#06121f', bgEnd: '#0b1d2e', bgAngle: 135, text: '#f0f9ff', muted: '#94b8cc', clock: '#5eead4', accent: '#5eead4', cardBg: '#0f2a3f', cardOpacity: 55, cardBorder: '#1e3a52', cardRadius: 18 },
+  { id: 'solar-coral',   name: 'Solar Coral',    tag: 'Quente',  bgStart: '#140c0a', bgEnd: '#1f1310', bgAngle: 135, text: '#fff7ed', muted: '#d6b8a3', clock: '#fb923c', accent: '#fb923c', cardBg: '#2a1a14', cardOpacity: 60, cardBorder: '#4a2c22', cardRadius: 18 },
   { id: 'monochrome-ink',name: 'Mono Ink',       tag: 'Minimal', bgStart: '#000000', bgEnd: '#141414', bgAngle: 135, text: '#ffffff', muted: '#a1a1aa', clock: '#e4e4e7', accent: '#d4d4d8', cardBg: '#ffffff', cardOpacity: 8,  cardBorder: '#ffffff', cardRadius: 16 },
   { id: 'matcha-cream',  name: 'Matcha Cream',   tag: 'Claro',   bgStart: '#f5f3ec', bgEnd: '#e7e4d8', bgAngle: 135, text: '#1c241b', muted: '#52634f', clock: '#15803d', accent: '#16a34a', cardBg: '#ffffff', cardOpacity: 86, cardBorder: '#cbd5c0', cardRadius: 16 },
   { id: 'apple-standby', name: 'Apple StandBy',  tag: 'Dock',    bgStart: '#000000', bgEnd: '#000000', bgAngle: 135, text: '#ffffff', muted: '#98989d', clock: '#ff453a', accent: '#ff9f0a', cardBg: '#1c1c1e', cardOpacity: 85, cardBorder: '#ffffff', cardRadius: 20 },
@@ -4907,14 +4924,40 @@ const PD_PRESETS = [
   { id: 'braun-desk',    name: 'Braun Industrial',tag: 'Mesa',   bgStart: '#1c1c1e', bgEnd: '#1c1c1e', bgAngle: 135, text: '#f5f5f4', muted: '#a8a29e', clock: '#f5f5f4', accent: '#ea580c', cardBg: '#27272a', cardOpacity: 75, cardBorder: '#52525b', cardRadius: 14 },
   { id: 'paper-eink',    name: 'Paper E-Ink',    tag: 'Papel',   bgStart: '#f2efe9', bgEnd: '#e7e2d8', bgAngle: 135, text: '#18181b', muted: '#52525b', clock: '#18181b', accent: '#18181b', cardBg: '#e7e2d8', cardOpacity: 85, cardBorder: '#d4cfc4', cardRadius: 14 },
   { id: 'crt-terminal',  name: 'Retro CRT',      tag: 'Fósforo', bgStart: '#040a04', bgEnd: '#040a04', bgAngle: 135, text: '#86efac', muted: '#22c55e', clock: '#4ade80', accent: '#22c55e', cardBg: '#166534', cardOpacity: 18, cardBorder: '#4ade80', cardRadius: 12 },
-  { id: 'gaming-hud',    name: 'Gaming HUD',     tag: 'Gamer',   bgStart: '#090514', bgEnd: '#1b0a2e', bgAngle: 135, text: '#f8fafc', muted: '#a78bfa', clock: '#22d3ee', accent: '#f43f5e', cardBg: '#1e1b4b', cardOpacity: 36, cardBorder: '#f43f5e', cardRadius: 14 },
-  { id: 'tahoe-glass',   name: 'Tahoe Glass',    tag: 'Vidro',   bgStart: '#0a1428', bgEnd: '#162b4d', bgAngle: 135, text: '#f8fafc', muted: '#93c5fd', clock: '#ffffff', accent: '#38bdf8', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 20 }
+  { id: 'gaming-hud',    name: 'Gaming HUD',     tag: 'Gamer',   bgStart: '#0b0d12', bgEnd: '#121620', bgAngle: 135, text: '#f8fafc', muted: '#94a3b8', clock: '#e2e8f0', accent: '#22d3ee', cardBg: '#1e293b', cardOpacity: 36, cardBorder: '#334155', cardRadius: 14 },
+  { id: 'tahoe-glass',   name: 'Tahoe Glass',    tag: 'Vidro',   bgStart: '#0a1428', bgEnd: '#162b4d', bgAngle: 135, text: '#f8fafc', muted: '#93c5fd', clock: '#ffffff', accent: '#38bdf8', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 20 },
+  { id: 'vidro-liquido', name: 'Vidro Líquido',  tag: 'Novo',    bgStart: '#111827', bgEnd: '#111827', bgAngle: 140, text: '#ffffff', muted: '#cbd5e1', clock: '#ffffff', accent: '#e2e8f0', cardBg: '#ffffff', cardOpacity: 10, cardBorder: '#ffffff', cardRadius: 26 },
+  { id: 'expressivo',    name: 'Expressivo',     tag: 'Novo',    bgStart: '#1a1523', bgEnd: '#1a1523', bgAngle: 135, text: '#f5eefc', muted: '#cbb8e6', clock: '#e9d5ff', accent: '#c084fc', cardBg: '#3b2b52', cardOpacity: 60, cardBorder: '#3b2b52', cardRadius: 28 },
+  { id: 'brutalista',    name: 'Brutalista',     tag: 'Novo',    bgStart: '#f4efe3', bgEnd: '#f4efe3', bgAngle: 135, text: '#111111', muted: '#3f3f3f', clock: '#111111', accent: '#ff5a1f', cardBg: '#ffffff', cardOpacity: 95, cardBorder: '#111111', cardRadius: 10 },
+  { id: 'malha-aurora',  name: 'Malha Aurora',   tag: 'Novo',    bgStart: '#070a14', bgEnd: '#070a14', bgAngle: 135, text: '#f8fafc', muted: '#a5b4fc', clock: '#f8fafc', accent: '#34d399', cardBg: '#0f172a', cardOpacity: 45, cardBorder: '#ffffff', cardRadius: 20 }
+
 ];
+// Versões coloridas (chave "Cores vibrantes") e relógio sugerido de cada tema: manter iguais a PHONEDESK_THEMES_VIBRANT e THEME_IDENTITY do panel/index.html
+const PD_PRESETS_VIBRANT = {
+  'sunset-slate': { bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 },
+  'cyber-violet': { bgStart: '#0c0617', bgEnd: '#200f3d', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c084fc', accent: '#a855f7', cardBg: '#6d28d9', cardOpacity: 22, cardBorder: '#c084fc', cardRadius: 18 },
+  'ocean-mint': { bgStart: '#041221', bgEnd: '#0a2940', bgAngle: 135, text: '#f0f9ff', muted: '#7dd3fc', clock: '#5eead4', accent: '#38bdf8', cardBg: '#0369a1', cardOpacity: 20, cardBorder: '#5eead4', cardRadius: 18 },
+  'solar-coral': { bgStart: '#170a09', bgEnd: '#301410', bgAngle: 135, text: '#fff7ed', muted: '#fdba74', clock: '#fb7185', accent: '#f97316', cardBg: '#9a3412', cardOpacity: 22, cardBorder: '#fb7185', cardRadius: 18 },
+  'gaming-hud': { bgStart: '#090514', bgEnd: '#1b0a2e', bgAngle: 135, text: '#f8fafc', muted: '#a78bfa', clock: '#22d3ee', accent: '#f43f5e', cardBg: '#1e1b4b', cardOpacity: 36, cardBorder: '#f43f5e', cardRadius: 14 },
+  'vidro-liquido': { bgStart: '#1e1b4b', bgEnd: '#0e7490', bgAngle: 140, text: '#ffffff', muted: '#e0e7ff', clock: '#ffffff', accent: '#f0abfc', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 26 },
+  'malha-aurora': { bgStart: '#070a14', bgEnd: '#070a14', bgAngle: 135, text: '#f8fafc', muted: '#c4b5fd', clock: '#f8fafc', accent: '#34d399', cardBg: '#0f172a', cardOpacity: 40, cardBorder: '#ffffff', cardRadius: 20 }
+};
+const PD_THEME_CLOCK = {
+  'standby-oled': 'standard', 'cobalt-desk': 'standard', 'carbon-pro': 'mono', 'amber-night': 'flip', 'nordic-light': 'standard',
+  'crimson-studio': 'editorial', 'forest-moss': 'stacked', 'sunset-slate': 'standard', 'aurora-teal': 'standard', 'cyber-violet': 'standard',
+  'espresso-gold': 'editorial', 'tokyo-sakura': 'stacked', 'ocean-mint': 'standard', 'solar-coral': 'standard', 'monochrome-ink': 'white',
+  'matcha-cream': 'editorial', 'apple-standby': 'round', 'nest-hub': 'standard', 'nothing-led': 'matrix', 'braun-desk': 'analog',
+  'paper-eink': 'editorial', 'crt-terminal': 'mono', 'gaming-hud': 'mono', 'tahoe-glass': 'standard', 'vidro-liquido': 'standard',
+  'expressivo': 'round', 'brutalista': 'white', 'malha-aurora': 'standard'
+};
+function pdPresetView(p) {
+  return cfg?.display?.vibrant && PD_PRESETS_VIBRANT[p.id] ? { ...p, ...PD_PRESETS_VIBRANT[p.id] } : p;
+}
 function activeThemeModel() {
   const id = cfg?.display?.theme || 'standby-oled';
   const preset = PD_PRESETS.find((p) => p.id === id) || PD_PRESETS[0];
   if (id === 'custom' && cfg?.display?.customTheme) return { ...PD_PRESETS[0], ...cfg.display.customTheme };
-  return { ...preset };
+  return { ...pdPresetView(preset) };
 }
 function ensureThemePreview() {
   const box = $('themePreviewBox');
@@ -4968,7 +5011,10 @@ function renderThemes() {
     ['analog', 'Analógico Suíço'],
     ['stacked', 'Empilhado'],
     ['editorial', 'Editorial'],
-    ['matrix', 'Matriz LED']
+    ['matrix', 'Matriz LED'],
+    ['mono', 'Monoespaçado'],
+    ['round', 'Arredondado'],
+    ['gradient', 'Degradê']
   ];
   const PD_CLOCK_LAYOUTS = [
     ['split', 'Com Agenda & Clima'],
@@ -5011,9 +5057,14 @@ function renderThemes() {
   const activeId = cfg.display.theme || 'standby-oled';
   const cur = activeThemeModel();
   if ($('themePresetGrid')) {
-    $('themePresetGrid').replaceChildren(...PD_PRESETS.map((p) =>
+    $('themePresetGrid').replaceChildren(...PD_PRESETS.map(pdPresetView).map((p) =>
       renderThemeCard(p, activeId === p.id, () => {
         cfg.display.theme = p.id;
+        if (PD_THEME_CLOCK[p.id]) {
+          cfg.display.clockStyle = PD_THEME_CLOCK[p.id];
+          const cs = document.querySelector('[data-bind="display.clockStyle"]');
+          if (cs) cs.value = cfg.display.clockStyle;
+        }
         cfg.display.accent = p.accent;
         cfg.display.customTheme = { bgStart: p.bgStart, bgEnd: p.bgEnd, bgAngle: p.bgAngle, text: p.text, muted: p.muted, clock: p.clock, accent: p.accent, cardBg: p.cardBg, cardOpacity: p.cardOpacity, cardBorder: p.cardBorder, cardRadius: p.cardRadius, customCss: cfg.display.customTheme?.customCss || '' };
         const sel = document.querySelector('[data-bind="display.theme"]');
