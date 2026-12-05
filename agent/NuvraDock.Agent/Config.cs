@@ -256,6 +256,8 @@ public sealed class DisplayConfig
     public int FinishSoundVolume { get; set; } = 70;
     /// <summary>The phone's volume keys switch pages.</summary>
     public bool VolumeKeys { get; set; } = true;
+    /// <summary>What the phone's volume keys do while the panel is open: pages (switch screens), pcvolume (the computer's volume) or off.</summary>
+    public string VolumeKeysMode { get; set; } = "pages";
     /// <summary>landscape, portrait or auto (follow the phone). In portrait the widgets are arranged automatically.</summary>
     public string Orientation { get; set; } = "landscape";
     /// <summary>default, amoled, midnight, warm, graphite, standby-oled, cobalt-desk, carbon-pro, amber-night, nordic-light or custom.</summary>

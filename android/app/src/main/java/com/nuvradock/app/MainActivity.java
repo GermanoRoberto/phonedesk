@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -108,6 +109,13 @@ public class MainActivity extends Activity {
             }, "nuvradock-reconnect").start();
         }
 
+        /** What the volume keys do: "pages" (switch screens), "pcvolume" (the computer's volume) or "off" (the phone's own volume). */
+        @android.webkit.JavascriptInterface
+        public void setVolumeKeysMode(final String mode) {
+            if (!isTrustedPanelUrl(currentLoadedUrl)) return;
+            volumeKeysMode = ("pages".equals(mode) || "pcvolume".equals(mode)) ? mode : "off";
+        }
+
         /** Kept for panels from 1.0.8; behaves like reconnectIfReachable(). */
         @android.webkit.JavascriptInterface
         public void reconnect() {
@@ -116,6 +124,22 @@ public class MainActivity extends Activity {
     }
 
     private volatile boolean reconnectProbing = false;
+    /** Set by the panel (Studio › volume keys); every new page starts at "off" until it says otherwise. */
+    private volatile String volumeKeysMode = "off";
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        final int code = event.getKeyCode();
+        final String mode = volumeKeysMode;
+        if ((code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN) && !"off".equals(mode) && webView != null) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN && (event.getRepeatCount() == 0 || "pcvolume".equals(mode))) {
+                final int dir = code == KeyEvent.KEYCODE_VOLUME_UP ? 1 : -1;
+                webView.evaluateJavascript("window.nuvraVolumeKey&&window.nuvraVolumeKey(" + dir + ")", null);
+            }
+            return true; // the phone's own volume does not change (no system volume panel either)
+        }
+        return super.dispatchKeyEvent(event);
+    }
 
     /** True when the agent answers at baseUrl within 2.5 s (any HTTP status, e.g. 401 without the token, counts). */
     private static boolean agentAnswers(String baseUrl) {
@@ -307,6 +331,7 @@ public class MainActivity extends Activity {
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                 super.onPageStarted(view, url, favicon);
                 currentLoadedUrl = url;
+                volumeKeysMode = "off";
                 if (isTrustedPanelUrl(url)) {
                     lastLoadHadError = false;
                 }

@@ -3419,6 +3419,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         persistStandbyCfg(cfg);
         applyPhoneDeskTheme(cfg.display, cfg.wallpaperRev, cfgChanged);
         applyPagesConfig(cfg.pages);
+        applyVolumeKeys(cfg.display);
         renderDeck(cfg.shortcuts || []);
         evaluateStandby();
         if (standbyActive && !boostTimer) applyStandbyBrightness(standbyBrightness());
@@ -3457,6 +3458,27 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     let lastNativeBright = undefined;
 
     function nativeBridge() { return window.NuvraDockNative || window.PhoneDeskNative || null; }
+    // Botões de volume do celular (app Android): trocar de tela, volume do PC ou desligado (Studio › Geral)
+    function volumeKeysMode(d) {
+      const m = String((d && d.volumeKeysMode) || '').toLowerCase();
+      if (m === 'pages' || m === 'pcvolume' || m === 'off') return m;
+      return d && d.volumeKeys === false ? 'off' : 'pages';
+    }
+    function applyVolumeKeys(d) {
+      const nb = nativeBridge();
+      if (IS_PREVIEW || !nb || typeof nb.setVolumeKeysMode !== 'function') return;
+      try { nb.setVolumeKeysMode(volumeKeysMode(d)); } catch (_) {}
+    }
+    // chamado pelo app: dir = +1 (aumentar) ou -1 (baixar)
+    window.nuvraVolumeKey = function (dir) {
+      const mode = volumeKeysMode(currentCfg && currentCfg.display);
+      if (mode === 'pcvolume') {
+        fetch(`/api/volume?op=${dir > 0 ? 'up' : 'down'}&step=5`, { method: 'POST' })
+          .then((r) => r.ok ? r.json() : null).then((a) => { if (a) { updateAudioUI(a); showToast(`Volume do PC: ${a.volume}%`); } }).catch(() => {});
+      } else if (mode === 'pages' && !standbyActive && TOTAL_PAGES > 1) {
+        go((cur + (dir > 0 ? -1 : 1) + TOTAL_PAGES) % TOTAL_PAGES);
+      }
+    };
     function setNativeBrightness(v) {
       if (IS_PREVIEW || v === lastNativeBright) return;
       lastNativeBright = v;
