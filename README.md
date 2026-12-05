@@ -7,7 +7,7 @@
 
 ![Nuvra Dock passando pelas telas](docs/screenshots/demo.gif)
 
-**Versão atual: Nuvra 1.0** ([o que mudou](CHANGELOG.md)) · [Baixar](https://github.com/GermanoRoberto/phonedesk/releases/latest)
+**Versão atual: Nuvra 1.0** ([o que mudou](CHANGELOG.md)) · [Baixar](https://github.com/GermanoRoberto/phonedesk/releases/latest) · [Site](https://phonedesk-site.vercel.app)
 
 ---
 
