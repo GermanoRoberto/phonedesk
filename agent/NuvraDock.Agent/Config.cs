@@ -268,6 +268,8 @@ public sealed class DisplayConfig
     public bool Vibrant { get; set; }
     /// <summary>Light mode for weak phones (no blur or animations): auto (decided by the phone), on or off.</summary>
     public string LiteMode { get; set; } = "auto";
+    /// <summary>The Studio's first-run assistant was finished or skipped.</summary>
+    public bool SetupDone { get; set; }
     /// <summary>User-defined custom theme colors/typography/surface values when Theme == "custom" (or as live overrides).</summary>
     public CustomThemeConfig? CustomTheme { get; set; }
     /// <summary>Named custom theme presets saved by the user in PhoneDesk Studio.</summary>
