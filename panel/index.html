@@ -1798,6 +1798,30 @@
     .rd-home .flip-colon { font-size: calc(var(--rd-ck) * 0.3) !important; font-weight: 600 !important; text-shadow: none !important; color: var(--pd-muted) !important; }
     /* Analógico: mostrador do tema, ponteiro de segundos na cor de destaque */
     .rd-home .clock-analog { justify-content: flex-start !important; margin-left: 0 !important; }
+
+    /* 1.0.9.1: relógio volta ao tamanho e ao peso do original em todos os temas e layouts */
+    .rd-home { --rd-ck: clamp(100px, 14vw, 140px); }
+    .rd-home[data-layout="center"] { --rd-ck: clamp(124px, 17.3vw, 180px); }
+    .rd-home[data-layout="minimal-corner"] { --rd-ck: clamp(84px, 11.2vw, 120px); }
+    .rd-home[data-layout="glass-card"] { --rd-ck: clamp(96px, 13.5vw, 136px); }
+    .rd-home .clock-standard .standby-num { font-weight: 900 !important; letter-spacing: -0.04em !important; }
+    .rd-home .clock-outline .standby-num { font-weight: 900 !important; }
+    .rd-home .clock-stacked .stack-h, .rd-home .clock-stacked .stack-m { font-size: calc(var(--rd-ck) * 1.05) !important; font-weight: 900 !important; }
+    .rd-home .flip-num { font-weight: 900 !important; font-size: calc(var(--rd-ck) * 0.86) !important; }
+    .rd-home .retro-flip-card { height: calc(var(--rd-ck) * 1.12) !important; }
+    /* empilhado: centralizado na coluna do relógio (como no original), com a data embaixo */
+    .rd-home[data-clock="stacked"] .rd-clockcol { align-items: center; }
+    .rd-home[data-clock="stacked"][data-layout="minimal-corner"] .rd-clockcol { flex: 0 0 auto; }
+    .rd-home[data-clock="stacked"][data-layout="minimal-corner"] .rd-side { margin-left: auto; }
+    .rd-home[data-clock="stacked"] .rd-date { text-align: center; }
+    .rd-home .clock-stacked { align-items: center !important; }
+    .rd-home[data-clock="stacked"] .standby-clock-container { justify-content: center !important; }
+    .rd-home[data-layout="center"] .clock-stacked .stack-h, .rd-home[data-layout="center"] .clock-stacked .stack-m { font-size: calc(var(--rd-ck) * 0.86) !important; }
+    /* Painel Glass: o vidro abraça o relógio e o clima, sem sobrar caixa vazia nem cortar o texto */
+    .rd-home[data-layout="glass-card"] .rd-home-wrap::before { content: none; }
+    .rd-home[data-layout="glass-card"] .rd-home-wrap { flex: 0 1 auto; align-self: center; margin: auto; max-width: 100%; padding: 22px 30px; border-radius: 28px; background: var(--pd-card-bg); border: 1px solid var(--pd-card-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 50px -20px rgba(0, 0, 0, 0.6); }
+    .rd-home[data-layout="glass-card"] .rd-side { flex: 0 1 auto; max-width: 360px; }
+    .rd-home[data-layout="glass-card"] .rd-v, .rd-home[data-layout="glass-card"] .rd-s { overflow: visible; text-overflow: clip; }
     .rd-home .clock-analog-face { width: calc(var(--rd-ck) * 1.5) !important; height: calc(var(--rd-ck) * 1.5) !important; background: var(--pd-card-bg) !important; border: 1.5px solid var(--pd-card-border) !important; box-shadow: none !important; }
     .rd-home .analog-mark { color: var(--pd-muted) !important; font-weight: 600 !important; }
     .rd-home .analog-hand.hand-hour { background: var(--pd-text) !important; box-shadow: none !important; }
@@ -1890,6 +1914,15 @@
     html.rd-lite[data-theme="vidro-liquido"] .rd-gl, html.rd-lite[data-theme="vidro-liquido"] .rd-card, html.rd-lite[data-theme="vidro-liquido"] .rd-key,
     html.rd-lite[data-theme="tahoe-glass"] .rd-gl, html.rd-lite[data-theme="tahoe-glass"] .rd-card, html.rd-lite[data-theme="tahoe-glass"] .rd-key { background: rgba(30, 41, 59, 0.82); }
     html.rd-lite .track { transition: transform 0.3s ease !important; }
+    /* Efeito vidro líquido em qualquer tema (Studio › Temas › Relógio & Layout): cards de vidro sobre as cores do tema */
+    html[data-glass="1"] .rd-gl, html[data-glass="1"] .rd-card, html[data-glass="1"] .rd-key,
+    html[data-glass="1"] .rd-home[data-layout="glass-card"] .rd-home-wrap { background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04)), var(--pd-card-bg); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 12px 30px -12px rgba(0, 0, 0, 0.45); }
+    html[data-glass="1"][data-light="1"] .rd-gl, html[data-glass="1"][data-light="1"] .rd-card, html[data-glass="1"][data-light="1"] .rd-key,
+    html[data-glass="1"][data-light="1"] .rd-home[data-layout="glass-card"] .rd-home-wrap { background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.4)); border-color: rgba(255, 255, 255, 0.85); box-shadow: inset 0 1.5px 0 #fff, 0 12px 30px -14px rgba(15, 23, 42, 0.25); }
+    html[data-glass="1"] .rd-key::before { opacity: 0.18; }
+    html[data-glass="1"] .rd-home[data-layout="glass-card"] .rd-gl, html[data-glass="1"] .rd-home[data-layout="minimal-corner"] .rd-gl { background: transparent; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    html[data-glass="1"] .pager { background: rgba(255, 255, 255, 0.14) !important; border-color: rgba(255, 255, 255, 0.3) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    html.rd-lite[data-glass="1"] .rd-gl, html.rd-lite[data-glass="1"] .rd-card, html.rd-lite[data-glass="1"] .rd-key { background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)), var(--pd-card-bg); }
 
     /* ---------- Atalhos ---------- */
     .rd-deck { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; min-height: 0; align-content: stretch; }
@@ -2625,6 +2658,7 @@
       for (const k in map) {
         if (map[k]) map[k].style.display = (k === style) ? 'flex' : 'none';
       }
+      const homeEl = document.querySelector('.rd-home'); if (homeEl) homeEl.setAttribute('data-clock', style);
       updateClock();
     }
 
@@ -3350,6 +3384,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       const radius = Math.max(8, Math.min(30, Number(pal.cardRadius ?? d.appearance?.radius ?? 18)));
       r.dataset.theme = mapped;
       r.dataset.vibrant = vibrant ? '1' : '0';
+      r.dataset.glass = d.liquidGlass === true ? '1' : '0';
       r.classList.toggle('rd-lite', liteModeOn(d));
       r.style.setProperty('--rd-ck-w', String((THEME_IDENTITY[mapped] && THEME_IDENTITY[mapped].w) || 300));
       r.dataset.light = light ? '1' : '0';

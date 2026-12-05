@@ -266,6 +266,8 @@ public sealed class DisplayConfig
     public string Accent { get; set; } = "#2dd4bf";
     /// <summary>Colourful version of the themes that ship calm by default (Sunset, Ocean, Solar, Cyber Violet, Gaming HUD, Vidro Líquido, Malha Aurora).</summary>
     public bool Vibrant { get; set; }
+    /// <summary>Liquid glass cards (translucent, blurred, light edge) on top of any theme's colours.</summary>
+    public bool LiquidGlass { get; set; }
     /// <summary>Light mode for weak phones (no blur or animations): auto (decided by the phone), on or off.</summary>
     public string LiteMode { get; set; } = "auto";
     /// <summary>The Studio's first-run assistant was finished or skipped.</summary>
