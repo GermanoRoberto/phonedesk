@@ -38,6 +38,7 @@ internal static class Uninstall
     {
         if (OperatingSystem.IsWindows())
         {
+            AppShortcuts.Remove();
             var startup = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
             foreach (var name in new[] { "NuvraDock.lnk", "PhoneDesk.lnk" })
             {

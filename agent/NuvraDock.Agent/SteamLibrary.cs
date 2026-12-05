@@ -207,6 +207,24 @@ public sealed class SteamLibrary(ConfigStore config, ILogger<SteamLibrary> log)
     }
 
     /// <summary>
+    /// The Steam game being played right now (id, name and cover file), for "Playing now" on the phone's Game screen.
+    /// Unlike <see cref="View"/> this needs no Steam library widget: it reads only Steam's RunningAppID and, for the name,
+    /// the installed list (cached, read again at most every <see cref="MinScanMs"/>). Null when Steam is not here or no
+    /// game runs.
+    /// </summary>
+    public (string Id, string Name, string? Cover)? Running()
+    {
+        var root = Root();
+        if (root is null) return null;
+        var running = (RunningAppId ?? ReadRunningAppId)(root);
+        if (running <= 0) return null;
+        var id = running.ToString(CultureInfo.InvariantCulture);
+        if (Tools.Contains(id)) return null;
+        var game = Games().FirstOrDefault(g => g.Id == id);
+        return (id, game?.Name ?? "", FindCover(root, id));
+    }
+
+    /// <summary>
     /// The installed games by name, for the favorites picker in the settings page on this computer (not reachable over
     /// Wi-Fi: <c>/api/steam/games</c> is not in <see cref="Lan"/>). Read when the widget's editor opens, not on a timer.
     /// </summary>

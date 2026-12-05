@@ -4,7 +4,16 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
-## [1.0.10]
+## [1.1.0] — Nuvra 1.0
+
+Primeira versão final do Nuvra Dock. O número técnico é `1.1.0` para que quem está na `1.0.9` receba a atualização sozinho (o PC e o celular comparam números, e `1.0.0` seria menor que `1.0.9`). Ela reúne o redesenho da `1.0.9` com os ajustes abaixo.
+
+### Novidades
+- **Jogando agora na tela Jogo (Desempenho):** quando um jogo está rodando no PC, aparece no topo uma faixa com a capa, o nome, a loja e há quanto tempo você está jogando. Reconhece jogos da **Steam** (capa da biblioteca), da **Epic Games** e do **Xbox / PC Game Pass** (logo ou ícone do jogo). Tudo é lido no próprio PC, sem conta e sem internet; quando nada roda, a tela fica como antes.
+
+### Correções
+- **Atualização do agente travava com "acesso negado":** se um `NuvraDockAgent.exe.old` de uma atualização anterior ainda estivesse preso por um processo antigo, a atualização inteira falhava. Agora o arquivo antigo vai para outro nome e é apagado depois.
+- **Atalhos do Nuvra Dock:** a instalação cria atalhos no **menu Iniciar** e na **Área de Trabalho** (antes só ia para a inicialização do Windows). Quem já tem o agente instalado ganha os atalhos depois de atualizar. Se você apagar o da Área de Trabalho, ele não volta.
 
 ### Design
 - **Relógio de volta ao tamanho e ao negrito do original** em todos os temas e layouts. Na 1.0.9 ele tinha ficado fino e até 30% menor no Minimalista e no Painel Glass.

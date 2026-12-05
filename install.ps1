@@ -119,6 +119,11 @@ $ErrorActionPreference = 'Stop'
                 if (Test-Path -LiteralPath $lnkPath) { Remove-Item -Force -LiteralPath $lnkPath; Write-Host "Removido autostart: $lnkPath" }
             }
         }
+        foreach ($dir in @([Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('DesktopDirectory'))) {
+            if ([string]::IsNullOrWhiteSpace($dir)) { continue }
+            $appLnk = Join-Path $dir 'Nuvra Dock.lnk'
+            if (Test-Path -LiteralPath $appLnk) { Remove-Item -Force -LiteralPath $appLnk; Write-Host "Removido atalho: $appLnk" }
+        }
         Remove-SafeNuvraDir -TargetPath $InstallDir
         Remove-SafeNuvraDir -TargetPath $PtDir
         if ($Purge) {
@@ -207,6 +212,20 @@ $ErrorActionPreference = 'Stop'
         $lnk.WorkingDirectory = $InstallDir
         $lnk.Description = 'Nuvra Dock Agent'
         $lnk.Save()
+
+        # 5b. Atalhos no menu Iniciar e na Area de Trabalho
+        foreach ($dir in @([Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('DesktopDirectory'))) {
+            if ([string]::IsNullOrWhiteSpace($dir)) { continue }
+            try {
+                $app = $shell.CreateShortcut((Join-Path $dir 'Nuvra Dock.lnk'))
+                $app.TargetPath = $exePath
+                $app.WorkingDirectory = $InstallDir
+                $app.IconLocation = "$exePath,0"
+                $app.Description = 'Nuvra Dock'
+                $app.Save()
+            } catch { Write-Warning "Nao foi possivel criar o atalho em ${dir}: $($_.Exception.Message)" }
+        }
+        try { New-Item -ItemType File -Force -Path (Join-Path $LocalDir 'desktop-shortcut.done') | Out-Null } catch { }
 
         # 6. Iniciar Nuvra Dock Agent
         Write-Host 'Iniciando Nuvra Dock...' -ForegroundColor Cyan

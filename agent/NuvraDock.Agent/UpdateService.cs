@@ -126,6 +126,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         CleanupOldFiles();
         if (RunningInBundle) CleanupBundleLeftovers(BundleDir(AppContext.BaseDirectory)!);
         if (RunningInstalled) RemoveFrameworkDependentLeftovers(InstallDir, SingleFile);
+        if (RunningInstalled) AppShortcuts.Ensure(log);
         await Task.Delay(TimeSpan.FromSeconds(20), ct);
         var nextCheck = DateTime.MinValue;
         while (!ct.IsCancellationRequested)
@@ -632,12 +633,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
                 var rel = Path.GetRelativePath(payloadRoot, src);
                 var dst = Path.Combine(targetDir, rel);
                 Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-                if (File.Exists(dst))
-                {
-                    var old = dst + ".old";
-                    if (File.Exists(old)) File.Delete(old);
-                    File.Move(dst, old); // works even while the file is in use
-                }
+                if (File.Exists(dst)) MoveAside(dst); // works even while the file is in use
                 File.Copy(src, dst, true);
 
                 // Keep PhoneDeskAgent.exe in sync if it existed
@@ -646,9 +642,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
                     var legacyExe = Path.Combine(targetDir, "PhoneDeskAgent.exe");
                     if (File.Exists(legacyExe))
                     {
-                        var oldLegacy = legacyExe + ".old";
-                        if (File.Exists(oldLegacy)) File.Delete(oldLegacy);
-                        File.Move(legacyExe, oldLegacy);
+                        MoveAside(legacyExe);
                         File.Copy(src, legacyExe, true);
                     }
                 }
@@ -754,13 +748,30 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         await src.CopyToAsync(dst, ct);
     }
 
+    /// <summary>
+    /// Moves a file that is about to be replaced out of the way (a running program can be renamed, not overwritten).
+    /// The usual name is "file.old"; when an earlier "file.old" cannot be deleted because a process left over from an
+    /// older update still has it open, the file goes to "file.old-&lt;time&gt;" instead of failing the whole update.
+    /// <see cref="CleanupOldFiles"/> removes all of them on a later start.
+    /// </summary>
+    internal static void MoveAside(string path)
+    {
+        var old = path + ".old";
+        try { if (File.Exists(old)) File.Delete(old); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            old = path + ".old-" + DateTime.UtcNow.Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+        File.Move(path, old);
+    }
+
     /// <summary>Removes *.old files left behind by the previous update, plus old downloads.</summary>
     private static void CleanupOldFiles()
     {
         try
         {
             if (Directory.Exists(InstallDir))
-                foreach (var f in Directory.EnumerateFiles(InstallDir, "*.old", SearchOption.AllDirectories))
+                foreach (var f in Directory.EnumerateFiles(InstallDir, "*.old*", SearchOption.AllDirectories))
                     try { File.Delete(f); } catch { }
             if (Directory.Exists(Downloads))
                 foreach (var f in Directory.EnumerateFileSystemEntries(Downloads).Where(f => File.GetLastWriteTimeUtc(f) < DateTime.UtcNow.AddDays(-7)))
