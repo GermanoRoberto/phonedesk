@@ -325,6 +325,25 @@ public class MainActivity extends Activity {
                 }
             }
 
+            /**
+             * Android 8+: the page's renderer died (out of memory on a panel that runs for days, or a WebView update).
+             * Without this the whole app closes and stays closed until the computer reconnects. Throw the dead WebView
+             * away and build the screen again, which loads the panel anew.
+             */
+            @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                try {
+                    android.view.ViewParent parent = view.getParent();
+                    if (parent instanceof android.view.ViewGroup) ((android.view.ViewGroup) parent).removeView(view);
+                    view.destroy();
+                } catch (Exception e) {}
+                if (view == webView) webView = null;
+                hasLoadedPage = false;
+                isRetrying = false;
+                recreate();
+                return true;
+            }
+
             @Override
             public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
                 lastLoadHadError = true;
@@ -399,7 +418,7 @@ public class MainActivity extends Activity {
     }
 
     private void handleLoadError() {
-        if (hasLoadedPage) return;
+        if (hasLoadedPage || webView == null) return;
         webView.setVisibility(View.INVISIBLE);
         loadingOverlay.setVisibility(View.VISIBLE);
         if (isRetrying) return;

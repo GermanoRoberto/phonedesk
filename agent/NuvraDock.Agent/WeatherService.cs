@@ -21,27 +21,35 @@ public sealed class WeatherService
     internal static string CacheKey(double lat, double lon, string model, string unit, string city) =>
         string.Create(CultureInfo.InvariantCulture, $"{lat:F4},{lon:F4},{model},{unit},{city}");
 
+    internal const double LegacyDefaultLat = -21.7642;
+    internal const double LegacyDefaultLon = -43.3496;
+
     public async Task<(int StatusCode, string Json)> GetForecastAsync(WeatherConfig cfg, bool force, CancellationToken ct)
     {
-        var city = string.IsNullOrWhiteSpace(cfg.City) ? "Juiz de Fora" : cfg.City.Trim();
+        var city = (cfg.City ?? "").Trim();
         var lat = cfg.Lat;
         var lon = cfg.Lon;
+        var hasCoords = double.IsFinite(lat) && double.IsFinite(lon) && !(lat == 0 && lon == 0);
+        // Coordinates chosen in the Studio's city search win. Before 1.0.9 the defaults were Juiz de Fora's, so a city
+        // typed by hand over those default coordinates is still looked up by name.
+        var legacyDefaultCoords = lat == LegacyDefaultLat && lon == LegacyDefaultLon;
+        if (string.Equals(city, "JF", StringComparison.OrdinalIgnoreCase)) city = "Juiz de Fora";
+        var cityIsLegacyDefault = string.Equals(city, "Juiz de Fora", StringComparison.OrdinalIgnoreCase);
 
-        // Auto-geocode exact coordinates if not set or if city was customized
-        if (!double.IsFinite(lat) || !double.IsFinite(lon) || (lat == 0 && lon == 0))
+        if (!hasCoords || (legacyDefaultCoords && city.Length > 0 && !cityIsLegacyDefault))
         {
-            lat = -21.7642;
-            lon = -43.3496;
-        }
-
-        if (!string.IsNullOrWhiteSpace(city) && !string.Equals(city, "JF", StringComparison.OrdinalIgnoreCase)
-            && (!string.Equals(city, "Juiz de Fora", StringComparison.OrdinalIgnoreCase) || lat != -21.7642))
-        {
+            if (city.Length == 0)
+                return (404, JsonSerializer.Serialize(new { ok = false, error = "no-city" }));
             var geo = await TryGeocodeAsync(city, ct);
             if (geo.HasValue)
             {
                 lat = geo.Value.Lat;
                 lon = geo.Value.Lon;
+            }
+            else if (!hasCoords)
+            {
+                // a misspelt city used to silently show Juiz de Fora's weather under the typed name
+                return (404, JsonSerializer.Serialize(new { ok = false, error = "city-not-found" }));
             }
         }
 

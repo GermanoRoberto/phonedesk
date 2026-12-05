@@ -2466,26 +2466,50 @@
     }
 
     let _weatherRetryTimer = null;
+    let _weatherFailures = 0;
+    let _weatherOk = false;
     function scheduleWeatherRetry() {
       if (_weatherRetryTimer) return;
+      // 12 s, 24 s, 48 s... até 5 min: com o PC sem internet não fica batendo no serviço de clima a cada 12 s
+      const delay = Math.min(300000, 12000 * Math.pow(2, Math.max(0, _weatherFailures - 1)));
       _weatherRetryTimer = setTimeout(() => {
         _weatherRetryTimer = null;
         fetchWeather();
-      }, 12000);
+      }, delay);
+    }
+    // Sem previsão: diz o motivo em vez de "Carregando clima..." para sempre. Uma previsão já mostrada fica na tela.
+    function showWeatherUnavailable(reason) {
+      _weatherFailures++;
+      if (_weatherOk && reason === 'error') return;
+      if (reason !== 'no-city' && reason !== 'city-not-found' && _weatherFailures < 2) return;
+      const msg = reason === 'no-city' ? 'Defina a cidade no Studio'
+        : reason === 'city-not-found' ? 'Cidade não encontrada'
+        : 'Clima indisponível';
+      _weatherOk = false;
+      const city = document.getElementById('wCity');
+      if (city) city.textContent = msg;
+      const t = document.getElementById('wTemp');
+      if (t) t.textContent = '--°';
+      const sb = document.getElementById('sbTemp');
+      if (sb) sb.textContent = '--°';
+      const cw = document.getElementById('centerWText');
+      if (cw) cw.textContent = '--°';
     }
 
     async function fetchWeather() {
       try {
         const res = await fetch('/api/phonedesk/weather');
-        if (!res.ok) { scheduleWeatherRetry(); return; }
+        if (!res.ok) { showWeatherUnavailable('error'); scheduleWeatherRetry(); return; }
         const w = await res.json();
         if (w.temp !== null && w.temp !== undefined) {
           if (_weatherRetryTimer) { clearTimeout(_weatherRetryTimer); _weatherRetryTimer = null; }
+          _weatherFailures = 0;
+          _weatherOk = true;
           const code = Number(w.code || 0);
           const isDay = w.isDay !== false;
           const cond = weatherDesc(code);
           document.getElementById('wTemp').textContent = `${w.temp}°`;
-          document.getElementById('wCity').textContent = `${w.city || 'Juiz de Fora'} • ${cond}`;
+          document.getElementById('wCity').textContent = w.city ? `${w.city} • ${cond}` : cond;
 
           const svg = weatherSvg(code, isDay);
           document.getElementById('wIcon').innerHTML = svg;
@@ -2520,9 +2544,12 @@
             }
           }
         } else {
-          scheduleWeatherRetry();
+          showWeatherUnavailable(w.unavailable || 'error');
+          // sem cidade não adianta insistir: a leitura normal de 5 em 5 min pega quando ela for definida
+          if (w.unavailable !== 'no-city') scheduleWeatherRetry();
         }
       } catch (_) {
+        showWeatherUnavailable('error');
         scheduleWeatherRetry();
       }
     }
@@ -3187,17 +3214,26 @@
       });
     })();
 
+    let audioDeviceKnown = false;
     async function fetchAudioDevices() {
+      if (document.hidden && audioDeviceKnown) return;
+      const el = document.getElementById('audioDeviceName');
       try {
         const r = await fetch('/api/controls/state');
-        if (!r.ok) return;
+        if (!r.ok) throw new Error('http ' + r.status);
         const d = await r.json();
         const devs = d.audio?.devices || [];
         const def = devs.find((x) => x.default && x.direction === 'output') || devs.find((x) => x.default) || devs[0];
         if (def && def.name) {
-          document.getElementById('audioDeviceName').textContent = def.name;
+          el.textContent = def.name;
+          audioDeviceKnown = true;
+        } else if (!audioDeviceKnown) {
+          el.textContent = 'Nenhuma saída de áudio';
         }
-      } catch (_) {}
+      } catch (_) {
+        // mantém o último nome conhecido; sem nenhum, não deixa "Carregando..." para sempre
+        if (!audioDeviceKnown) el.textContent = 'Saída de áudio indisponível';
+      }
     }
     fetchAudioDevices();
     setInterval(fetchAudioDevices, 15000);
@@ -3374,7 +3410,13 @@
     }
     // voltando de tela apagada: o tempo parado não conta como PC fora do ar
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') { lastStateOkAt = Date.now(); fetchState(); }
+      if (document.visibilityState === 'visible') {
+        lastStateOkAt = Date.now(); fetchState();
+        // o que ficou parado com a tela apagada
+        if (typeof fetchCalendar === 'function') fetchCalendar();
+        if (typeof fetchFeeds === 'function') fetchFeeds();
+        if (typeof fetchAudioDevices === 'function') fetchAudioDevices();
+      }
     });
 
     // ---------------------------------------------------------------- Pomodoro & Foco
@@ -3535,6 +3577,7 @@
     }
 
     async function fetchCalendar() {
+      if (document.hidden) return; // tela apagada: busca de novo quando acender
       try {
         const r = await fetch('/api/calendar');
         if (!r.ok) return;
@@ -3632,6 +3675,7 @@
     }
 
     async function fetchFeeds() {
+      if (document.hidden) return; // tela apagada: busca de novo quando acender
       try {
         const r = await fetch('/api/feeds');
         if (!r.ok) return;

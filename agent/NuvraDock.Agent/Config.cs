@@ -162,9 +162,11 @@ public sealed class AgentConfig
 
 public sealed class WeatherConfig
 {
-    public string City { get; set; } = "Juiz de Fora";
-    public double Lat { get; set; } = -21.7642;
-    public double Lon { get; set; } = -43.3496;
+    /// <summary>Name shown on the panel. Empty with no coordinates: the panel asks for a city to be set in the Studio.</summary>
+    public string City { get; set; } = "";
+    /// <summary>Set by the Studio's city search; 0/0 means "not set" (the city is then looked up by name).</summary>
+    public double Lat { get; set; }
+    public double Lon { get; set; }
     /// <summary>
     /// "celsius" or "fahrenheit": how the panel shows temperatures. The forecast is always fetched in °C and converted
     /// on the phone, so a change applies to the cached forecast too and Custom HTML widgets keep Open-Meteo's values.

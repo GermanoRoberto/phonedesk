@@ -636,12 +636,17 @@ app.MapGet("/favicon.ico", () => AppPaths.Resource("nuvradock.ico") is { } s ? R
 app.MapGet("/api/phonedesk/weather", async (HttpRequest req, ConfigStore cfg, WeatherService weather, CancellationToken ct) =>
 {
     var wCfg = cfg.Get().Weather;
-    var city = string.IsNullOrWhiteSpace(wCfg.City) ? "Juiz de Fora" : wCfg.City.Trim();
+    var city = (wCfg.City ?? "").Trim();
     if (string.Equals(city, "JF", StringComparison.OrdinalIgnoreCase)) city = "Juiz de Fora";
     var force = req.Query["force"] == "1" || req.Query["force"] == "true";
     var (status, rawJson) = await weather.GetForecastAsync(wCfg, force, ct);
     if (status != 200)
-        return Results.Json(new { city, temp = (int?)null, feelsLike = (int?)null, code = 0, isDay = true, alert = (object?)null });
+    {
+        // why there is no forecast, so the panel can say so instead of "Carregando clima..." forever
+        var reason = "error";
+        try { using var err = JsonDocument.Parse(rawJson); if (err.RootElement.TryGetProperty("error", out var e) && e.GetString() is "no-city" or "city-not-found") reason = e.GetString()!; } catch { }
+        return Results.Json(new { city, temp = (int?)null, feelsLike = (int?)null, code = 0, isDay = true, alert = (object?)null, unavailable = reason });
+    }
     try
     {
         using var doc = JsonDocument.Parse(rawJson);
@@ -785,6 +790,14 @@ app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck
             {
                 w.Lat = geo.Lat;
                 w.Lon = geo.Lon;
+                modifiedProposed = true;
+            }
+            else
+            {
+                // the old city's coordinates would keep showing its weather under the new name: drop them, and the
+                // panel says the city was not found (or it is looked up again by name on the next forecast)
+                w.Lat = 0;
+                w.Lon = 0;
                 modifiedProposed = true;
             }
         }

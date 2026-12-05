@@ -8,6 +8,13 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ### Correções
 - **Tela escura em vez do StandBy com o PC desligado:** a reconexão automática da `1.0.8` recarregava a página pelo outro caminho (cabo ↔ Wi-Fi) após 30 s sem resposta. Com o PC desligado, nenhum caminho responde, e o app ficava numa página de erro escura, sem o painel e sem o StandBy. Agora o app só troca de caminho se o PC responder lá (teste de 2,5 s em `/api/state`, pela nova função nativa `reconnectIfReachable`). O painel só pede a reconexão a apps que fazem esse teste, então com o agente `1.0.9` nem o app `1.0.8` fica mais com a tela escura.
+- **App fechava se o navegador interno travasse:** num painel ligado por dias, o processo da página pode morrer (falta de memória ou atualização do WebView). Antes o app inteiro fechava e só voltava quando o PC reconectasse; agora ele refaz a tela e recarrega o painel sozinho.
+- **"Carregando clima..." para sempre:** o painel agora diz o motivo: "Defina a cidade no Studio", "Cidade não encontrada" ou "Clima indisponível" (sem internet no PC). Uma cidade com erro de digitação não mostra mais, em silêncio, o clima de Juiz de Fora com o nome digitado, e as novas tentativas vão espaçando até 5 min.
+- **"Carregando saída de áudio..." para sempre** quando a consulta falhava: agora mostra "Saída de áudio indisponível" ou "Nenhuma saída de áudio".
+
+### Novidades & Melhorias
+- **Sem cidade padrão:** instalações novas não vêm mais com Juiz de Fora fixo; o painel pede a cidade no Studio. Quem já tem uma cidade salva não muda nada. As coordenadas escolhidas na busca de cidade do Studio passam a ter prioridade sobre o nome.
+- **Bateria:** agenda, notícias e saída de áudio também deixam de consultar o PC com a tela do celular apagada e atualizam ao acender.
 
 ---
 

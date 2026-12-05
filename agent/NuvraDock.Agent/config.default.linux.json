@@ -2,9 +2,9 @@
   "deviceName": "Nuvra Dock",
   "telemetryMode": "workstation",
   "weather": {
-    "city": "Juiz de Fora",
-    "lat": -21.7642,
-    "lon": -43.3496,
+    "city": "",
+    "lat": 0,
+    "lon": 0,
     "unit": "celsius",
     "model": "",
     "intervalMin": 15
