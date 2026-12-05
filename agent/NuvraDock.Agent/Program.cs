@@ -636,12 +636,17 @@ app.MapGet("/favicon.ico", () => AppPaths.Resource("nuvradock.ico") is { } s ? R
 app.MapGet("/api/phonedesk/weather", async (HttpRequest req, ConfigStore cfg, WeatherService weather, CancellationToken ct) =>
 {
     var wCfg = cfg.Get().Weather;
-    var city = string.IsNullOrWhiteSpace(wCfg.City) ? "Juiz de Fora" : wCfg.City.Trim();
+    var city = (wCfg.City ?? "").Trim();
     if (string.Equals(city, "JF", StringComparison.OrdinalIgnoreCase)) city = "Juiz de Fora";
     var force = req.Query["force"] == "1" || req.Query["force"] == "true";
     var (status, rawJson) = await weather.GetForecastAsync(wCfg, force, ct);
     if (status != 200)
-        return Results.Json(new { city, temp = (int?)null, feelsLike = (int?)null, code = 0, isDay = true, alert = (object?)null });
+    {
+        // why there is no forecast, so the panel can say so instead of "Carregando clima..." forever
+        var reason = "error";
+        try { using var err = JsonDocument.Parse(rawJson); if (err.RootElement.TryGetProperty("error", out var e) && e.GetString() is "no-city" or "city-not-found") reason = e.GetString()!; } catch { }
+        return Results.Json(new { city, temp = (int?)null, feelsLike = (int?)null, code = 0, isDay = true, alert = (object?)null, unavailable = reason });
+    }
     try
     {
         using var doc = JsonDocument.Parse(rawJson);
@@ -665,6 +670,56 @@ app.MapGet("/api/phonedesk/weather", async (HttpRequest req, ConfigStore cfg, We
             if (dy.TryGetProperty("temperature_2m_max", out var dMax) && dMax.GetArrayLength() > 0)
                 maxTemp = (int)Math.Round(dMax[0].GetDouble());
         }
+        // Clima screen: next 10 hours and up to 7 days, read from the same forecast (no extra request)
+        var root = doc.RootElement;
+        var offset = root.TryGetProperty("utc_offset_seconds", out var uo) && uo.TryGetInt32(out var uoSec) ? uoSec : (int)TimeZoneInfo.Local.GetUtcOffset(DateTime.UtcNow).TotalSeconds;
+        var cityNow = DateTime.UtcNow.AddSeconds(offset);
+        var hours = new List<object>();
+        if (root.TryGetProperty("hourly", out var hr) && hr.TryGetProperty("time", out var hTime) && hr.TryGetProperty("temperature_2m", out var hTemp))
+        {
+            hr.TryGetProperty("weather_code", out var hCode);
+            hr.TryGetProperty("precipitation_probability", out var hPop);
+            hr.TryGetProperty("is_day", out var hDay);
+            var nowKey = cityNow.ToString("yyyy-MM-dd'T'HH", CultureInfo.InvariantCulture);
+            for (var i = 0; i < hTime.GetArrayLength() && hours.Count < 10; i++)
+            {
+                var ts = hTime[i].GetString() ?? "";
+                if (string.CompareOrdinal(ts.Length >= 13 ? ts[..13] : ts, nowKey) < 0) continue;
+                static double? Num(JsonElement arr, int idx) => arr.ValueKind == JsonValueKind.Array && idx < arr.GetArrayLength() && arr[idx].ValueKind == JsonValueKind.Number ? arr[idx].GetDouble() : null;
+                var hh = DateTime.TryParse(ts, CultureInfo.InvariantCulture, DateTimeStyles.None, out var hdt) ? hdt.Hour : 0;
+                hours.Add(new
+                {
+                    h = hh,
+                    temp = Num(hTemp, i) is { } tv ? (int?)Math.Round(tv) : null,
+                    code = Num(hCode, i) is { } cv ? (int)cv : 0,
+                    pop = Num(hPop, i) is { } pv ? (int?)Math.Round(pv) : null,
+                    isDay = Num(hDay, i) is not { } dv || dv != 0,
+                });
+            }
+        }
+        var days = new List<object>();
+        double? uv = null;
+        if (root.TryGetProperty("daily", out var dl) && dl.TryGetProperty("time", out var dTime))
+        {
+            dl.TryGetProperty("weather_code", out var dCode);
+            dl.TryGetProperty("temperature_2m_min", out var dLo);
+            dl.TryGetProperty("temperature_2m_max", out var dHi);
+            dl.TryGetProperty("precipitation_probability_max", out var dPop);
+            dl.TryGetProperty("uv_index_max", out var dUv);
+            static double? DNum(JsonElement arr, int idx) => arr.ValueKind == JsonValueKind.Array && idx < arr.GetArrayLength() && arr[idx].ValueKind == JsonValueKind.Number ? arr[idx].GetDouble() : null;
+            uv = DNum(dUv, 0);
+            for (var i = 0; i < dTime.GetArrayLength() && days.Count < 7; i++)
+            {
+                days.Add(new
+                {
+                    date = dTime[i].GetString(),
+                    code = DNum(dCode, i) is { } cv ? (int)cv : 0,
+                    min = DNum(dLo, i) is { } lo ? (int?)Math.Round(lo) : null,
+                    max = DNum(dHi, i) is { } hi ? (int?)Math.Round(hi) : null,
+                    pop = DNum(dPop, i) is { } pv ? (int?)Math.Round(pv) : null,
+                });
+            }
+        }
         object? alert = null;
         if (doc.RootElement.TryGetProperty("alert", out var al) && al.ValueKind == JsonValueKind.Object)
         {
@@ -676,7 +731,7 @@ app.MapGet("/api/phonedesk/weather", async (HttpRequest req, ConfigStore cfg, We
                 desc = al.TryGetProperty("desc", out var ds) ? ds.GetString() : ""
             };
         }
-        return Results.Json(new { city, temp, feelsLike = feels, minTemp, maxTemp, code, isDay, humidity, wind, windGusts, provider, alert });
+        return Results.Json(new { city, temp, feelsLike = feels, minTemp, maxTemp, code, isDay, humidity, wind, windGusts, provider, alert, uv = uv is { } uvv ? (double?)Math.Round(uvv, 1) : null, hours, days, updated = root.TryGetProperty("updated", out var up) && up.TryGetInt64(out var upMs) ? upMs : (long?)null });
     }
     catch
     {
@@ -785,6 +840,14 @@ app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck
             {
                 w.Lat = geo.Lat;
                 w.Lon = geo.Lon;
+                modifiedProposed = true;
+            }
+            else
+            {
+                // the old city's coordinates would keep showing its weather under the new name: drop them, and the
+                // panel says the city was not found (or it is looked up again by name on the next forecast)
+                w.Lat = 0;
+                w.Lon = 0;
                 modifiedProposed = true;
             }
         }

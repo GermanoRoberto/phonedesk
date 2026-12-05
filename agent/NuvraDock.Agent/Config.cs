@@ -106,7 +106,7 @@ public sealed class AgentConfig
         shortcuts = Shortcuts.Select(s =>
         {
             var pic = shortcutIcon?.Invoke(s);
-            return new { s.Id, s.Label, s.Icon, s.Color, toggle = s.Toggle || s.Cmd is "builtin:mute" or PhoneDevices.MicCmd, hold = s.LongPress is not null, cycle = s.Cmd == "builtin:cycle" && s.Cycle is { Count: > 0 }, iconRev = pic?.Rev, iconUpload = pic?.Upload == true };
+            return new { s.Id, s.Label, s.Icon, s.Color, hint = string.IsNullOrWhiteSpace(s.Hint) ? null : s.Hint.Trim(), toggle = s.Toggle || s.Cmd is "builtin:mute" or PhoneDevices.MicCmd, hold = s.LongPress is not null, cycle = s.Cmd == "builtin:cycle" && s.Cycle is { Count: > 0 }, iconRev = pic?.Rev, iconUpload = pic?.Upload == true };
         }),
         deviceName = DeviceName,
         device_name = DeviceName,
@@ -162,9 +162,11 @@ public sealed class AgentConfig
 
 public sealed class WeatherConfig
 {
-    public string City { get; set; } = "Juiz de Fora";
-    public double Lat { get; set; } = -21.7642;
-    public double Lon { get; set; } = -43.3496;
+    /// <summary>Name shown on the panel. Empty with no coordinates: the panel asks for a city to be set in the Studio.</summary>
+    public string City { get; set; } = "";
+    /// <summary>Set by the Studio's city search; 0/0 means "not set" (the city is then looked up by name).</summary>
+    public double Lat { get; set; }
+    public double Lon { get; set; }
     /// <summary>
     /// "celsius" or "fahrenheit": how the panel shows temperatures. The forecast is always fetched in °C and converted
     /// on the phone, so a change applies to the cached forecast too and Custom HTML widgets keep Open-Meteo's values.
@@ -232,7 +234,7 @@ public sealed class DisplayConfig
     /// <summary>The codes the panel and the settings page are translated into (i18n.js). Casing matters for pt-BR:
     /// it is a distinct entry from pt, not a variant of it, so it must survive a save in this exact form.</summary>
     internal static readonly string[] Languages = ["auto", "en", "tr", "de", "fr", "es", "it", "pt", "pt-BR", "nl", "pl", "ru", "el", "vi", "zh", "ja", "ko", "id", "th", "uk", "hi", "cs", "ar", "zh-Hant"];
-    /// <summary>Modular clock style on Tela 1 / StandBy: standard, flip, outline, white, analog.</summary>
+    /// <summary>Clock style on the home screen: standard, flip, outline, white, analog, stacked, editorial, matrix, mono, round or gradient.</summary>
     public string ClockStyle { get; set; } = "standard";
     /// <summary>Modular screen layout on Tela 1 / StandBy: split (with Agenda/Weather) or center (centered desk clock).</summary>
     public string ClockLayout { get; set; } = "split";
@@ -254,12 +256,20 @@ public sealed class DisplayConfig
     public int FinishSoundVolume { get; set; } = 70;
     /// <summary>The phone's volume keys switch pages.</summary>
     public bool VolumeKeys { get; set; } = true;
+    /// <summary>What the phone's volume keys do while the panel is open: pages (switch screens), pcvolume (the computer's volume) or off.</summary>
+    public string VolumeKeysMode { get; set; } = "pages";
     /// <summary>landscape, portrait or auto (follow the phone). In portrait the widgets are arranged automatically.</summary>
     public string Orientation { get; set; } = "landscape";
     /// <summary>default, amoled, midnight, warm, graphite, standby-oled, cobalt-desk, carbon-pro, amber-night, nordic-light or custom.</summary>
     public string Theme { get; set; } = "standby-oled";
     /// <summary>Accent colour (background glow, page dots), e.g. "#86efac".</summary>
     public string Accent { get; set; } = "#2dd4bf";
+    /// <summary>Colourful version of the themes that ship calm by default (Sunset, Ocean, Solar, Cyber Violet, Gaming HUD, Vidro Líquido, Malha Aurora).</summary>
+    public bool Vibrant { get; set; }
+    /// <summary>Light mode for weak phones (no blur or animations): auto (decided by the phone), on or off.</summary>
+    public string LiteMode { get; set; } = "auto";
+    /// <summary>The Studio's first-run assistant was finished or skipped.</summary>
+    public bool SetupDone { get; set; }
     /// <summary>User-defined custom theme colors/typography/surface values when Theme == "custom" (or as live overrides).</summary>
     public CustomThemeConfig? CustomTheme { get; set; }
     /// <summary>Named custom theme presets saved by the user in PhoneDesk Studio.</summary>
@@ -642,6 +652,8 @@ public sealed class Shortcut
     [JsonConverter(typeof(IconJsonConverter))]
     public string Icon { get; set; } = "";
     public string Color { get; set; } = "#6b7280";
+    /// <summary>Optional short line shown under the label on the phone key (e.g. "Win+L", "VS Code").</summary>
+    public string? Hint { get; set; }
     /// <summary>A program, address or file; or builtin:lock / monitor-off / mute / keys / text / macro, or the phone
     /// mic command (builtin:phone-mic, see PhoneDevices).</summary>
     public string Cmd { get; set; } = "";
@@ -1231,10 +1243,11 @@ public sealed partial class ConfigStore(string path)
         return c;
     }
 
-    /// <summary>The six screens the Nuvra Dock panel actually has, in their default order.</summary>
+    /// <summary>The screens the Nuvra Dock panel actually has, in their default order.</summary>
     public static readonly (string Id, string Title, string Icon)[] NuvraScreens =
     [
         ("home", "Home", ""),
+        ("weather", "Clima", ""),
         ("deck", "Stream Deck", ""),
         ("media", "Mídia & Áudio", ""),
         ("pomodoro", "Pomodoro & Foco", ""),

@@ -20,7 +20,7 @@ public sealed record FeedItem(string Id, string Title, string Source, long Publi
 public sealed record FeedSnapshot(IReadOnlyList<FeedItem> Items, long Updated, IReadOnlyList<string> Errors);
 
 /// <summary>
-/// Headlines from the RSS and Atom feeds in <see cref="AgentConfig.Feeds"/>, for the Feeds widget. Each address is
+/// Headlines from the RSS and Atom feeds in <see cref="AgentConfig.Feeds"/>, for the panel's news list. Each address is
 /// fetched at most every 15 minutes, and only while an enabled page shows a Feeds widget; /api/refresh does not
 /// bypass that. The addresses stay on this computer (private feeds carry keys in them); the phone gets titles, the
 /// feed's name and times, and opens an article on this computer by its id.
@@ -148,7 +148,7 @@ public sealed class FeedMonitor(ConfigStore config, ILogger<FeedMonitor> log) : 
     /// <summary>Opens a headline from the current list on this computer; returns an error message, or null when it worked.</summary>
     public string? Open(string? id)
     {
-        if (!OpenAllowed()) return "Opening articles is off: turn on \"Open articles on the PC\" in the News feeds widget's settings";
+        if (!OpenAllowed()) return "Opening articles on the PC is turned off in the Studio";
         if (string.IsNullOrEmpty(id) || _snap.Items.FirstOrDefault(i => i.Id == id) is not { } item) return "That headline is no longer in the list";
         if (FeedParser.SafeLink(item.Link) is not { } uri) return "This headline has no link";
         try { Opener(uri); }

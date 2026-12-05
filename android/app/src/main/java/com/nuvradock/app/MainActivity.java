@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -22,7 +23,7 @@ import android.widget.TextView;
 public class MainActivity extends Activity {
     private WebView webView;
     private TextView loadingOverlay;
-    private static final String APP_VERSION = "1.0.8";
+    private static final String APP_VERSION = "1.0.9";
     private static final String TARGET_USB_URL = "http://127.0.0.1:8770/";
     private static final String PREFS_NAME = "nuvradock_prefs";
     private static final String KEY_LAN_URL = "lan_fallback_url";
@@ -79,20 +80,82 @@ public class MainActivity extends Activity {
             return getSavedAuthToken();
         }
 
-        /** The panel lost the computer for a while: try the other way in (USB tunnel or the saved Wi-Fi address). */
+        /**
+         * The panel lost the computer for a while: try the other way in (USB tunnel or the saved Wi-Fi address),
+         * but only if the computer answers there. With the computer off, reloading would replace the panel (and its
+         * StandBy clock) with an error page, so the current page stays as it is.
+         */
         @android.webkit.JavascriptInterface
-        public void reconnect() {
-            runOnUiThread(new Runnable() {
+        public void reconnectIfReachable() {
+            final String current = currentLoadedUrl;
+            final String next = (current != null && isLoopbackUrl(current)) ? getSavedLanFallbackUrl() : TARGET_USB_URL;
+            if (next == null || next.equals(current) || reconnectProbing) return;
+            reconnectProbing = true;
+            new Thread(new Runnable() {
                 @Override
                 public void run() {
-                    String lan = getSavedLanFallbackUrl();
-                    String current = currentLoadedUrl;
-                    String next = (current != null && isLoopbackUrl(current)) ? lan : TARGET_USB_URL;
-                    if (next == null || next.equals(current)) return;
-                    activeUrl = next;
-                    loadAppUrl(next);
+                    final boolean reachable = agentAnswers(next);
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            reconnectProbing = false;
+                            if (!reachable || webView == null) return;
+                            if (current != null && !current.equals(currentLoadedUrl)) return;
+                            activeUrl = next;
+                            loadAppUrl(next);
+                        }
+                    });
                 }
-            });
+            }, "nuvradock-reconnect").start();
+        }
+
+        /** What the volume keys do: "pages" (switch screens), "pcvolume" (the computer's volume) or "off" (the phone's own volume). */
+        @android.webkit.JavascriptInterface
+        public void setVolumeKeysMode(final String mode) {
+            if (!isTrustedPanelUrl(currentLoadedUrl)) return;
+            volumeKeysMode = ("pages".equals(mode) || "pcvolume".equals(mode)) ? mode : "off";
+        }
+
+        /** Kept for panels from 1.0.8; behaves like reconnectIfReachable(). */
+        @android.webkit.JavascriptInterface
+        public void reconnect() {
+            reconnectIfReachable();
+        }
+    }
+
+    private volatile boolean reconnectProbing = false;
+    /** Set by the panel (Studio › volume keys); every new page starts at "off" until it says otherwise. */
+    private volatile String volumeKeysMode = "off";
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        final int code = event.getKeyCode();
+        final String mode = volumeKeysMode;
+        if ((code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN) && !"off".equals(mode) && webView != null) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN && (event.getRepeatCount() == 0 || "pcvolume".equals(mode))) {
+                final int dir = code == KeyEvent.KEYCODE_VOLUME_UP ? 1 : -1;
+                webView.evaluateJavascript("window.nuvraVolumeKey&&window.nuvraVolumeKey(" + dir + ")", null);
+            }
+            return true; // the phone's own volume does not change (no system volume panel either)
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    /** True when the agent answers at baseUrl within 2.5 s (any HTTP status, e.g. 401 without the token, counts). */
+    private static boolean agentAnswers(String baseUrl) {
+        java.net.HttpURLConnection conn = null;
+        try {
+            String probe = baseUrl.endsWith("/") ? baseUrl + "api/state" : baseUrl + "/api/state";
+            conn = (java.net.HttpURLConnection) new java.net.URL(probe).openConnection();
+            conn.setConnectTimeout(2500);
+            conn.setReadTimeout(2500);
+            conn.setUseCaches(false);
+            conn.setInstanceFollowRedirects(false);
+            return conn.getResponseCode() > 0;
+        } catch (Exception e) {
+            return false;
+        } finally {
+            if (conn != null) conn.disconnect();
         }
     }
 
@@ -268,6 +331,7 @@ public class MainActivity extends Activity {
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                 super.onPageStarted(view, url, favicon);
                 currentLoadedUrl = url;
+                volumeKeysMode = "off";
                 if (isTrustedPanelUrl(url)) {
                     lastLoadHadError = false;
                 }
@@ -284,6 +348,25 @@ public class MainActivity extends Activity {
                     webView.setVisibility(View.VISIBLE);
                     loadingOverlay.setVisibility(View.GONE);
                 }
+            }
+
+            /**
+             * Android 8+: the page's renderer died (out of memory on a panel that runs for days, or a WebView update).
+             * Without this the whole app closes and stays closed until the computer reconnects. Throw the dead WebView
+             * away and build the screen again, which loads the panel anew.
+             */
+            @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                try {
+                    android.view.ViewParent parent = view.getParent();
+                    if (parent instanceof android.view.ViewGroup) ((android.view.ViewGroup) parent).removeView(view);
+                    view.destroy();
+                } catch (Exception e) {}
+                if (view == webView) webView = null;
+                hasLoadedPage = false;
+                isRetrying = false;
+                recreate();
+                return true;
             }
 
             @Override
@@ -360,7 +443,7 @@ public class MainActivity extends Activity {
     }
 
     private void handleLoadError() {
-        if (hasLoadedPage) return;
+        if (hasLoadedPage || webView == null) return;
         webView.setVisibility(View.INVISIBLE);
         loadingOverlay.setVisibility(View.VISIBLE);
         if (isRetrying) return;

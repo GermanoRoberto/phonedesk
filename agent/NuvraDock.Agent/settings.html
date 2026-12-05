@@ -193,6 +193,7 @@ table.items td.val { font-family: Consolas, monospace; font-size: 12px; max-widt
   border: 2px solid color-mix(in srgb, var(--k) 45%, transparent); user-select: none;
 }
 .key .ki { font-size: 26px; line-height: 1; }
+.key .kbox { position: relative; width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
 .key .kl { font-size: 12.5px; font-weight: 500; max-width: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .key.sel { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
 .key.add { background: transparent; color: var(--muted); border: 2px dashed var(--line); }
@@ -647,6 +648,68 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 .nv-row .icon-btn { width: 24px; height: 24px; padding: 0; flex-shrink: 0; }
 .nv-row .icon-btn[disabled] { opacity: .28; }
 .nv-sb { border-style: dashed; }
+/* ===================== Studio 1.0: claro/escuro do Windows, destaque do tema do celular ===================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0f13; --rail: #111318; --panel: #161a20; --panel-2: #1d2129; --line: #262b34; --line-strong: #353c48;
+    --text: #e8eaee; --muted: #9aa3b2;
+    --accent-soft: rgba(56, 189, 248, .12); --accent-border: rgba(56, 189, 248, .35);
+    --ok-bg: rgba(5, 150, 105, .14); --ok-border: rgba(16, 185, 129, .35);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3); --shadow-hover: 0 8px 20px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+  input, select, textarea { background: var(--panel-2); color: var(--text); border-color: var(--line-strong); }
+  .pair-qr img { background: #fff; }
+}
+/* Atalhos: grade à esquerda, edição lateral com prévia do celular à direita */
+.sc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+.sc-layout .deck { margin-bottom: 0; }
+.sc-aside { position: sticky; top: 78px; display: flex; flex-direction: column; gap: 12px; }
+.sc-aside .editor { margin: 0; }
+.sc-phone { padding: 12px 14px 14px; }
+.sc-phone-lbl { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.sc-phone-scr { aspect-ratio: 20 / 9; border-radius: 14px; background: #0b0d12; border: 5px solid #1f232b; padding: 8px; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 5px; align-content: start; overflow: hidden; }
+.sc-phone-scr i { border-radius: 6px; min-height: 0; aspect-ratio: 1.7; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 55%, #0b0d12), #14171d); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); position: relative; }
+.sc-phone-scr i::after { content: ""; position: absolute; left: 5px; top: 5px; width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
+.sc-phone-scr i.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+.key .ks { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1100px) { .sc-layout { grid-template-columns: 1fr; } .sc-aside { position: static; } }
+/* Barra de salvar: aparece quando há mudanças */
+.nv-savebar { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 140%); z-index: 60; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line-strong); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .45); transition: transform .25s ease; font-size: 13.5px; }
+.nv-savebar.on { transform: translate(-50%, 0); }
+.nv-savebar i { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: none; }
+.nv-savebar span { color: var(--text); font-weight: 600; margin-right: 6px; white-space: nowrap; }
+/* Assistente da primeira configuração */
+.nv-wiz { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(5, 7, 10, .62); backdrop-filter: blur(4px); }
+.nv-wiz[hidden] { display: none; }
+.nv-wiz-box { width: min(720px, calc(100vw - 32px)); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6); padding: 22px 26px; }
+.nv-wiz-steps { display: flex; gap: 18px; font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 18px; flex-wrap: wrap; }
+.nv-wiz-steps b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; margin-right: 7px; background: var(--panel-2); border: 1px solid var(--line-strong); font-size: 12px; }
+.nv-wiz-steps .on { color: var(--text); }
+.nv-wiz-steps .on b { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.nv-wiz-steps .done b { background: var(--ok); color: #fff; border-color: transparent; }
+.nv-wiz h2 { margin: 0 0 4px; font-size: 22px; }
+.nv-wiz .lead { margin-bottom: 16px; }
+.nv-wiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.nv-wiz-opt { text-align: left; border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--text); border-radius: 14px; padding: 14px; cursor: pointer; font: inherit; }
+.nv-wiz-opt.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.nv-wiz-opt b { display: block; font-size: 15px; margin-bottom: 3px; }
+.nv-wiz-opt small { color: var(--muted); font-size: 12.5px; }
+.nv-wiz-sw { height: 46px; border-radius: 10px; margin-bottom: 10px; display: flex; align-items: center; padding: 0 12px; font-size: 20px; font-weight: 300; }
+.nv-wiz-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; gap: 10px; }
+.nv-wiz-foot .muted { color: var(--muted); font-size: 13px; }
+.nv-wiz-status { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); font-weight: 600; }
+.nv-wiz-status i { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.nv-wiz-status.ok i { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.sc-aside .grid2 { grid-template-columns: 1fr !important; }
+@media (prefers-color-scheme: dark) {
+  .pd-workspace header { background: color-mix(in srgb, var(--bg) 90%, transparent) !important; }
+  .pd-apps-btn:hover { background: var(--accent-soft) !important; }
+}
+.btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 85%, #000) !important; }
+.sc-aside .editor input[type=text], .sc-aside .editor select, .sc-aside .editor textarea { width: 100%; min-width: 0; max-width: 100%; }
+.sc-aside .editor .row { flex-wrap: wrap; }
+.sc-aside .editor { overflow: hidden; }
 </style>
 
 </head>
@@ -743,7 +806,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
     <main>
     <section id="pages" class="on">
       <h2>Telas do Painel</h2>
-      <p class="lead">As 6 telas do Nuvra Dock: ligue/desligue e mude a ordem do carrossel no celular. O <b>StandBy Puro</b> não faz parte do carrossel: ele entra sozinho quando o computador fica inacessível ou no horário noturno (Geral › StandBy Puro).</p>
+      <p class="lead">As 7 telas do Nuvra Dock: ligue/desligue e mude a ordem do carrossel no celular. O StandBy Puro não faz parte do carrossel: ele entra sozinho quando o computador fica inacessível ou no horário noturno (Geral › StandBy Puro).</p>
       <p class="lead pd-legacy">Each page is a 12 × 6 grid of widgets. Pick a page on the left, arrange its widgets on the phone below and set their options.
         Drag pages to reorder them; the first one is the home page the panel returns to when idle. On the phone, swipe, use the volume keys,
         or tap a dot to go to its page (or slide along the dots to pick one); tap the current dot or the grid button next to the dots, or long-press an empty part of a page, for an overview of all pages.</p>
@@ -767,8 +830,13 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
     <section id="shortcuts">
       <h2>Atalhos (Stream Deck)</h2>
       <p class="lead">As teclas da tela Stream Deck. Clique para editar, arraste para reordenar. O celular só envia o id da tecla; os comandos nunca saem deste computador.</p>
-      <div class="deck" id="deck"></div>
-      <div class="card editor" id="editor"></div>
+      <div class="sc-layout">
+        <div class="deck" id="deck"></div>
+        <aside class="sc-aside">
+          <div class="card sc-phone"><div class="sc-phone-lbl" data-i18n="s.nv.phonePreview">Prévia no celular</div><div class="sc-phone-scr" id="scPhone"></div></div>
+          <div class="card editor" id="editor"></div>
+        </aside>
+      </div>
     </section>
 
     <section id="themes">
@@ -823,6 +891,16 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 
       <div class="card">
         <h3>Temas prontos</h3>
+        <p class="hint" style="margin:0 0 10px">Cada tema já vem com um relógio que combina com ele. Você pode trocar o relógio depois, acima ou tocando nele no celular.</p>
+        <div class="row" style="gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+          <label class="check" style="margin:0"><input type="checkbox" data-bind="display.vibrant"> <span>Cores vibrantes (versão colorida de Sunset, Ocean, Solar, Cyber Violet, Gaming HUD, Vidro Líquido e Malha Aurora)</span></label>
+          <div class="field" style="margin:0"><label>Modo leve</label>
+            <select data-bind="display.liteMode">
+              <option value="auto">Automático (liga em celular fraco)</option>
+              <option value="on">Sempre ligado</option>
+              <option value="off">Desligado</option>
+            </select></div>
+        </div>
         <div class="pd-theme-grid" id="themePresetGrid"></div>
       </div>
 
@@ -1071,6 +1149,9 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
               <option value="stacked">Empilhado</option>
               <option value="editorial">Editorial</option>
               <option value="matrix">Matriz LED</option>
+              <option value="mono">Monoespaçado</option>
+              <option value="round">Arredondado</option>
+              <option value="gradient">Degradê</option>
             </select>
           </div>
           <div class="field" style="margin:0"><label>Layout da Tela Inicial</label>
@@ -1111,6 +1192,10 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
               <option value="crt-terminal">Retro CRT</option>
               <option value="gaming-hud">Gaming HUD</option>
               <option value="tahoe-glass">Tahoe Glass</option>
+              <option value="vidro-liquido">Vidro Líquido</option>
+              <option value="expressivo">Expressivo</option>
+              <option value="brutalista">Brutalista</option>
+              <option value="malha-aurora">Malha Aurora</option>
               <option value="custom">Personalizado (Workspace › Temas)</option>
             </select></div>
           <div class="field pd-legacy" style="margin:0"><label data-i18n="s.display.accent">Accent colour</label><input type="color" data-bind="display.accent" style="width:56px;height:36px;padding:2px"></div>
@@ -1129,6 +1214,13 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
         <div class="field pd-legacy" style="max-width:420px"><label data-i18n="s.display.orientation">Orientation</label>
           <select data-bind="display.orientation"><option value="landscape" data-i18n="s.display.orientation.landscape">Landscape</option><option value="portrait" data-i18n="s.display.orientation.portrait">Portrait</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select>
           <span class="hint" data-i18n="s.display.orientationHint">You design pages in landscape; in portrait the panel arranges the widgets by itself, top to bottom. Tablets use the same pages, just bigger.</span></div>
+        <div class="field" style="max-width:420px"><label data-i18n="s.display.volumeKeysMode">Botões de volume do celular</label>
+          <select data-bind="display.volumeKeysMode">
+            <option value="pages" data-i18n="s.display.volumeKeysMode.pages">Trocar de tela</option>
+            <option value="pcvolume" data-i18n="s.display.volumeKeysMode.pcvolume">Volume do PC</option>
+            <option value="off" data-i18n="s.display.volumeKeysMode.off">Desligado (volume do celular)</option>
+          </select>
+          <span class="hint" data-i18n="s.display.volumeKeysModeHint">Útil em celular com a tela ruim de tocar: o botão de baixar vai para a próxima tela e o de aumentar volta.</span></div>
         <div class="field" style="max-width:420px"><label data-i18n="s.display.timeFormat">Time format</label>
           <select data-bind="display.hour12" data-type="hour12"><option value="false" data-i18n="s.display.h24">24-hour (14:05)</option><option value="true" data-i18n="s.display.h12">12-hour (2:05 PM)</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select></div>
         <label class="check pd-legacy"><input type="checkbox" data-bind="display.showSeconds"> <span data-i18n="s.display.showSeconds">Show seconds on the clock</span></label>
@@ -1360,6 +1452,11 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 </div>
 
 <div class="toast" id="toast"></div>
+
+<div class="nv-savebar" id="nvSaveBar" role="status"><i></i><span data-i18n="s.unsavedChanges">Unsaved changes</span>
+  <button class="btn" type="button" onclick="document.getElementById('revert').click()" data-i18n="s.revert">Revert</button>
+  <button class="btn primary" type="button" onclick="document.getElementById('save').click()" data-i18n="s.save">Save</button></div>
+<div class="nv-wiz" id="nvWiz" hidden role="dialog" aria-modal="true"><div class="nv-wiz-box" id="nvWizBox"></div></div>
 <div class="modal" id="modal" hidden><div class="modal-box"><div id="modalBody"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="modalClose" data-i18n="s.cancel">Cancel</button></div></div></div>
 
 <script src="../panel/locale-existing.js"></script>
@@ -1373,6 +1470,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 <script src="../panel/locale-cs.js"></script>
 <script src="../panel/locale-ar.js"></script>
 <script src="../panel/locale-zh-Hant.js"></script>
+<script src="../panel/locale-nuvra.js"></script>
 <script src="../panel/i18n.js"></script>
 <script src="../panel/appearance.js"></script>
 <script>
@@ -1633,6 +1731,8 @@ function changed() {
   $('save').disabled = !dirty;
   $('revert').disabled = !dirty;
   $('hdr').classList.toggle('is-dirty', dirty);
+  $('nvSaveBar')?.classList.toggle('on', dirty);
+  if (typeof nvApplyStudioAccent === 'function') nvApplyStudioAccent();
   $('json').value = JSON.stringify(cfg, null, 2);
   queuePreview();
 }
@@ -1777,6 +1877,7 @@ function fitPages(pages) {
 
 const NV_SCREENS = [
   { id: 'home', title: 'Home', icon: 'house', desc: 'Relógio, data, clima, alertas e o próximo compromisso da agenda.' },
+  { id: 'weather', title: 'Clima', icon: 'cloud-sun', desc: 'Previsão das próximas horas e dos próximos 7 dias, com o céu mudando conforme o tempo.' },
   { id: 'deck', title: 'Stream Deck', icon: 'app-window', desc: 'Os atalhos configurados em Atalhos, com os ícones reais dos programas.' },
   { id: 'media', title: 'Mídia & Áudio', icon: 'music', desc: 'O que está tocando no computador, controles de faixa e volume do sistema.' },
   { id: 'pomodoro', title: 'Pomodoro & Foco', icon: 'alarm-clock', desc: 'Timer de foco (25/50 min) e pausas (5/15 min) com as cores do tema ativo.' },
@@ -1837,7 +1938,7 @@ function renderPageEditor() {
     h('h3', { style: { margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: '8px' } },
       icon(def ? def.icon : 'clock', 'm'), def ? def.title : 'StandBy Puro'),
     h('p', { class: 'hint', style: { margin: 0 } }, def
-      ? def.desc + (p.enabled === false ? ' (desligada: não aparece no celular)' : '')
+      ? def.desc + (p.enabled === false ? nvT(' (desligada: não aparece no celular)') : '')
       : 'Relógio branco e clima do dia sobre preto absoluto, sem as outras telas, pontos ou botões. Entra quando o computador fica inacessível ou no horário noturno; brilho em Geral › StandBy Puro.')));
   $('peRest').replaceChildren();
   queuePreview();
@@ -1854,8 +1955,8 @@ function fillHomeSelect() {
 
 // ---------------------------------------------------------------- live preview
 // The real PhoneDesk 5-screen panel (/index.html) in an iframe, fed the unsaved settings live.
-const PD_SCREEN_IDS = ['home', 'deck', 'media', 'pomodoro', 'hardware', 'feeds', 'standby'];
-const PD_SCREENS = ['Home', 'Stream Deck', 'Mídia & Áudio', 'Pomodoro & Foco', 'Hardware', 'Agenda & Feeds', 'StandBy Puro'];
+const PD_SCREEN_IDS = ['home', 'weather', 'deck', 'media', 'pomodoro', 'hardware', 'feeds', 'standby'];
+const PD_SCREENS = ['Home', 'Clima', 'Stream Deck', 'Mídia & Áudio', 'Pomodoro & Foco', 'Hardware', 'Agenda & Feeds', 'StandBy Puro'];
 let stageMode = 'live', previewFrame = null, previewReady = false, previewTimer = 0, pdStagePage = 0;
 var themePreviewFrame = null, themePreviewReady = false, pdThemePage = 0;
 stageMode = 'live'; // Nuvra Dock: the panel has fixed screens, there is no widget grid to lay out
@@ -3095,7 +3196,7 @@ $('feedAdd').onclick = () => {
 };
 window.addFeedPreset = function(name, url, category) {
   cfg.feeds ??= [];
-  if (cfg.feeds.some(f => f.url === url)) { toast(name + ' já está na lista!', 'info'); return; }
+  if (cfg.feeds.some(f => f.url === url)) { toast(name + nvT(' já está na lista!'), 'info'); return; }
   cfg.feeds.push({ name, url, category });
   renderFeeds(); changed(); toast(name + ' adicionado!');
 };
@@ -3224,7 +3325,7 @@ function ruleCard(r, i) {
     sel(r.level || 'info', { info: 'info', ok: 'ok', warn: 'warning', error: 'error' }, (v) => set('level', v)));
   if (r.then === 'push') act.push(text('key', t('s.r.keyPlaceholder')), text('pushValue', t('s.r.valuePlaceholder'), 'grow'));
   if (r.then === 'shortcut') act.push(h('select', { onchange: (e) => set('shortcut', e.target.value || null) }, h('option', { value: '' }, t('s.r.pickShortcut')),
-    ...(cfg.shortcuts || []).map((s) => h('option', { value: s.id, selected: s.id === r.shortcut }, plain(`${s.icon || ''} ${s.label}`) || s.id))));
+    ...(cfg.shortcuts || []).map((s) => h('option', { value: s.id, selected: s.id === r.shortcut }, plain(`${s.icon || ''} ${nvL(s)}`) || s.id))));
 
   const num = (key, min, max, width = 64) => h('input', { type: 'number', min, max, style: `width:${width}px`, value: r[key] ?? '', placeholder: '0',
     oninput: (e) => set(key, e.target.value === '' ? (key === 'countdownSec' ? null : 0) : +e.target.value) });
@@ -3299,7 +3400,7 @@ function renderCharge() {
   const sc = cfg.charge.method === 'shortcuts';
   $('chargeHa').hidden = sc; $('chargeOn').hidden = $('chargeOff').hidden = !sc;
   for (const [id, key] of [['chargeOnSel', 'onShortcut'], ['chargeOffSel', 'offShortcut']])
-    $(id).replaceChildren(h('option', { value: '' }, t('s.r.pickShortcut')), ...(cfg.shortcuts || []).map((s) => h('option', { value: s.id, selected: s.id === cfg.charge[key] }, plain(`${s.icon || ''} ${s.label}`) || s.id)));
+    $(id).replaceChildren(h('option', { value: '' }, t('s.r.pickShortcut')), ...(cfg.shortcuts || []).map((s) => h('option', { value: s.id, selected: s.id === cfg.charge[key] }, plain(`${s.icon || ''} ${nvL(s)}`) || s.id)));
 }
 async function chargeTest(action) {
   if (JSON.stringify(cfg) !== saved) { toast(t('s.js.saveThenTest'), true); return; }
@@ -3383,18 +3484,59 @@ function dragSort(el, arr, done) {
   });
 }
 
+// Same icon and colour rule as the phone deck (panel/index.html: ICON_THEMES / themeForShortcut), so the key here
+// looks like the button on the phone. Keep the two copies in sync.
+const ICON_THEMES = [
+  { match: /calc|calculadora/, bg: 'linear-gradient(135deg,#0f766e,#0d9488)', svg: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>' },
+  { match: /notepad|bloco/, bg: 'linear-gradient(135deg,#1d4ed8,#2563eb)', svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' },
+  { match: /taskmgr|tarefas/, bg: 'linear-gradient(135deg,#4338ca,#6366f1)', svg: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>' },
+  { match: /settings|configurações|ajustes/, bg: 'linear-gradient(135deg,#334155,#475569)', svg: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>' },
+  { match: /snip|captura|print/, bg: 'linear-gradient(135deg,#ea580c,#f97316)', svg: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>' },
+  { match: /mute|mudo/, bg: 'linear-gradient(135deg,#7e22ce,#9333ea)', svg: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>' },
+  { match: /antigravity/, bg: 'linear-gradient(135deg,#1e40af,#3b82f6)', svg: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>' },
+  { match: /ops|monitor|server/, bg: 'linear-gradient(135deg,#0369a1,#0284c7)', svg: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="12" y1="3" x2="12" y2="21"/>' },
+  { match: /erp|finance|analytics/, bg: 'linear-gradient(135deg,#047857,#10b981)', svg: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>' },
+  { match: /teamviewer/, bg: 'linear-gradient(135deg,#1d4ed8,#2563eb)', svg: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M8 12l2.5-2.5M8 12l2.5 2.5M16 12l-2.5-2.5M16 12l2.5 2.5"/>' },
+  { match: /sandbox/, bg: 'linear-gradient(135deg,#4338ca,#6366f1)', svg: '<path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>' },
+  { match: /outlook|mail/, bg: 'linear-gradient(135deg,#0369a1,#0284c7)', svg: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>' },
+  { match: /whatsapp.*beta|beta|whatsapp2/, bg: 'linear-gradient(135deg,#0f766e,#14b8a6)', svg: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 10h3.5a2 2 0 0 1 0 4H9z"/>' },
+  { match: /whatsapp/, bg: 'linear-gradient(135deg,#15803d,#22c55e)', fill: true, svg: '<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.81 9.81 0 0 0 12.04 2zm4.64 13.79c-.2.55-1.14 1.05-1.57 1.11-.4.06-.92.09-1.48-.09-.35-.11-.8-.26-1.37-.5-2.4-1.04-3.97-3.47-4.09-3.63-.12-.16-.98-1.3-.98-2.48 0-1.18.62-1.76.84-2 .22-.24.48-.3.64-.3h.46c.15 0 .35-.06.55.42.2.49.69 1.69.75 1.81.06.12.1.26.02.42-.08.16-.12.26-.24.4-.12.14-.25.31-.36.42-.12.12-.24.25-.1.49.14.24.62 1.03 1.33 1.66.91.81 1.68 1.07 1.92 1.19.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.59-.14 1.14z"/>' },
+  { match: /spotify/, bg: 'linear-gradient(135deg,#15803d,#1db954)', fill: true, svg: '<path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.5 17.3c-.2.4-.7.5-1.1.3-3-1.8-6.8-2.3-11.2-1.3-.5.1-.9-.2-1-.7-.1-.5.2-.9.7-1 4.9-1.1 9.1-.6 12.4 1.5.4.3.5.8.2 1.2zm1.5-3.3c-.3.4-.8.6-1.3.3-3.4-2.1-8.6-2.7-12.7-1.5-.5.2-1.1-.1-1.2-.6-.2-.5.1-1.1.6-1.2 4.6-1.4 10.3-.7 14.3 1.7.4.3.6.9.3 1.3zm.1-3.4c-4.1-2.4-10.9-2.7-14.8-1.5-.6.2-1.3-.2-1.5-.8-.2-.6.2-1.3.8-1.5 4.6-1.4 12.1-1.1 16.8 1.7.5.3.7 1.1.4 1.7-.3.5-1.1.7-1.7.4z"/>' },
+  { match: /explorer|files|arquivos/, bg: 'linear-gradient(135deg,#b45309,#f59e0b)', svg: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>' },
+  { match: /browser|chrome|edge|firefox|opera/, bg: 'linear-gradient(135deg,#c2410c,#f97316)', svg: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' },
+  { match: /lock|bloquear|travar/, bg: 'linear-gradient(135deg,#b91c1c,#ef4444)', svg: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', danger: true },
+  { match: /vscode|code/, bg: 'linear-gradient(135deg,#1d4ed8,#0284c7)', svg: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
+  { match: /terminal|powershell|cmd/, bg: 'linear-gradient(135deg,#334155,#475569)', svg: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>' },
+];
+const FALLBACK_SVG = '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>';
+
+// Ícone e cor por palavra inteira do id/nome ("barcode" não vira VS Code). A cor escolhida no Studio sempre vence.
+const ICON_WORDS = ICON_THEMES.map((t) => new RegExp(`(^|[^a-z0-9])(${t.match.source})($|[^a-z0-9])`));
+function themeForShortcut(sc) {
+  const key = `${sc.id || ''} ${sc.label || ''}`.toLowerCase();
+  const userColor = sc.color && String(sc.color).toLowerCase() !== '#262b34' ? sc.color : null;
+  for (let i = 0; i < ICON_THEMES.length; i++) {
+    if (ICON_WORDS[i].test(key)) return userColor ? { ...ICON_THEMES[i], bg: userColor } : ICON_THEMES[i];
+  }
+  return { bg: userColor || 'linear-gradient(135deg,#334155,#475569)', svg: FALLBACK_SVG };
+}
+
 function makeKeyIcon(s) {
-  const wrap = h('span', { class: 'ki', style: { position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' } }, rich(s.icon || '•'));
+  const th = themeForShortcut(s);
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  if (th.fill) svg.setAttribute('fill', '#ffffff');
+  else { svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', '#ffffff'); svg.setAttribute('stroke-width', '2.2'); svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); }
+  svg.innerHTML = th.svg;
+  svg.style.cssText = 'width:52%;height:52%;';
+  const wrap = h('span', { class: 'ki kbox', style: { background: th.bg } }, svg);
   if (s.id) {
     const img = h('img', {
       src: `/api/shortcuts/icon?id=${encodeURIComponent(s.id)}&v=${Date.now()}`,
       alt: '',
-      style: { position: 'absolute', width: '32px', height: '32px', objectFit: 'contain', pointerEvents: 'none', display: 'none' },
-      onload: () => {
-        wrap.textContent = '';
-        wrap.appendChild(img);
-        img.style.display = 'block';
-      },
+      style: { position: 'absolute', width: '64%', height: '64%', objectFit: 'contain', pointerEvents: 'none', display: 'none' },
+      onload: () => { svg.style.display = 'none'; img.style.display = 'block'; },
       onerror: () => { img.remove(); }
     });
     wrap.appendChild(img);
@@ -3410,11 +3552,12 @@ function renderDeck() {
   cfg.shortcuts.forEach((s, i) => {
     const k = h('div', { class: 'key' + (i === selKey ? ' sel' : ''), draggable: 'true', 'data-i': i, style: { '--k': s.color || '#6b7280' },
       onclick: () => { selKey = i; renderDeck(); } },
-      makeKeyIcon(s), h('span', { class: 'kl' }, s.label || '(untitled)'));
+      makeKeyIcon(s), h('span', { class: 'kl' }, nvL(s) || '(untitled)', s.hint ? h('span', { class: 'ks' }, s.hint) : null));
     k.style.setProperty('--k', s.color || '#6b7280');
     dragSort(k, cfg.shortcuts, (from, to) => { selKey = to; renderDeck(); changed(); });
     deck.append(k);
   });
+  renderScPhone();
   deck.append(h('div', { class: 'key add', onclick: addShortcut }, h('span', { class: 'ki' }, icon('plus')), h('span', { class: 'kl' }, t('s.k.newShortcut'))));
   renderEditor();
 }
@@ -3458,6 +3601,9 @@ function pickColorForApp(name) {
   return '#0ea5e9';
 }
 
+// nome padrão dos atalhos prontos (Navegador, Arquivos…) no idioma do Studio; nome digitado pelo usuário fica como está
+const nvL = (sc) => (sc ? (window.nvLabel ? window.nvLabel(sc.label) : sc.label) : '');
+
 function renderEditor() {
   const ed = $('editor');
   ed.textContent = '';
@@ -3466,7 +3612,7 @@ function renderEditor() {
 
   const upd = (key, val, rerender = true) => { s[key] = val; if (rerender) renderDeckKeysOnly(); changed(); };
   const text = (key, label, ph = '', hint = '') => h('div', { class: 'field' }, h('label', {}, label),
-    h('input', { type: 'text', class: key === 'label' ? '' : 'technical-input', value: s[key] ?? '', placeholder: ph, oninput: (e) => upd(key, e.target.value) }),
+    h('input', { type: 'text', class: key === 'label' ? '' : 'technical-input', value: key === 'label' ? (nvL(s) ?? '') : (s[key] ?? ''), placeholder: ph, oninput: (e) => upd(key, e.target.value) }),
     hint ? h('span', { class: 'hint' }, hint) : null);
 
   const iconIn = h('input', { type: 'text', class: 'icon-input', value: s.icon || '', maxlength: 8, oninput: (e) => upd('icon', e.target.value) });
@@ -3499,7 +3645,7 @@ function renderEditor() {
 
   preset.appendChild(h('option', { value: '' }, 'Escolha um programa ou comando…'));
   if (window.pdInstalledApps && window.pdInstalledApps.length > 0) {
-    const appGroup = h('optgroup', { label: `Programas instalados (${window.pdInstalledApps.length})` });
+    const appGroup = h('optgroup', { label: `${nvT('Programas instalados')} (${window.pdInstalledApps.length})` });
     window.pdInstalledApps.forEach(a => {
       appGroup.appendChild(h('option', { value: a.path }, a.name));
     });
@@ -3515,14 +3661,15 @@ function renderEditor() {
     h('div', { class: 'row', style: { justifyContent: 'space-between', marginBottom: '12px' } },
       h('h3', { style: { margin: 0 } }, t('s.k.edit')),
       h('div', { class: 'row', style: { gap: '6px' } },
-        h('button', { class: 'btn sm', onclick: () => moveKey(-1), disabled: selKey === 0 }, t('s.js.earlier')),
-        h('button', { class: 'btn sm', onclick: () => moveKey(1), disabled: selKey === cfg.shortcuts.length - 1 }, t('s.js.later')),
+        h('button', { class: 'btn sm', onclick: () => moveKey(-1), disabled: selKey === 0 }, t('s.nv.moveBack')),
+        h('button', { class: 'btn sm', onclick: () => moveKey(1), disabled: selKey === cfg.shortcuts.length - 1 }, t('s.nv.moveFwd')),
         h('button', { class: 'btn sm', onclick: testKey }, icon('play', 'm'), t('s.test')),
         h('button', { class: 'btn sm danger', onclick: delKey }, t('s.r.del')))),
     h('div', { class: 'grid2' },
       h('div', {},
         text('label', t('s.k.label'), t('s.k.labelHint')),
-        h('div', { class: 'field' }, h('label', {}, t('s.z.iconEmoji')), h('div', { class: 'row' }, iconIn),
+        text('hint', t('s.nv.hint'), t('s.nv.hintPh')),
+        h('div', { class: 'field pd-legacy' }, h('label', {}, t('s.z.iconEmoji')), h('div', { class: 'row' }, iconIn),
           h('div', { class: 'emojis' }, ...EMOJIS.map((em) => h('button', { 'data-emoji': em, title: em, 'aria-label': em, onclick: () => { iconIn.value = em; upd('icon', em); } }, rich(em))))),
         customIconField(s),
         h('div', { class: 'field' }, h('label', {}, t('s.z.colour')), h('div', { class: 'row' }, colorIn), sw)),
@@ -3636,7 +3783,7 @@ function actionFields(s, upd, text, cmdIn, preset) {
     const rows = (s.cycle ??= []).map((id, i) => h('div', { class: 'row', style: { alignItems: 'center', gap: '8px', marginBottom: '6px' } },
       h('span', { class: 'hint' }, (i + 1) + '.'),
       h('select', { onchange: (e) => { s.cycle[i] = e.target.value; changed(); } },
-        ...choices.map((o) => h('option', { value: o.id, selected: o.id === id }, o.label || o.id))),
+        ...choices.map((o) => h('option', { value: o.id, selected: o.id === id }, nvL(o) || o.id))),
       h('button', { class: 'btn sm', type: 'button', 'aria-label': t('s.k.remove'), onclick: () => { s.cycle.splice(i, 1); changed(); renderEditor(); } }, '×')));
     fields.push(h('div', { class: 'field' }, h('label', {}, t('s.k.cycleKeys')), ...rows,
       h('button', { class: 'btn sm', type: 'button', disabled: !choices.length || s.cycle.length >= 20, onclick: () => { s.cycle.push(choices[0].id); changed(); renderEditor(); } }, t('s.k.cycleAdd')),
@@ -3664,7 +3811,7 @@ function actionFields(s, upd, text, cmdIn, preset) {
   fields.push(h('div', { class: 'field' }, h('label', {}, t('s.k.longPress')),
     h('select', { onchange: (e) => { s.longPress = e.target.value || null; changed(); } },
       h('option', { value: '' }, t('s.k.longPressNone')),
-      ...others.map((o) => h('option', { value: o.id, selected: o.id === s.longPress }, o.label || o.id))),
+      ...others.map((o) => h('option', { value: o.id, selected: o.id === s.longPress }, nvL(o) || o.id))),
     h('span', { class: 'hint' }, t('s.k.longPressHint'))));
   return fields;
 }
@@ -3676,8 +3823,22 @@ function renderDeckKeysOnly() {
     if (!k) return;
     k.style.setProperty('--k', s.color || '#6b7280');
     k.querySelector('.ki')?.replaceWith(makeKeyIcon(s));
-    k.querySelector('.kl').textContent = s.label || '(untitled)';
+    const kl = k.querySelector('.kl');
+    kl.textContent = nvL(s) || '(untitled)';
+    if (s.hint) kl.append(h('span', { class: 'ks' }, s.hint));
   });
+  renderScPhone();
+}
+// mini prévia da tela Atalhos no celular (mesma ordem e cores das teclas)
+function renderScPhone() {
+  const box = $('scPhone');
+  if (!box) return;
+  box.style.setProperty('--cols', Math.min(6, Math.max(3, Math.ceil(Math.sqrt(Math.max(1, cfg.shortcuts.length) * 1.8)))));
+  box.replaceChildren(...cfg.shortcuts.map((sc, i) => {
+    const el = h('i', { class: i === selKey ? 'sel' : '', title: nvL(sc) || '' });
+    el.style.setProperty('--c', sc.color || '#6b7280');
+    return el;
+  }));
 }
 function moveKey(d) {
   const j = selKey + d;
@@ -3686,7 +3847,7 @@ function moveKey(d) {
 }
 function delKey() {
   const s = cfg.shortcuts[selKey];
-  if (!confirm(`Delete "${s.label}"?`)) return;
+  if (!confirm(`Delete "${nvL(s)}"?`)) return;
   cfg.shortcuts.splice(selKey, 1);
   // a key that cycles through the deleted one no longer lists it (the select would otherwise show another key for it)
   for (const o of cfg.shortcuts) if (Array.isArray(o.cycle)) o.cycle = o.cycle.filter((id) => id !== s.id);
@@ -3697,7 +3858,7 @@ async function testKey() {
   const s = cfg.shortcuts[selKey];
   const r = await fetch('/api/shortcuts/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s) });
   const j = await r.json().catch(() => ({}));
-  r.ok ? toast(`Ran "${s.label}"`) : toast(j.error || t('s.js.couldNotRun'), true);
+  r.ok ? toast(`Ran "${nvL(s)}"`) : toast(j.error || t('s.js.couldNotRun'), true);
 }
 
 // ---------------------------------------------------------------- general
@@ -4151,6 +4312,7 @@ function applyLanguageUi(langPref) {
   $('chargeRangeAnd').textContent = tc('and');
   if ($('advancedVersionLabel')) $('advancedVersionLabel').textContent = tc('Version');
   document.querySelector('[data-bind="adbPath"]').placeholder = tc('auto-detected');
+  if (window.nvTranslate) window.nvTranslate(document.body);
   fitLeads(); // translated intros can be shorter or longer than the old text
 }
 
@@ -4203,7 +4365,7 @@ function bindForm() {
       if (p === 'charge.method') renderCharge();
       if (p === 'lan.enabled') renderLanStatus();
       if (p === 'photos.source' || p === 'photos.immichUrl' || p === 'photos.immichKey') renderPhotoSource();
-      if (p === 'display.theme' || p === 'display.accent' || p === 'display.clockStyle' || p === 'display.clockLayout' || p === 'display.hour12' || p === 'night.brightness' || p === 'night.autoCurve') {
+      if (p === 'display.theme' || p === 'display.accent' || p === 'display.vibrant' || p === 'display.liteMode' || p === 'display.clockStyle' || p === 'display.clockLayout' || p === 'display.hour12' || p === 'night.brightness' || p === 'night.autoCurve') {
         if (typeof renderThemes === 'function') renderThemes();
         queuePreview();
       }
@@ -4349,7 +4511,7 @@ function fillDefaults() {
   cfg.pages = fitPages(cfg.pages); cfg.shortcuts ??= []; cfg.rules ??= []; cfg.display ??= {}; cfg.display.wallpaper ??= { dim: 45, blur: 0 }; cfg.night = { enabled: true, start: '00:30', end: '07:30', brightness: 0.02, ...cfg.night }; cfg.weather ??= {}; cfg.weather.unit ??= 'celsius'; cfg.weather.model ??= ''; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.lan ??= { enabled: false, port: 8766 }; cfg.updates ??= { auto: false, repo: 'GermanoRoberto/phonedesk' }; cfg.claude ??= { phoneApprovals: true, timeoutSec: 90, onlyWhenAway: false, shareSessionTitles: false, shareConversation: false, watchWsl: false }; cfg.opencode ??= { phoneApprovals: false, timeoutSec: 90, onlyWhenAway: false, alwaysCountdownSec: 10, watchWsl: false, shareSessionTitles: false, sessions: false };
   cfg.codexBar ??= { providers: ['claude', 'codex', 'antigravity'], rotate: true, pageSize: 2, rotateInterval: 8 };
   for (const [k, v] of Object.entries({ language: 'auto', hour12: false, idleReturnSec: 90, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30, keepAwake: true, openOnConnect: true,
-    showSeconds: true, vibrate: true, finishToast: true, finishSound: false, finishSoundVolume: 70, volumeKeys: true, artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', theme: 'standby-oled', accent: '#2dd4bf' })) cfg.display[k] ??= v;
+    showSeconds: true, vibrate: true, finishToast: true, finishSound: false, finishSoundVolume: 70, volumeKeys: true, volumeKeysMode: 'pages', artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', theme: 'standby-oled', accent: '#2dd4bf', vibrant: false, liteMode: 'auto' })) cfg.display[k] ??= v;
   const legacyTheme = { default: 'standby-oled', amoled: 'standby-oled', midnight: 'cobalt-desk', graphite: 'carbon-pro', warm: 'amber-night' };
   if (legacyTheme[cfg.display.theme]) cfg.display.theme = legacyTheme[cfg.display.theme];
   cfg.display.savedThemes ??= [];
@@ -4373,6 +4535,7 @@ async function load() {
   // get back to a clean state
   saved = JSON.stringify(cfg);
   changed(); loadInfo(); loadPhones();
+  if (typeof nvWizMaybeOpen === 'function') nvWizMaybeOpen();
 }
 
 // one save at a time: pressing Save or Ctrl/Cmd+S again while it runs joins the save in flight, and the busy
@@ -4666,6 +4829,7 @@ window.addEventListener('hashchange', route);
 route();
 applyLanguageUi(window.PhoneBoxI18n?.getPref() || 'auto');
 fitLeads();
+if (window.nvTranslateWatch) window.nvTranslateWatch();
 load();
 setInterval(loadInfo, 5000);
 </script>
@@ -4744,7 +4908,7 @@ setInterval(loadInfo, 5000);
               renderDeckKeysOnly();
               renderEditor();
               changed();
-              toast('Programa selecionado: ' + a.name, 'ok');
+              toast(nvT('Programa selecionado: ') + a.name, 'ok');
               return;
             }
             if (!cfg) return;
@@ -4791,11 +4955,11 @@ setInterval(loadInfo, 5000);
       var calCount = (cfg.calendars || []).length;
       var feedCount = (cfg.feeds || []).length;
       var elSc = document.getElementById('pdKpiShortcuts');
-      if (elSc) elSc.textContent = String(scCount) + (scCount === 1 ? ' atalho' : ' atalhos');
+      if (elSc) elSc.textContent = String(scCount) + nvT(scCount === 1 ? ' atalho' : ' atalhos');
       var elPg = document.getElementById('pdKpiPages');
-      if (elPg) elPg.textContent = String(pgEnabled) + ' páginas';
+      if (elPg) elPg.textContent = String(pgEnabled) + nvT(' páginas');
       var elSrc = document.getElementById('pdKpiSources');
-      if (elSrc) elSrc.textContent = calCount + ' agenda(s) · ' + feedCount + ' feed(s)';
+      if (elSrc) elSrc.textContent = calCount + nvT(' agenda(s) · ') + feedCount + ' feed(s)';
       var navActive = document.querySelector('nav a.on');
       var titleEl = document.getElementById('pdSectionTitle');
       if (titleEl && navActive) titleEl.textContent = navActive.textContent.trim();
@@ -4826,7 +4990,7 @@ setInterval(loadInfo, 5000);
         var u = document.getElementById('pdKpiLanUrl')?.textContent || '';
         if (!u || u === '—') return;
         navigator.clipboard?.writeText(u).then(function () {
-          if (typeof toast === 'function') toast('Link copiado: ' + u);
+          if (typeof toast === 'function') toast(nvT('Link copiado: ') + u);
         }).catch(function () {});
       };
     }
@@ -4849,13 +5013,13 @@ const PD_PRESETS = [
   { id: 'nordic-light',  name: 'Nordic Light',   tag: 'Claro',   bgStart: '#f1f5f9', bgEnd: '#e2e8f0', bgAngle: 135, text: '#0f172a', muted: '#475569', clock: '#0284c7', accent: '#0284c7', cardBg: '#ffffff', cardOpacity: 88, cardBorder: '#cbd5e1', cardRadius: 16 },
   { id: 'crimson-studio',name: 'Crimson Studio', tag: 'Rubi',    bgStart: '#16070b', bgEnd: '#2d0c17', bgAngle: 135, text: '#fff1f2', muted: '#fda4af', clock: '#fb7185', accent: '#f43f5e', cardBg: '#881337', cardOpacity: 24, cardBorder: '#fb7185', cardRadius: 18 },
   { id: 'forest-moss',   name: 'Forest Moss',    tag: 'Verde',   bgStart: '#06130e', bgEnd: '#0d261c', bgAngle: 135, text: '#ecfdf5', muted: '#6ee7b7', clock: '#6ee7b7', accent: '#10b981', cardBg: '#065f46', cardOpacity: 24, cardBorder: '#34d399', cardRadius: 18 },
-  { id: 'sunset-slate',  name: 'Sunset Slate',   tag: 'Gradiente', bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 },
+  { id: 'sunset-slate',  name: 'Sunset Slate',   tag: 'Ardósia', bgStart: '#0f172a', bgEnd: '#241a33', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f9a8d4', accent: '#f9a8d4', cardBg: '#1e293b', cardOpacity: 32, cardBorder: '#475569', cardRadius: 20 },
   { id: 'aurora-teal',   name: 'Aurora Boreal',  tag: 'Neon',    bgStart: '#031316', bgEnd: '#082c2c', bgAngle: 135, text: '#ecfeff', muted: '#67e8f9', clock: '#2dd4bf', accent: '#14b8a6', cardBg: '#0d9488', cardOpacity: 18, cardBorder: '#2dd4bf', cardRadius: 18 },
-  { id: 'cyber-violet',  name: 'Cyber Violet',   tag: 'Roxo',    bgStart: '#0c0617', bgEnd: '#200f3d', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c084fc', accent: '#a855f7', cardBg: '#6d28d9', cardOpacity: 22, cardBorder: '#c084fc', cardRadius: 18 },
+  { id: 'cyber-violet',  name: 'Cyber Violet',   tag: 'Roxo',    bgStart: '#0e0b14', bgEnd: '#17121f', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c4b5fd', accent: '#c4b5fd', cardBg: '#2a2338', cardOpacity: 55, cardBorder: '#3b3350', cardRadius: 18 },
   { id: 'espresso-gold', name: 'Espresso Gold',  tag: 'Luxo',    bgStart: '#0f0b08', bgEnd: '#241911', bgAngle: 135, text: '#fefce8', muted: '#d6bc98', clock: '#facc15', accent: '#eab308', cardBg: '#713f12', cardOpacity: 22, cardBorder: '#facc15', cardRadius: 18 },
   { id: 'tokyo-sakura',  name: 'Tokyo Sakura',   tag: 'Suave',   bgStart: '#141018', bgEnd: '#2a1829', bgAngle: 135, text: '#fdf2f8', muted: '#f9a8d4', clock: '#f472b6', accent: '#ec4899', cardBg: '#9d174d', cardOpacity: 20, cardBorder: '#f472b6', cardRadius: 18 },
-  { id: 'ocean-mint',    name: 'Ocean Mint',     tag: 'Frio',    bgStart: '#041221', bgEnd: '#0a2940', bgAngle: 135, text: '#f0f9ff', muted: '#7dd3fc', clock: '#5eead4', accent: '#38bdf8', cardBg: '#0369a1', cardOpacity: 20, cardBorder: '#5eead4', cardRadius: 18 },
-  { id: 'solar-coral',   name: 'Solar Coral',    tag: 'Quente',  bgStart: '#170a09', bgEnd: '#301410', bgAngle: 135, text: '#fff7ed', muted: '#fdba74', clock: '#fb7185', accent: '#f97316', cardBg: '#9a3412', cardOpacity: 22, cardBorder: '#fb7185', cardRadius: 18 },
+  { id: 'ocean-mint',    name: 'Ocean Mint',     tag: 'Frio',    bgStart: '#06121f', bgEnd: '#0b1d2e', bgAngle: 135, text: '#f0f9ff', muted: '#94b8cc', clock: '#5eead4', accent: '#5eead4', cardBg: '#0f2a3f', cardOpacity: 55, cardBorder: '#1e3a52', cardRadius: 18 },
+  { id: 'solar-coral',   name: 'Solar Coral',    tag: 'Quente',  bgStart: '#140c0a', bgEnd: '#1f1310', bgAngle: 135, text: '#fff7ed', muted: '#d6b8a3', clock: '#fb923c', accent: '#fb923c', cardBg: '#2a1a14', cardOpacity: 60, cardBorder: '#4a2c22', cardRadius: 18 },
   { id: 'monochrome-ink',name: 'Mono Ink',       tag: 'Minimal', bgStart: '#000000', bgEnd: '#141414', bgAngle: 135, text: '#ffffff', muted: '#a1a1aa', clock: '#e4e4e7', accent: '#d4d4d8', cardBg: '#ffffff', cardOpacity: 8,  cardBorder: '#ffffff', cardRadius: 16 },
   { id: 'matcha-cream',  name: 'Matcha Cream',   tag: 'Claro',   bgStart: '#f5f3ec', bgEnd: '#e7e4d8', bgAngle: 135, text: '#1c241b', muted: '#52634f', clock: '#15803d', accent: '#16a34a', cardBg: '#ffffff', cardOpacity: 86, cardBorder: '#cbd5c0', cardRadius: 16 },
   { id: 'apple-standby', name: 'Apple StandBy',  tag: 'Dock',    bgStart: '#000000', bgEnd: '#000000', bgAngle: 135, text: '#ffffff', muted: '#98989d', clock: '#ff453a', accent: '#ff9f0a', cardBg: '#1c1c1e', cardOpacity: 85, cardBorder: '#ffffff', cardRadius: 20 },
@@ -4864,14 +5028,40 @@ const PD_PRESETS = [
   { id: 'braun-desk',    name: 'Braun Industrial',tag: 'Mesa',   bgStart: '#1c1c1e', bgEnd: '#1c1c1e', bgAngle: 135, text: '#f5f5f4', muted: '#a8a29e', clock: '#f5f5f4', accent: '#ea580c', cardBg: '#27272a', cardOpacity: 75, cardBorder: '#52525b', cardRadius: 14 },
   { id: 'paper-eink',    name: 'Paper E-Ink',    tag: 'Papel',   bgStart: '#f2efe9', bgEnd: '#e7e2d8', bgAngle: 135, text: '#18181b', muted: '#52525b', clock: '#18181b', accent: '#18181b', cardBg: '#e7e2d8', cardOpacity: 85, cardBorder: '#d4cfc4', cardRadius: 14 },
   { id: 'crt-terminal',  name: 'Retro CRT',      tag: 'Fósforo', bgStart: '#040a04', bgEnd: '#040a04', bgAngle: 135, text: '#86efac', muted: '#22c55e', clock: '#4ade80', accent: '#22c55e', cardBg: '#166534', cardOpacity: 18, cardBorder: '#4ade80', cardRadius: 12 },
-  { id: 'gaming-hud',    name: 'Gaming HUD',     tag: 'Gamer',   bgStart: '#090514', bgEnd: '#1b0a2e', bgAngle: 135, text: '#f8fafc', muted: '#a78bfa', clock: '#22d3ee', accent: '#f43f5e', cardBg: '#1e1b4b', cardOpacity: 36, cardBorder: '#f43f5e', cardRadius: 14 },
-  { id: 'tahoe-glass',   name: 'Tahoe Glass',    tag: 'Vidro',   bgStart: '#0a1428', bgEnd: '#162b4d', bgAngle: 135, text: '#f8fafc', muted: '#93c5fd', clock: '#ffffff', accent: '#38bdf8', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 20 }
+  { id: 'gaming-hud',    name: 'Gaming HUD',     tag: 'Gamer',   bgStart: '#0b0d12', bgEnd: '#121620', bgAngle: 135, text: '#f8fafc', muted: '#94a3b8', clock: '#e2e8f0', accent: '#22d3ee', cardBg: '#1e293b', cardOpacity: 36, cardBorder: '#334155', cardRadius: 14 },
+  { id: 'tahoe-glass',   name: 'Tahoe Glass',    tag: 'Vidro',   bgStart: '#0a1428', bgEnd: '#162b4d', bgAngle: 135, text: '#f8fafc', muted: '#93c5fd', clock: '#ffffff', accent: '#38bdf8', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 20 },
+  { id: 'vidro-liquido', name: 'Vidro Líquido',  tag: 'Novo',    bgStart: '#111827', bgEnd: '#111827', bgAngle: 140, text: '#ffffff', muted: '#cbd5e1', clock: '#ffffff', accent: '#e2e8f0', cardBg: '#ffffff', cardOpacity: 10, cardBorder: '#ffffff', cardRadius: 26 },
+  { id: 'expressivo',    name: 'Expressivo',     tag: 'Novo',    bgStart: '#1a1523', bgEnd: '#1a1523', bgAngle: 135, text: '#f5eefc', muted: '#cbb8e6', clock: '#e9d5ff', accent: '#c084fc', cardBg: '#3b2b52', cardOpacity: 60, cardBorder: '#3b2b52', cardRadius: 28 },
+  { id: 'brutalista',    name: 'Brutalista',     tag: 'Novo',    bgStart: '#f4efe3', bgEnd: '#f4efe3', bgAngle: 135, text: '#111111', muted: '#3f3f3f', clock: '#111111', accent: '#ff5a1f', cardBg: '#ffffff', cardOpacity: 95, cardBorder: '#111111', cardRadius: 10 },
+  { id: 'malha-aurora',  name: 'Malha Aurora',   tag: 'Novo',    bgStart: '#070a14', bgEnd: '#070a14', bgAngle: 135, text: '#f8fafc', muted: '#a5b4fc', clock: '#f8fafc', accent: '#34d399', cardBg: '#0f172a', cardOpacity: 45, cardBorder: '#ffffff', cardRadius: 20 }
+
 ];
+// Versões coloridas (chave "Cores vibrantes") e relógio sugerido de cada tema: manter iguais a PHONEDESK_THEMES_VIBRANT e THEME_IDENTITY do panel/index.html
+const PD_PRESETS_VIBRANT = {
+  'sunset-slate': { bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 },
+  'cyber-violet': { bgStart: '#0c0617', bgEnd: '#200f3d', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c084fc', accent: '#a855f7', cardBg: '#6d28d9', cardOpacity: 22, cardBorder: '#c084fc', cardRadius: 18 },
+  'ocean-mint': { bgStart: '#041221', bgEnd: '#0a2940', bgAngle: 135, text: '#f0f9ff', muted: '#7dd3fc', clock: '#5eead4', accent: '#38bdf8', cardBg: '#0369a1', cardOpacity: 20, cardBorder: '#5eead4', cardRadius: 18 },
+  'solar-coral': { bgStart: '#170a09', bgEnd: '#301410', bgAngle: 135, text: '#fff7ed', muted: '#fdba74', clock: '#fb7185', accent: '#f97316', cardBg: '#9a3412', cardOpacity: 22, cardBorder: '#fb7185', cardRadius: 18 },
+  'gaming-hud': { bgStart: '#090514', bgEnd: '#1b0a2e', bgAngle: 135, text: '#f8fafc', muted: '#a78bfa', clock: '#22d3ee', accent: '#f43f5e', cardBg: '#1e1b4b', cardOpacity: 36, cardBorder: '#f43f5e', cardRadius: 14 },
+  'vidro-liquido': { bgStart: '#1e1b4b', bgEnd: '#0e7490', bgAngle: 140, text: '#ffffff', muted: '#e0e7ff', clock: '#ffffff', accent: '#f0abfc', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 26 },
+  'malha-aurora': { bgStart: '#070a14', bgEnd: '#070a14', bgAngle: 135, text: '#f8fafc', muted: '#c4b5fd', clock: '#f8fafc', accent: '#34d399', cardBg: '#0f172a', cardOpacity: 40, cardBorder: '#ffffff', cardRadius: 20 }
+};
+const PD_THEME_CLOCK = {
+  'standby-oled': 'standard', 'cobalt-desk': 'standard', 'carbon-pro': 'mono', 'amber-night': 'flip', 'nordic-light': 'standard',
+  'crimson-studio': 'editorial', 'forest-moss': 'stacked', 'sunset-slate': 'standard', 'aurora-teal': 'standard', 'cyber-violet': 'standard',
+  'espresso-gold': 'editorial', 'tokyo-sakura': 'stacked', 'ocean-mint': 'standard', 'solar-coral': 'standard', 'monochrome-ink': 'white',
+  'matcha-cream': 'editorial', 'apple-standby': 'round', 'nest-hub': 'standard', 'nothing-led': 'matrix', 'braun-desk': 'analog',
+  'paper-eink': 'editorial', 'crt-terminal': 'mono', 'gaming-hud': 'mono', 'tahoe-glass': 'standard', 'vidro-liquido': 'standard',
+  'expressivo': 'round', 'brutalista': 'white', 'malha-aurora': 'standard'
+};
+function pdPresetView(p) {
+  return cfg?.display?.vibrant && PD_PRESETS_VIBRANT[p.id] ? { ...p, ...PD_PRESETS_VIBRANT[p.id] } : p;
+}
 function activeThemeModel() {
   const id = cfg?.display?.theme || 'standby-oled';
   const preset = PD_PRESETS.find((p) => p.id === id) || PD_PRESETS[0];
   if (id === 'custom' && cfg?.display?.customTheme) return { ...PD_PRESETS[0], ...cfg.display.customTheme };
-  return { ...preset };
+  return { ...pdPresetView(preset) };
 }
 function ensureThemePreview() {
   const box = $('themePreviewBox');
@@ -4925,7 +5115,10 @@ function renderThemes() {
     ['analog', 'Analógico Suíço'],
     ['stacked', 'Empilhado'],
     ['editorial', 'Editorial'],
-    ['matrix', 'Matriz LED']
+    ['matrix', 'Matriz LED'],
+    ['mono', 'Monoespaçado'],
+    ['round', 'Arredondado'],
+    ['gradient', 'Degradê']
   ];
   const PD_CLOCK_LAYOUTS = [
     ['split', 'Com Agenda & Clima'],
@@ -4968,9 +5161,14 @@ function renderThemes() {
   const activeId = cfg.display.theme || 'standby-oled';
   const cur = activeThemeModel();
   if ($('themePresetGrid')) {
-    $('themePresetGrid').replaceChildren(...PD_PRESETS.map((p) =>
+    $('themePresetGrid').replaceChildren(...PD_PRESETS.map(pdPresetView).map((p) =>
       renderThemeCard(p, activeId === p.id, () => {
         cfg.display.theme = p.id;
+        if (PD_THEME_CLOCK[p.id]) {
+          cfg.display.clockStyle = PD_THEME_CLOCK[p.id];
+          const cs = document.querySelector('[data-bind="display.clockStyle"]');
+          if (cs) cs.value = cfg.display.clockStyle;
+        }
         cfg.display.accent = p.accent;
         cfg.display.customTheme = { bgStart: p.bgStart, bgEnd: p.bgEnd, bgAngle: p.bgAngle, text: p.text, muted: p.muted, clock: p.clock, accent: p.accent, cardBg: p.cardBg, cardOpacity: p.cardOpacity, cardBorder: p.cardBorder, cardRadius: p.cardRadius, customCss: cfg.display.customTheme?.customCss || '' };
         const sel = document.querySelector('[data-bind="display.theme"]');
@@ -4981,7 +5179,7 @@ function renderThemes() {
       })));
   }
   if ($('themeModeBadge')) {
-    $('themeModeBadge').textContent = activeId === 'custom' ? 'PERSONALIZADO ATIVO' : ('BASE: ' + (PD_PRESETS.find((x) => x.id === activeId)?.name || activeId).toUpperCase());
+    $('themeModeBadge').textContent = activeId === 'custom' ? nvT('PERSONALIZADO ATIVO') : (nvT('BASE: ') + (PD_PRESETS.find((x) => x.id === activeId)?.name || activeId).toUpperCase());
   }
   const commitCustom = (patch) => {
     const next = { ...activeThemeModel(), ...(cfg.display.customTheme || {}), ...patch };
@@ -4995,7 +5193,7 @@ function renderThemes() {
     cfg.display.accent = cfg.display.customTheme.accent;
     const sel = document.querySelector('[data-bind="display.theme"]');
     if (sel) sel.value = 'custom';
-    if ($('themeModeBadge')) $('themeModeBadge').textContent = 'PERSONALIZADO ATIVO';
+    if ($('themeModeBadge')) $('themeModeBadge').textContent = nvT('PERSONALIZADO ATIVO');
     document.querySelectorAll('#themePresetGrid .pd-theme-card').forEach((c) => c.classList.remove('on'));
     changed();
     queuePreview();
@@ -5038,7 +5236,7 @@ function renderThemes() {
           cfg.display.customTheme = JSON.parse(JSON.stringify(s.theme));
           cfg.display.theme = 'custom';
           cfg.display.accent = s.theme.accent || cfg.display.accent;
-          renderThemes(); changed(); queuePreview(); toast('Tema aplicado: ' + s.name);
+          renderThemes(); changed(); queuePreview(); toast(nvT('Tema aplicado: ') + s.name);
         }, () => {
           cfg.display.savedThemes.splice(idx, 1);
           renderThemes(); changed();
@@ -5057,7 +5255,7 @@ function renderThemes() {
         theme: { bgStart: snap.bgStart, bgEnd: snap.bgEnd, bgAngle: snap.bgAngle, text: snap.text, muted: snap.muted, clock: snap.clock, accent: snap.accent, cardBg: snap.cardBg, cardOpacity: snap.cardOpacity, cardBorder: snap.cardBorder, cardRadius: snap.cardRadius, customCss: cfg.display.customTheme?.customCss || '' }
       });
       $('thSaveName').value = '';
-      renderThemes(); changed(); toast('Tema salvo em Meus Temas: ' + name);
+      renderThemes(); changed(); toast(nvT('Tema salvo em Meus Temas: ') + name);
     };
   }
   if ($('thExportBtn')) {
@@ -5082,6 +5280,113 @@ function renderThemes() {
     };
   }
   if ((location.hash || '') === '#themes') ensureThemePreview();
+}
+</script>
+<script>
+// ---------------------------------------------------------------- Studio 1.0: destaque do tema do celular + assistente
+function nvHexLum(hex) {
+  const m = String(hex || '').match(/^#?([0-9a-f]{6})$/i);
+  if (!m) return 0.5;
+  const n = parseInt(m[1], 16);
+  return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+}
+function nvApplyStudioAccent() {
+  if (typeof activeThemeModel !== 'function' || !cfg) return;
+  const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let a = activeThemeModel().accent || '#0284c7';
+  const lum = nvHexLum(a);
+  // a cor do tema só entra se tiver contraste com o fundo do Studio (claro ou escuro)
+  if ((!dark && lum > 0.62) || (dark && lum < 0.28)) a = dark ? '#38bdf8' : '#0284c7';
+  const r = document.documentElement.style;
+  r.setProperty('--accent', a);
+  r.setProperty('--accent-ink', nvHexLum(a) > 0.55 ? '#0b1220' : '#ffffff');
+  r.setProperty('--accent-soft', `color-mix(in srgb, ${a} ${dark ? 14 : 9}%, transparent)`);
+  r.setProperty('--accent-border', `color-mix(in srgb, ${a} 40%, transparent)`);
+}
+window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', nvApplyStudioAccent);
+
+const NV_WIZ_THEMES = ['standby-oled', 'nordic-light', 'vidro-liquido', 'amber-night'];
+let nvWizStep = 0;
+let nvWizTimer = null;
+function nvPickTheme(id) {
+  const p = (typeof pdPresetView === 'function' ? pdPresetView(PD_PRESETS.find((x) => x.id === id)) : null);
+  if (!p) return;
+  cfg.display.theme = p.id;
+  cfg.display.accent = p.accent;
+  if (PD_THEME_CLOCK[p.id]) cfg.display.clockStyle = PD_THEME_CLOCK[p.id];
+  cfg.display.customTheme = { bgStart: p.bgStart, bgEnd: p.bgEnd, bgAngle: p.bgAngle, text: p.text, muted: p.muted, clock: p.clock, accent: p.accent, cardBg: p.cardBg, cardOpacity: p.cardOpacity, cardBorder: p.cardBorder, cardRadius: p.cardRadius, customCss: cfg.display.customTheme?.customCss || '' };
+  if (typeof renderThemes === 'function') renderThemes();
+  changed();
+}
+function nvWizShouldShow() {
+  return !!cfg && !cfg.display?.setupDone && !String(cfg.weather?.city || '').trim();
+}
+function nvWizFinish() {
+  clearInterval(nvWizTimer);
+  cfg.display.setupDone = true;
+  $('nvWiz').hidden = true;
+  changed();
+  save();
+}
+function nvWizRender() {
+  const box = $('nvWizBox');
+  const steps = [t('s.nv.wiz.step1'), t('s.nv.wiz.step2'), t('s.nv.wiz.step3')];
+  const head = h('div', { class: 'nv-wiz-steps' }, ...steps.map((s, i) =>
+    h('span', { class: i === nvWizStep ? 'on' : i < nvWizStep ? 'done' : '' }, h('b', {}, i < nvWizStep ? '✓' : String(i + 1)), s)));
+  const back = nvWizStep > 0 ? h('button', { class: 'btn', type: 'button', onclick: () => { nvWizStep--; nvWizRender(); } }, t('s.nv.wiz.back')) : null;
+  const next = (label, fn) => h('button', { class: 'btn primary', type: 'button', onclick: fn }, label);
+  const foot = (right) => h('div', { class: 'nv-wiz-foot' },
+    h('span', { class: 'muted' }, t('s.nv.wiz.stepOf', { n: nvWizStep + 1, total: 3 })),
+    h('div', { class: 'row', style: { gap: '8px' } },
+      h('button', { class: 'btn', type: 'button', onclick: nvWizFinish }, t('s.nv.wiz.skip')), back, right));
+  let body;
+  if (nvWizStep === 0) {
+    const status = h('div', { class: 'nv-wiz-status', id: 'nvWizStatus' }, h('i'), h('span', {}, t('s.nv.wiz.waiting')));
+    body = [h('h2', {}, t('s.nv.wiz.t1')), h('p', { class: 'lead' }, t('s.nv.wiz.d1')), status,
+      foot(next(t('s.nv.wiz.next'), () => { nvWizStep = 1; nvWizRender(); }))];
+    const poll = async () => {
+      try {
+        const i = await (await fetch('/api/info')).json();
+        const st = $('nvWizStatus');
+        if (!st) return;
+        st.classList.toggle('ok', !!i.connected);
+        st.querySelector('span').textContent = i.connected
+          ? t('s.nv.wiz.connected', { name: (i.phoneModel && !i.phoneModel.startsWith('Web Panel')) ? i.phoneModel : t('s.nv.wiz.phone') }) + (i.via ? ' · ' + i.via : '')
+          : t('s.nv.wiz.waiting');
+      } catch (_) {}
+    };
+    clearInterval(nvWizTimer);
+    nvWizTimer = setInterval(poll, 2000);
+    poll();
+  } else if (nvWizStep === 1) {
+    clearInterval(nvWizTimer);
+    const city = h('input', { type: 'text', value: cfg.weather?.city || '', placeholder: t('s.nv.wiz.cityPh'),
+      oninput: (e) => { cfg.weather ??= {}; cfg.weather.city = e.target.value.trim(); cfg.weather.lat = 0; cfg.weather.lon = 0; changed(); } });
+    const opts = h('div', { class: 'nv-wiz-opts' }, ...NV_WIZ_THEMES.map((id) => {
+      const p = pdPresetView(PD_PRESETS.find((x) => x.id === id));
+      const bg = p.bgStart === p.bgEnd ? p.bgStart : `linear-gradient(135deg, ${p.bgStart}, ${p.bgEnd})`;
+      return h('button', { type: 'button', class: 'nv-wiz-opt' + (cfg.display.theme === id ? ' on' : ''), onclick: () => { nvPickTheme(id); nvWizRender(); } },
+        h('div', { class: 'nv-wiz-sw', style: { background: bg, color: p.clock } }, '09:41'),
+        h('b', {}, p.name), h('small', {}, t('s.nv.wiz.th.' + id)));
+    }));
+    body = [h('h2', {}, t('s.nv.wiz.t2')), h('p', { class: 'lead' }, t('s.nv.wiz.d2')),
+      h('div', { class: 'field' }, h('label', {}, t('s.nv.wiz.city')), city), opts,
+      foot(next(t('s.nv.wiz.next'), () => { nvWizStep = 2; nvWizRender(); }))];
+    setTimeout(() => city.focus(), 0);
+  } else {
+    body = [h('h2', {}, t('s.nv.wiz.t3')), h('p', { class: 'lead' }, t('s.nv.wiz.d3', { n: cfg.shortcuts.length })),
+      h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } },
+        h('button', { class: 'btn', type: 'button', onclick: () => { nvWizFinish(); location.hash = '#shortcuts'; setTimeout(() => $('pdAppsBtn')?.click(), 200); } }, t('s.nv.wiz.addApps')),
+        h('button', { class: 'btn', type: 'button', onclick: () => { nvWizFinish(); location.hash = '#shortcuts'; } }, t('s.nv.wiz.editKeys'))),
+      foot(next(t('s.nv.wiz.finish'), () => { nvWizFinish(); location.hash = '#pages'; }))];
+  }
+  box.replaceChildren(head, ...body);
+}
+function nvWizMaybeOpen() {
+  if (!nvWizShouldShow() || !$('nvWiz').hidden) return;
+  nvWizStep = 0;
+  $('nvWiz').hidden = false;
+  nvWizRender();
 }
 </script>
 </body>
