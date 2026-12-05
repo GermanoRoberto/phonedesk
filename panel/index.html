@@ -145,16 +145,6 @@
     html[data-light="1"] .page-head span:first-child {
       color: var(--pd-text) !important;
     }
-    html[data-light="1"] #fullDay, html[data-light="1"] #wTemp, html[data-light="1"] #mediaTitle,
-    html[data-light="1"] #audioVolPct, html[data-light="1"] #cpuVal, html[data-light="1"] #ramUsed,
-    html[data-light="1"] #diskFree, html[data-light="1"] #gpuMain,
-    html[data-light="1"] #gCpuVal, html[data-light="1"] #netDown, html[data-light="1"] #gPing,
-    html[data-light="1"] .page button.tactile { color: var(--pd-text) !important; }
-    html[data-light="1"] #fullMonth, html[data-light="1"] #wCity, html[data-light="1"] #mediaArtist,
-    html[data-light="1"] #cpuModel, html[data-light="1"] #ramTotal, html[data-light="1"] #diskTotal,
-    html[data-light="1"] #netPing, html[data-light="1"] #gpuName, html[data-light="1"] #gCpuName,
-    html[data-light="1"] #gPingAvg, html[data-light="1"] #mediaPos, html[data-light="1"] #mediaDur,
-    html[data-light="1"] #btnMute { color: #dc2626 !important; border-color: rgba(220, 38, 38, 0.35) !important; }
     html[data-light="1"] #standbyStatus { border-top-color: rgba(15, 23, 42, 0.12) !important; }
     html[data-light="1"] #standbyStatusText { color: var(--pd-muted) !important; }
 
@@ -1641,6 +1631,245 @@
     html[data-theme="gaming-hud"] .af-panel {
       box-shadow: var(--pd-shadow), inset 0 1px 0 var(--pd-accent-border);
     }
+    /* ===================== Redesenho 1.0 ===================== */
+    :root { --rd-dim: rgba(148, 163, 184, 0.62); --rd-s2: rgba(255, 255, 255, 0.08); }
+    html, body { font-family: Roboto, Inter, -apple-system, "Segoe UI", system-ui, sans-serif; font-feature-settings: "tnum" 1; }
+    .rd-page { padding: 12px 22px 34px 22px !important; justify-content: flex-start !important; gap: 10px; }
+    .rd-bar { display: flex; align-items: center; justify-content: space-between; height: 30px; flex: 0 0 auto; padding-right: 34px; position: relative; z-index: 2; }
+    .rd-t { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .rd-t b { font-size: 17px; font-weight: 700; letter-spacing: -0.2px; color: var(--pd-text); white-space: nowrap; }
+    .rd-t span { font-size: 12.5px; font-weight: 500; color: var(--pd-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-r { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; color: var(--pd-muted); flex: 0 0 auto; }
+    .rd-clk { color: var(--pd-text); font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .rd-conn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .rd-conn i { width: 7px; height: 7px; border-radius: 50%; background: var(--pd-accent); box-shadow: 0 0 0 3px var(--pd-accent-soft); }
+    html.rd-offline .rd-conn i { background: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+    .rd-card { background: var(--pd-card-bg); border: 1px solid var(--pd-card-border); border-radius: var(--pd-radius); }
+    .rd-lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pd-muted); }
+    .rd-chip { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--rd-s2); color: var(--pd-muted); white-space: nowrap; }
+    .rd-chip-ac, .rd-chip.status-ok { background: var(--pd-accent-soft); color: var(--pd-accent); }
+    .rd-chip.status-off { background: rgba(239, 68, 68, 0.14); color: #f87171; }
+    .rd-empty { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--pd-muted); font-size: 13px; font-weight: 600; }
+    .rd-legacy { display: none !important; }
+    .pager { background: var(--pd-card-bg) !important; border-color: var(--pd-card-border) !important; backdrop-filter: none; padding: 5px 10px; }
+    .dot { background: var(--rd-dim); }
+
+    /* ---------- Início ---------- */
+    .rd-home { padding: 12px 26px 34px 26px !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; gap: 0 !important; }
+    .rd-bar-home .rd-t { visibility: hidden; }
+    .rd-home-wrap { flex: 1; display: flex; gap: 22px; align-items: center; min-height: 0; position: relative; z-index: 1; }
+    .rd-clockcol { flex: 1.25; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding-left: 6px; }
+    .rd-home .standby-clock-container { flex: 0 0 auto !important; justify-content: flex-start !important; overflow: visible; }
+    .rd-home .clock-standard .standby-num, .rd-home .clock-white .standby-num, .rd-home .clock-editorial .standby-num { font-size: clamp(90px, 16.5vw, 150px) !important; font-weight: 300 !important; letter-spacing: -0.045em !important; text-shadow: none !important; }
+    .rd-home .clock-standard .colon-char { color: var(--pd-accent) !important; opacity: 0.9 !important; }
+    .rd-home .clock-white .standby-num { font-weight: 700 !important; color: var(--pd-text) !important; }
+    .rd-date { font-size: clamp(15px, 2.2vw, 20px); font-weight: 500; color: var(--pd-muted); margin-top: 14px; letter-spacing: -0.2px; white-space: nowrap; }
+    .rd-date b { color: var(--pd-text); font-weight: 600; }
+    .rd-side { flex: 1; display: flex; flex-direction: column; gap: 9px; justify-content: center; min-width: 0; max-width: 420px; }
+    .rd-gl { display: flex; align-items: center; gap: 13px; padding: 11px 14px; background: var(--pd-card-bg); border: 1px solid var(--pd-card-border); border-radius: var(--pd-radius); min-width: 0; }
+    .rd-gl-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--rd-s2); color: var(--pd-muted); }
+    .rd-gl-ic svg { width: 26px !important; height: 26px !important; }
+    .rd-ic-accent { background: var(--pd-accent-soft); color: var(--pd-accent); }
+    .rd-ic-accent svg { width: 20px !important; height: 20px !important; }
+    .rd-gl-txt { min-width: 0; flex: 1; }
+    .rd-k { font-size: 11px; color: var(--pd-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-v { font-size: 15px; font-weight: 600; margin-top: 2px; color: var(--pd-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-s { font-size: 12.5px; color: var(--pd-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-s:empty { display: none; }
+    .rd-big { font-size: 30px; font-weight: 600; letter-spacing: -1px; color: var(--pd-text); flex: none; }
+    .rd-gl-art { width: 40px; height: 40px; border-radius: 10px; flex: none; background: var(--rd-s2); color: var(--pd-muted); display: grid; place-items: center; overflow: hidden; position: relative; }
+    .rd-gl-art svg { width: 20px; height: 20px; }
+    .rd-gl-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+    .rd-pbtn { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--pd-text); color: var(--pd-bg-solid, #000); display: grid; place-items: center; flex: none; }
+    .rd-pbtn svg { width: 15px; height: 15px; fill: currentColor; }
+    .rd-alert { align-self: flex-start; display: none; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 99px; background: var(--pd-card-bg) !important; }
+    /* layout Centralizado */
+    .rd-home[data-layout="center"] .rd-home-wrap { flex-direction: column; justify-content: center; gap: 16px; }
+    .rd-home[data-layout="center"] .rd-clockcol { flex: 0 0 auto; align-items: center; padding: 0; }
+    .rd-home[data-layout="center"] .standby-clock-container { justify-content: center !important; }
+    .rd-home[data-layout="center"] .clock-standard .standby-num, .rd-home[data-layout="center"] .clock-white .standby-num, .rd-home[data-layout="center"] .clock-editorial .standby-num { font-size: clamp(110px, 21vw, 190px) !important; }
+    .rd-home[data-layout="center"] .rd-date { margin-top: 10px; text-align: center; }
+    .rd-home[data-layout="center"] .rd-side { flex: 0 0 auto; flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: none; gap: 8px; }
+    .rd-home[data-layout="center"] .rd-gl { padding: 6px 12px 6px 8px; gap: 8px; border-radius: 99px; }
+    .rd-home[data-layout="center"] .rd-gl-ic, .rd-home[data-layout="center"] .rd-gl-art { width: 28px; height: 28px; border-radius: 50%; }
+    .rd-home[data-layout="center"] .rd-gl-ic svg { width: 20px !important; height: 20px !important; }
+    .rd-home[data-layout="center"] .rd-k, .rd-home[data-layout="center"] .rd-s, .rd-home[data-layout="center"] #glMedia { display: none; }
+    .rd-home[data-layout="center"] .rd-v { margin: 0; font-size: 14px; }
+    .rd-home[data-layout="center"] .rd-big { font-size: 15px; letter-spacing: 0; order: -1; }
+    .rd-home[data-layout="center"] .rd-gl-weather .rd-gl-ic { order: -2; }
+    .rd-home[data-layout="center"] .rd-alert { align-self: center; }
+    /* layout Minimalista no canto */
+    .rd-home[data-layout="minimal-corner"] .rd-home-wrap { align-items: flex-end; }
+    .rd-home[data-layout="minimal-corner"] .rd-clockcol { justify-content: flex-end; }
+    .rd-home[data-layout="minimal-corner"] .clock-standard .standby-num, .rd-home[data-layout="minimal-corner"] .clock-white .standby-num, .rd-home[data-layout="minimal-corner"] .clock-editorial .standby-num { font-size: clamp(64px, 11vw, 100px) !important; }
+    .rd-home[data-layout="minimal-corner"] .rd-date { font-size: 15px; margin-top: 8px; }
+    .rd-home[data-layout="minimal-corner"] .rd-side { justify-content: flex-end; align-items: flex-end; gap: 2px; max-width: 300px; }
+    .rd-home[data-layout="minimal-corner"] .rd-gl { background: transparent; border: none; padding: 2px 0; flex-direction: row-reverse; text-align: right; gap: 8px; }
+    .rd-home[data-layout="minimal-corner"] .rd-gl-ic { width: 30px; height: 30px; background: transparent; }
+    .rd-home[data-layout="minimal-corner"] .rd-gl-ic.rd-ic-accent, .rd-home[data-layout="minimal-corner"] .rd-k, .rd-home[data-layout="minimal-corner"] .rd-s, .rd-home[data-layout="minimal-corner"] #glMedia { display: none; }
+    .rd-home[data-layout="minimal-corner"] .rd-v { font-size: 13.5px; color: var(--pd-muted); font-weight: 500; }
+    .rd-home[data-layout="minimal-corner"] .rd-big { font-size: 26px; font-weight: 500; }
+    .rd-home[data-layout="minimal-corner"] .rd-alert { align-self: flex-end; }
+    /* layout Painel de vidro */
+    .rd-home[data-layout="glass-card"] .rd-home-wrap { justify-content: center; }
+    .rd-home[data-layout="glass-card"] .rd-home-wrap::before { content: ""; position: absolute; inset: 6% 8%; border-radius: 28px; background: var(--pd-card-bg); border: 1px solid var(--pd-card-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 50px -20px rgba(0, 0, 0, 0.6); z-index: -1; }
+    .rd-home[data-layout="glass-card"] .rd-clockcol { flex: 0 0 auto; padding-left: 0; }
+    .rd-home[data-layout="glass-card"] .clock-standard .standby-num, .rd-home[data-layout="glass-card"] .clock-white .standby-num, .rd-home[data-layout="glass-card"] .clock-editorial .standby-num { font-size: clamp(72px, 12vw, 112px) !important; }
+    .rd-home[data-layout="glass-card"] .rd-gl-weather .rd-k { display: none; }
+    .rd-home[data-layout="glass-card"] .rd-side { flex: 0 0 250px; border-left: 1px solid var(--pd-card-border); padding-left: 22px; gap: 4px; }
+    .rd-home[data-layout="glass-card"] .rd-gl { background: transparent; border: none; padding: 4px 0; }
+    .rd-home[data-layout="glass-card"] #glMedia { display: none !important; }
+
+    /* ---------- Atalhos ---------- */
+    .rd-deck { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; min-height: 0; align-content: stretch; }
+    .rd-key { position: relative; overflow: hidden; border-radius: calc(var(--pd-radius) + 2px); padding: 12px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--pd-card-border); background: var(--pd-card-bg); min-height: 92px; }
+    .rd-key::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, var(--c) 0%, transparent 120%); opacity: 0.3; pointer-events: none; }
+    html[data-light="1"] .rd-key::before { opacity: 0.22; }
+    .rd-key-ic { position: relative; z-index: 1; width: 42px; height: 42px; border-radius: 13px; background: var(--bgk, var(--c)); display: grid; place-items: center; color: #fff; box-shadow: 0 6px 16px -6px var(--c); overflow: hidden; }
+    .rd-key-ic > div, .rd-key-ic img { width: 100%; height: 100%; }
+    .rd-key-ic svg { width: 52% !important; height: 52% !important; }
+    .rd-key-txt { position: relative; z-index: 1; min-width: 0; }
+    .rd-key-l { font-size: 13.5px; font-weight: 600; color: var(--pd-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    .rd-key-s { font-size: 11px; color: var(--pd-muted); font-weight: 500; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    .rd-key.danger { border-color: rgba(239, 68, 68, 0.4); }
+
+    /* ---------- Mídia ---------- */
+    .rd-media .rd-ambient { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 0.6s ease; background: radial-gradient(50% 75% at 22% 55%, var(--amb, var(--pd-accent-soft)), transparent 72%); pointer-events: none; }
+    .rd-media.has-art .rd-ambient { opacity: 0.55; }
+    .rd-media-play { flex: 1; display: flex; gap: 26px; align-items: center; min-height: 0; position: relative; z-index: 1; }
+    .rd-art { width: clamp(170px, 62vh, 250px); aspect-ratio: 1; border-radius: 20px; flex: none; overflow: hidden; position: relative; background: var(--pd-card-bg); border: 1px solid var(--pd-card-border); box-shadow: 0 26px 50px -22px rgba(0, 0, 0, 0.7); }
+    .rd-art img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .rd-art-fb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--pd-accent); }
+    .rd-art-fb svg { width: 32%; height: 32%; }
+    .rd-mr { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .rd-mt { font-size: clamp(22px, 3.6vw, 32px); font-weight: 700; letter-spacing: -0.6px; line-height: 1.1; margin-top: 10px; color: var(--pd-text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rd-ma { font-size: 15px; color: var(--pd-muted); font-weight: 500; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-prog { height: 5px; border-radius: 9px; background: var(--rd-s2); overflow: hidden; }
+    .rd-prog-fill { height: 100%; border-radius: 9px; background: var(--pd-text); transition: width 0.4s linear; }
+    .rd-times { display: flex; justify-content: space-between; font-size: 12px; color: var(--pd-muted); margin-top: 7px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .rd-ctrl { display: flex; align-items: center; gap: 18px; }
+    .rd-tb { width: 44px; height: 44px; display: grid; place-items: center; color: var(--pd-text); background: none; border: none; }
+    .rd-tb svg { width: 26px; height: 26px; fill: currentColor; }
+    .rd-pl { width: 60px; height: 60px; border-radius: 50%; background: var(--pd-text); color: var(--pd-bg-solid, #000); display: grid; place-items: center; border: none; flex: none; }
+    .rd-pl svg { width: 22px; height: 22px; fill: currentColor; }
+    .rd-vol { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--pd-muted); font-weight: 600; }
+    .rd-vbtn { width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--rd-s2); color: var(--pd-text); font-size: 15px; font-weight: 700; line-height: 1; }
+    .rd-vslider { width: clamp(80px, 14vw, 130px); padding: 10px 0; touch-action: none; }
+    .rd-vtrack { height: 5px; border-radius: 9px; background: var(--rd-s2) !important; border: none !important; overflow: hidden; position: relative; }
+    .rd-vfill { height: 100%; border-radius: 9px; background: var(--pd-text) !important; }
+    .rd-vpct { min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+    .rd-mute { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--pd-card-border); background: none; color: var(--pd-muted); display: grid; place-items: center; }
+    .rd-mute svg { width: 13px; height: 13px; }
+    .rd-mute.muted { color: #ef4444; border-color: rgba(239, 68, 68, 0.45); }
+    .rd-dev { font-size: 12px; color: var(--pd-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-idle { flex: 1; display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; min-height: 0; position: relative; z-index: 1; }
+    .rd-idle-now { padding: 18px; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+    .rd-idle-ring { width: 60px; height: 60px; border-radius: 50%; background: var(--rd-s2); display: grid; place-items: center; color: var(--pd-muted); }
+    .rd-idle-ring svg { width: 26px; height: 26px; }
+    .rd-idle-t { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin-top: 14px; color: var(--pd-text); }
+    .rd-idle-s { font-size: 13.5px; color: var(--pd-muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-resume { display: flex; align-items: center; gap: 12px; background: none; border: none; color: var(--pd-text); text-align: left; padding: 0; }
+    .rd-resume-ic { width: 46px; height: 46px; border-radius: 50%; background: var(--pd-accent); color: var(--pd-on-accent); display: grid; place-items: center; flex: none; }
+    .rd-resume-ic svg { width: 18px; height: 18px; fill: currentColor; }
+    .rd-resume b { display: block; font-size: 14px; }
+    .rd-resume small { font-size: 12px; color: var(--pd-muted); }
+    .rd-idle-vol { margin-top: 14px; }
+    .rd-idle-vol .rd-vol { margin-left: 0; width: 100%; }
+    .rd-idle-vol .rd-vslider { flex: 1; width: auto; }
+    .rd-idle-vol .rd-vfill { background: var(--pd-accent) !important; }
+    .rd-qs { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+    .rd-qs-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 76px; align-content: start; gap: 10px; min-height: 0; overflow: hidden; }
+    .rd-qk { display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; color: var(--pd-text); min-width: 0; }
+    .rd-qk .rd-key-ic { width: 38px; height: 38px; border-radius: 11px; flex: none; }
+    .rd-qk b { font-size: 14px; font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-qk small { font-size: 12px; color: var(--pd-muted); }
+
+    /* ---------- Foco ---------- */
+    .rd-pomo { flex: 1; display: flex; gap: 34px; align-items: center; padding-left: 14px; min-height: 0; }
+    .rd-ring { height: min(270px, 100%); aspect-ratio: 1; position: relative; flex: none; }
+    .rd-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .rd-ring-track { fill: none; stroke: var(--rd-s2); stroke-width: 5; }
+    .rd-ring-fill { fill: none; stroke: var(--pd-clock); stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 0.3s linear; }
+    .rd-ring-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .rd-ph { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--pd-clock); }
+    .rd-dg { font-size: clamp(48px, 9vw, 68px); font-weight: 300; letter-spacing: -3px; line-height: 1.05; color: var(--pd-text); font-variant-numeric: tabular-nums; }
+    .rd-cy { font-size: 13px; color: var(--pd-muted); font-weight: 500; }
+    .rd-pside { flex: 1; display: flex; flex-direction: column; gap: 14px; max-width: 440px; }
+    .rd-pseg { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--pd-card-bg); border: 1px solid var(--pd-card-border); border-radius: 14px; padding: 4px; }
+    .rd-pseg button { background: none; border: none; text-align: center; padding: 8px 0; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--pd-muted); font-family: inherit; }
+    .rd-pseg button small { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.75; margin-top: 1px; }
+    .rd-pseg button.on { background: var(--rd-s2); color: var(--pd-text); }
+    .rd-pact { display: flex; gap: 10px; }
+    .rd-go { flex: 1; height: 52px; border-radius: 14px; background: var(--pd-accent); color: var(--pd-on-accent); font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 9px; border: none; font-family: inherit; }
+    .rd-rs { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: var(--pd-muted); }
+    .rd-rs svg { width: 20px; height: 20px; }
+    .rd-today { padding: 12px 15px; }
+    .rd-today-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .rd-today-row b { font-size: 18px; font-weight: 600; color: var(--pd-text); }
+    .rd-today-row b small { font-size: 13px; color: var(--pd-muted); font-weight: 500; }
+    .rd-blocks { display: flex; gap: 5px; margin-top: 10px; }
+    .rd-blocks i { flex: 1; height: 8px; border-radius: 4px; background: var(--rd-s2); }
+    .rd-blocks i.on { background: var(--pd-accent); }
+
+    /* ---------- Desempenho ---------- */
+    .rd-seg { display: flex; background: var(--pd-card-bg); border: 1px solid var(--pd-card-border); border-radius: 10px; padding: 3px; }
+    .rd-seg button { font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 7px; color: var(--pd-muted); background: none; border: none; font-family: inherit; }
+    .rd-seg button.on { background: var(--rd-s2) !important; color: var(--pd-text) !important; box-shadow: none !important; }
+    .rd-seg button { box-shadow: none !important; }
+    html[data-light="1"] #weatherAlertText { color: #92400e !important; }
+    .rd-tele { flex: 1; display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; min-height: 0; }
+    .rd-tc { padding: 12px 15px; display: flex; flex-direction: column; position: relative; overflow: hidden; min-height: 0; }
+    .rd-tc-big { grid-row: 1 / 3; }
+    .rd-tc-wide { grid-column: 2 / 4; }
+    .rd-tc-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; z-index: 1; }
+    .rd-tc-n { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--pd-muted); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+    .rd-tc-n svg { width: 15px; height: 15px; }
+    .rd-tc-kind { font-size: 10.5px; opacity: 0.7; }
+    .rd-tc-v { font-size: clamp(22px, 3.4vw, 30px); font-weight: 600; letter-spacing: -1px; margin-top: 8px; line-height: 1; color: var(--pd-text); position: relative; z-index: 1; white-space: nowrap; }
+    .rd-tc-v small { font-size: 14px; font-weight: 500; color: var(--pd-muted); letter-spacing: 0; }
+    .rd-tc-big .rd-tc-v { font-size: clamp(38px, 6vw, 52px); letter-spacing: -2px; }
+    .rd-tc-sub { font-size: 12px; color: var(--pd-muted); margin-top: 6px; font-weight: 500; position: relative; z-index: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-spark { position: absolute; left: 0; bottom: 0; width: 100%; height: 50%; pointer-events: none; }
+    .rd-tc-wide .rd-spark { height: 42%; }
+    .rd-mbar { height: 6px; border-radius: 9px; background: var(--rd-s2); margin-top: auto; overflow: hidden; }
+    .rd-mbar .hw-bar-fill { height: 100%; border-radius: 9px; background: var(--pd-accent) !important; box-shadow: none !important; }
+    .rd-mbar .hw-bar-fill.is-alt { background: var(--pd-clock) !important; }
+    .rd-tc.hw-high .rd-mbar .hw-bar-fill { background: #f59e0b !important; }
+    .rd-tc.hw-high { border-color: rgba(245, 158, 11, 0.5); }
+    .rd-tc-ft { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--pd-muted); margin-top: 8px; font-weight: 500; position: relative; z-index: 1; }
+    .rd-tc-ft span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-tc-ft b { color: var(--pd-text); font-weight: 600; white-space: nowrap; }
+    .rd-tc-ft-abs { margin-top: auto; }
+    .rd-temp { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: rgba(251, 191, 36, 0.13); color: #f59e0b; }
+    .rd-temp.hot { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    .rd-netrow { display: flex; gap: 24px; margin-top: 8px; align-items: baseline; position: relative; z-index: 1; flex-wrap: wrap; }
+    .rd-netrow .rd-tc-v { margin-top: 0; }
+    .rd-rate { font-size: 15px; font-weight: 600; color: var(--pd-text); white-space: nowrap; }
+    .rd-rate-big { font-size: 22px; }
+    .rd-rate-mu { font-size: 12px; color: var(--pd-muted); font-weight: 500; margin-left: auto; }
+
+    /* ---------- Agenda e notícias ---------- */
+    .rd-feeds { flex: 1; display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; min-height: 0; }
+    .rd-pan { padding: 13px 16px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .rd-pan-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex: none; }
+    .rd-tl { position: relative; padding-left: 22px; flex: 1; min-height: 0; }
+    .rd-tl::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 2px; background: var(--pd-card-border); }
+    .rd-tl .af-empty, .rd-fl .af-empty { margin-left: -22px; }
+    .rd-fl .af-empty { margin-left: 0; }
+    .rd-daysep { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--rd-dim); text-transform: uppercase; margin: 8px 0 2px -22px; position: relative; }
+    .rd-ev { position: relative; padding: 6px 0 8px; }
+    .rd-ev::before { content: ""; position: absolute; left: -22px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--pd-bg-solid, #000); border: 2px solid var(--rd-dim); }
+    .rd-ev.is-next::before { border-color: var(--pd-accent); background: var(--pd-accent); box-shadow: 0 0 0 4px var(--pd-accent-soft); }
+    .rd-ev-tm { font-size: 12px; font-weight: 600; color: var(--pd-muted); }
+    .rd-ev.is-next .rd-ev-tm { color: var(--pd-accent); }
+    .rd-ev-t { font-size: 15px; font-weight: 600; margin-top: 2px; color: var(--pd-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-ev-l { font-size: 12px; color: var(--pd-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-feat { padding: 11px 14px; border-radius: 12px; background: var(--rd-s2); margin-bottom: 6px; }
+    .rd-feat-src, .rd-fi-src { font-size: 11.5px; font-weight: 600; color: var(--pd-accent); white-space: nowrap; }
+    .rd-feat-t { font-size: 16px; font-weight: 600; line-height: 1.3; margin-top: 4px; letter-spacing: -0.2px; color: var(--pd-text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rd-fi { display: flex; gap: 12px; padding: 9px 2px; border-top: 1px solid var(--pd-card-border); align-items: baseline; }
+    .rd-fi-t { font-size: 14px; font-weight: 500; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--pd-text); }
+    .rd-fi-ag { font-size: 12px; color: var(--rd-dim); font-weight: 500; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -1664,11 +1893,13 @@
 
   <div class="track" id="track">
 
-    <!-- TELA 1: HOME (TELA PRINCIPAL COM AGENDA & CLIMA) -->
-    <div class="page standby-page" data-page="home" data-layout="split" id="pageHome">
+    <!-- TELA 1: INÍCIO (relógio + resumo do dia; 4 layouts: split, center, minimal-corner, glass-card) -->
+    <div class="page rd-home" data-page="home" data-layout="split" id="pageHome">
       <div id="pdWallpaper"></div>
       <div id="pdWallpaperDim"></div>
-      <div class="standby-left-col">
+      <div class="rd-bar rd-bar-home"><div class="rd-t"></div><div class="rd-r"><span class="rd-conn"><i></i><span class="rd-conn-txt">PC conectado</span></span></div></div>
+      <div class="rd-home-wrap">
+        <div class="rd-clockcol">
       <div class="standby-clock-container" id="standbyClockBox" onclick="cycleClockStyle()" title="Toque para alternar o estilo do relógio">
         <span class="clk-ampm" id="clkAmPm"></span>
         <!-- 1. Standard Mint -->
@@ -1737,358 +1968,251 @@
           <span class="standby-num" id="matM">--</span>
         </div>
       </div>
-
-      <div class="standby-center-date" id="centerDay">---, -- DE ---</div>
-      </div>
-      <div class="standby-center-weather" id="centerWeather">
-        <span id="centerWIcon" style="display:inline-flex;width:18px;height:18px;"></span>
-        <span id="centerWText">--°</span>
-      </div>
-
-      <div class="standby-right">
-        <div>
-          <div style="font-size: clamp(22px, 3.6vw, 32px); font-weight: 900; text-transform: uppercase; color: var(--pd-text); letter-spacing: -0.5px;" id="fullDay">---, --</div>
-          <div style="font-size: clamp(13px, 1.9vw, 16px); font-weight: 700; color: var(--pd-muted); margin-top: 2px;" id="fullMonth">---</div>
+          <div class="rd-date"><b id="rdDow">---</b><span id="rdDate"></span></div>
         </div>
-
-        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
-          <div id="wIcon" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
-            <svg style="width: 44px; height: 44px; color: #f59e0b;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          </div>
-          <div style="text-align: right;">
-            <div style="font-size: clamp(32px, 5vw, 42px); font-weight: 900; line-height: 1; color: var(--pd-text);" id="wTemp">--°</div>
-            <div style="font-size: clamp(11px, 1.5vw, 13px); font-weight: 700; color: var(--pd-muted); margin-top: 3px;" id="wCity">Carregando clima...</div>
-          </div>
-        </div>
-
-        <div id="weatherAlert" style="display: none; align-items: center; justify-content: flex-end; gap: 7px; font-size: clamp(12px, 1.7vw, 14px); font-weight: 800; margin-top: 8px; margin-left: auto; width: fit-content; max-width: 100%; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); text-align: right;"></div>
-
-        <div class="standby-divider" id="standbyStatus" style="display: none; margin-top: 8px;">
-          <span class="status-dot"></span>
-          <span id="standbyStatusText" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- TELA 2: STREAM DECK (ATALHOS DINÂMICOS DO CONFIG) -->
-    <div class="page" data-page="deck">
-      <div class="page-head">
-        <span class="page-head-title">Controles & Aplicativos</span>
-        <span class="af-wall wall-clock">--:--</span>
-      </div>
-      <div class="deck-grid scroll-y" id="deckGrid">
-        <div class="glass" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; color: var(--pd-muted); font-size: 13px; font-weight: 600;">
-          Carregando atalhos...
-        </div>
-      </div>
-    </div>
-
-    <!-- TELA 3: MÍDIA & ÁUDIO -->
-    <div class="page media-spotlight" data-page="media">
-      <div class="pomo-wall wall-clock">--:--</div>
-      <div id="mediaArtBox" class="ms-art">
-        <img id="mediaArtImg" alt="Capa" />
-        <div id="mediaArtFallback" class="ms-art-fb">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        </div>
-      </div>
-
-      <div class="ms-right">
-        <div style="min-width: 0;">
-          <div id="mediaApp" class="ms-app">Mídia</div>
-          <div id="mediaTitle" class="ms-title">Nada tocando no PC</div>
-          <div id="mediaArtist" class="ms-artist">Pressione Play para iniciar</div>
-        </div>
-
-        <div>
-          <div class="bar-bg" style="height: 6px;"><div id="mediaProgBar" class="bar-fill ms-prog-bar" style="width: 0%;"></div></div>
-          <div class="ms-times">
-            <span id="mediaPos">0:00</span>
-            <span id="mediaDur">0:00</span>
-          </div>
-        </div>
-
-        <div>
-          <div class="ms-bottom">
-            <div class="ms-transport">
-              <button type="button" onclick="mediaAction('prev')" class="ms-nav tactile" aria-label="Faixa anterior">
-                <svg style="width: 36px; height: 36px; fill: currentColor;" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-              </button>
-              <button type="button" onclick="mediaAction('playpause')" class="ms-play tactile" aria-label="Reproduzir ou pausar">
-                <svg id="svgPlay" style="width: 30px; height: 30px; fill: currentColor; margin-left: 3px;" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                <svg id="svgPause" style="width: 30px; height: 30px; fill: currentColor; display: none;" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
-              </button>
-              <button type="button" onclick="mediaAction('next')" class="ms-nav tactile" aria-label="Próxima faixa">
-                <svg style="width: 36px; height: 36px; fill: currentColor;" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-              </button>
+        <div class="rd-side">
+          <div class="rd-gl rd-gl-weather" id="glWeather">
+            <div class="rd-gl-ic" id="wIcon"></div>
+            <div class="rd-gl-txt">
+              <div class="rd-k" id="wCityName">Clima</div>
+              <div class="rd-v" id="wCity">Carregando clima...</div>
+              <div class="rd-s" id="wRange"></div>
             </div>
+            <div class="rd-big" id="wTemp">--°</div>
+          </div>
+          <div id="weatherAlert" class="rd-alert" style="display: none;"></div>
+          <div class="rd-gl" id="glNext" style="display: none;">
+            <div class="rd-gl-ic rd-ic-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+            <div class="rd-gl-txt">
+              <div class="rd-k" id="glNextK">Próximo</div>
+              <div class="rd-v" id="glNextT"></div>
+              <div class="rd-s" id="glNextS"></div>
+            </div>
+          </div>
+          <div class="rd-gl tactile" id="glMedia" style="display: none;" onclick="go(activeIds.indexOf('media'))">
+            <div class="rd-gl-art"><img id="glMediaArt" alt="" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <div class="rd-gl-txt">
+              <div class="rd-k">Tocando no PC</div>
+              <div class="rd-v" id="glMediaT"></div>
+              <div class="rd-s" id="glMediaS"></div>
+            </div>
+            <button type="button" class="rd-pbtn tactile" aria-label="Reproduzir ou pausar" onclick="event.stopPropagation(); mediaAction('playpause')">
+              <svg id="glPlay" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>
+              <svg id="glPause" viewBox="0 0 24 24" style="display: none;"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- campos antigos que o código ainda atualiza (ficam ocultos) -->
+      <div class="rd-legacy" aria-hidden="true">
+        <span id="fullDay"></span><span id="fullMonth"></span><span id="centerDay"></span>
+        <span id="centerWeather"><span id="centerWIcon"></span><span id="centerWText"></span></span>
+        <span id="standbyStatus"><span id="standbyStatusText"></span></span>
+      </div>
+    </div>
 
-            <div class="ms-vol-pill glass">
-              <button type="button" onclick="stepVolume('down')" class="ms-vol-btn tactile" aria-label="Diminuir volume">−</button>
-              <div id="volSlider" class="vol-slider ms-vol-slider" role="slider" aria-label="Volume do Sistema" aria-valuemin="0" aria-valuemax="100">
-                <div class="vol-track"><div id="volFill" class="vol-fill" style="width: 0%;"></div></div>
+    <!-- TELA 2: ATALHOS (STREAM DECK) -->
+    <div class="page rd-page" data-page="deck">
+      <div class="rd-bar"><div class="rd-t"><b>Atalhos</b><span id="deckSub"></span></div><div class="rd-r"><span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk wall-clock">--:--</span></div></div>
+      <div class="rd-deck scroll-y" id="deckGrid">
+        <div class="rd-empty">Carregando atalhos...</div>
+      </div>
+    </div>
+
+    <!-- TELA 3: MÍDIA -->
+    <div class="page rd-page rd-media" data-page="media" id="pageMedia">
+      <div class="rd-ambient" id="mediaAmbient"></div>
+      <div class="rd-bar"><div class="rd-t"><b id="mediaBarTitle"></b><span id="mediaBarSub"></span></div><div class="rd-r"><span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk wall-clock">--:--</span></div></div>
+      <!-- tocando -->
+      <div class="rd-media-play" id="mediaPlaying">
+        <div id="mediaArtBox" class="rd-art">
+          <img id="mediaArtImg" alt="Capa" />
+          <div id="mediaArtFallback" class="rd-art-fb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+        </div>
+        <div class="rd-mr">
+          <div style="min-width: 0;">
+            <span id="mediaApp" class="rd-chip">Mídia</span>
+            <div id="mediaTitle" class="rd-mt">Nada tocando no PC</div>
+            <div id="mediaArtist" class="rd-ma">Pressione Play para iniciar</div>
+          </div>
+          <div>
+            <div class="rd-prog"><div id="mediaProgBar" class="rd-prog-fill" style="width: 0%;"></div></div>
+            <div class="rd-times"><span id="mediaPos">0:00</span><span id="mediaDur">0:00</span></div>
+          </div>
+          <div class="rd-ctrl">
+            <button type="button" onclick="mediaAction('prev')" class="rd-tb tactile" aria-label="Faixa anterior"><svg viewBox="0 0 24 24"><path d="M19 20 9 12l10-8z"/><rect x="4" y="4" width="2.5" height="16" rx="1"/></svg></button>
+            <button type="button" onclick="mediaAction('playpause')" class="rd-pl tactile" aria-label="Reproduzir ou pausar">
+              <svg id="svgPlay" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>
+              <svg id="svgPause" viewBox="0 0 24 24" style="display: none;"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <button type="button" onclick="mediaAction('next')" class="rd-tb tactile" aria-label="Próxima faixa"><svg viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z"/><rect x="17.5" y="4" width="2.5" height="16" rx="1"/></svg></button>
+            <div class="rd-vol" id="volBox">
+              <button type="button" onclick="stepVolume('down')" class="rd-vbtn tactile" aria-label="Diminuir volume">−</button>
+              <div id="volSlider" class="vol-slider rd-vslider" role="slider" aria-label="Volume do Sistema" aria-valuemin="0" aria-valuemax="100">
+                <div class="vol-track rd-vtrack"><div id="volFill" class="vol-fill rd-vfill" style="width: 0%;"></div></div>
               </div>
-              <button type="button" onclick="stepVolume('up')" class="ms-vol-btn tactile" aria-label="Aumentar volume">+</button>
-              <span id="audioVolPct" class="ms-vol-pct">--%</span>
-              <button type="button" id="btnMute" onclick="stepVolume('mute')" class="ms-mute tactile" aria-label="Silenciar">
-                <svg viewBox="0 0 24 24" style="width: 13px; height: 13px;" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              <button type="button" onclick="stepVolume('up')" class="rd-vbtn tactile" aria-label="Aumentar volume">+</button>
+              <span id="audioVolPct" class="rd-vpct">--%</span>
+              <button type="button" id="btnMute" onclick="stepVolume('mute')" class="rd-mute tactile" aria-label="Silenciar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg>
               </button>
             </div>
           </div>
-          <div id="audioDeviceName" class="ms-dev">Carregando saída de áudio...</div>
+          <div id="audioDeviceName" class="rd-dev">Carregando saída de áudio...</div>
+        </div>
+      </div>
+      <!-- nada tocando -->
+      <div class="rd-idle" id="mediaIdle" style="display: none;">
+        <div class="rd-card rd-idle-now">
+          <div>
+            <div class="rd-idle-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <div class="rd-idle-t">Silêncio por aqui</div>
+            <div class="rd-idle-s" id="mediaIdleLast">Nada tocando no PC agora</div>
+          </div>
+          <div>
+            <button type="button" class="rd-resume tactile" onclick="mediaAction('playpause')"><span class="rd-resume-ic"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span><span><b>Retomar</b><small>Continua o que tocou por último</small></span></button>
+            <div class="rd-idle-vol" id="idleVolSlot"></div>
+          </div>
+        </div>
+        <div class="rd-qs">
+          <div class="rd-lbl">Começar algo</div>
+          <div class="rd-qs-grid" id="mediaQuick"></div>
         </div>
       </div>
     </div>
 
-    <!-- TELA 4: POMODORO & FOCO -->
-    <div class="page pomo-page" data-page="pomodoro">
-      <div class="pomo-wall" id="pomoWall">--:--</div>
-      <div class="pomo-ring-wrap">
-        <svg class="pomo-ring" viewBox="0 0 120 120" aria-hidden="true">
-          <circle class="pomo-track" cx="60" cy="60" r="52"></circle>
-          <circle class="pomo-fill" id="pomoFill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
-        </svg>
-        <div class="pomo-center">
-          <span class="pomo-phase" id="pomoPhase">FOCO</span>
-          <span class="pomo-digits" id="pomoDigits">25:00</span>
-          <span class="pomo-cycle" id="pomoCycle">Ciclo 1 de 4</span>
-        </div>
-      </div>
-      <div class="pomo-side">
-        <div>
-          <div class="pomo-label">Modo de Sessão</div>
-          <div class="pomo-presets" id="pomoPresets">
-            <button type="button" class="pomo-pre tactile" data-min="25" data-phase="FOCO">25m</button>
-            <button type="button" class="pomo-pre tactile" data-min="50" data-phase="DEEP WORK">50m</button>
-            <button type="button" class="pomo-pre tactile" data-min="5" data-phase="PAUSA CURTA">5m</button>
-            <button type="button" class="pomo-pre tactile" data-min="15" data-phase="PAUSA LONGA">15m</button>
+    <!-- TELA 4: FOCO (POMODORO) -->
+    <div class="page rd-page pomo-page-rd" data-page="pomodoro">
+      <div class="rd-bar"><div class="rd-t"><b>Foco</b><span id="pomoCycle">Ciclo 1 de 4</span></div><div class="rd-r"><span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk" id="pomoWall">--:--</span></div></div>
+      <div class="rd-pomo">
+        <div class="rd-ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <g id="pomoTicks"></g>
+            <circle class="rd-ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="rd-ring-fill" id="pomoFill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="rd-ring-c">
+            <span class="rd-ph" id="pomoPhase">FOCO</span>
+            <span class="rd-dg" id="pomoDigits">25:00</span>
+            <span class="rd-cy" id="pomoEnds">pronto para começar</span>
           </div>
         </div>
-        <div class="pomo-actions">
-          <button type="button" class="pomo-start tactile" id="pomoStart" onclick="pomoToggle()"><span id="pomoStartIco">▶</span><span id="pomoStartTxt">Iniciar Foco</span></button>
-          <button type="button" class="pomo-reset glass tactile" onclick="pomoReset()">↺ Reset</button>
-        </div>
-        <div class="pomo-stats glass">
-          <span class="pomo-stats-lbl">Sessões concluídas hoje</span>
-          <span class="pomo-stats-val"><span id="pomoDots"></span><span id="pomoCount">0 • 0 min</span></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- TELA 5: HARDWARE PC (100% REAL, INTEGRADA AO TEMA ATIVO) -->
-    <div class="page" data-page="hardware">
-      <div class="hw-head">
-        <div class="hw-head-left">
-          <span class="hw-live-dot" id="hwLiveDot"></span>
-          <span class="hw-head-title" id="hwModeTitle">Telemetria do Computador</span>
-        </div>
-        <div class="hw-head-right">
-        <div class="hw-mode-switch" role="tablist" aria-label="Modo de Telemetria">
-          <button type="button" onclick="applyTeleMode('workstation'); haptic();" class="hw-seg-btn tactile on" id="btnModeWork" role="tab" aria-selected="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span>Trabalho</span>
-          </button>
-          <button type="button" onclick="applyTeleMode('gamer'); haptic();" class="hw-seg-btn tactile" id="btnModeGamer" role="tab" aria-selected="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
-            <span>Gamer</span>
-          </button>
-        </div>
-        <span class="af-wall wall-clock">--:--</span>
-        </div>
-      </div>
-
-      <!-- Modo Trabalho -->
-      <div id="viewWorkstation" class="hw-grid">
-        <div class="glass hw-card" id="cardCpu">
-          <div class="hw-card-top">
-            <div class="hw-card-label">
-              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
-              <span class="hw-kicker">CPU</span>
-            </div>
-            <span class="hw-tag">USO</span>
+        <div class="rd-pside">
+          <div class="rd-pseg" id="pomoPresets">
+            <button type="button" class="pomo-pre tactile" data-min="25" data-phase="FOCO">25<small>Foco</small></button>
+            <button type="button" class="pomo-pre tactile" data-min="50" data-phase="DEEP WORK">50<small>Profundo</small></button>
+            <button type="button" class="pomo-pre tactile" data-min="5" data-phase="PAUSA CURTA">5<small>Pausa</small></button>
+            <button type="button" class="pomo-pre tactile" data-min="15" data-phase="PAUSA LONGA">15<small>Pausa longa</small></button>
           </div>
-          <div class="hw-card-mid">
-            <div class="hw-val" id="cpuVal">--%</div>
-            <div class="hw-bar-track"><div class="hw-bar-fill" id="cpuBar"></div></div>
-            <div class="hw-sub" id="cpuModel">--</div>
+          <div class="rd-pact">
+            <button type="button" class="rd-go tactile" id="pomoStart" onclick="pomoToggle()"><span id="pomoStartIco">▶</span><span id="pomoStartTxt">Iniciar Foco</span></button>
+            <button type="button" class="rd-rs rd-card tactile" onclick="pomoReset()" aria-label="Recomeçar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button>
           </div>
-          <div class="hw-card-foot">
-            <span>Host</span><span class="hw-foot-val" id="cpuHost">--</span>
-          </div>
-        </div>
-
-        <div class="glass hw-card" id="cardRam">
-          <div class="hw-card-top">
-            <div class="hw-card-label">
-              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4M10 10v4M14 10v4M18 10v4"/></svg></span>
-              <span class="hw-kicker">Memória</span>
-            </div>
-            <span class="hw-tag accent" id="ramLoad">--%</span>
-          </div>
-          <div class="hw-card-mid">
-            <div class="hw-val" id="ramUsed">-- GB</div>
-            <div class="hw-bar-track"><div class="hw-bar-fill" id="ramBar"></div></div>
-            <div class="hw-sub" id="ramTotal">De -- GB Total</div>
-          </div>
-          <div class="hw-card-foot">
-            <span>Disponível</span><span class="hw-foot-val" id="ramAvail">-- GB</span>
-          </div>
-        </div>
-
-        <div class="glass hw-card" id="cardDisk">
-          <div class="hw-card-top">
-            <div class="hw-card-label">
-              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></span>
-              <span class="hw-kicker">Disco</span>
-            </div>
-            <span class="hw-tag" id="diskName">C:</span>
-          </div>
-          <div class="hw-card-mid">
-            <div class="hw-val" id="diskFree">-- GB</div>
-            <div class="hw-bar-track"><div class="hw-bar-fill" id="diskBar"></div></div>
-            <div class="hw-sub" id="diskTotal">Livres de -- GB</div>
-          </div>
-          <div class="hw-card-foot">
-            <span>Uso</span><span class="hw-foot-val" id="diskPct">--%</span>
-          </div>
-        </div>
-
-        <div class="glass hw-card" id="cardNet">
-          <div class="hw-card-top">
-            <div class="hw-card-label">
-              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-              <span class="hw-kicker">Rede</span>
-            </div>
-            <span class="hw-tag accent" id="netLoss">--</span>
-          </div>
-          <div class="hw-card-mid">
-            <div class="hw-val status-ok" id="netStatus">ONLINE</div>
-            <div class="hw-bar-track"><div class="hw-bar-fill is-accent" id="netBar" style="width: 100%;"></div></div>
-            <div class="hw-sub" id="netPing">Latência -- ms</div>
-          </div>
-          <div class="hw-card-foot">
-            <span>Ativo há</span><span class="hw-foot-val" id="pcUptime">--</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Modo Gamer (100% REAL) -->
-      <div id="viewGamer" class="hw-grid" style="display: none;">
-        <div class="glass hw-card" id="cardGpu">
-          <div class="hw-card-top">
-            <div class="hw-card-label">
-              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="12" r="3"/><path d="M15 9h3M15 12h3M15 15h3"/></svg></span>
-              <span class="hw-kicker">GPU</span>
-            </div>
-            <span class="hw-tag" id="gpuKind">--</span>
-          </div>
-          <div class="hw-card-mid">
-            <div class="hw-val" id="gpuMain">--</div>
-            <div class="hw-bar-track"><div class="hw-bar-fill" id="gpuBar"></div></div>
-            <div class="hw-sub" id="gpuName">--</div>
-          </div>
-          <div class="hw-card-foot">
-            <span>VRAM</span><span class="hw-foot-val" id="gpuVram">--</span>
-          </div>
-        </div>
-
-        <div class="glass hw-card" id="cardGCpu">
-          <div class="hw-card-top">
-            <div class="hw-card-label">
-              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
-              <span class="hw-kicker">CPU</span>
-            </div>
-            <span class="hw-tag accent">REALTIME</span>
-          </div>
-          <div class="hw-card-mid">
-            <div class="hw-val" id="gCpuVal">--%</div>
-            <div class="hw-bar-track"><div class="hw-bar-fill" id="gCpuBar"></div></div>
-            <div class="hw-sub" id="gCpuName">--</div>
-          </div>
-          <div class="hw-card-foot">
-            <span>RAM</span><span class="hw-foot-val" id="gRam">--</span>
-          </div>
-        </div>
-
-        <div class="glass hw-card">
-          <div class="hw-card-top">
-            <div class="hw-card-label">
-              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-              <span class="hw-kicker">Rede</span>
-            </div>
-            <span class="hw-tag accent">RX/TX</span>
-          </div>
-          <div class="hw-card-mid">
-            <div class="hw-val" id="netDown">--</div>
-            <div class="hw-bar-track"><div class="hw-bar-fill is-accent" id="netRateBar"></div></div>
-            <div class="hw-sub">Download atual</div>
-          </div>
-          <div class="hw-card-foot">
-            <span>Upload</span><span class="hw-foot-val" id="netUp">--</span>
-          </div>
-        </div>
-
-        <div class="glass hw-card" id="cardGPing">
-          <div class="hw-card-top">
-            <div class="hw-card-label">
-              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
-              <span class="hw-kicker">Ping</span>
-            </div>
-            <span class="hw-tag accent" id="gLoss">--</span>
-          </div>
-          <div class="hw-card-mid">
-            <div class="hw-val" id="gPing">-- ms</div>
-            <div class="hw-bar-track"><div class="hw-bar-fill" id="gPingBar"></div></div>
-            <div class="hw-sub" id="gPingAvg">Média -- ms</div>
-          </div>
-          <div class="hw-card-foot">
-            <span>Host</span><span class="hw-foot-val" id="gPingHost">--</span>
+          <div class="rd-card rd-today">
+            <div class="rd-today-row"><span class="rd-lbl">Hoje</span><b id="pomoCount">0 min <small>de foco</small></b></div>
+            <div class="rd-blocks" id="pomoDots"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TELA 6: AGENDA & FEEDS (100% REAL, INTEGRADA AO TEMA ATIVO) -->
-    <div class="page" data-page="feeds">
-      <div class="af-head-bar">
-        <div class="af-head-left">
-          <span class="hw-live-dot"></span>
-          <span class="hw-head-title">Agenda &amp; Notícias</span>
+    <!-- TELA 5: DESEMPENHO DO PC -->
+    <div class="page rd-page" data-page="hardware">
+      <div class="rd-bar">
+        <div class="rd-t"><b id="hwModeTitle">Desempenho</b><span id="hwSub"></span><span class="hw-live-dot" id="hwLiveDot" style="display: none;"></span></div>
+        <div class="rd-r">
+          <div class="rd-seg" role="tablist" aria-label="Modo de Telemetria">
+            <button type="button" onclick="applyTeleMode('workstation'); haptic();" class="rd-segb tactile on" id="btnModeWork" role="tab" aria-selected="true">Trabalho</button>
+            <button type="button" onclick="applyTeleMode('gamer'); haptic();" class="rd-segb tactile" id="btnModeGamer" role="tab" aria-selected="false">Jogo</button>
+          </div>
+          <span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk wall-clock">--:--</span>
         </div>
-        <span class="af-wall" id="afWall">--:--</span>
       </div>
-      <div class="split-5-7">
-        <div class="glass af-panel">
-          <div class="af-panel-head">
-            <div class="af-panel-title-wrap">
-              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-              <span class="af-panel-title">Agenda</span>
-            </div>
-            <span id="calCount" class="af-pill">--</span>
+
+      <div id="viewWorkstation" class="rd-tele">
+        <div class="rd-card rd-tc rd-tc-big" id="cardCpu">
+          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>CPU</span><span class="rd-temp" id="cpuTemp" style="display: none;">--°C</span><span class="hw-tag" style="display: none;">USO</span></div>
+          <div class="rd-tc-v" id="cpuVal">--%</div>
+          <div class="rd-tc-sub" id="cpuModel">--</div>
+          <div class="hw-bar-track" style="display: none;"><div class="hw-bar-fill" id="cpuBar"></div></div>
+          <svg class="rd-spark" id="cpuSpark" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+          <span id="cpuHost" style="display: none;">--</span>
+        </div>
+        <div class="rd-card rd-tc" id="cardRam">
+          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2"/></svg>Memória</span><span class="rd-chip" id="ramLoad">--%</span></div>
+          <div class="rd-tc-v"><span id="ramUsed">-- GB</span> <small id="ramTotal">de -- GB</small></div>
+          <div class="rd-mbar"><div class="hw-bar-fill" id="ramBar"></div></div>
+          <div class="rd-tc-ft"><span>Livre</span><b id="ramAvail">-- GB</b></div>
+        </div>
+        <div class="rd-card rd-tc" id="cardDisk">
+          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Disco <span id="diskName">C:</span></span><span class="rd-chip" id="diskPct">--%</span></div>
+          <div class="rd-tc-v"><span id="diskFree">-- GB</span> <small>livres</small></div>
+          <div class="rd-mbar"><div class="hw-bar-fill is-alt" id="diskBar"></div></div>
+          <div class="rd-tc-ft"><span>Total</span><b id="diskTotal">-- GB</b></div>
+        </div>
+        <div class="rd-card rd-tc rd-tc-wide" id="cardNet">
+          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Rede</span><span class="rd-chip rd-chip-ac" id="netStatus">Online</span></div>
+          <div class="rd-netrow">
+            <div class="rd-tc-v" id="netPingBig">-- <small>ms</small></div>
+            <div class="rd-rate">↓ <b id="netDownW">--</b></div>
+            <div class="rd-rate">↑ <b id="netUpW">--</b></div>
+            <div class="rd-rate rd-rate-mu"><span id="netLoss">--</span> · ativo há <span id="pcUptime">--</span></div>
           </div>
-          <div class="af-today-strip">
-            <span class="af-today-label">Hoje</span>
-            <span class="af-today-date" id="agendaTodayDate">---</span>
+          <div class="hw-bar-track" style="display: none;"><div class="hw-bar-fill" id="netBar"></div></div>
+          <span id="netPing" style="display: none;"></span>
+          <svg class="rd-spark" id="pingSpark" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+
+      <div id="viewGamer" class="rd-tele" style="display: none;">
+        <div class="rd-card rd-tc rd-tc-big" id="cardGpu">
+          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="12" r="3"/><path d="M16 9h2M16 12h2M16 15h2"/></svg>GPU <span class="rd-tc-kind" id="gpuKind">--</span></span><span class="rd-temp" id="gpuTempChip" style="display: none;">--°C</span></div>
+          <div class="rd-tc-v" id="gpuMain">--</div>
+          <div class="rd-tc-sub" id="gpuName">--</div>
+          <div class="hw-bar-track" style="display: none;"><div class="hw-bar-fill" id="gpuBar"></div></div>
+          <svg class="rd-spark" id="gpuSpark" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+          <div class="rd-tc-ft rd-tc-ft-abs"><span>VRAM</span><b id="gpuVram">--</b></div>
+        </div>
+        <div class="rd-card rd-tc" id="cardGCpu">
+          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>CPU</span><span class="rd-chip rd-chip-ac">Ao vivo</span></div>
+          <div class="rd-tc-v" id="gCpuVal">--%</div>
+          <div class="rd-mbar"><div class="hw-bar-fill" id="gCpuBar"></div></div>
+          <div class="rd-tc-ft"><span id="gCpuName">--</span><b id="gRam">--</b></div>
+        </div>
+        <div class="rd-card rd-tc" id="cardGPing">
+          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Ping</span><span class="rd-chip" id="gLoss">--</span></div>
+          <div class="rd-tc-v" id="gPing">-- ms</div>
+          <div class="rd-mbar"><div class="hw-bar-fill is-alt" id="gPingBar"></div></div>
+          <div class="rd-tc-ft"><span id="gPingAvg">Média -- ms</span><b id="gPingHost">--</b></div>
+        </div>
+        <div class="rd-card rd-tc rd-tc-wide">
+          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Rede</span><span class="rd-chip">Download e upload</span></div>
+          <div class="rd-netrow">
+            <div class="rd-rate rd-rate-big">↓ <b id="netDown">--</b></div>
+            <div class="rd-rate rd-rate-big">↑ <b id="netUp">--</b></div>
           </div>
-          <div id="agendaList" class="scroll-y af-list">
-            <div class="af-empty">
-              <div class="af-empty-sub">Carregando agenda...</div>
-            </div>
+          <div class="hw-bar-track" style="display: none;"><div class="hw-bar-fill" id="netRateBar"></div></div>
+          <svg class="rd-spark" id="netSpark" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA 6: AGENDA E NOTÍCIAS -->
+    <div class="page rd-page" data-page="feeds">
+      <div class="rd-bar"><div class="rd-t"><b>Agenda e notícias</b><span id="agendaTodayDate">---</span></div><div class="rd-r"><span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk" id="afWall">--:--</span></div></div>
+      <div class="rd-feeds">
+        <div class="rd-card rd-pan">
+          <div class="rd-pan-h"><span class="rd-lbl">Agenda</span><span id="calCount" class="rd-chip">--</span></div>
+          <div id="agendaList" class="scroll-y rd-tl">
+            <div class="af-empty"><div class="af-empty-sub">Carregando agenda...</div></div>
           </div>
         </div>
-
-        <div class="glass af-panel">
-          <div class="af-panel-head">
-            <div class="af-panel-title-wrap">
-              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></span>
-              <span class="af-panel-title" id="feedsTitle">Notícias &amp; Feeds</span>
-            </div>
-            <span id="feedsCount" class="af-pill accent">--</span>
-          </div>
-          <div id="feedsList" class="scroll-y af-list">
-            <div class="af-empty">
-              <div class="af-empty-sub">Carregando notícias...</div>
-            </div>
+        <div class="rd-card rd-pan">
+          <div class="rd-pan-h"><span class="rd-lbl" id="feedsTitle">Notícias</span><span id="feedsCount" class="rd-chip">--</span></div>
+          <div id="feedsList" class="scroll-y rd-fl">
+            <div class="af-empty"><div class="af-empty-sub">Carregando notícias...</div></div>
           </div>
         </div>
       </div>
@@ -2258,6 +2382,7 @@
     // Relógio e Data em Português (Modular)
     const DIAS = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
     const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+    const DIAS_NOME = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
     const DIAS_LONGOS = ['DOMINGO', 'SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'QUARTA-FEIRA', 'QUINTA-FEIRA', 'SEXTA-FEIRA', 'SÁBADO'];
 
     const CLOCK_STYLES = ['standard', 'flip', 'outline', 'white', 'analog', 'stacked', 'editorial', 'matrix'];
@@ -2413,6 +2538,11 @@
       if (fullDay) fullDay.textContent = `${DIAS[d.getDay()]}, ${d.getDate()}`;
       if (fullMonth) fullMonth.textContent = `${MESES[d.getMonth()]} de ${d.getFullYear()}`;
 
+      const rdDow = document.getElementById('rdDow');
+      if (rdDow) rdDow.textContent = DIAS_NOME[d.getDay()];
+      const rdDate = document.getElementById('rdDate');
+      if (rdDate) rdDate.textContent = `, ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`;
+
       const longDateUpper = `${DIAS_LONGOS[d.getDay()]}, ${d.getDate()} DE ${MESES[d.getMonth()].toUpperCase()}`;
       const centerDay = document.getElementById('centerDay');
       if (centerDay) centerDay.textContent = longDateUpper;
@@ -2424,7 +2554,7 @@
       // Deck, Mídia e Hardware têm o mesmo relógio discreto do Pomodoro e da Agenda
       document.querySelectorAll('.wall-clock').forEach((el) => { el.textContent = `${hh}:${mm}`; });
       const atd = document.getElementById('agendaTodayDate');
-      if (atd) atd.textContent = `${DIAS[d.getDay()]} • ${String(d.getDate()).padStart(2, '0')} ${MESES[d.getMonth()].slice(0, 3).toUpperCase()}`;
+      if (atd) atd.textContent = `${DIAS_NOME[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`;
 
       // StandBy Puro (Overlay exclusivo completo como no Mac)
       const sbH = document.getElementById('sbH');
@@ -2495,6 +2625,10 @@
       _weatherOk = false;
       const city = document.getElementById('wCity');
       if (city) city.textContent = msg;
+      const wcn = document.getElementById('wCityName');
+      if (wcn) wcn.textContent = 'Clima';
+      const wr = document.getElementById('wRange');
+      if (wr) wr.textContent = reason === 'no-city' ? 'Toque na engrenagem para abrir o Studio' : '';
       const t = document.getElementById('wTemp');
       if (t) { t.textContent = '--°'; t.style.display = 'none'; }
       const ic = document.getElementById('wIcon');
@@ -2530,7 +2664,11 @@
           document.getElementById('wTemp').textContent = `${w.temp}°`;
           document.getElementById('wTemp').style.display = '';
           document.getElementById('wIcon').style.display = '';
-          document.getElementById('wCity').textContent = w.city ? `${w.city} • ${cond}` : cond;
+          document.getElementById('wCity').textContent = cond;
+          const wcn = document.getElementById('wCityName');
+          if (wcn) wcn.textContent = w.city || 'Clima';
+          const wr = document.getElementById('wRange');
+          if (wr) wr.textContent = (w.maxTemp !== undefined && w.maxTemp !== null) ? `Máx ${w.maxTemp}° · Mín ${w.minTemp}°` + (w.feelsLike !== undefined && w.feelsLike !== null ? ` · Sensação ${w.feelsLike}°` : '') : '';
 
           const svg = weatherSvg(code, isDay);
           document.getElementById('wIcon').innerHTML = svg;
@@ -2629,65 +2767,104 @@
       const sig = JSON.stringify(shortcuts || []);
       if (sig === lastShortcutsSig) return;
       lastShortcutsSig = sig;
+      deckShortcuts = shortcuts || [];
       const grid = document.getElementById('deckGrid');
       grid.textContent = '';
       if (!shortcuts || !shortcuts.length) {
         const empty = document.createElement('div');
-        empty.className = 'glass';
-        empty.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;justify-content:center;padding:20px;color:var(--pd-muted);font-size:13px;font-weight:600;text-align:center;';
-        empty.textContent = 'Nenhum atalho configurado. Use as configurações no computador para adicionar aplicativos.';
+        empty.className = 'rd-empty';
+        empty.textContent = 'Nenhum atalho configurado. Use o Studio no computador para adicionar aplicativos.';
         grid.appendChild(empty);
+        renderMediaQuick();
         return;
       }
       for (const sc of shortcuts) {
-        const th = themeForShortcut(sc);
-        const card = document.createElement('div');
-        card.className = 'glass tactile deck-item';
-        if (th.danger) card.style.borderColor = 'rgba(239,68,68,0.5)';
-        card.onclick = () => runShortcut(sc.id, sc.label);
-
-        const sq = document.createElement('div');
-        sq.className = 'squircle deck-icon-box';
-        sq.style.background = th.bg;
-        sq.style.position = 'relative';
-        sq.style.display = 'flex';
-        sq.style.alignItems = 'center';
-        sq.style.justifyContent = 'center';
-        sq.style.overflow = 'hidden';
-
-        const svgWrap = document.createElement('div');
-        svgWrap.style.cssText = 'width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;';
-        svgWrap.innerHTML = th.fill
-          ? `<svg viewBox="0 0 24 24" fill="#ffffff" style="width: 50%; height: 50%;">${th.svg}</svg>`
-          : `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 50%; height: 50%;">${th.svg}</svg>`;
-        sq.appendChild(svgWrap);
-
-        if (sc.id) {
-          const img = document.createElement('img');
-          img.alt = sc.label || '';
-          img.style.cssText = 'position: absolute; width: 62%; height: 62%; object-fit: contain; pointer-events: none; display: none;';
-          img.onload = () => {
-            svgWrap.style.display = 'none';
-            img.style.display = 'block';
-          };
-          img.onerror = () => {
-            img.remove();
-          };
-          sq.appendChild(img);
-          authImageUrl(`/api/shortcuts/icon?id=${encodeURIComponent(sc.id)}&v=${encodeURIComponent(sc.iconRev ?? '0')}`)
-            .then((u) => { if (u) img.src = u; else img.remove(); })
-            .catch(() => img.remove());
-        }
-
-        const lbl = document.createElement('span');
-        lbl.className = 'deck-label';
-        if (th.danger) lbl.style.color = '#fca5a5';
-        lbl.textContent = sc.label || sc.id;
-
-        card.appendChild(sq);
-        card.appendChild(lbl);
-        grid.appendChild(card);
+        grid.appendChild(buildKey(sc, () => runShortcut(sc.id, sc.label)));
       }
+      const sub = document.getElementById('deckSub');
+      if (sub) sub.textContent = `${shortcuts.length} ${shortcuts.length === 1 ? 'tecla' : 'teclas'} · toque para executar no PC`;
+      renderMediaQuick();
+    }
+
+    // cor sólida de um fundo (o primeiro #hex de um degradê) para o brilho da tecla
+    function solidOf(bg) {
+      const m = String(bg || '').match(/#[0-9a-f]{6}/gi);
+      return m ? m[m.length - 1] : '#475569';
+    }
+    function keyIcon(sc, th) {
+      const sq = document.createElement('div');
+      sq.className = 'rd-key-ic';
+      sq.style.setProperty('--bgk', th.bg);
+      const svgWrap = document.createElement('div');
+      svgWrap.style.cssText = 'display:flex;align-items:center;justify-content:center;';
+      svgWrap.innerHTML = th.fill
+        ? `<svg viewBox="0 0 24 24" fill="#ffffff">${th.svg}</svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${th.svg}</svg>`;
+      sq.appendChild(svgWrap);
+      if (sc.id) {
+        const img = document.createElement('img');
+        img.alt = sc.label || '';
+        img.style.cssText = 'position:absolute;width:62%;height:62%;object-fit:contain;pointer-events:none;display:none;';
+        sq.style.position = 'relative';
+        img.onload = () => { svgWrap.style.display = 'none'; img.style.display = 'block'; };
+        img.onerror = () => img.remove();
+        sq.appendChild(img);
+        authImageUrl(`/api/shortcuts/icon?id=${encodeURIComponent(sc.id)}&v=${encodeURIComponent(sc.iconRev ?? '0')}`)
+          .then((u) => { if (u) img.src = u; else img.remove(); })
+          .catch(() => img.remove());
+      }
+      return sq;
+    }
+    function buildKey(sc, onTap) {
+      const th = themeForShortcut(sc);
+      const card = document.createElement('div');
+      card.className = 'rd-key tactile deck-item' + (th.danger ? ' danger' : '');
+      card.style.setProperty('--c', solidOf(th.bg));
+      card.onclick = onTap;
+      card.appendChild(keyIcon(sc, th));
+      const txt = document.createElement('div');
+      txt.className = 'rd-key-txt';
+      const lbl = document.createElement('span');
+      lbl.className = 'rd-key-l deck-label';
+      lbl.textContent = sc.label || sc.id;
+      txt.appendChild(lbl);
+      if (sc.hint) {
+        const hs = document.createElement('span');
+        hs.className = 'rd-key-s';
+        hs.textContent = sc.hint;
+        txt.appendChild(hs);
+      }
+      card.appendChild(txt);
+      return card;
+    }
+
+    // Mídia parada: atalhos de música do próprio deck viram "Começar algo"
+    let deckShortcuts = [];
+    const MEDIA_WORDS = /(spotify|youtube|music|música|musica|deezer|tidal|radio|rádio|vlc|plex|apple music|winamp|foobar|podcast)/i;
+    function renderMediaQuick() {
+      const box = document.getElementById('mediaQuick');
+      if (!box) return;
+      box.textContent = '';
+      const list = deckShortcuts.filter((sc) => MEDIA_WORDS.test(`${sc.id || ''} ${sc.label || ''}`)).slice(0, 4);
+      for (const sc of list) {
+        const th = themeForShortcut(sc);
+        const b = document.createElement('div');
+        b.className = 'rd-card rd-qk tactile';
+        b.onclick = () => runShortcut(sc.id, sc.label);
+        b.appendChild(keyIcon(sc, th));
+        const t = document.createElement('div');
+        t.style.minWidth = '0';
+        const bb = document.createElement('b'); bb.textContent = sc.label || sc.id;
+        const sm = document.createElement('small'); sm.textContent = sc.hint || 'Abrir no PC';
+        t.appendChild(bb); t.appendChild(sm);
+        b.appendChild(t);
+        box.appendChild(b);
+      }
+      const go2 = document.createElement('div');
+      go2.className = 'rd-card rd-qk tactile';
+      go2.onclick = () => { const i = activeIds.indexOf('deck'); if (i >= 0) go(i); };
+      go2.innerHTML = '<div class="rd-key-ic" style="--bgk:#334155;--c:#334155"><div style="display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div></div><div style="min-width:0"><b>Todos os atalhos</b><small>Abrir a tela Atalhos</small></div>';
+      box.appendChild(go2);
     }
 
     const IS_PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
@@ -2783,6 +2960,8 @@
       r.style.setProperty('--pd-item-bg', light ? 'rgba(15,23,42,0.04)' : 'rgba(255,255,255,0.04)');
       r.style.setProperty('--pd-item-border', light ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.08)');
       r.style.setProperty('--pd-radius', radius + 'px');
+      r.style.setProperty('--rd-s2', light ? 'rgba(15,23,42,0.07)' : 'rgba(255,255,255,0.08)');
+      r.style.setProperty('--rd-dim', rgbaFromHex(pal.muted || '#94a3b8', 0.62, 'rgba(148,163,184,0.62)'));
       r.style.setProperty('--pd-shadow', light ? '0 4px 20px rgba(15,23,42,0.08)' : '0 8px 32px rgba(0,0,0,0.5)');
 
       let cssEl = document.getElementById('pdUserCss');
@@ -3100,6 +3279,7 @@
       const posEl = document.getElementById('mediaPos');
       const durEl = document.getElementById('mediaDur');
 
+      setMediaMode(!!(m && m.title), m);
       if (!m || !m.title) {
         appEl.textContent = 'Mídia';
         titleEl.textContent = 'Nada tocando no PC';
@@ -3116,7 +3296,7 @@
 
       appEl.textContent = m.app || 'Mídia';
       titleEl.textContent = m.title;
-      artistEl.textContent = [m.artist, m.album].filter(Boolean).join(' • ') || 'Reproduzindo no Computador';
+      artistEl.textContent = [m.artist, m.album].filter(Boolean).join(' · ') || 'Reproduzindo no computador';
 
       const playing = !!m.playing;
       svgPlay.style.display = playing ? 'none' : 'block';
@@ -3134,7 +3314,7 @@
           const want = m.artId;
           const noArt = () => { img.style.display = 'none'; fb.style.display = 'flex'; };
           img.onerror = noArt;
-          img.onload = () => { img.style.display = 'block'; fb.style.display = 'none'; };
+          img.onload = () => { img.style.display = 'block'; fb.style.display = 'none'; mediaArtLoaded(img); };
           fetch(`/api/art?id=${encodeURIComponent(want)}`)
             .then((r) => (r.ok ? r.blob() : null))
             .then((blob) => {
@@ -3150,7 +3330,76 @@
         lastArtId = null;
         img.style.display = 'none';
         fb.style.display = 'flex';
+        mediaArtLoaded(null);
       }
+    }
+
+    // Tocando x parado: troca a tela de Mídia e o cartão "Tocando no PC" do Início
+    let lastPlayed = null;
+    try { lastPlayed = JSON.parse(localStorage.getItem('nuvra_last_played') || 'null'); } catch (_) {}
+    function setMediaMode(has, m) {
+      const playEl = document.getElementById('mediaPlaying');
+      const idleEl = document.getElementById('mediaIdle');
+      const vol = document.getElementById('volBox');
+      const ctrl = document.querySelector('.rd-ctrl');
+      const slot = document.getElementById('idleVolSlot');
+      if (playEl) playEl.style.display = has ? '' : 'none';
+      if (idleEl) idleEl.style.display = has ? 'none' : '';
+      if (vol && slot && ctrl) {
+        if (has && vol.parentElement !== ctrl) ctrl.appendChild(vol);
+        if (!has && vol.parentElement !== slot) slot.appendChild(vol);
+      }
+      const bt = document.getElementById('mediaBarTitle');
+      const bs = document.getElementById('mediaBarSub');
+      if (bt) bt.textContent = has ? '' : 'Mídia';
+      if (bs) bs.textContent = has ? '' : 'Nada tocando agora';
+      const gm = document.getElementById('glMedia');
+      if (gm) gm.style.display = has ? '' : 'none';
+      if (has) {
+        const t = document.getElementById('glMediaT');
+        const sub = document.getElementById('glMediaS');
+        if (t) t.textContent = m.title;
+        if (sub) sub.textContent = [m.artist, m.app].filter(Boolean).join(' · ');
+        const pl = document.getElementById('glPlay'), pa = document.getElementById('glPause');
+        if (pl) pl.style.display = m.playing ? 'none' : '';
+        if (pa) pa.style.display = m.playing ? '' : 'none';
+        if (!lastPlayed || lastPlayed.title !== m.title) {
+          lastPlayed = { title: m.title, app: m.app || '' };
+          try { localStorage.setItem('nuvra_last_played', JSON.stringify(lastPlayed)); } catch (_) {}
+        }
+      } else {
+        const page = document.getElementById('pageMedia');
+        if (page) page.classList.remove('has-art');
+        const ga = document.getElementById('glMediaArt');
+        if (ga) ga.style.display = 'none';
+        const last = document.getElementById('mediaIdleLast');
+        if (last) last.textContent = lastPlayed && lastPlayed.title ? `Último: ${lastPlayed.title}${lastPlayed.app ? ' · ' + lastPlayed.app : ''}` : 'Nada tocando no PC agora';
+      }
+    }
+    // capa carregada: miniatura no Início e brilho de fundo com a cor média da capa
+    function mediaArtLoaded(img) {
+      const page = document.getElementById('pageMedia');
+      const ga = document.getElementById('glMediaArt');
+      if (!img) {
+        if (page) page.classList.remove('has-art');
+        if (ga) ga.style.display = 'none';
+        return;
+      }
+      if (ga) { ga.src = img.src; ga.style.display = 'block'; }
+      try {
+        const c = document.createElement('canvas');
+        c.width = c.height = 8;
+        const x = c.getContext('2d');
+        x.drawImage(img, 0, 0, 8, 8);
+        const px = x.getImageData(0, 0, 8, 8).data;
+        let r = 0, g = 0, b = 0;
+        for (let i = 0; i < px.length; i += 4) { r += px[i]; g += px[i + 1]; b += px[i + 2]; }
+        const n = px.length / 4;
+        if (page) {
+          page.style.setProperty('--amb', `rgba(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)},0.9)`);
+          page.classList.add('has-art');
+        }
+      } catch (_) { if (page) page.classList.remove('has-art'); }
     }
 
     function updateAudioUI(a) {
@@ -3271,7 +3520,7 @@
       const bg = document.getElementById('btnModeGamer');
       if (bw) { bw.classList.toggle('on', isWork); bw.setAttribute('aria-selected', String(isWork)); }
       if (bg) { bg.classList.toggle('on', !isWork); bg.setAttribute('aria-selected', String(!isWork)); }
-      document.getElementById('hwModeTitle').textContent = isWork ? 'Telemetria do Computador' : 'Desempenho & GPU';
+      document.getElementById('hwModeTitle').textContent = 'Desempenho';
     }
     applyTeleMode(teleMode);
 
@@ -3292,7 +3541,39 @@
     let stateBusy = false;
     let lastStateOkAt = Date.now();
     let lastReconnectAt = 0;
+    // Mini-gráficos do último minuto (CPU, ping, GPU, download): só no celular, sem pedir nada novo ao PC
+    const SPARK = { cpu: [], ping: [], gpu: [], net: [] };
+    function pushSpark(k, v) {
+      const a = SPARK[k];
+      a.push(v === null || v === undefined || Number.isNaN(v) ? null : Number(v));
+      while (a.length > 40) a.shift();
+    }
+    function sparkPath(el, arr, color, max) {
+      if (!el) return;
+      const vals = arr.filter((v) => v !== null);
+      if (vals.length < 2) { el.innerHTML = ''; return; }
+      const top = max || Math.max(...vals) * 1.25 || 1;
+      const w = 300, h = 100, n = 40;
+      const pts = [];
+      arr.forEach((v, i) => { if (v !== null) pts.push([((n - arr.length + i) / (n - 1)) * w, h - Math.min(1, v / top) * h * 0.9]); });
+      const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      const id = 'sg' + el.id;
+      el.innerHTML = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>`
+        + `<path d="${d} L${pts[pts.length - 1][0].toFixed(1)},${h} L${pts[0][0].toFixed(1)},${h}Z" fill="url(#${id})"/>`
+        + `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+    }
+    function drawSparks() {
+      const cs = getComputedStyle(document.documentElement);
+      const ac = cs.getPropertyValue('--pd-accent').trim() || '#2dd4bf';
+      const ck = cs.getPropertyValue('--pd-clock').trim() || '#86efac';
+      sparkPath(document.getElementById('cpuSpark'), SPARK.cpu, ac, 100);
+      sparkPath(document.getElementById('pingSpark'), SPARK.ping, ck, 0);
+      sparkPath(document.getElementById('gpuSpark'), SPARK.gpu, ac, 100);
+      sparkPath(document.getElementById('netSpark'), SPARK.net, ck, 0);
+    }
+
     function markStateFailure() {
+      document.documentElement.classList.add('rd-offline');
       const netStatusEl = document.getElementById('netStatus');
       netStatusEl.textContent = 'PC offline';
       netStatusEl.classList.remove('status-ok');
@@ -3353,10 +3634,10 @@
           const tot = Number(pc.ramTotalGb);
           const pct = Math.round((used / tot) * 100);
           const avail = Math.max(0, tot - used).toFixed(1);
-          document.getElementById('ramUsed').textContent = `${used.toFixed(1)} GB`;
+          document.getElementById('ramUsed').textContent = `${used.toFixed(1)}`;
           document.getElementById('ramLoad').textContent = `${pct}%`;
           document.getElementById('ramBar').style.width = `${pct}%`;
-          document.getElementById('ramTotal').textContent = `De ${tot.toFixed(1)} GB Total`;
+          document.getElementById('ramTotal').textContent = `de ${tot.toFixed(1)} GB`;
           document.getElementById('ramAvail').textContent = `${avail} GB`;
           document.getElementById('gRam').textContent = `${used.toFixed(1)}/${tot.toFixed(1)} GB`;
           setHigh('cardRam', pct >= 85);
@@ -3371,12 +3652,22 @@
           document.getElementById('diskName').textContent = `${dk.name || 'C:'}`;
           document.getElementById('diskFree').textContent = `${Math.round(free)} GB`;
           document.getElementById('diskBar').style.width = `${pct}%`;
-          document.getElementById('diskTotal').textContent = `Livres de ${Math.round(tot)} GB`;
-          document.getElementById('diskPct').textContent = `${pct}% Ocupado`;
+          document.getElementById('diskTotal').textContent = `${Math.round(tot)} GB`;
+          document.getElementById('diskPct').textContent = `${pct}%`;
           setHigh('cardDisk', pct >= 90);
         }
 
         document.getElementById('pcUptime').textContent = fmtUptime(pc.uptimeSec);
+        document.documentElement.classList.remove('rd-offline');
+        const hwSub = document.getElementById('hwSub');
+        if (hwSub) hwSub.textContent = [d.host, pc.uptimeSec ? `ativo há ${fmtUptime(pc.uptimeSec)}` : ''].filter(Boolean).join(' · ');
+        const cpuT = document.getElementById('cpuTemp');
+        if (cpuT) {
+          const t = pc.cpuTemp;
+          cpuT.style.display = t !== null && t !== undefined ? '' : 'none';
+          if (t !== null && t !== undefined) { cpuT.textContent = `${Math.round(t)}°C`; cpuT.classList.toggle('hot', t >= 85); }
+        }
+        pushSpark('cpu', cpuPct);
         const netStatusEl = document.getElementById('netStatus');
         const ms = ping.ms !== undefined && ping.ms !== null ? Math.round(ping.ms) : null;
         const lossPct = ping.lossPct !== undefined && ping.lossPct !== null ? Math.round(Number(ping.lossPct)) : null;
@@ -3386,7 +3677,10 @@
         netStatusEl.classList.toggle('status-off', noInternet);
         netStatusEl.classList.toggle('status-ok', !noInternet);
         document.getElementById('netPing').textContent = ms !== null ? `Internet ${ms} ms` : (noInternet ? 'Ping sem resposta' : 'Rede local ativa');
-        document.getElementById('netLoss').textContent = lossPct ? `${lossPct}% perda` : 'OK';
+        document.getElementById('netLoss').textContent = lossPct ? `${lossPct}% de perda` : 'sem perda';
+        const npb = document.getElementById('netPingBig');
+        if (npb) { npb.textContent = ms !== null ? `${ms} ` : '-- '; const u = document.createElement('small'); u.textContent = 'ms'; npb.appendChild(u); }
+        pushSpark('ping', ms);
         const netBarEl = document.getElementById('netBar');
         if (netBarEl) {
           netBarEl.classList.toggle('is-off', noInternet);
@@ -3400,7 +3694,7 @@
         const gpuParts = [];
         if (gpu.temp !== null && gpu.temp !== undefined) gpuParts.push(`${Math.round(gpu.temp)}°C`);
         if (gpu.util !== null && gpu.util !== undefined) gpuParts.push(`${Math.round(gpu.util)}%`);
-        document.getElementById('gpuMain').textContent = gpuParts.length ? gpuParts.join(' • ') : '--';
+        document.getElementById('gpuMain').textContent = gpu.util !== null && gpu.util !== undefined ? `${Math.round(gpu.util)}%` : (gpuParts.length ? gpuParts.join(' · ') : '--');
         const gpuUtil = Math.min(100, Math.round(gpu.util || 0));
         document.getElementById('gpuBar').style.width = `${gpuUtil}%`;
         setHigh('cardGpu', gpuUtil >= 85 || (gpu.temp !== null && gpu.temp !== undefined && gpu.temp >= 82));
@@ -3409,6 +3703,17 @@
 
         document.getElementById('netDown').textContent = fmtRate(pc.netDownBps);
         document.getElementById('netUp').textContent = fmtRate(pc.netUpBps);
+        const ndw = document.getElementById('netDownW'); if (ndw) ndw.textContent = fmtRate(pc.netDownBps);
+        const nuw = document.getElementById('netUpW'); if (nuw) nuw.textContent = fmtRate(pc.netUpBps);
+        pushSpark('net', Number(pc.netDownBps || 0));
+        pushSpark('gpu', gpu.util !== null && gpu.util !== undefined ? Number(gpu.util) : null);
+        const gtc = document.getElementById('gpuTempChip');
+        if (gtc) {
+          const t = gpu.temp;
+          gtc.style.display = t !== null && t !== undefined ? '' : 'none';
+          if (t !== null && t !== undefined) { gtc.textContent = `${Math.round(t)}°C`; gtc.classList.toggle('hot', t >= 82); }
+        }
+        drawSparks();
         const netRateBar = document.getElementById('netRateBar');
         if (netRateBar) {
           const bps = Math.max(0, Number(pc.netDownBps || 0));
@@ -3446,6 +3751,13 @@
 
     // ---------------------------------------------------------------- Pomodoro & Foco
     const POMO_C = 326.73;
+    (function pomoTicks() {
+      const g = document.getElementById('pomoTicks');
+      if (!g) return;
+      let h = '';
+      for (let i = 0; i < 60; i++) h += `<line x1="60" y1="1.5" x2="60" y2="${i % 5 ? 3.5 : 5.5}" stroke="var(--rd-dim)" stroke-opacity="${i % 5 ? 0.35 : 0.8}" stroke-width="1" transform="rotate(${i * 6} 60 60)"/>`;
+      g.innerHTML = h;
+    })();
     let pomo = { min: 25, phase: 'FOCO', total: 1500, remain: 1500, running: false, endAt: 0 };
     let pomoTimer = 0;
     function pomoTodayKey() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
@@ -3470,11 +3782,19 @@
         : (pomo.remain < pomo.total ? 'Continuar' : (isFocus ? 'Iniciar Foco' : 'Iniciar Pausa'));
       document.querySelectorAll('#pomoPresets .pomo-pre').forEach((b) => b.classList.toggle('on', Number(b.dataset.min) === pomo.min));
       const st = pomoStats();
-      const filled = st.count > 0 && st.count % 4 === 0 ? 4 : st.count % 4;
       const dots = document.getElementById('pomoDots');
       dots.textContent = '';
-      for (let i = 0; i < 4; i++) { const el = document.createElement('i'); if (i < filled) el.className = 'on'; dots.appendChild(el); }
-      document.getElementById('pomoCount').textContent = `${st.count} • ${st.min} min`;
+      const slots = Math.max(8, Math.ceil(st.count / 4) * 4);
+      for (let i = 0; i < slots; i++) { const el = document.createElement('i'); if (i < st.count) el.className = 'on'; dots.appendChild(el); }
+      const hh = Math.floor(st.min / 60), mm = st.min % 60;
+      const pc = document.getElementById('pomoCount');
+      pc.textContent = hh ? `${hh}h ${String(mm).padStart(2, '0')}min ` : `${mm} min `;
+      const sm = document.createElement('small'); sm.textContent = 'de foco'; pc.appendChild(sm);
+      const ends = document.getElementById('pomoEnds');
+      if (ends) {
+        if (pomo.running) { const e = new Date(pomo.endAt); ends.textContent = `termina às ${String(e.getHours()).padStart(2, '0')}:${String(e.getMinutes()).padStart(2, '0')}`; }
+        else ends.textContent = pomo.remain < pomo.total ? 'pausado' : 'pronto para começar';
+      }
       document.getElementById('pomoCycle').textContent = `Ciclo ${(st.count % 4) + 1} de 4`;
     }
     function pomoStop() { clearInterval(pomoTimer); pomoTimer = 0; }
@@ -3610,76 +3930,84 @@
         const now = Date.now();
         const events = (d.events || []).filter((e) => (e.end || e.start) >= now).sort((a, b) => a.start - b.start);
 
-        // Atualiza linha do StandBy (Tela 1) — Mostra apenas se houver compromisso real
+        // Início: linha antiga (oculta) e cartão "Próximo"
         const statusEl = document.getElementById('standbyStatusText');
-        const statusBox = document.getElementById('standbyStatus');
+        const gn = document.getElementById('glNext');
         if (events.length) {
           const next = events[0];
           const rel = getEventRelative(next.start, next.allDay);
           const isOngoing = !next.allDay && next.start <= now && (next.end || next.start) > now;
-          const prefix = isOngoing ? 'Agora' : rel.label;
-          statusEl.textContent = `${prefix} • ${next.title}`;
-          if (statusBox) statusBox.style.display = 'flex';
+          statusEl.textContent = `${isOngoing ? 'Agora' : rel.label} • ${next.title}`;
+          if (gn) {
+            const mins = Math.round((next.start - now) / 60000);
+            let k = 'Próximo';
+            if (isOngoing) k = 'Agora';
+            else if (!next.allDay && mins < 60) k = `Próximo · em ${Math.max(1, mins)} min`;
+            else if (!next.allDay && rel.diffDays === 0) k = `Próximo · em ${Math.floor(mins / 60)} h${mins % 60 ? ' ' + (mins % 60) + ' min' : ''}`;
+            else k = `Próximo · ${rel.tag.charAt(0) + rel.tag.slice(1).toLowerCase()}`;
+            document.getElementById('glNextK').textContent = k;
+            document.getElementById('glNextT').textContent = next.title;
+            const span = next.allDay ? 'Dia todo' : `${fmtTime(next.start)}${next.end ? ' – ' + fmtTime(next.end) : ''}`;
+            document.getElementById('glNextS').textContent = [span, next.location].filter(Boolean).join(' · ');
+            gn.style.display = '';
+          }
         } else {
           statusEl.textContent = '';
-          if (statusBox) statusBox.style.display = 'none';
+          if (gn) gn.style.display = 'none';
         }
 
-        // Atualiza coluna Agenda (Tela 6) — Lista os compromissos futuros no estilo do tema ativo
+        // Agenda: linha do tempo agrupada por dia
         document.getElementById('calCount').textContent = `${events.length} evento${events.length === 1 ? '' : 's'}`;
         const list = document.getElementById('agendaList');
         list.textContent = '';
         if (!events.length) {
           const empty = document.createElement('div');
           empty.className = 'af-empty';
-          const ico = document.createElement('div');
-          ico.className = 'af-empty-ico';
-          ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 15l2 2 4-4"/></svg>';
           const et = document.createElement('div');
           et.className = 'af-empty-title';
           et.textContent = 'Agenda livre';
           const es = document.createElement('div');
           es.className = 'af-empty-sub';
           es.textContent = 'Nenhum compromisso próximo';
-          empty.appendChild(ico);
           empty.appendChild(et);
           empty.appendChild(es);
           list.appendChild(empty);
           return;
         }
+        let lastDay = null;
         for (let i = 0; i < Math.min(events.length, 25); i++) {
           const ev = events[i];
           const isNext = (i === 0);
           const isOngoing = !ev.allDay && ev.start <= now && (ev.end || ev.start) > now;
           const rel = getEventRelative(ev.start, ev.allDay);
-          const row = document.createElement('div');
-          row.className = 'cal-item' + (isNext ? ' is-next' : '');
-
-          const meta = document.createElement('div');
-          meta.className = 'cal-meta';
-
-          const dateTag = document.createElement('span');
-          dateTag.className = 'cal-time';
-          dateTag.textContent = `${rel.tag} • ${rel.timeStr}`;
-          meta.appendChild(dateTag);
-
-          if (isNext) {
-            const nextBadge = document.createElement('span');
-            nextBadge.className = 'cal-badge';
-            nextBadge.textContent = isOngoing ? 'AGORA' : 'PRÓXIMO';
-            meta.appendChild(nextBadge);
+          if (rel.tag !== lastDay) {
+            lastDay = rel.tag;
+            const sep = document.createElement('div');
+            sep.className = 'rd-daysep';
+            sep.textContent = rel.diffDays === 0 ? 'Hoje' : rel.diffDays === 1 ? 'Amanhã' : rel.tag;
+            list.appendChild(sep);
           }
-
+          const row = document.createElement('div');
+          row.className = 'rd-ev' + (isNext ? ' is-next' : '');
+          const tm = document.createElement('div');
+          tm.className = 'rd-ev-tm';
+          let when = rel.timeStr;
+          if (isNext) {
+            const mins = Math.round((ev.start - now) / 60000);
+            if (isOngoing) when += ' · agora';
+            else if (!ev.allDay && mins < 120) when += ` · em ${mins < 60 ? Math.max(1, mins) + ' min' : Math.floor(mins / 60) + ' h'}`;
+          }
+          tm.textContent = when;
           const title = document.createElement('div');
-          title.className = 'cal-title';
+          title.className = 'rd-ev-t';
           title.textContent = ev.title;
-
-          row.appendChild(meta);
+          row.appendChild(tm);
           row.appendChild(title);
-          if (ev.location) {
+          const extra = [ev.location, (!ev.allDay && ev.end) ? `${Math.round((ev.end - ev.start) / 60000)} min` : ''].filter(Boolean).join(' · ');
+          if (extra) {
             const loc = document.createElement('div');
-            loc.className = 'cal-loc';
-            loc.textContent = ev.location;
+            loc.className = 'rd-ev-l';
+            loc.textContent = extra;
             row.appendChild(loc);
           }
           list.appendChild(row);
@@ -3706,7 +4034,7 @@
         if (!r.ok) return;
         const d = await r.json();
         const items = d.items || [];
-        document.getElementById('feedsCount').textContent = `${items.length} ${items.length === 1 ? 'item' : 'itens'}`;
+        document.getElementById('feedsCount').textContent = `${items.length} ${items.length === 1 ? 'notícia' : 'notícias'}`;
         const list = document.getElementById('feedsList');
         list.textContent = '';
         if (!items.length) {
@@ -3727,26 +4055,22 @@
           list.appendChild(empty);
           return;
         }
-        for (const it of items.slice(0, 15)) {
-          const row = document.createElement('div');
-          row.className = 'feed-item' + (it.openable ? ' tactile' : '');
-          const meta = document.createElement('div');
-          meta.className = 'feed-meta';
-          const src = document.createElement('span');
-          src.className = 'feed-src';
-          src.textContent = it.source || it.category || 'Feed';
-          const tm = document.createElement('span');
-          tm.className = 'feed-time';
+        items.slice(0, 15).forEach((it, idx) => {
           const relTime = fmtRel(it.published);
-          tm.textContent = it.openable ? `${relTime}${relTime ? ' ' : ''}↗` : relTime;
-          meta.appendChild(src);
-          meta.appendChild(tm);
-
-          const title = document.createElement('div');
-          title.className = 'feed-title';
-          title.textContent = it.title;
-          row.appendChild(meta);
-          row.appendChild(title);
+          const row = document.createElement('div');
+          const src = it.source || it.category || 'Feed';
+          if (idx === 0) {
+            row.className = 'rd-feat' + (it.openable ? ' tactile' : '');
+            const m = document.createElement('div'); m.className = 'rd-feat-src'; m.textContent = relTime ? `${src} · ${relTime}` : src;
+            const t = document.createElement('div'); t.className = 'rd-feat-t'; t.textContent = it.title;
+            row.appendChild(m); row.appendChild(t);
+          } else {
+            row.className = 'rd-fi' + (it.openable ? ' tactile' : '');
+            const m = document.createElement('span'); m.className = 'rd-fi-src'; m.textContent = src;
+            const t = document.createElement('span'); t.className = 'rd-fi-t'; t.textContent = it.title;
+            const ag = document.createElement('span'); ag.className = 'rd-fi-ag'; ag.textContent = relTime;
+            row.appendChild(m); row.appendChild(t); row.appendChild(ag);
+          }
           if (it.openable) {
             row.onclick = () => {
               haptic();
@@ -3755,7 +4079,7 @@
             };
           }
           list.appendChild(row);
-        }
+        });
       } catch (_) {}
     }
     fetchFeeds();
