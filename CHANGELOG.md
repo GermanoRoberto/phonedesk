@@ -16,6 +16,15 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 - **Sem cidade padrão:** instalações novas não vêm mais com Juiz de Fora fixo; o painel pede a cidade no Studio. Quem já tem uma cidade salva não muda nada. As coordenadas escolhidas na busca de cidade do Studio passam a ter prioridade sobre o nome.
 - **Bateria:** agenda, notícias e saída de áudio também deixam de consultar o PC com a tela do celular apagada e atualizam ao acender.
 
+### Novo visual (redesenho)
+- **Telas do celular redesenhadas:** barra de topo igual em todas as telas, Início como resumo (clima, próximo compromisso, o que está tocando), teclas do Stream Deck coloridas com ícone grande e subtítulo opcional, Mídia com o fundo da capa e uma tela útil quando nada toca, Desempenho com mini-gráficos e temperatura, Agenda em linha do tempo. Os pontinhos no rodapé e o arrastar continuam.
+- **Nova tela de Clima:** céu que muda com o tempo e a hora, previsão das próximas 10 horas e dos próximos 7 dias, sensação, umidade, vento e índice UV.
+- **Temas com identidade própria:** cada tema sugere um relógio que combina (dá para trocar); 3 relógios novos (Monoespaçado, Arredondado, Degradê) e 4 temas novos (Vidro Líquido, Expressivo, Brutalista, Malha Aurora). Sunset, Ocean, Solar, Cyber Violet, Gaming HUD, Vidro Líquido e Malha Aurora vêm numa versão sóbria; a versão colorida volta com a opção **Cores vibrantes**.
+- **Modo leve:** em celular fraco o painel troca desfoques por fundos fixos (automático, sempre ligado ou desligado).
+- **Botões de volume do celular:** podem trocar de tela, mudar o volume do PC ou ficar como volume do celular (Studio › Geral).
+- **Studio novo:** segue o modo claro/escuro do Windows e usa a cor de destaque do tema; edição da tecla ao lado com prévia do celular; barra de salvar; assistente de primeira execução em 3 passos (conectar o celular, cidade e tema, atalhos).
+- **Studio no idioma do computador:** tudo no mesmo idioma, em 21 idiomas, sem mistura com português. Os atalhos que vêm prontos (Navegador, Arquivos…) aparecem traduzidos enquanto não forem renomeados, no Studio e no celular.
+
 ### Design
 - **Home sem cidade:** some o sol e o "--°"; fica só o aviso "Defina a cidade no Studio". O ícone e a temperatura voltam quando o clima chega.
 - **Card Rede:** com o PC conectado mas sem internet, mostra "Sem internet" em vermelho em vez de "ONLINE" ao lado de "100% LOSS". A latência aparece como "Internet 12 ms", a perda como "x% perda", e o PC fora do ar como "PC offline".
