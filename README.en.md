@@ -7,7 +7,7 @@
 
 ![Nuvra Dock going through its screens](docs/screenshots/demo.gif)
 
-**Current version: Nuvra 1.0** ([what changed](CHANGELOG.md)) · [Download](https://github.com/GermanoRoberto/phonedesk/releases/latest)
+**Current version: Nuvra 1.0** ([what changed](CHANGELOG.md)) · [Download](https://github.com/GermanoRoberto/phonedesk/releases/latest) · [Website](https://phonedesk-site.vercel.app/en/)
 
 > The phone panel is currently in Portuguese. The Studio (settings on the computer) opens in your system language, in 21 languages.
 
