@@ -95,6 +95,7 @@ public static class Lan
         || path.StartsWithSegments("/api/state") || path.StartsWithSegments("/api/config") || path.StartsWithSegments("/api/art")
         || path.StartsWithSegments("/api/media") || path.StartsWithSegments("/api/volume") || path.StartsWithSegments("/api/run")
         || path.StartsWithSegments("/api/shortcuts/icon") || path == "/api/wallpaper"
+        || path == "/api/games/now" || path == "/api/games/now/cover"
         || path.StartsWithSegments("/api/calendar") || path.StartsWithSegments("/api/feeds")
         || path == "/api/open-settings" || path == "/api/pair/claim" || path == "/api/wake/macs" || IsWebhook(path);
 

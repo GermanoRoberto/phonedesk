@@ -114,6 +114,7 @@ AddMonitor<ObsMonitor>(builder.Services);
 AddMonitor<DiscordMonitor>(builder.Services);
 AddMonitor<SteamMonitor>(builder.Services);
 builder.Services.AddSingleton<SteamLibrary>();
+builder.Services.AddSingleton<GameNow>();
 builder.Services.AddSingleton<WeatherService>();
 builder.Services.AddSingleton(sp => new LyricsService(sp.GetRequiredService<ConfigStore>(), sp.GetRequiredService<ILogger<LyricsService>>()));
 AddMonitor<BatteryMonitor>(builder.Services);
@@ -1220,6 +1221,15 @@ app.MapGet("/api/steam/avatar", async (string id, SteamMonitor steam, Cancellati
 // Steam library from Steam's own files on this computer (no API key, no account): installed games, covers, the game
 // being played. Nothing is read while no Steam library widget is on an enabled page.
 app.MapGet("/api/steam/library", (SteamLibrary library) => Results.Json(library.View()));
+// "Playing now" on the phone's Game screen: the game running on this computer (Steam, Epic, Xbox app), and its cover.
+// The cover is always the running game's own, so the phone sends no id or path.
+app.MapGet("/api/games/now", (GameNow games) => Results.Json(games.View()));
+app.MapGet("/api/games/now/cover", (GameNow games, HttpResponse res) =>
+{
+    if (games.Cover() is not { } cover) return Results.NotFound();
+    res.Headers.CacheControl = "private, max-age=300";
+    return Results.File(cover.Bytes, cover.Type);
+});
 // The installed games (id and name) for the widget's favorites picker in settings. Not in Lan.cs: the computer only.
 app.MapGet("/api/steam/games", (SteamLibrary library) => Results.Json(library.Installed()));
 // A cover from Steam's appcache/librarycache, for an installed app id only (SteamLibrary.FindCover checks the path).
