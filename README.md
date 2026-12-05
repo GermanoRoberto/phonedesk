@@ -2,62 +2,70 @@
 
 **Português** | [English](README.en.md)
 
-> **Transforme qualquer smartphone ou tablet Android em um Smart Desk Panel e Stream Deck interativo para Windows, macOS (Apple Silicon, Intel e Hackintosh) e Linux.**  
-> **Sem nuvem própria, sem conta e sem telemetria:** controle direto via cabo USB/ADB ou na sua rede local/Tailscale.
+> **Seu celular Android velho vira um painel de mesa para o computador:** relógio e clima, atalhos estilo Stream Deck, controle de música, desempenho do PC, agenda e notícias.  
+> Funciona com **Windows, macOS e Linux**, pelo cabo USB ou pelo Wi-Fi. **Sem conta, sem nuvem e sem coleta de dados.**
 
-![Nuvra Dock Demo](docs/screenshots/demo.gif)
+![Nuvra Dock passando pelas telas](docs/screenshots/demo.gif)
+
+**Versão atual: Nuvra 1.0** ([o que mudou](CHANGELOG.md)) · [Baixar](https://github.com/GermanoRoberto/phonedesk/releases/latest)
 
 ---
 
-## O que o Nuvra Dock faz
+## O que ele faz
 
-- **Home Modular:** Relógios personalizáveis, previsão do tempo local e alertas meteorológicos em tempo real.
-- **Stream Deck Universal:** Abra aplicativos, sites, scripts e atalhos do computador com ícones nativos extraídos automaticamente.
-- **Mídia & Volume:** Controle de reprodução, capa do álbum, barra de progresso e volume do sistema (SMTC/CoreAudio/PipeWire).
-- **Pomodoro & Foco:** Temporizador persistente com ciclos de foco/pausa e estatísticas diárias.
-- **Telemetria de Hardware:** CPU, RAM, GPU (uso, temperatura, VRAM, watts, clock), discos e latência de rede em tempo real.
-- **Agenda & Feeds RSS:** Próximos compromissos via `.ics` e notícias locais/globais em tempo real.
-- **StandBy Puro:** Modo noturno OLED com controle real de brilho, mesmo com o PC desligado.
-- **Nuvra Dock Studio:** Central web local (`http://127.0.0.1:8765/`) com motor de temas, pré-visualização ao vivo e papel de parede ajustável.
+- **Início:** relógio grande (11 estilos, 4 layouts), clima do dia, próximo compromisso e o que está tocando no PC, tudo numa tela só.
+- **Clima:** céu que muda com o tempo e a hora, próximas 10 horas, próximos 7 dias, sensação, umidade, vento e índice UV.
+- **Stream Deck:** teclas grandes e coloridas que abrem programas, sites, pastas, atalhos de teclado e macros no computador. O ícone do programa vem sozinho.
+- **Mídia:** capa do álbum, barra de progresso, play/pausa, faixa anterior e próxima e o volume do PC.
+- **Desempenho:** CPU, memória, GPU (uso, temperatura, VRAM), disco, rede e ping com mini-gráficos. No modo **Jogo**, mostra qual jogo está rodando (Steam, Epic Games e Xbox/Game Pass) e há quanto tempo.
+- **Pomodoro:** ciclos de foco e pausa com a contagem do dia.
+- **Agenda e notícias:** compromissos do seu calendário (`.ics`) em linha do tempo e manchetes dos seus feeds RSS.
+- **StandBy:** com o PC desligado ou à noite, vira um relógio escuro e discreto, próprio para tela OLED.
+- **Studio:** a central de ajustes no navegador do computador (`http://127.0.0.1:8765/`), no idioma do seu sistema (21 idiomas), com prévia do celular ao vivo.
+- **28 temas** com identidade própria, opção de cores vibrantes, efeito vidro líquido e modo leve para celulares mais fracos.
+- **Atualiza sozinho:** o agente do PC baixa as versões novas e instala o app no celular pelo cabo ou pelo Wi-Fi.
 
 ---
 
 ## Compatibilidade
 
-| Plataforma | Arquiteturas | Recursos Nativos Suportados |
+| Plataforma | Pacote | O que funciona |
 | :--- | :--- | :--- |
-| **Windows 10 / 11** | `win-x64` | System Tray, SMTC Media, CoreAudio/WASAPI, PerformanceCounters, Descoberta de Programas, Auto-Start, Auto-ADB + Wi-Fi Fallback |
-| **macOS 12+ & Hackintosh** | `osx-arm64`, `osx-x64` | LaunchAgent, Mach CPU & `vm_stat` RAM, Áudio/Mídia (`osascript`), Ícones `.app` (`.icns` via `sips`), Lock Sync, Auto-ADB + Wi-Fi Fallback |
-| **Linux** | `linux-x64`, `linux-arm64` | Systemd User, `/proc` Telemetry, PipeWire/PulseAudio (`wpctl`/`pactl`), Ícones `.desktop`, Auto-ADB + Wi-Fi Fallback |
-| **Android 7.0+ (API 24+)** | Qualquer aparelho | Kiosk Fullscreen Imersivo, `FLAG_KEEP_SCREEN_ON`, StandBy Puro com Dimming Real, Conexão Híbrida USB + Wi-Fi Fallback |
+| **Windows 10 / 11** | `win-x64` | Tudo: ícone na bandeja, mídia, volume, desempenho com GPU, detecção de programas e jogos, início automático, atalhos no menu Iniciar |
+| **macOS 12+** | `osx-arm64`, `osx-x64` | Mídia e volume, desempenho, ícones dos apps, início automático |
+| **Linux** | `linux-x64`, `linux-arm64` | Mídia (`playerctl`) e volume (PipeWire/PulseAudio), desempenho, ícones `.desktop`, início automático (systemd) |
+| **Android 7.0 ou mais novo** | qualquer aparelho | Tela cheia, tela sempre acesa, StandBy com brilho reduzido de verdade, cabo USB ou Wi-Fi |
 
 ---
 
-## Vitrine de Funcionalidades
+## As telas
 
-### 1. Home — Relógios Modulares, Clima & Alertas
-![Home - Relógio e Clima com Alertas](docs/screenshots/01-standby.png)
+### Início
+![Início: relógio, clima, próximo compromisso e música](docs/screenshots/01-inicio.png)
 
-### 2. Stream Deck — Gaveta Universal de Programas
-![Stream Deck - Gaveta Padrão](docs/screenshots/02-stream-deck.png)
+### Clima
+![Clima: previsão por hora e da semana](docs/screenshots/02-clima.png)
 
-### 3. Mídia & Controle de Volume
-![Controle de Mídia e Volume](docs/screenshots/03-media-volume.png)
+### Stream Deck
+![Stream Deck: teclas de atalho](docs/screenshots/03-stream-deck.png)
 
-### 4. Pomodoro & Foco
-![Pomodoro e Foco](docs/screenshots/08-pomodoro.png)
+### Mídia
+![Mídia: capa, controles e volume](docs/screenshots/04-midia.png)
 
-### 5. Telemetria de Hardware em Tempo Real
-![Telemetria de Hardware](docs/screenshots/04-hardware.png)
+### Desempenho no modo Jogo
+![Desempenho: jogo rodando, GPU, CPU, ping e rede](docs/screenshots/06-desempenho-jogo.png)
 
-### 6. Agenda & Feeds RSS
-![Agenda e Feeds RSS](docs/screenshots/05-agenda-feeds.png)
+### Pomodoro
+![Pomodoro](docs/screenshots/05-pomodoro.png)
 
-### 7. StandBy Puro
-![StandBy Puro](docs/screenshots/09-standby-puro.png)
+### Agenda e notícias
+![Agenda e notícias](docs/screenshots/07-agenda-noticias.png)
 
-### 8. Nuvra Dock Studio & Motor de Temas
-![Motor de Temas e Personalização](docs/screenshots/07-themes-studio.png)
+### StandBy
+![StandBy noturno](docs/screenshots/08-standby.png)
+
+### Studio (no computador)
+![Studio: edição dos atalhos com prévia do celular](docs/screenshots/09-studio.png)
 
 ---
 
@@ -123,7 +131,7 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
 ## Atualização e Desinstalação
 
 ### Atualizar
-Abra o Studio (`http://127.0.0.1:8765/`) em **Geral › Atualizações** e clique em atualizar (ou rode novamente o instalador oficial, que valida o `SHA256SUMS-*.txt` obrigatoriamente e aborta em qualquer divergência).
+O agente procura versões novas sozinho. Em **Studio › Geral › Atualizações** você atualiza com um clique ou liga a **atualização automática**; o app do celular é atualizado junto, pelo cabo ou pelo Wi-Fi. Rodar de novo o instalador também atualiza (ele confere o `SHA256SUMS-*.txt` e para em qualquer divergência).
 
 ### Desinstalar completamente (com remoção de autostart)
 Use `--purge` / `-Purge` apenas se quiser apagar também `config.json` e chaves locais:
@@ -131,7 +139,7 @@ Use `--purge` / `-Purge` apenas se quiser apagar também `config.json` e chaves 
 - **Windows (PowerShell):**
   ```powershell
   & "$env:LOCALAPPDATA\NuvraDock\app\NuvraDockAgent.exe" --uninstall
-  # ou via script (remove autostart Startup\NuvraDock.lnk, binarios e ADB):
+  # ou via script (remove os atalhos do menu Iniciar, da Area de Trabalho e da inicializacao, os binarios e o ADB):
   .\install.ps1 -Uninstall
   # adicione -Purge para apagar tambem %APPDATA%\NuvraDock
   ```

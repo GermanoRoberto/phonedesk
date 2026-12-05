@@ -2,34 +2,54 @@
 
 [Português](README.md) | **English**
 
-> **Turn any Android smartphone or tablet into an interactive Smart Desk Panel and Stream Deck for Windows, macOS (Apple Silicon, Intel, and Hackintosh), and Linux.**  
-> **No proprietary cloud, no account, and no telemetry:** runs directly over USB/ADB or your local Wi-Fi / Tailscale network.
+> **Your old Android phone becomes a desk panel for your computer:** clock and weather, Stream Deck style shortcuts, music controls, PC performance, calendar and news.  
+> Works with **Windows, macOS and Linux**, over a USB cable or Wi-Fi. **No account, no cloud and no data collection.**
 
-![Nuvra Dock Demo](docs/screenshots/demo.gif)
+![Nuvra Dock going through its screens](docs/screenshots/demo.gif)
+
+**Current version: Nuvra 1.0** ([what changed](CHANGELOG.md)) · [Download](https://github.com/GermanoRoberto/phonedesk/releases/latest)
+
+> The phone panel is currently in Portuguese. The Studio (settings on the computer) opens in your system language, in 21 languages.
 
 ---
 
-## Features
+## What it does
 
-- **Modular Home Screen:** Customizable clock styles and layouts, local weather, and severe weather alerts.
-- **Universal Stream Deck:** Launch PC apps, websites, scripts, and shortcuts with automatically extracted native icons.
-- **Media & System Volume:** Playback controls, album art, progress bar, and native system volume (SMTC / CoreAudio / PipeWire).
-- **Pomodoro & Focus:** Persistent focus/break timer with daily session stats.
-- **Live Hardware Telemetry:** Real-time CPU, RAM, GPU (load, temperature, VRAM, watts, clock), storage, and network latency.
-- **Calendar & RSS Feeds:** Upcoming `.ics` events and live RSS news feeds.
-- **Pure StandBy:** OLED night mode with real screen dimming, working even when the PC is off.
-- **Nuvra Dock Studio:** Local web control center (`http://127.0.0.1:8765/`) with live theme preview, custom CSS, and adjustable wallpaper framing.
+- **Home:** a big clock (11 styles, 4 layouts), today's weather, your next event and what is playing on the PC, all on one screen.
+- **Weather:** a sky that changes with the weather and time of day, the next 10 hours, the next 7 days, feels-like, humidity, wind and UV index.
+- **Stream Deck:** big, colorful keys that open programs, websites, folders, keyboard shortcuts and macros on the computer. The program's icon is picked up automatically.
+- **Media:** album art, progress bar, play/pause, previous and next track, and the PC volume.
+- **Performance:** CPU, memory, GPU (load, temperature, VRAM), disk, network and ping with mini charts. In **Game** mode it shows which game is running (Steam, Epic Games and Xbox/Game Pass) and for how long.
+- **Pomodoro:** focus and break cycles with today's count.
+- **Calendar and news:** events from your calendar (`.ics`) on a timeline and headlines from your RSS feeds.
+- **StandBy:** with the PC off or at night it turns into a dark, quiet clock, made for OLED screens.
+- **Studio:** the settings hub in your computer's browser (`http://127.0.0.1:8765/`), with a live phone preview.
+- **28 themes** with their own identity, a vibrant colors option, a liquid glass effect and a lite mode for slower phones.
+- **Updates itself:** the PC agent downloads new versions and installs the phone app over USB or Wi-Fi.
 
 ---
 
 ## Platform Support
 
-| Platform | Architectures | Native Capabilities |
+| Platform | Package | What works |
 | :--- | :--- | :--- |
-| **Windows 10 / 11** | `win-x64` | System Tray, SMTC Media, CoreAudio/WASAPI, PerformanceCounters, App Discovery, Auto-Start, Auto-ADB + Wi-Fi Fallback |
-| **macOS 12+ & Hackintosh** | `osx-arm64`, `osx-x64` | LaunchAgent, Mach CPU & `vm_stat` RAM, Audio/Media (`osascript`), `.app` Icons (`.icns` via `sips`), Lock Sync, Auto-ADB + Wi-Fi Fallback |
-| **Linux** | `linux-x64`, `linux-arm64` | Systemd User, `/proc` Telemetry, PipeWire/PulseAudio (`wpctl`/`pactl`), `.desktop` Icons, Auto-ADB + Wi-Fi Fallback |
-| **Android 7.0+ (API 24+)** | Any device | Immersive Fullscreen Kiosk, `FLAG_KEEP_SCREEN_ON`, Pure StandBy with Real Dimming, Hybrid USB + Wi-Fi Fallback |
+| **Windows 10 / 11** | `win-x64` | Everything: tray icon, media, volume, performance with GPU, program and game detection, autostart, Start menu shortcuts |
+| **macOS 12+** | `osx-arm64`, `osx-x64` | Media and volume, performance, app icons, autostart |
+| **Linux** | `linux-x64`, `linux-arm64` | Media (`playerctl`) and volume (PipeWire/PulseAudio), performance, `.desktop` icons, autostart (systemd) |
+| **Android 7.0 or newer** | any device | Fullscreen, screen kept on, StandBy with real dimming, USB cable or Wi-Fi |
+
+---
+
+## The screens
+
+| | |
+| :---: | :---: |
+| ![Home](docs/screenshots/01-inicio.png) Home | ![Weather](docs/screenshots/02-clima.png) Weather |
+| ![Stream Deck](docs/screenshots/03-stream-deck.png) Stream Deck | ![Media](docs/screenshots/04-midia.png) Media |
+| ![Performance in Game mode](docs/screenshots/06-desempenho-jogo.png) Performance (Game mode) | ![Pomodoro](docs/screenshots/05-pomodoro.png) Pomodoro |
+| ![Calendar and news](docs/screenshots/07-agenda-noticias.png) Calendar and news | ![StandBy](docs/screenshots/08-standby.png) StandBy |
+
+![Studio: editing shortcuts with a phone preview](docs/screenshots/09-studio.png)
 
 ---
 
@@ -95,7 +115,7 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
 ## Updating & Uninstalling
 
 ### Updating
-Open Studio (`http://127.0.0.1:8765/`) → **General › Updates** and apply the latest release (or re-run your platform installer, which strictly enforces `SHA256SUMS-*.txt` and aborts on any mismatch).
+The agent checks for new versions on its own. In **Studio › General › Updates** you can update with one click or turn on **automatic updates**; the phone app is updated too, over USB or Wi-Fi. Re-running the installer also updates (it checks `SHA256SUMS-*.txt` and stops on any mismatch).
 
 ### Full Uninstall (including autostart removal)
 Add `--purge` / `-Purge` only if you also want to delete `config.json` and local keys:
@@ -103,7 +123,7 @@ Add `--purge` / `-Purge` only if you also want to delete `config.json` and local
 - **Windows (PowerShell):**
   ```powershell
   & "$env:LOCALAPPDATA\NuvraDock\app\NuvraDockAgent.exe" --uninstall
-  # or via installer script (removes Startup\NuvraDock.lnk, binaries, and ADB):
+  # or via installer script (removes the Start menu, Desktop and Startup shortcuts, binaries, and ADB):
   .\install.ps1 -Uninstall
   # add -Purge to also delete %APPDATA%\NuvraDock
   ```
