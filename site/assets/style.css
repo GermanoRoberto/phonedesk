@@ -35,7 +35,7 @@ body {
   margin: 0; background: var(--bg); color: var(--text); font-family: var(--font);
   font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 .wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
 .skip { position: absolute; left: -999px; }
