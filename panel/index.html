@@ -2523,18 +2523,25 @@
         const nativeTok = (window.NuvraDockNative && typeof window.NuvraDockNative.getAuthToken === 'function')
           ? window.NuvraDockNative.getAuthToken()
           : ((window.PhoneDeskNative && typeof window.PhoneDeskNative.getAuthToken === 'function') ? window.PhoneDeskNative.getAuthToken() : null);
-        if (nativeTok) {
-          localStorage.setItem('nuvra_lan_token', nativeTok);
+        // Inside the Android app the key comes from the app (only after the agent proved who it is) and stays in memory:
+        // localStorage of http://127.0.0.1:8770 is readable by any page served there, also by another app that took the
+        // port while the USB cable was out. A copy left by an older version is removed.
+        const inApp = !!(window.NuvraDockNative || window.PhoneDeskNative);
+        let savedToken = null;
+        if (inApp) {
+          localStorage.removeItem('nuvra_lan_token');
+          savedToken = nativeTok || null;
+        } else {
+          const params = new URLSearchParams(location.search);
+          const urlToken = params.get('token');
+          if (urlToken) {
+            localStorage.setItem('nuvra_lan_token', urlToken);
+            params.delete('token');
+            const clean = location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash;
+            history.replaceState(null, '', clean);
+          }
+          savedToken = localStorage.getItem('nuvra_lan_token');
         }
-        const params = new URLSearchParams(location.search);
-        const urlToken = params.get('token');
-        if (urlToken) {
-          localStorage.setItem('nuvra_lan_token', urlToken);
-          params.delete('token');
-          const clean = location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash;
-          history.replaceState(null, '', clean);
-        }
-        const savedToken = localStorage.getItem('nuvra_lan_token');
         if (savedToken && typeof window.fetch === 'function') {
           const origFetch = window.fetch.bind(window);
           window.fetch = (input, init) => {

@@ -9,7 +9,7 @@ namespace PhoneBox.Agent;
 /// <summary>System tray icon: status, settings, logs, start with Windows, quit.</summary>
 public sealed class Tray : IHostedService
 {
-    private readonly string SettingsUrl;
+    private readonly AgentEndpoint _endpoint;
 
     private readonly IHostApplicationLifetime _life;
     private readonly AdbReverse _adb;
@@ -22,7 +22,7 @@ public sealed class Tray : IHostedService
 
     public Tray(IHostApplicationLifetime life, AdbReverse adb, AgentEndpoint endpoint, ConfigStore config)
     {
-        SettingsUrl = endpoint.SettingsUrl;
+        _endpoint = endpoint;
         _life = life;
         _adb = adb;
         _config = config;
@@ -100,7 +100,7 @@ public sealed class Tray : IHostedService
             menu.Items.Add(new ToolStripMenuItem($"PhoneDesk {AppPaths.Version}") { Enabled = false });
             menu.Items.Add(status);
             menu.Items.Add(new ToolStripSeparator());
-            var settings = new ToolStripMenuItem("", null, (_, _) => OpenUrl(SettingsUrl)) { Font = new Font(menu.Font, FontStyle.Bold) };
+            var settings = new ToolStripMenuItem("", null, (_, _) => OpenUrl(_endpoint.StudioLaunchUrl())) { Font = new Font(menu.Font, FontStyle.Bold) };
             menu.Items.Add(settings);
             // cancelled while Windows is ending the session (no adb is started then, for at most a minute): nothing to show
             var openPanel = menu.Items.Add("", null, async (_, _) => { try { await _adb.OpenPanelAsync(); } catch (OperationCanceledException) { } });
@@ -135,7 +135,7 @@ public sealed class Tray : IHostedService
                 ContextMenuStrip = menu,
                 Visible = true,
             };
-            _icon.DoubleClick += (_, _) => OpenUrl(SettingsUrl);
+            _icon.DoubleClick += (_, _) => OpenUrl(_endpoint.StudioLaunchUrl());
             _adb.StateChanged += () =>
             {
                 try { host.BeginInvoke(() => _icon.Text = Tooltip(UiCulture())); } catch { }

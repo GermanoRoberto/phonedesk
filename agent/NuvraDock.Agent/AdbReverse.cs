@@ -14,6 +14,12 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
 {
     public const string PhoneDeskActivity = "com.nuvradock.app/.MainActivity";
     public const string PanelActivity = "com.nuvradock.app/.MainActivity";
+    /// <summary>
+    /// The app's pairing entry: an activity alias that only holders of android.permission.DUMP (the adb shell) can
+    /// start. The app takes the token and the address only from this entry, never from the launcher activity, which any
+    /// other app on the phone can start.
+    /// </summary>
+    public const string PairEntryActivity = "com.nuvradock.app/.PairEntry";
     private const string LegacyPanelActivity = "net.oxog.phonebox.deskpanel/.MainActivity";
     private const string HomeAlias = "net.oxog.phonebox.deskpanel/.HomeAlias";
     private readonly HashSet<string> _homeSet = [];
@@ -49,7 +55,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         if (host is null) return $"am start -n {act}";
         var url = $"http://{host}:{lan.WebPort}/";
         var token = lan.WebRequireToken && !string.IsNullOrWhiteSpace(lan.Token) ? $" --es auth_token \"{lan.Token}\"" : "";
-        return $"am start -n {act} --es url \"{url}\"{token}";
+        return $"am start -n {PairEntryActivity} --es url \"{url}\"{token}";
     }
 
     /// <summary>An adb transport over TCP (Wi-Fi ADB, "IP:port"), not a USB serial or an emulator.</summary>

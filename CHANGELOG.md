@@ -4,6 +4,15 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
+## [Não lançado]
+
+### Segurança
+- **Studio exige a chave do Studio:** o `127.0.0.1:8765` aceitava qualquer programa local que não mandasse `Origin`/`Sec-Fetch-*`, inclusive de outra conta do computador, que podia rodar comandos como você (`/api/shortcuts/test`) ou ler o token LAN (`/api/pair`). Agora toda requisição precisa da chave em `studio.key` (cookie `HttpOnly; SameSite=Strict` ou header `X-NuvraDock-Studio`). O ícone do Nuvra Dock abre o Studio autenticado por um código de uso único; digitando o endereço, a página pede a chave. No Linux e no Windows, conexões de outra conta do SO são recusadas mesmo com a chave.
+- **Cabeçalhos do celular sem token na porta 8770:** um `GET /` sem token vindo da LAN podia marcar o celular como conectado, criar telefones falsos e trocar a versão do app (escondendo atualizações). Agora só requisições autenticadas mudam esse estado, e a lista de telefones tem limite de 64.
+- **Token do app Android:** a `MainActivity` exportada aceitava `url` e `auth_token` de qualquer app e mandava o token para qualquer porta loopback ou IP privado. Agora o token só chega pela entrada `.PairEntry` (protegida por `DUMP`, só o adb), só vai para `127.0.0.1:8770` ou o host LAN pareado, e só depois do agente provar que conhece o token (`/api/phonedesk/hello`). O painel não guarda mais o token em `localStorage` dentro do app. **Atualize agente e app juntos:** o app novo não entrega o token a um agente antigo, que não responde a prova.
+
+---
+
 ## [1.1.0] — Nuvra 1.0
 
 Primeira versão final do Nuvra Dock. O número técnico é `1.1.0` para que quem está na `1.0.9` receba a atualização sozinho (o PC e o celular comparam números, e `1.0.0` seria menor que `1.0.9`). Ela reúne o redesenho da `1.0.9` com os ajustes abaixo.
