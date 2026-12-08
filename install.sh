@@ -276,7 +276,8 @@ if [ "$OS" = "Darwin" ]; then
 EOF
   launchctl load -w "$PLIST"
   sleep 2
-  open "http://127.0.0.1:8765/" 2>/dev/null || true
+  # second launch: the running agent hands over a one-time signed-in Studio address
+  "$INSTALL_DIR/NuvraDockAgent" >/dev/null 2>&1 || true
 else
   if command -v systemctl >/dev/null 2>&1 && systemctl --user status >/dev/null 2>&1; then
     UNIT_DIR="$HOME/.config/systemd/user"
@@ -301,12 +302,13 @@ EOF
     nohup "$INSTALL_DIR/NuvraDockAgent" >/dev/null 2>&1 &
   fi
   sleep 2
-  command -v xdg-open >/dev/null 2>&1 && xdg-open "http://127.0.0.1:8765/" >/dev/null 2>&1 || true
+  # second launch: the running agent hands over a one-time signed-in Studio address
+  if command -v xdg-open >/dev/null 2>&1; then "$INSTALL_DIR/NuvraDockAgent" >/dev/null 2>&1 || true; fi
 fi
 
 echo ""
 echo "Nuvra Dock instalado e rodando!"
-echo "  Studio: http://127.0.0.1:8765/"
+echo "  Studio: rode NuvraDockAgent de novo (ou use o icone da barra de menus) para abrir ja logado"
 echo "  Proximo passo no Android:"
 echo "    1. Ative Depuracao USB nas Opcoes do Desenvolvedor."
 echo "    2. Conecte o cabo USB e toque em 'Permitir depuracao USB' na tela do celular."

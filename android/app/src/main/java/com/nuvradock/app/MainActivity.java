@@ -264,11 +264,17 @@ public class MainActivity extends Activity {
 
     /**
      * Loads a panel address. The token goes along only to the agent's own address (isTokenHost) and only after the
-     * agent there proved it already knows the token (agentProvesKey); anything else is loaded without it.
+     * agent there proved it already knows the token (agentProvesKey). An agent that answers without the proof (an older
+     * agent, or not the agent) gets the page loaded without the token. When nobody answers in time (the tunnel or the
+     * Wi-Fi is not up yet), the page is NOT loaded without the token, which would leave a panel with no data that never
+     * retries: before the first page it counts as a failed load (retried in 2 s), and with a page already shown that
+     * page stays as it is and the panel's own reconnect tries again later.
      */
     private void loadAppUrl(final String url) {
         if (webView == null || url == null || !isTrustedPanelUrl(url)) return;
         final int generation = ++loadGeneration;
+        final String previousUrl = currentLoadedUrl;
+        final String previousVerified = verifiedOrigin;
         currentLoadedUrl = url;
         verifiedOrigin = null;
         final String token = getSavedAuthToken();
@@ -279,11 +285,21 @@ public class MainActivity extends Activity {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                final boolean proved = agentProvesKey(url, token);
+                final int proof = agentProvesKey(url, token);
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         if (generation != loadGeneration || webView == null) return; // a newer load took over
+                        if (proof == PROOF_UNREACHABLE) {
+                            if (!hasLoadedPage) {
+                                handleLoadError();
+                            } else {
+                                currentLoadedUrl = previousUrl;
+                                verifiedOrigin = previousVerified;
+                            }
+                            return;
+                        }
+                        boolean proved = proof == PROOF_OK;
                         verifiedOrigin = proved ? originOf(url) : null;
                         webView.loadUrl(url, getAppHeaders(proved ? token : null));
                     }
@@ -292,17 +308,23 @@ public class MainActivity extends Activity {
         }, "nuvradock-verify").start();
     }
 
+    private static final int PROOF_OK = 0;
+    /** Something answered, but without a valid proof: an older agent (no /api/phonedesk/hello) or not the agent. */
+    private static final int PROOF_WRONG = 1;
+    /** Nothing answered in time: try again later instead of loading without the token. */
+    private static final int PROOF_UNREACHABLE = 2;
+
     /**
      * Asks the agent at url's origin for HMAC-SHA256(token, "nuvradock-hello|usb|lan|nonce") over a fresh nonce
      * (GET /api/phonedesk/hello, see Program.AgentHelloProof). Only the real agent knows the token, so another app that
      * listens on 127.0.0.1:8770 while the USB tunnel is down cannot answer; the "usb"/"lan" label stops it from relaying
      * the nonce to the agent over Wi-Fi.
      */
-    private static boolean agentProvesKey(String url, String token) {
+    private static int agentProvesKey(String url, String token) {
         java.net.HttpURLConnection conn = null;
         try {
             String origin = originOf(url);
-            if (origin == null) return false;
+            if (origin == null) return PROOF_WRONG;
             byte[] raw = new byte[24];
             new java.security.SecureRandom().nextBytes(raw);
             StringBuilder nonce = new StringBuilder();
@@ -312,7 +334,13 @@ public class MainActivity extends Activity {
             conn.setReadTimeout(2500);
             conn.setUseCaches(false);
             conn.setInstanceFollowRedirects(false);
-            if (conn.getResponseCode() != 200) return false;
+            int code;
+            try {
+                code = conn.getResponseCode();
+            } catch (java.io.IOException e) {
+                return PROOF_UNREACHABLE; // refused, timed out, no route
+            }
+            if (code != 200) return PROOF_WRONG;
             java.io.InputStream in = conn.getInputStream();
             java.io.ByteArrayOutputStream body = new java.io.ByteArrayOutputStream();
             byte[] buf = new byte[1024];
@@ -325,9 +353,11 @@ public class MainActivity extends Activity {
             byte[] expected = mac.doFinal(("nuvradock-hello|" + label + "|" + nonce).getBytes("UTF-8"));
             StringBuilder hex = new StringBuilder();
             for (byte b : expected) hex.append(String.format(java.util.Locale.ROOT, "%02x", b));
-            return java.security.MessageDigest.isEqual(hex.toString().getBytes("UTF-8"), proof.getBytes("UTF-8"));
+            return java.security.MessageDigest.isEqual(hex.toString().getBytes("UTF-8"), proof.getBytes("UTF-8")) ? PROOF_OK : PROOF_WRONG;
+        } catch (java.io.IOException e) {
+            return PROOF_UNREACHABLE; // the answer was cut off
         } catch (Exception e) {
-            return false;
+            return PROOF_WRONG;
         } finally {
             if (conn != null) conn.disconnect();
         }

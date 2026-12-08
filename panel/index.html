@@ -2732,11 +2732,8 @@
           return;
         }
       } catch (_) {}
-      if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
-        window.open('http://127.0.0.1:8765/', '_blank');
-      } else {
-        showToast('Abra http://127.0.0.1:8765 no navegador do PC');
-      }
+      // o Studio pede a chave quando aberto pelo endereço: o caminho certo é o ícone do Nuvra Dock no PC
+      showToast('Abra o Studio pelo ícone do Nuvra Dock no PC');
     }
 
     let longPressFired = false;

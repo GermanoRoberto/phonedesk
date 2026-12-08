@@ -103,23 +103,41 @@ public static class StudioAuth
         });
 
     /// <summary>
-    /// Opens the Studio of an agent that is already running (a second launch): asks it, with the key from
-    /// <c>studio.key</c>, to open a signed-in browser window itself. Falls back to the plain address (sign-in page).
+    /// Opens the Studio of an agent that is already running (a second launch: the Start menu or desktop shortcut, or the
+    /// install script right after starting the agent). It asks the running agent, with the key from <c>studio.key</c>,
+    /// for a one-time signed-in address and opens it. The running agent may still be starting (the install script launches
+    /// it a moment earlier), so a refused connection is tried again for a few seconds. Falls back to the plain address
+    /// (sign-in page).
     /// </summary>
     public static void OpenRunningStudio(int port, string configDir)
     {
+        // right after a first install the running agent may not have written studio.key yet
         var key = ReadKeyFile(configDir);
+        for (var wait = 0; key is null && wait < 10; wait++)
+        {
+            Thread.Sleep(500);
+            key = ReadKeyFile(configDir);
+        }
         if (key is not null)
         {
-            try
+            using var http = new HttpClient(new HttpClientHandler { UseProxy = false }) { Timeout = TimeSpan.FromSeconds(5) };
+            for (var attempt = 0; attempt < 15; attempt++)
             {
-                using var http = new HttpClient(new HttpClientHandler { UseProxy = false }) { Timeout = TimeSpan.FromSeconds(5) };
-                using var req = new HttpRequestMessage(HttpMethod.Post, $"http://127.0.0.1:{port}{LaunchPath}");
-                req.Headers.Add(HeaderName, key);
-                using var res = http.Send(req);
-                if (res.IsSuccessStatusCode) return;
+                try
+                {
+                    using var req = new HttpRequestMessage(HttpMethod.Post, $"http://127.0.0.1:{port}{LaunchPath}");
+                    req.Headers.Add(HeaderName, key);
+                    using var res = http.Send(req);
+                    if (!res.IsSuccessStatusCode) break;
+                    using var body = res.Content.ReadAsStream();
+                    var url = System.Text.Json.JsonDocument.Parse(body).RootElement.GetProperty("url").GetString();
+                    var prefix = $"http://127.0.0.1:{port}{LoginPath}?code=";
+                    if (url is not null && url.StartsWith(prefix, StringComparison.Ordinal)) { OpenBrowser(url); return; }
+                    break;
+                }
+                catch (HttpRequestException) { Thread.Sleep(1000); } // not listening yet
+                catch { break; }
             }
-            catch { }
         }
         OpenBrowser($"http://127.0.0.1:{port}/");
     }

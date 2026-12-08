@@ -630,13 +630,6 @@ app.MapPost("/api/restart", (IHostApplicationLifetime life) =>
     return Results.Ok();
 });
 
-// ---------------------------------------------------------------- settings & universal web UI (browser)
-// NOTA DE MANUTENÇÃO (Auto-Update & Precedência de Assets Web):
-// Quando o agente roda instalado (CanUpdateAgent == true) sem lan.webRoot customizado, SEMPRE priorizamos o
-// recurso embutido no próprio executável ("www/index.html", originado de panel/index.html no build).
-// Motivo: evita que um index.html solto de uma versão anterior na pasta %LOCALAPPDATA%\NuvraDock\app\
-// sobrescreva o painel novo após um auto-update (bug ocorrido na transição 1.0.4 -> 1.0.5).
-// Em desenvolvimento (dotnet run) ou com lan.webRoot explícito, o arquivo do disco continua vencendo para hot-reload.
 // ---------------------------------------------------------------- Studio sign-in (local port only, see StudioAuth)
 app.MapGet(StudioAuth.LoginPath, (HttpContext ctx, string? code) =>
 {
@@ -664,12 +657,12 @@ app.MapPost(StudioAuth.LoginPath, async (HttpContext ctx) =>
     ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
     return Results.Content(StudioAuth.LoginPage(failed: true), "text/html; charset=utf-8", null, StatusCodes.Status401Unauthorized);
 });
-// a second launch of the agent (same user, it read studio.key) asks this instance to open a signed-in Studio window
+// a second launch of the agent (same user, it read studio.key) asks this instance for a one-time signed-in address and
+// opens it itself, in the user's own session (a running agent started as a service may have no desktop to open it on)
 app.MapPost(StudioAuth.LaunchPath, (HttpContext ctx) =>
 {
     if (ctx.Connection.LocalPort != Port) return Results.NotFound();
-    StudioAuth.OpenBrowser(StudioAuth.LaunchUrl(Port));
-    return Results.Ok();
+    return Results.Json(new { url = StudioAuth.LaunchUrl(Port) });
 });
 // The phone app checks the agent knows the LAN token before it hands the token over (see AgentHelloProof).
 app.MapGet(Program.AgentHelloPath, (HttpContext ctx, string? n, ConfigStore cfg) =>
@@ -683,6 +676,13 @@ app.MapGet(Program.AgentHelloPath, (HttpContext ctx, string? n, ConfigStore cfg)
     return Results.Json(new { proof = Program.AgentHelloProof(lan.Token, n, overUsb) });
 });
 
+// ---------------------------------------------------------------- settings & universal web UI (browser)
+// NOTA DE MANUTENÇÃO (Auto-Update & Precedência de Assets Web):
+// Quando o agente roda instalado (CanUpdateAgent == true) sem lan.webRoot customizado, SEMPRE priorizamos o
+// recurso embutido no próprio executável ("www/index.html", originado de panel/index.html no build).
+// Motivo: evita que um index.html solto de uma versão anterior na pasta %LOCALAPPDATA%\NuvraDock\app\
+// sobrescreva o painel novo após um auto-update (bug ocorrido na transição 1.0.4 -> 1.0.5).
+// Em desenvolvimento (dotnet run) ou com lan.webRoot explícito, o arquivo do disco continua vencendo para hot-reload.
 const string PanelCsp = "frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'";
 const string StudioCsp = "frame-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
 var preferEmbeddedWeb = UpdateService.CanUpdateAgent && string.IsNullOrWhiteSpace(lanCfg.WebRoot);
@@ -2033,10 +2033,6 @@ public partial class Program
     internal static IResult RunShortcutForPhone(AgentConfig cfg, string id, ILogger log, PushStore push, AudioControl audio, bool hold = false) =>
         Shortcuts.Run(cfg, id, log, push, audio, hold) is { } error ? Results.Problem(HintOrGeneric(error)) : Results.Ok();
 
-    /// <summary>
-    /// What the phone may see of a failed shortcut: an error can carry configured command text, so only the agent's own
-    /// fixed hint (it tells the user what to do) goes through as it is; anything else becomes a generic message.
-    /// </summary>
     /// <summary>Unauthenticated: the phone app asks the agent to prove it holds the LAN token before handing it over.</summary>
     internal const string AgentHelloPath = "/api/phonedesk/hello";
 
@@ -2178,6 +2174,10 @@ public partial class Program
             .ToList();
     }
 
+    /// <summary>
+    /// What the phone may see of a failed shortcut: an error can carry configured command text, so only the agent's own
+    /// fixed hint (it tells the user what to do) goes through as it is; anything else becomes a generic message.
+    /// </summary>
     internal static string HintOrGeneric(string error) =>
         error.Contains(KeySender.AccessibilityHint, StringComparison.Ordinal) ? KeySender.AccessibilityHint
         : error.Contains(KeySender.UipiHint, StringComparison.Ordinal) ? KeySender.UipiHint
