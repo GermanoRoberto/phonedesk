@@ -4,6 +4,8 @@ namespace PhoneBox.Agent;
 /// Windows: a "Nuvra Dock" shortcut in the Start menu (put back on every start of the installed agent, like any
 /// installed program) and one on the Desktop (made once: deleting it is the user's choice and is respected).
 /// The installer (install.ps1) makes the same two; this covers agents installed before it did, after an update.
+/// Also "Start with Windows" (the Startup-folder shortcut), made once: without it the phone stays disconnected after
+/// every restart of the computer. Turning it off in the tray menu afterwards is respected.
 /// </summary>
 public static class AppShortcuts
 {
@@ -16,6 +18,7 @@ public static class AppShortcuts
         OperatingSystem.IsWindows() && Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory) is { Length: > 0 } dir ? Path.Combine(dir, Name) : null;
 
     private static string DesktopMarker => Path.Combine(AppPaths.LocalDir, "desktop-shortcut.done");
+    private static string AutostartMarker => Path.Combine(AppPaths.LocalDir, "autostart.done");
 
     public static void Ensure(ILogger log)
     {
@@ -28,6 +31,16 @@ public static class AppShortcuts
                 if (!File.Exists(desk)) Create(desk, exe);
                 Directory.CreateDirectory(AppPaths.LocalDir);
                 File.WriteAllText(DesktopMarker, DateTime.UtcNow.ToString("O"));
+            }
+            if (!File.Exists(AutostartMarker))
+            {
+                if (!File.Exists(AppPaths.StartupShortcut))
+                {
+                    Create(AppPaths.StartupShortcut, exe);
+                    log.LogInformation("start with Windows: on (the tray menu turns it off)");
+                }
+                Directory.CreateDirectory(AppPaths.LocalDir);
+                File.WriteAllText(AutostartMarker, DateTime.UtcNow.ToString("O"));
             }
         }
         catch (Exception ex) { log.LogInformation("shortcuts: {Msg}", ex.Message); }
@@ -42,6 +55,7 @@ public static class AppShortcuts
             catch (Exception ex) { Console.WriteLine($"Aviso ao remover {p}: {ex.Message}"); }
         }
         try { if (File.Exists(DesktopMarker)) File.Delete(DesktopMarker); } catch { }
+        try { if (File.Exists(AutostartMarker)) File.Delete(AutostartMarker); } catch { }
     }
 
     private static void Create(string path, string exe)

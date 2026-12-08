@@ -1044,46 +1044,167 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         if (!changed && savedMap.Count > 0 && now - _lastWifiProbeMs >= WifiProbeIntervalMs)
         {
             _lastWifiProbeMs = now;
+            // phones remembered by their serial that are still missing after this round: looked for at a new address below
+            var missing = new List<string>();
             foreach (var (savedKey, savedIp) in savedMap.GroupBy(kv => kv.Value, StringComparer.Ordinal).Select(g => (g.First().Key, g.Key)).ToList())
             {
                 if (!System.Net.IPAddress.TryParse(savedIp, out _)) continue;
                 var target = $"{savedIp}:{WifiAdbPort}";
                 var existing = rows.FirstOrDefault(p => p[0] == target);
                 if (existing is not null && existing[1] == "device") continue;
+                var bySerial = !savedKey.StartsWith("wifi-", StringComparison.Ordinal);
+                // already back through another address (found by the search below in an earlier round)
+                if (bySerial && rows.Any(p => p[1] == "device" && p[0].Contains(':') && _wifiSerials.TryGetValue(p[0], out var sn) && sn == savedKey)) continue;
 
                 if (existing is not null)
                     try { await Adb(adb, $"disconnect {target}", ct, anyExit: true); } catch { }
 
+                var back = false;
                 if (await TcpReachableAsync(savedIp, WifiAdbPort, 1500, ct))
                 {
                     try
                     {
                         await Adb(adb, $"connect {target}", ct, anyExit: true);
                         // the address may belong to another device now (DHCP): a phone remembered by its serial must answer
-                        // with that serial, or the connection is dropped and the address forgotten
-                        if (!savedKey.StartsWith("wifi-", StringComparison.Ordinal))
+                        // with that serial, or the connection is dropped (the phone is then looked for elsewhere)
+                        if (bySerial)
                         {
                             var answer = (await Adb(adb, ["-s", target, "shell", "getprop", "ro.serialno"], ct, anyExit: true)).Trim();
-                            if (answer.Length > 0 && !string.Equals(answer, savedKey, StringComparison.Ordinal))
+                            if (string.Equals(answer, savedKey, StringComparison.Ordinal)) back = true;
+                            else
                             {
                                 try { await Adb(adb, $"disconnect {target}", ct, anyExit: true); } catch { }
-                                savedMap.Remove(savedKey);
-                                SaveWifiDevices(savedMap);
-                                log.LogWarning("{Target}: another device answers at this address now; it was forgotten", target);
-                                continue;
+                                if (answer.Length > 0 && !answer.Contains("error", StringComparison.OrdinalIgnoreCase))
+                                    log.LogWarning("{Target}: another device answers at this address now", target);
                             }
                         }
-                        log.LogInformation("{Target}: reconnected automatically over Wi-Fi ADB", target);
-                        changed = true;
+                        else back = true;
+                        if (back)
+                        {
+                            log.LogInformation("{Target}: reconnected automatically over Wi-Fi ADB", target);
+                            changed = true;
+                        }
                     }
                     catch (Exception ex) when (ex is IOException or TimeoutException) { }
                 }
+                if (!back && bySerial) missing.Add(savedKey);
+            }
+
+            // The phone came back with another address (the router gave it a new one, e.g. after the phone or the
+            // computer restarted). Look for it by its serial: in the phone's own mDNS announcement, and at the address
+            // the panel last reached this computer from with the phone's key. Only an answer with the same serial is kept,
+            // so no other device on the network is touched beyond a connection attempt that it refuses.
+            if (missing.Count > 0 && now - _lastWifiSearchMs >= WifiSearchIntervalMs)
+            {
+                _lastWifiSearchMs = now;
+                var found = await FindMovedPhonesAsync(adb, missing, savedMap, ct);
+                foreach (var (serial, ip) in found)
+                {
+                    changed = true;
+                    if (ip is null || savedMap.TryGetValue(serial, out var had) && had == ip) continue;
+                    savedMap[serial] = ip;
+                    mapDirty = true;
+                }
+                if (mapDirty) SaveWifiDevices(savedMap);
             }
         }
 
         if (!changed) return listed;
         try { return await Adb(adb, "devices", ct); }
         catch (Exception ex) when (ex is IOException or TimeoutException) { return listed; }
+    }
+
+    private long _lastWifiSearchMs;
+    private const long WifiSearchIntervalMs = 30_000;
+    /// <summary>"ip:port" -> serial of the phones the search below connected, for the ones on a port other than 5555.</summary>
+    private readonly Dictionary<string, string> _wifiSerials = new(StringComparer.Ordinal);
+
+    // where the panel last reached the Wi-Fi web port from with the phone's key: ip -> when
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, long> s_panelAddresses = new();
+
+    /// <summary>The panel reached this computer from <paramref name="remote"/> with the phone's key (LAN web port).</summary>
+    internal static void NotePhoneLanAddress(System.Net.IPAddress remote)
+    {
+        if (remote.IsIPv4MappedToIPv6) remote = remote.MapToIPv4();
+        if (remote.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork || System.Net.IPAddress.IsLoopback(remote)) return;
+        s_panelAddresses[remote.ToString()] = Clock();
+        if (s_panelAddresses.Count > 16)
+            foreach (var old in s_panelAddresses.OrderBy(kv => kv.Value).Take(s_panelAddresses.Count - 16).ToList())
+                s_panelAddresses.TryRemove(old.Key, out _);
+    }
+
+    /// <summary>
+    /// Parses <c>adb mdns services</c>: "adb-SERIAL[-xxxx]  _adb._tcp / _adb-tls-connect._tcp  ip:port" lines, with the
+    /// serial read from the service name. Returns (serial-part of the name, ip, port).
+    /// </summary>
+    internal static List<(string Name, string Ip, int Port)> ParseMdnsServices(string output)
+    {
+        var list = new List<(string, string, int)>();
+        foreach (var line in output.Split('\n'))
+        {
+            var parts = line.Split([' ', '\t', '\r'], StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 3 || !parts[0].StartsWith("adb-", StringComparison.Ordinal)) continue;
+            if (!parts.Any(x => x.StartsWith("_adb._tcp", StringComparison.Ordinal) || x.StartsWith("_adb-tls-connect._tcp", StringComparison.Ordinal))) continue;
+            var addr = parts[^1];
+            var colon = addr.LastIndexOf(':');
+            if (colon <= 0 || !int.TryParse(addr[(colon + 1)..], out var port) || port is <= 0 or > 65535) continue;
+            var ip = addr[..colon];
+            if (!System.Net.IPAddress.TryParse(ip, out var parsed) || parsed.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork) continue;
+            list.Add((parts[0], ip, port));
+        }
+        return list;
+    }
+
+    /// <summary>True when an mDNS service name ("adb-SERIAL" or "adb-SERIAL-xxxxxx") belongs to <paramref name="serial"/>.</summary>
+    internal static bool MdnsNameMatches(string name, string serial) =>
+        name.Equals("adb-" + serial, StringComparison.Ordinal) || name.StartsWith("adb-" + serial + "-", StringComparison.Ordinal);
+
+    /// <summary>
+    /// Looks for remembered phones that are not at their saved address and connects the ones it finds. Returns every
+    /// phone found: serial -> its new IP, or null when it was found on its Wireless debugging port (not saved: it changes).
+    /// </summary>
+    private async Task<Dictionary<string, string?>> FindMovedPhonesAsync(string adb, List<string> serials, Dictionary<string, string> savedMap, CancellationToken ct)
+    {
+        var found = new Dictionary<string, string?>(StringComparer.Ordinal);
+        var candidates = new List<(string Serial, string Ip, int Port)>();
+        try
+        {
+            var mdns = ParseMdnsServices(await Adb(adb, "mdns services", ct, anyExit: true, timeoutSec: 6));
+            foreach (var serial in serials)
+                foreach (var svc in mdns.Where(m => MdnsNameMatches(m.Name, serial)).OrderBy(m => m.Port == WifiAdbPort ? 0 : 1))
+                    candidates.Add((serial, svc.Ip, svc.Port));
+        }
+        catch (Exception ex) when (ex is IOException or TimeoutException) { }
+
+        // the panel's own address: one phone remembered here and one address the panel came from lately is that phone
+        var recent = s_panelAddresses.Where(kv => Clock() - kv.Value < 10 * 60_000).Select(kv => kv.Key)
+            .Where(ip => !savedMap.ContainsValue(ip)).ToList();
+        foreach (var serial in serials)
+            foreach (var ip in recent)
+                if (!candidates.Any(c => c.Serial == serial && c.Ip == ip)) candidates.Add((serial, ip, WifiAdbPort));
+
+        foreach (var (serial, ip, port) in candidates)
+        {
+            if (found.ContainsKey(serial)) continue;
+            if (!await TcpReachableAsync(ip, port, 1500, ct)) continue;
+            var target = $"{ip}:{port}";
+            try
+            {
+                await Adb(adb, $"connect {target}", ct, anyExit: true);
+                var answer = (await Adb(adb, ["-s", target, "shell", "getprop", "ro.serialno"], ct, anyExit: true)).Trim();
+                if (!string.Equals(answer, serial, StringComparison.Ordinal))
+                {
+                    try { await Adb(adb, $"disconnect {target}", ct, anyExit: true); } catch { }
+                    continue;
+                }
+                _wifiSerials[target] = serial;
+                log.LogInformation("{Serial}: found again over Wi-Fi at {Target} (its address changed), reconnected", serial, target);
+                // a port other than 5555 is the phone's own Wireless debugging port, which changes: looked up again next time
+                found[serial] = port == WifiAdbPort ? ip : null;
+            }
+            catch (Exception ex) when (ex is IOException or TimeoutException) { }
+        }
+        return found;
     }
 
     internal static string? ExtractAndroidWifiIpv4(string ipAddrOutput)
