@@ -4,6 +4,7 @@ Página de apresentação do Nuvra Dock, feita em HTML, CSS e JavaScript puros (
 
 - `index.html`: português (raiz `/`)
 - `en/index.html`: inglês (`/en/`)
+- `novidades.html` e `en/novidades.html`: o que mudou em cada versão, em linguagem de usuário (`/novidades` e `/en/novidades`)
 - `404.html`: página de erro
 - `assets/`: estilo, script, ícone, imagem de compartilhamento (`og.jpg`) e prints das telas em WebP (`assets/img/`, gerados a partir de `docs/screenshots/`)
 - `vercel.json`: endereços limpos, cache dos arquivos, cabeçalhos de segurança e o comando que evita publicar de novo quando nada mudou nesta pasta
@@ -35,3 +36,7 @@ Quando os prints de `docs/screenshots/` mudarem, gere os WebP de novo (largura 1
 ## Temas na página
 
 A seção de temas usa as mesmas cores de `panel/index.html` (`PHONEDESK_THEMES` e `PHONEDESK_THEMES_VIBRANT`). Se um tema mudar no app, atualize a tabela em `assets/site.js`. Os temas com nome de marca de terceiros (Apple StandBy, Nest Hub Clean, Nothing / LED, Braun Industrial e Tahoe Glass) ficaram fora da página de propósito.
+
+## Novidades
+
+A cada versão nova, acrescente um bloco `<article class="rel">` no topo de `novidades.html` e de `en/novidades.html`, com "O que tem de novo" e "O que foi corrigido" em linguagem simples (sem nomes de arquivos ou funções), e mova o selo "Versão atual" para ele. O `CHANGELOG.md` continua sendo o registro técnico.

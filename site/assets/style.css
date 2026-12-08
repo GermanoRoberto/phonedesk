@@ -292,3 +292,21 @@ footer a:hover { color: var(--text); }
 @media (max-width: 860px) { .mini-grid { grid-template-columns: 1fr; margin-top: 72px; } }
 .brand { white-space: nowrap; }
 @media (max-width: 480px) { .top-actions .btn { display: none; } .eyebrow { font-size: 13px; } }
+
+/* Página de Novidades */
+.news { padding-top: 72px; }
+.news h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.04; letter-spacing: -.03em; font-weight: 300; margin: 0 0 18px; }
+.news h1 strong { font-weight: 650; }
+.rel { margin-top: 56px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 3.4vw, 40px); }
+.rel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+.rel-head h2 { font-size: clamp(24px, 2.6vw, 32px); margin: 0; max-width: none; font-weight: 600; }
+.rel-name { color: var(--muted); font-weight: 400; }
+.rel-head time { color: var(--muted); font-size: 15px; margin-left: auto; }
+.rel-badge { font-size: 13px; font-weight: 600; color: var(--accent-ink); background: var(--accent); padding: 3px 10px; border-radius: 999px; }
+.rel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; }
+.rel h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 20px 0 0; font-weight: 600; }
+.rel .checks { margin-top: 14px; }
+.rel-fix li::before { content: "•"; }
+.rel-tech { margin-top: 40px; color: var(--muted); }
+.rel-tech a { color: var(--accent); }
+@media (max-width: 760px) { .rel-cols { grid-template-columns: 1fr; } .rel-head time { margin-left: 0; width: 100%; } }
