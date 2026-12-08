@@ -406,10 +406,11 @@
       align-items: baseline;
       line-height: 0.86;
     }
+    /* Contorno feito com filtro (o número cheio menos ele mesmo encolhido), não com -webkit-text-stroke: a fonte do
+       Android desenha o 8 com voltas que se cruzam, e o traço mostrava essas linhas por dentro. Miolo transparente. */
     .clock-outline .outline-h {
-      -webkit-text-stroke: clamp(5px, 0.85vw, 8px) var(--pd-clock);
-      paint-order: stroke fill;
-      color: var(--pd-bg-solid, #000000) !important;
+      color: var(--pd-clock) !important;
+      filter: url(#nvOutlineThick);
       text-shadow: none !important;
     }
     .clock-outline .outline-m {
@@ -1780,7 +1781,7 @@
     .rd-home .clock-white .colon-char { color: var(--pd-accent) !important; opacity: 1 !important; }
     /* Vazado: hora só no contorno, minutos cheios */
     .rd-home .clock-outline .standby-num { font-weight: 700 !important; }
-    .rd-home .clock-outline .outline-h { -webkit-text-stroke: 2px var(--pd-clock) !important; color: transparent !important; }
+    .rd-home .clock-outline .outline-h { -webkit-text-stroke: 0 !important; color: var(--pd-clock) !important; filter: url(#nvOutline); }
     .rd-home .clock-outline .colon-char { color: var(--pd-clock) !important; opacity: 0.5 !important; }
     /* Editorial serifado */
     .rd-home .clock-editorial .standby-num { font-family: Georgia, "Noto Serif", "DejaVu Serif", serif !important; font-weight: 400 !important; letter-spacing: -0.03em !important; font-size: calc(var(--rd-ck) * 1.04) !important; }
@@ -2159,6 +2160,16 @@
           <span class="standby-num outline-h" id="outlineH">--</span>
           <span class="standby-num colon-char" style="opacity: 0.75; padding: 0 4px;">:</span>
           <span class="standby-num outline-m" id="outlineM">--</span>
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <filter id="nvOutline" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+              <feMorphology in="SourceAlpha" operator="erode" radius="2" result="inner"/>
+              <feComposite in="SourceGraphic" in2="inner" operator="out"/>
+            </filter>
+            <filter id="nvOutlineThick" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+              <feMorphology in="SourceAlpha" operator="erode" radius="3.5" result="inner"/>
+              <feComposite in="SourceGraphic" in2="inner" operator="out"/>
+            </filter>
+          </svg>
         </div>
 
         <!-- 4. Branco Puro -->

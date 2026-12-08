@@ -282,8 +282,14 @@ public sealed class DisplayConfig
     public bool AutoBrightness { get; set; }
     /// <summary>Show the night screen whenever the room is dark, not only at night.</summary>
     public bool NightWhenDark { get; set; }
-    /// <summary>Show the night screen after the paired computer's agent has been unreachable for a while.</summary>
-    public bool NightWhenUnreachable { get; set; }
+    /// <summary>Show the night screen after the paired computer's agent has been unreachable for a while (on by default).</summary>
+    public bool NightWhenUnreachable { get; set; } = true;
+    /// <summary>
+    /// 1 once <see cref="NightWhenUnreachable"/> got its new default (on). Settings files from before it had the option off
+    /// without anyone choosing that: they are switched on once, when read. A save from the Studio sets this, so a later
+    /// choice to turn it off stays off.
+    /// </summary>
+    public int StandbyDefaultsRev { get; set; }
     /// <summary>Minutes to wait after the agent becomes unreachable before showing the night screen.</summary>
     public int UnreachableNightDelayMin { get; set; } = 5;
     /// <summary>A hand near the phone (proximity sensor) wakes the night screen.</summary>
@@ -849,6 +855,7 @@ public sealed partial class ConfigStore(string path)
                 if (stamp != _stamp)
                 {
                     _config = Normalize(JsonSerializer.Deserialize<AgentConfig>(File.ReadAllText(path), ReadOpts) ?? new());
+                    MigrateStandbyDefault(_config);
                     _stamp = stamp;
                 }
             }
@@ -912,6 +919,8 @@ public sealed partial class ConfigStore(string path)
 
         var staleIds = Get().Shortcuts.Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
         cfg = Normalize(cfg, staleIds);
+        // saved from the Studio, where the option is shown: whatever it says now is the user's choice
+        cfg.Display.StandbyDefaultsRev = CurrentStandbyDefaultsRev;
         foreach (var s in cfg.Shortcuts)
         {
             if (string.IsNullOrWhiteSpace(s.Cmd)) return $"Shortcut '{s.Label}' has no command";
@@ -946,6 +955,19 @@ public sealed partial class ConfigStore(string path)
             savedVersion = _seen.Ticks;
         }
         return null;
+    }
+
+    private const int CurrentStandbyDefaultsRev = 1;
+
+    /// <summary>
+    /// The StandBy with the computer off was off by default before, so a phone left on the desk stayed on "PC offline".
+    /// A settings file written before the default changed gets it on, once (see <see cref="DisplayConfig.StandbyDefaultsRev"/>).
+    /// </summary>
+    internal static void MigrateStandbyDefault(AgentConfig c)
+    {
+        if (c.Display is null || c.Display.StandbyDefaultsRev >= CurrentStandbyDefaultsRev) return;
+        c.Display.NightWhenUnreachable = true;
+        c.Display.StandbyDefaultsRev = CurrentStandbyDefaultsRev;
     }
 
     /// <summary>Fills in defaults: builds pages from templates, migrates old pages, generates unique ids.</summary>

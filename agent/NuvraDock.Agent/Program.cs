@@ -415,6 +415,10 @@ app.Use(async (ctx, next) =>
                     return;
                 }
             }
+            // the panel came in with the phone's key: if its Wi-Fi ADB address changed, this is where to look for it
+            if (!string.IsNullOrEmpty(lan.Token) && ctx.Connection.RemoteIpAddress is { } panelIp
+                && (Lan.Matches(ctx.Request.Headers.Authorization, lan.Token) || Lan.MatchesQuery(ctx.Request.Query["token"], lan.Token)))
+                AdbReverse.NotePhoneLanAddress(panelIp);
         }
     }
     else
