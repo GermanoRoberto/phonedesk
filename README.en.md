@@ -176,4 +176,4 @@ See [SECURITY.md](SECURITY.md) for the full security policy and [CHANGELOG.md](C
 
 ## License
 
-MIT License. Originally based on the open-source [PhoneBox](https://github.com/ersinkoc/phonebox) architecture, expanded and restructured as **Nuvra Dock**. See [THIRD-PARTY-NOTICES.txt](agent/NuvraDock.Agent/THIRD-PARTY-NOTICES.txt).
+[MIT License](LICENSE). Originally based on the open-source [PhoneBox](https://github.com/ersinkoc/phonebox) architecture, expanded and restructured as **Nuvra Dock**. See [THIRD-PARTY-NOTICES.txt](agent/NuvraDock.Agent/THIRD-PARTY-NOTICES.txt).
