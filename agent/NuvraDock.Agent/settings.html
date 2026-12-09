@@ -1397,6 +1397,21 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
         <div class="row"><button class="btn primary" id="lanPair" data-i18n="s.wifi.pair">Pair a phone over Wi-Fi</button><button class="btn" id="lanRegen" data-i18n="s.wifi.newKey">New key (unpair phones)</button><span class="hint" id="lanStatus"></span></div>
         <p class="hint" style="margin:10px 0 0"><b>Segurança:</b> O pareamento por QR Code usa HTTPS com certificado próprio e token secreto (porta <code>8766</code>). A porta web <code>8770</code> exige token por padrão (<code>webRequireToken: true</code>), mas trafega em HTTP puro na rede local. O fallback <code>adb tcpip 5555</code> vem <b>desativado por padrão</b> porque mantém a porta de depuração ADB aberta na rede local (sem TLS).</p>
       </div>
+      <div class="card" id="wifiPairCard">
+        <h3>Conectar sem cabo (código de 6 dígitos)</h3>
+        <p class="hint" style="margin:0 0 12px">Para celular com Android 11 ou mais novo, no mesmo Wi-Fi deste computador. No celular, abra
+          <b>Configurações › Opções do desenvolvedor › Depuração por Wi-Fi</b>, ligue e toque em <b>Parear dispositivo com código de pareamento</b>.
+          Digite aqui o código que aparecer. O Nuvra acha o celular e a porta sozinho.</p>
+        <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <div class="field" style="margin:0;max-width:200px"><label for="wpCode">Código de pareamento</label>
+            <input type="text" id="wpCode" inputmode="numeric" maxlength="7" autocomplete="off" spellcheck="false" placeholder="123456" style="letter-spacing:0.2em;font-variant-numeric:tabular-nums"></div>
+          <button class="btn primary" id="wpGo">Parear e conectar</button>
+          <span class="hint" id="wpState" role="status"></span>
+        </div>
+        <div class="row" id="wpChoices" hidden style="gap:8px;margin-top:10px;flex-wrap:wrap"></div>
+        <p class="hint" style="margin:10px 0 0">O Android desliga a Depuração por Wi-Fi quando o celular reinicia ou troca de rede. Nesse caso é só ligar de novo no celular:
+          o pareamento fica guardado e o Nuvra reconecta sozinho, sem código novo.</p>
+      </div>
       <div class="card">
         <h3 data-i18n="s.updates.title">Updates</h3>
         <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="updates.auto"><span></span></label> <span data-i18n="s.updates.auto">Install new releases automatically</span></div>
@@ -4772,6 +4787,42 @@ if ($('thWpResetPos')) $('thWpResetPos').onclick = () => {
 refreshWallpaper();
 $('modalClose').onclick = closeModal;
 $('lanPair').onclick = pairOverWifi;
+
+// Conectar sem cabo: código de 6 dígitos da Depuração por Wi-Fi (Android 11+); o agente acha o celular pelo mDNS
+async function wifiPairWithCode(target) {
+  const code = $('wpCode').value.replace(/\s+/g, '');
+  const state = $('wpState');
+  const msg = {
+    'no-adb': 'O ADB não foi encontrado neste computador.',
+    'bad-code': 'Digite os 6 números que aparecem no celular.',
+    'bad-target': 'Endereço do celular inválido.',
+    'not-found': 'Celular não encontrado na rede. Deixe a tela "Parear com código" aberta no celular e tente de novo.',
+    'several': 'Mais de um celular está pareando agora. Escolha qual:',
+    'pair-failed': 'O pareamento não deu certo. Confira o código (ele muda a cada vez que a tela abre).',
+    'connect-failed': 'Pareado, mas não conectou ainda. Confira se a Depuração por Wi-Fi continua ligada no celular.',
+  };
+  if (!/^\d{6}$/.test(code)) { state.textContent = msg['bad-code']; return; }
+  $('wpGo').disabled = true; $('wpChoices').hidden = true;
+  state.textContent = 'Procurando o celular e pareando…';
+  try {
+    const r = await fetch('/api/wifi-pair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, target: target || null }) });
+    const j = r.ok ? await r.json() : { status: 'pair-failed' };
+    if (j.status === 'ok') {
+      state.textContent = `${j.model || j.serial || 'Celular'} conectado pelo Wi-Fi.`;
+      $('wpCode').value = '';
+    } else if (j.status === 'several' && Array.isArray(j.choices)) {
+      state.textContent = msg.several;
+      const box = $('wpChoices'); box.textContent = '';
+      for (const c of j.choices) { const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = c; b.onclick = () => wifiPairWithCode(c); box.appendChild(b); }
+      box.hidden = false;
+    } else {
+      state.textContent = (msg[j.status] || msg['pair-failed']) + (j.detail ? ` (${j.detail})` : '');
+    }
+  } catch (_) { state.textContent = msg['pair-failed']; }
+  finally { $('wpGo').disabled = false; }
+}
+$('wpGo').onclick = () => wifiPairWithCode();
+$('wpCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') wifiPairWithCode(); });
 $('modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
 const whTry = (fn, ok) => async () => { try { await fn(); toast(tc(ok)); loadPushed(); } catch (e) { toast(e.message, true); } };
 $('whNotify').onclick = whTry(() => postJson('/api/notify', { title: 'Nuvra Dock', text: tc('Hello from the settings page'), level: 'ok' }), 'Sent — look at the phone');

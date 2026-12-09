@@ -1066,6 +1066,9 @@ app.MapPost("/api/phone-mic/setup", async (ConfigStore cfg, CancellationToken ct
     return Results.Json(r);
 });
 app.MapPost("/api/phone/open", async (AdbReverse adb) => { await adb.OpenPanelAsync(); return Results.Ok(); });
+// Pair a phone over Wi-Fi with the 6-digit Wireless debugging code (Studio, local port only: not in Lan.AllowedOverLan).
+app.MapPost("/api/wifi-pair", async (WifiPairRequest body, ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
+    Results.Json(await WifiPairing.PairAsync(cfg, adb, body.Code, body.Target, ct)));
 
 // Widget types and page templates for the settings page's layout editor.
 app.MapGet("/api/catalog", () => Results.Text($"{{\"cols\":{Catalog.Cols},\"rows\":{Catalog.Rows},\"widgets\":{Catalog.WidgetsJson},\"templates\":{Catalog.TemplatesJson}}}",

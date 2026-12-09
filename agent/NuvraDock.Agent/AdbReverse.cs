@@ -1269,6 +1269,26 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         return fallbackPrivateIp;
     }
 
+    /// <summary>
+    /// A phone paired in the Studio with the Wireless debugging code: remembered by its serial, so the round below finds
+    /// it again by its mDNS announcement after a restart or a new address (its connect port changes every time).
+    /// </summary>
+    internal async Task RememberPairedPhoneAsync(string serial, string target, CancellationToken ct)
+    {
+        var colon = target.LastIndexOf(':');
+        if (colon <= 0) return;
+        var ip = target[..colon];
+        var held = await _round.WaitAsync(TimeSpan.FromSeconds(15), ct);
+        try
+        {
+            var map = LoadWifiDevices();
+            if (!map.TryGetValue(serial, out var had) || had != ip) { map[serial] = ip; SaveWifiDevices(map); }
+            if (held) _wifiSerials[target] = serial;
+            log.LogInformation("{Serial}: paired over Wi-Fi with a code, connected at {Target}", serial, target);
+        }
+        finally { if (held) _round.Release(); }
+    }
+
     private Dictionary<string, string> LoadWifiDevices()
     {
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
