@@ -2529,7 +2529,35 @@
   <!-- Pager dinâmico: um ponto por tela ativa em cfg.pages -->
   <div class="pager" id="pager" role="tablist" aria-label="Telas"></div>
 
+  <script src="/panel/locale-panel.js"></script>
   <script>
+    // ---- idioma do painel (o mesmo do Studio; "auto" = idioma do celular). Textos fixos são traduzidos pelo
+    // locale-panel.js direto na tela; os montados com números passam por T('texto com {chave}', { chave }).
+    var NV_LANG_PREF = 'auto';
+    var NV_LANGS = ['en', 'ar', 'cs', 'de', 'el', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'ru', 'th', 'tr', 'uk', 'vi', 'zh-Hant', 'zh'];
+    function nvLang() {
+      const cands = NV_LANG_PREF && NV_LANG_PREF !== 'auto' ? [NV_LANG_PREF] : (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pt-BR']);
+      for (const c of cands) {
+        const l = String(c || '');
+        if (/^pt/i.test(l)) return 'pt';
+        if (/^zh[-_](hant|tw|hk|mo)/i.test(l)) return 'zh-Hant';
+        const base = l.split(/[-_]/)[0].toLowerCase();
+        if (NV_LANGS.includes(base)) return base;
+      }
+      return 'en';
+    }
+    function T(pt, vars) {
+      let out = window.NvPanelI18n ? NvPanelI18n.t(pt, nvLang()) : pt;
+      if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined && vars[k] !== null ? String(vars[k]) : m));
+      return out;
+    }
+    function nvLocale() { const l = nvLang(); return l === 'pt' ? 'pt-BR' : l === 'zh-Hant' ? 'zh-TW' : l === 'zh' ? 'zh-CN' : l; }
+    function nvFmt(d, opts) { try { return new Intl.DateTimeFormat(nvLocale(), opts).format(d); } catch (_) { return ''; } }
+    function nvCap(t) { return t ? t.charAt(0).toLocaleUpperCase(nvLocale()) + t.slice(1) : t; }
+    function nvDowShort(d) { return nvLang() === 'pt' ? ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][d.getDay()] : nvCap(nvFmt(d, { weekday: 'short' }).replace(/\.$/, '')); }
+    function nvDayMonth(d) { return nvFmt(d, { day: 'numeric', month: 'long' }); }
+    function nvDateShort(d) { return nvLang() === 'pt' ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}` : nvFmt(d, { day: '2-digit', month: '2-digit' }); }
+
     'use strict';
     // Suporte a token Wi-Fi/LAN (?token=...) para comunicação direta sem cabo USB na porta 8770
     (() => {
@@ -2759,7 +2787,7 @@
       const next = CLOCK_STYLES[(idx + 1) % CLOCK_STYLES.length];
       setClockStyle(next);
       const names = { standard: 'Padrão', flip: 'Placas Flip', outline: 'Vazado Outline', white: 'Branco Puro', analog: 'Analógico Suíço', stacked: 'Empilhado', editorial: 'Editorial', matrix: 'Matriz LED', mono: 'Monoespaçado', round: 'Arredondado', gradient: 'Degradê' };
-      showToast(`Relógio: ${names[next] || next}`);
+      showToast(T('Relógio: {name}', { name: names[next] ? T(names[next]) : next }));
     }
 
     function toggleClockLayout() {
@@ -2768,7 +2796,7 @@
       const next = HOME_LAYOUTS[(idx + 1) % HOME_LAYOUTS.length];
       setClockLayout(next);
       const lnames = { split: 'Com Agenda & Clima', center: 'Centralizado', 'minimal-corner': 'Minimalista Canto', 'glass-card': 'Painel Glass' };
-      showToast(`Layout: ${lnames[next] || next}`);
+      showToast(T('Layout: {name}', { name: lnames[next] ? T(lnames[next]) : next }));
     }
 
     let lastFlipM = '';
@@ -2850,15 +2878,18 @@
       // Dates
       const fullDay = document.getElementById('fullDay');
       const fullMonth = document.getElementById('fullMonth');
-      if (fullDay) fullDay.textContent = `${DIAS[d.getDay()]}, ${d.getDate()}`;
-      if (fullMonth) fullMonth.textContent = `${MESES[d.getMonth()]} de ${d.getFullYear()}`;
+      const pt = nvLang() === 'pt';
+      const dowLong = pt ? DIAS_NOME[d.getDay()] : nvCap(nvFmt(d, { weekday: 'long' }));
+      const dayMonth = pt ? `${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}` : nvDayMonth(d);
+      if (fullDay) fullDay.textContent = pt ? `${DIAS[d.getDay()]}, ${d.getDate()}` : `${nvFmt(d, { weekday: 'short' }).replace(/\.$/, '').toLocaleUpperCase(nvLocale())}, ${d.getDate()}`;
+      if (fullMonth) fullMonth.textContent = pt ? `${MESES[d.getMonth()]} de ${d.getFullYear()}` : nvCap(nvFmt(d, { month: 'long', year: 'numeric' }));
 
       const rdDow = document.getElementById('rdDow');
-      if (rdDow) rdDow.textContent = DIAS_NOME[d.getDay()];
+      if (rdDow) rdDow.textContent = dowLong;
       const rdDate = document.getElementById('rdDate');
-      if (rdDate) rdDate.textContent = `, ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`;
+      if (rdDate) rdDate.textContent = `, ${dayMonth}`;
 
-      const longDateUpper = `${DIAS_LONGOS[d.getDay()]}, ${d.getDate()} DE ${MESES[d.getMonth()].toUpperCase()}`;
+      const longDateUpper = pt ? `${DIAS_LONGOS[d.getDay()]}, ${d.getDate()} DE ${MESES[d.getMonth()].toUpperCase()}` : `${dowLong}, ${dayMonth}`.toLocaleUpperCase(nvLocale());
       const centerDay = document.getElementById('centerDay');
       if (centerDay) centerDay.textContent = longDateUpper;
 
@@ -2869,7 +2900,7 @@
       // Deck, Mídia e Hardware têm o mesmo relógio discreto do Pomodoro e da Agenda
       document.querySelectorAll('.wall-clock').forEach((el) => { el.textContent = `${hh}:${mm}`; });
       const atd = document.getElementById('agendaTodayDate');
-      if (atd) atd.textContent = `${DIAS_NOME[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`;
+      if (atd) atd.textContent = `${dowLong}, ${dayMonth}`;
 
       // StandBy Puro (Overlay exclusivo completo como no Mac)
       const sbH = document.getElementById('sbH');
@@ -2877,7 +2908,7 @@
       const sbDate = document.getElementById('sbDate');
       if (sbH) sbH.textContent = hh;
       if (sbM) sbM.textContent = mm;
-      if (sbDate) sbDate.textContent = `${DIAS_LONGOS[d.getDay()]} • ${d.getDate()} DE ${MESES[d.getMonth()].toUpperCase()}`;
+      if (sbDate) sbDate.textContent = pt ? `${DIAS_LONGOS[d.getDay()]} • ${d.getDate()} DE ${MESES[d.getMonth()].toUpperCase()}` : `${dowLong} • ${dayMonth}`.toLocaleUpperCase(nvLocale());
 
       if (standbyActive && !boostTimer) {
         applyStandbyBrightness(standbyBrightness());
@@ -3002,6 +3033,7 @@
     }
     function wxAt(h) {
       h = Number(h);
+      if (nvLang() !== 'pt') return `${String(h).padStart(2, '0')}:00`;
       return h === 0 ? 'da meia-noite' : h === 12 ? 'do meio-dia' : h === 1 ? 'da 1h' : `das ${h}h`;
     }
     function wxSummary(w, hours) {
@@ -3010,10 +3042,10 @@
       if (!hours.length) return weatherDesc(Number(w.code || 0));
       if (rainy(w.code)) {
         const stop = hours.findIndex((h, i) => i > 0 && !wet(h));
-        return stop > 0 ? `Chuva até perto ${wxAt(hours[stop].h)}, depois tempo mais firme.` : 'Chuva nas próximas horas.';
+        return stop > 0 ? T('Chuva até perto {at}, depois tempo mais firme.', { at: wxAt(hours[stop].h) }) : T('Chuva nas próximas horas.');
       }
       const start = hours.findIndex((h, i) => i > 0 && wet(h));
-      if (start > 0) return `Chuva chegando por volta ${wxAt(hours[start].h)}.`;
+      if (start > 0) return T('Chuva chegando por volta {at}.', { at: wxAt(hours[start].h) });
       const temps = hours.map((h) => h.temp).filter((t) => typeof t === 'number');
       if (temps.length > 1) {
         const d = temps[temps.length - 1] - temps[0];
@@ -3025,7 +3057,7 @@
     function wxAgo(ms) {
       if (!ms) return '';
       const min = Math.max(0, Math.round((Date.now() - ms) / 60000));
-      return min < 1 ? 'atualizado agora' : min < 60 ? `atualizado há ${min} min` : `atualizado há ${Math.round(min / 60)} h`;
+      return min < 1 ? T('atualizado agora') : min < 60 ? T('atualizado há {n} min', { n: min }) : T('atualizado há {n} h', { n: Math.round(min / 60) });
     }
     const WX_DOW = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
     let _wxLast = null;
@@ -3054,7 +3086,7 @@
       const has = (v) => v !== null && v !== undefined;
       document.getElementById('wxTemp').textContent = `${w.temp}°`;
       document.getElementById('wxCond').textContent = weatherDesc(code);
-      document.getElementById('wxRange').textContent = has(w.maxTemp) ? `Máx ${w.maxTemp}° · Mín ${w.minTemp}°` : '';
+      document.getElementById('wxRange').textContent = has(w.maxTemp) ? T('Máx {max}° · Mín {min}°', { max: w.maxTemp, min: w.minTemp }) : '';
       document.getElementById('wxFeels').textContent = has(w.feelsLike) ? `${w.feelsLike}°` : '--';
       document.getElementById('wxHum').textContent = has(w.humidity) ? `${w.humidity}%` : '--';
       document.getElementById('wxWind').textContent = has(w.wind) ? `${w.wind} km/h` : '--';
@@ -3072,7 +3104,7 @@
       const hours = Array.isArray(w.hours) ? w.hours.slice(0, 10) : [];
       document.getElementById('wxSummary').textContent = wxSummary(w, hours);
       document.getElementById('wxHours').innerHTML = hours.map((h, i) =>
-        `<div><span>${i === 0 ? 'Agora' : Number(h.h) + 'h'}</span>${wxIcon(i === 0 ? code : h.code, i === 0 ? isDay : h.isDay !== false, 24)}<em>${h.pop ? Math.round(h.pop) + '%' : ''}</em><b>${has(h.temp) ? (i === 0 ? w.temp : h.temp) + '°' : '--'}</b></div>`).join('');
+        `<div><span>${i === 0 ? T('Agora') : Number(h.h) + 'h'}</span>${wxIcon(i === 0 ? code : h.code, i === 0 ? isDay : h.isDay !== false, 24)}<em>${h.pop ? Math.round(h.pop) + '%' : ''}</em><b>${has(h.temp) ? (i === 0 ? w.temp : h.temp) + '°' : '--'}</b></div>`).join('');
 
       const days = (Array.isArray(w.days) ? w.days : []).filter((d) => has(d.min) && has(d.max)).slice(0, 7);
       const lo = Math.min(...days.map((d) => d.min));
@@ -3083,7 +3115,7 @@
       document.getElementById('wxDays').innerHTML = days.map((d, i) => {
         const p = String(d.date || '').split('-').map(Number);
         const dt = p.length === 3 ? new Date(p[0], p[1] - 1, p[2]) : null;
-        const name = (i === 0 && (d.date === todayKey || !dt)) ? 'Hoje' : dt ? WX_DOW[dt.getDay()] : '';
+        const name = (i === 0 && (d.date === todayKey || !dt)) ? T('Hoje') : dt ? nvDowShort(dt) : '';
         const bottom = (d.min - lo) / span * 100;
         const top = 100 - (d.max - lo) / span * 100;
         return `<div><span>${name}</span>${wxIcon(d.code, true, 22)}<b>${d.max}°</b><i class="rd-wx-rb"><i style="bottom:${bottom.toFixed(1)}%;top:${top.toFixed(1)}%"></i></i><small>${d.min}°</small><em>${d.pop ? Math.round(d.pop) + '%' : ''}</em></div>`;
@@ -3111,7 +3143,7 @@
           const wcn = document.getElementById('wCityName');
           if (wcn) wcn.textContent = w.city || 'Clima';
           const wr = document.getElementById('wRange');
-          if (wr) wr.textContent = (w.maxTemp !== undefined && w.maxTemp !== null) ? `Máx ${w.maxTemp}° · Mín ${w.minTemp}°` + (w.feelsLike !== undefined && w.feelsLike !== null ? ` · Sensação ${w.feelsLike}°` : '') : '';
+          if (wr) wr.textContent = (w.maxTemp !== undefined && w.maxTemp !== null) ? T('Máx {max}° · Mín {min}°', { max: w.maxTemp, min: w.minTemp }) + (w.feelsLike !== undefined && w.feelsLike !== null ? T(' · Sensação {t}°', { t: w.feelsLike }) : '') : '';
 
           renderWeatherScreen(w);
           const svg = weatherSvg(code, isDay);
@@ -3260,7 +3292,7 @@
         grid.appendChild(buildKey(sc, () => runShortcut(sc.id, deckLabel(sc))));
       }
       const sub = document.getElementById('deckSub');
-      if (sub) sub.textContent = `${shortcuts.length} ${shortcuts.length === 1 ? 'tecla' : 'teclas'} · toque para executar no PC`;
+      if (sub) sub.textContent = T(shortcuts.length === 1 ? '{n} tecla · toque para executar no PC' : '{n} teclas · toque para executar no PC', { n: shortcuts.length });
       renderMediaQuick();
     }
 
@@ -3433,6 +3465,8 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     function applyPhoneDeskTheme(display, wallpaperRev, applyClockFromServer = true) {
       if (display && typeof display.language === 'string' && display.language !== nvPanelLang) {
         nvPanelLang = display.language;
+        NV_LANG_PREF = display.language;
+        if (window.NvPanelI18n) NvPanelI18n.apply(nvLang());
         if (deckShortcuts.length) { lastShortcutsSig = ''; renderDeck(deckShortcuts); }
       }
       const d = display || {};
@@ -3621,7 +3655,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       const mode = volumeKeysMode(currentCfg && currentCfg.display);
       if (mode === 'pcvolume') {
         fetch(`/api/volume?op=${dir > 0 ? 'up' : 'down'}&step=5`, { method: 'POST' })
-          .then((r) => r.ok ? r.json() : null).then((a) => { if (a) { updateAudioUI(a); showToast(`Volume do PC: ${a.volume}%`); } }).catch(() => {});
+          .then((r) => r.ok ? r.json() : null).then((a) => { if (a) { updateAudioUI(a); showToast(T('Volume do PC: {v}%', { v: a.volume })); } }).catch(() => {});
       } else if (mode === 'pages' && !standbyActive && TOTAL_PAGES > 1) {
         go((cur + (dir > 0 ? -1 : 1) + TOTAL_PAGES) % TOTAL_PAGES);
       }
@@ -3801,10 +3835,10 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
 
     async function runShortcut(id, label) {
       haptic();
-      showToast(`Executando ${label || id}...`);
+      showToast(T('Executando {name}...', { name: label || id }));
       try {
         const r = await fetch(`/api/run/${encodeURIComponent(id)}`, { method: 'POST' });
-        if (!r.ok) showToast(`Não foi possível abrir ${label || id}`);
+        if (!r.ok) showToast(T('Não foi possível abrir {name}', { name: label || id }));
       } catch (_) {
         showToast('Sem conexão com o computador');
       }
@@ -3923,7 +3957,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         const ga = document.getElementById('glMediaArt');
         if (ga) ga.style.display = 'none';
         const last = document.getElementById('mediaIdleLast');
-        if (last) last.textContent = lastPlayed && lastPlayed.title ? `Último: ${lastPlayed.title}${lastPlayed.app ? ' · ' + lastPlayed.app : ''}` : 'Nada tocando no PC agora';
+        if (last) last.textContent = lastPlayed && lastPlayed.title ? T('Último: {title}', { title: lastPlayed.title + (lastPlayed.app ? ' · ' + lastPlayed.app : '') }) : T('Nada tocando no PC agora');
       }
     }
     // capa carregada: miniatura no Início e brilho de fundo com a cor média da capa
@@ -4082,7 +4116,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       const el = document.getElementById('ngTime');
       if (!el || !ngSince) return;
       const min = Math.max(0, Math.floor((Date.now() - ngSince) / 60000));
-      el.textContent = min < 1 ? 'agora' : min < 60 ? `há ${min} min` : `há ${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
+      el.textContent = min < 1 ? T('agora') : min < 60 ? T('há {n} min', { n: min }) : T('há {h} h {m} min', { h: Math.floor(min / 60), m: String(min % 60).padStart(2, '0') });
     }
     function ngShow(g) {
       const card = document.getElementById('cardNowGame');
@@ -4291,7 +4325,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         setConnText(true, d.host);
         applyToggles(d.toggles);
         const hwSub = document.getElementById('hwSub');
-        if (hwSub) hwSub.textContent = [d.host, pc.uptimeSec ? `ativo há ${fmtUptime(pc.uptimeSec)}` : ''].filter(Boolean).join(' · ');
+        if (hwSub) hwSub.textContent = [d.host, pc.uptimeSec ? T('ativo há {t}', { t: fmtUptime(pc.uptimeSec) }) : ''].filter(Boolean).join(' · ');
         const cpuT = document.getElementById('cpuTemp');
         if (cpuT) {
           const t = pc.cpuTemp;
@@ -4307,8 +4341,8 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         netStatusEl.textContent = noInternet ? 'Sem internet' : 'Online';
         netStatusEl.classList.toggle('status-off', noInternet);
         netStatusEl.classList.toggle('status-ok', !noInternet);
-        document.getElementById('netPing').textContent = ms !== null ? `Internet ${ms} ms` : (noInternet ? 'Ping sem resposta' : 'Rede local ativa');
-        document.getElementById('netLoss').textContent = lossPct ? `${lossPct}% de perda` : 'sem perda';
+        document.getElementById('netPing').textContent = ms !== null ? T('Internet {ms} ms', { ms }) : (noInternet ? T('Ping sem resposta') : T('Rede local ativa'));
+        document.getElementById('netLoss').textContent = lossPct ? T('{p}% de perda', { p: lossPct }) : T('sem perda');
         const npb = document.getElementById('netPingBig');
         if (npb) { npb.textContent = ms !== null ? `${ms} ` : '-- '; const u = document.createElement('small'); u.textContent = 'ms'; npb.appendChild(u); }
         pushSpark('ping', ms);
@@ -4355,8 +4389,8 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         document.getElementById('gPing').textContent = ms !== null ? `${ms} ms` : '--';
         document.getElementById('gPingBar').style.width = ms !== null ? `${Math.min(100, ms)}%` : '0%';
         setHigh('cardGPing', ms !== null && ms >= 100);
-        document.getElementById('gPingAvg').textContent = ping.avgMs !== undefined ? `Média ${Math.round(ping.avgMs)} ms` : '--';
-        document.getElementById('gLoss').textContent = lossPct !== null ? `${lossPct}% perda` : '--';
+        document.getElementById('gPingAvg').textContent = ping.avgMs !== undefined ? T('Média {ms} ms', { ms: Math.round(ping.avgMs) }) : '--';
+        document.getElementById('gLoss').textContent = lossPct !== null ? T('{p}% de perda', { p: lossPct }) : '--';
         document.getElementById('gPingHost').textContent = ping.host || '--';
 
         // PC online: sai do StandBy Puro (a menos que esteja no horário noturno)
@@ -4423,10 +4457,10 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       const sm = document.createElement('small'); sm.textContent = 'de foco'; pc.appendChild(sm);
       const ends = document.getElementById('pomoEnds');
       if (ends) {
-        if (pomo.running) { const e = new Date(pomo.endAt); ends.textContent = `termina às ${String(e.getHours()).padStart(2, '0')}:${String(e.getMinutes()).padStart(2, '0')}`; }
+        if (pomo.running) { const e = new Date(pomo.endAt); ends.textContent = T('termina às {t}', { t: `${String(e.getHours()).padStart(2, '0')}:${String(e.getMinutes()).padStart(2, '0')}` }); }
         else ends.textContent = pomo.remain < pomo.total ? 'pausado' : 'pronto para começar';
       }
-      document.getElementById('pomoCycle').textContent = `Ciclo ${(st.count % 4) + 1} de 4`;
+      document.getElementById('pomoCycle').textContent = T('Ciclo {n} de 4', { n: (st.count % 4) + 1 });
     }
     function pomoStop() { clearInterval(pomoTimer); pomoTimer = 0; }
     function pomoTick() {
@@ -4514,15 +4548,14 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       const evDate = new Date(ms);
       const evDayStart = new Date(evDate.getFullYear(), evDate.getMonth(), evDate.getDate()).getTime();
       const diffDays = Math.round((evDayStart - todayStart) / 86400000);
-      const timeStr = allDay ? 'Dia todo' : fmtTime(ms);
+      const timeStr = allDay ? T('Dia todo') : fmtTime(ms);
 
-      const weekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-      const dayName = weekdays[evDate.getDay()];
-      const dateStr = `${String(evDate.getDate()).padStart(2, '0')}/${String(evDate.getMonth() + 1).padStart(2, '0')}`;
+      const dayName = nvDowShort(evDate);
+      const dateStr = nvDateShort(evDate);
 
       if (diffDays === 0) {
         return {
-          label: allDay ? 'Hoje' : `Hoje às ${timeStr}`,
+          label: allDay ? T('Hoje') : T('Hoje às {t}', { t: timeStr }),
           tag: 'HOJE',
           timeStr,
           diffDays
@@ -4530,7 +4563,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       }
       if (diffDays === 1) {
         return {
-          label: allDay ? 'Amanhã' : `Amanhã às ${timeStr}`,
+          label: allDay ? T('Amanhã') : T('Amanhã às {t}', { t: timeStr }),
           tag: 'AMANHÃ',
           timeStr,
           diffDays
@@ -4538,14 +4571,14 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       }
       if (diffDays > 1 && diffDays < 7) {
         return {
-          label: allDay ? `${dayName}, ${dateStr}` : `${dayName}, ${dateStr} às ${timeStr}`,
+          label: allDay ? `${dayName}, ${dateStr}` : T('{day} às {t}', { day: `${dayName}, ${dateStr}`, t: timeStr }),
           tag: `${dayName.toUpperCase()}, ${dateStr}`,
           timeStr,
           diffDays
         };
       }
       return {
-        label: allDay ? dateStr : `${dateStr} às ${timeStr}`,
+        label: allDay ? dateStr : T('{day} às {t}', { day: dateStr, t: timeStr }),
         tag: dateStr,
         timeStr,
         diffDays
@@ -4568,14 +4601,14 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
           const next = events[0];
           const rel = getEventRelative(next.start, next.allDay);
           const isOngoing = !next.allDay && next.start <= now && (next.end || next.start) > now;
-          statusEl.textContent = `${isOngoing ? 'Agora' : rel.label} • ${next.title}`;
+          statusEl.textContent = `${isOngoing ? T('Agora') : rel.label} • ${next.title}`;
           if (gn) {
             const mins = Math.round((next.start - now) / 60000);
             let k = 'Próximo';
             if (isOngoing) k = 'Agora';
-            else if (!next.allDay && mins < 60) k = `Próximo · em ${Math.max(1, mins)} min`;
-            else if (!next.allDay && rel.diffDays === 0) k = `Próximo · em ${Math.floor(mins / 60)} h${mins % 60 ? ' ' + (mins % 60) + ' min' : ''}`;
-            else k = `Próximo · ${rel.tag.charAt(0) + rel.tag.slice(1).toLowerCase()}`;
+            else if (!next.allDay && mins < 60) k = T('Próximo · em {n} min', { n: Math.max(1, mins) });
+            else if (!next.allDay && rel.diffDays === 0) k = mins % 60 ? T('Próximo · em {h} h {m} min', { h: Math.floor(mins / 60), m: mins % 60 }) : T('Próximo · em {h} h', { h: Math.floor(mins / 60) });
+            else k = T('Próximo · {day}', { day: rel.diffDays === 1 ? T('Amanhã') : rel.tag.charAt(0) + rel.tag.slice(1).toLowerCase() });
             document.getElementById('glNextK').textContent = k;
             document.getElementById('glNextT').textContent = next.title;
             const span = next.allDay ? 'Dia todo' : `${fmtTime(next.start)}${next.end ? ' – ' + fmtTime(next.end) : ''}`;
@@ -4588,7 +4621,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         }
 
         // Agenda: linha do tempo agrupada por dia
-        document.getElementById('calCount').textContent = `${events.length} evento${events.length === 1 ? '' : 's'}`;
+        document.getElementById('calCount').textContent = T(events.length === 1 ? '{n} evento' : '{n} eventos', { n: events.length });
         const list = document.getElementById('agendaList');
         list.textContent = '';
         if (!events.length) {
@@ -4615,7 +4648,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
             lastDay = rel.tag;
             const sep = document.createElement('div');
             sep.className = 'rd-daysep';
-            sep.textContent = rel.diffDays === 0 ? 'Hoje' : rel.diffDays === 1 ? 'Amanhã' : rel.tag;
+            sep.textContent = rel.diffDays === 0 ? T('Hoje') : rel.diffDays === 1 ? T('Amanhã') : rel.tag;
             list.appendChild(sep);
           }
           const row = document.createElement('div');
@@ -4625,8 +4658,8 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
           let when = rel.timeStr;
           if (isNext) {
             const mins = Math.round((ev.start - now) / 60000);
-            if (isOngoing) when += ' · agora';
-            else if (!ev.allDay && mins < 120) when += ` · em ${mins < 60 ? Math.max(1, mins) + ' min' : Math.floor(mins / 60) + ' h'}`;
+            if (isOngoing) when += ' · ' + T('agora');
+            else if (!ev.allDay && mins < 120) when += ' · ' + (mins < 60 ? T('em {n} min', { n: Math.max(1, mins) }) : T('em {n} h', { n: Math.floor(mins / 60) }));
           }
           tm.textContent = when;
           const title = document.createElement('div');
@@ -4665,7 +4698,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         if (!r.ok) return;
         const d = await r.json();
         const items = d.items || [];
-        document.getElementById('feedsCount').textContent = `${items.length} ${items.length === 1 ? 'notícia' : 'notícias'}`;
+        document.getElementById('feedsCount').textContent = T(items.length === 1 ? '{n} notícia' : '{n} notícias', { n: items.length });
         const list = document.getElementById('feedsList');
         list.textContent = '';
         if (!items.length) {

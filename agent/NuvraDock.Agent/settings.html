@@ -1400,9 +1400,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
       </div>
       <div class="card" id="wifiPairCard">
         <h3>Conectar sem cabo (código de 6 dígitos)</h3>
-        <p class="hint" style="margin:0 0 12px">Para celular com Android 11 ou mais novo, no mesmo Wi-Fi deste computador. No celular, abra
-          <b>Configurações › Opções do desenvolvedor › Depuração por Wi-Fi</b>, ligue e toque em <b>Parear dispositivo com código de pareamento</b>.
-          Digite aqui o código que aparecer. O Nuvra acha o celular e a porta sozinho.</p>
+        <p class="hint" style="margin:0 0 12px">Para celular com Android 11 ou mais novo, no mesmo Wi-Fi deste computador. No celular, abra Configurações › Opções do desenvolvedor › Depuração por Wi-Fi, ligue e toque em Parear dispositivo com código de pareamento. Digite aqui o código que aparecer. O Nuvra acha o celular e a porta sozinho.</p>
         <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
           <div class="field" style="margin:0;max-width:200px"><label for="wpCode">Código de pareamento</label>
             <input type="text" id="wpCode" inputmode="numeric" maxlength="7" autocomplete="off" spellcheck="false" placeholder="123456" style="letter-spacing:0.2em;font-variant-numeric:tabular-nums"></div>
@@ -1410,14 +1408,11 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
           <span class="hint" id="wpState" role="status"></span>
         </div>
         <div class="row" id="wpChoices" hidden style="gap:8px;margin-top:10px;flex-wrap:wrap"></div>
-        <p class="hint" style="margin:10px 0 0">O Android desliga a Depuração por Wi-Fi quando o celular reinicia ou troca de rede. Nesse caso é só ligar de novo no celular:
-          o pareamento fica guardado e o Nuvra reconecta sozinho, sem código novo.</p>
+        <p class="hint" style="margin:10px 0 0">O Android desliga a Depuração por Wi-Fi quando o celular reinicia ou troca de rede. Nesse caso é só ligar de novo no celular: o pareamento fica guardado e o Nuvra reconecta sozinho, sem código novo.</p>
       </div>
       <div class="card" id="optCard">
         <h3>Otimizar celular para painel</h3>
-        <p class="hint" style="margin:0 0 12px">Desativa apps de fábrica que mostram propaganda, coletam dados de uso ou não servem num painel.
-          Nada é apagado: os apps só ficam desligados, e <b>Desfazer tudo</b> liga de volta. Só apps desta lista curta podem ser desativados;
-          telefone, mensagens, câmera, teclado, Play Store, contas e o próprio Nuvra nunca entram. O celular precisa estar conectado.</p>
+        <p class="hint" style="margin:0 0 12px">Desativa apps de fábrica que mostram propaganda, coletam dados de uso ou não servem num painel. Nada é apagado: os apps só ficam desligados, e Desfazer tudo liga de volta. Só apps desta lista curta podem ser desativados; telefone, mensagens, câmera, teclado, Play Store, contas e o próprio Nuvra nunca entram. O celular precisa estar conectado.</p>
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="optScan">Ver apps deste celular</button>
           <button class="btn primary" id="optApply" hidden>Desativar os marcados</button>
           <button class="btn" id="optUndo" hidden>Desfazer tudo</button>
@@ -4800,6 +4795,9 @@ refreshWallpaper();
 $('modalClose').onclick = closeModal;
 $('lanPair').onclick = pairOverWifi;
 
+// texto traduzido (locale-nuvra.js) com {chaves} preenchidas
+const nvF = (text, vars) => (window.nvT ? nvT(text) : text).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? String(vars[k]) : m));
+
 // Conectar sem cabo: código de 6 dígitos da Depuração por Wi-Fi (Android 11+); o agente acha o celular pelo mDNS
 async function wifiPairWithCode(target) {
   const code = $('wpCode').value.replace(/\s+/g, '');
@@ -4813,24 +4811,24 @@ async function wifiPairWithCode(target) {
     'pair-failed': 'O pareamento não deu certo. Confira o código (ele muda a cada vez que a tela abre).',
     'connect-failed': 'Pareado, mas não conectou ainda. Confira se a Depuração por Wi-Fi continua ligada no celular.',
   };
-  if (!/^\d{6}$/.test(code)) { state.textContent = msg['bad-code']; return; }
+  if (!/^\d{6}$/.test(code)) { state.textContent = nvF(msg['bad-code']); return; }
   $('wpGo').disabled = true; $('wpChoices').hidden = true;
-  state.textContent = 'Procurando o celular e pareando…';
+  state.textContent = nvF('Procurando o celular e pareando…');
   try {
     const r = await fetch('/api/wifi-pair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, target: target || null }) });
     const j = r.ok ? await r.json() : { status: 'pair-failed' };
     if (j.status === 'ok') {
-      state.textContent = `${j.model || j.serial || 'Celular'} conectado pelo Wi-Fi.`;
+      state.textContent = nvF('{name} conectado pelo Wi-Fi.', { name: j.model || j.serial || nvF('Celular') });
       $('wpCode').value = '';
     } else if (j.status === 'several' && Array.isArray(j.choices)) {
-      state.textContent = msg.several;
+      state.textContent = nvF(msg.several);
       const box = $('wpChoices'); box.textContent = '';
       for (const c of j.choices) { const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = c; b.onclick = () => wifiPairWithCode(c); box.appendChild(b); }
       box.hidden = false;
     } else {
-      state.textContent = (msg[j.status] || msg['pair-failed']) + (j.detail ? ` (${j.detail})` : '');
+      state.textContent = nvF(msg[j.status] || msg['pair-failed']) + (j.detail ? ` (${j.detail})` : '');
     }
-  } catch (_) { state.textContent = msg['pair-failed']; }
+  } catch (_) { state.textContent = nvF(msg['pair-failed']); }
   finally { $('wpGo').disabled = false; }
 }
 $('wpGo').onclick = () => wifiPairWithCode();
@@ -4840,51 +4838,52 @@ const OPT_GROUPS = [['ads', 'Propaganda e telemetria'], ['junk', 'Sem uso num pa
 const OPT_MSG = { 'no-adb': 'O ADB não foi encontrado neste computador.', 'no-phone': 'Conecte o celular (cabo ou Wi-Fi) e tente de novo.' };
 async function optScan() {
   const st = $('optState'), box = $('optList');
-  st.textContent = 'Lendo os apps do celular…';
+  st.textContent = nvF('Lendo os apps do celular…');
   $('optScan').disabled = true;
   try {
     const j = await (await fetch('/api/phone-optimize')).json();
-    if (j.status !== 'ok') { st.textContent = OPT_MSG[j.status] || 'Não deu para ler o celular.'; box.textContent = ''; return; }
+    if (j.status !== 'ok') { st.textContent = nvF(OPT_MSG[j.status] || 'Não deu para ler o celular.'); box.textContent = ''; return; }
     box.textContent = '';
     const on = j.items.filter((i) => !i.off);
-    st.textContent = (j.model ? j.model + ': ' : '') + (j.items.length ? `${on.length} ${on.length === 1 ? 'app ligado' : 'apps ligados'} da lista` : 'nenhum app da lista neste celular');
+    st.textContent = (j.model ? j.model + ': ' : '') + (j.items.length ? nvF(on.length === 1 ? '{n} app ligado da lista' : '{n} apps ligados da lista', { n: on.length }) : nvF('nenhum app da lista neste celular'));
     for (const [g, title] of OPT_GROUPS) {
       const items = j.items.filter((i) => i.group === g);
       if (!items.length) continue;
-      const h = document.createElement('div'); h.className = 'hint'; h.style.cssText = 'margin:10px 0 4px;font-weight:700'; h.textContent = title; box.appendChild(h);
+      const h = document.createElement('div'); h.className = 'hint'; h.style.cssText = 'margin:10px 0 4px;font-weight:700'; h.textContent = nvF(title); box.appendChild(h);
       for (const i of items) {
         const l = document.createElement('label'); l.className = 'check';
         const c = document.createElement('input'); c.type = 'checkbox'; c.dataset.pkg = i.package;
         c.checked = !i.off && g !== 'ask'; c.disabled = i.off;
-        const t = document.createElement('span');
-        t.textContent = i.label + (i.off ? (i.byNuvra ? ' (desativado pelo Nuvra)' : ' (já desligado)') : '');
+        const t = document.createElement('span'); t.textContent = nvF(i.label);
+        const off = document.createElement('span'); off.className = 'hint'; off.style.marginLeft = '6px';
+        off.textContent = i.off ? nvF(i.byNuvra ? '(desativado pelo Nuvra)' : '(já desligado)') : '';
         const code = document.createElement('code'); code.style.cssText = 'margin-left:6px;opacity:.6;font-size:11px'; code.textContent = i.package;
-        l.append(c, ' ', t, code); box.appendChild(l);
+        l.append(c, ' ', t, off, code); box.appendChild(l);
       }
     }
     $('optApply').hidden = !on.length;
     $('optUndo').hidden = !j.undoCount;
-    $('optUndo').textContent = j.undoCount ? `Desfazer tudo (${j.undoCount})` : 'Desfazer tudo';
-  } catch (_) { st.textContent = 'Não deu para ler o celular.'; }
+    $('optUndo').textContent = nvF('Desfazer tudo') + (j.undoCount ? ` (${j.undoCount})` : '');
+  } catch (_) { st.textContent = nvF('Não deu para ler o celular.'); }
   finally { $('optScan').disabled = false; }
 }
 async function optRun(path, packages, busyText) {
   const st = $('optState');
-  st.textContent = busyText;
+  st.textContent = nvF(busyText);
   $('optApply').disabled = $('optUndo').disabled = true;
   try {
     const j = await (await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ packages }) })).json();
     await optScan();
-    if (j.status === 'ok') st.textContent += ` · ${j.done.length} feito(s)` + (j.failed.length ? `, ${j.failed.length} não aceito(s) pelo celular` : '');
-    else st.textContent = OPT_MSG[j.status] || 'Não deu certo.';
-  } catch (_) { st.textContent = 'Não deu certo.'; }
+    if (j.status === 'ok') st.textContent += ' · ' + nvF('{n} feito(s)', { n: j.done.length }) + (j.failed.length ? ', ' + nvF('{n} não aceito(s) pelo celular', { n: j.failed.length }) : '');
+    else st.textContent = nvF(OPT_MSG[j.status] || 'Não deu certo.');
+  } catch (_) { st.textContent = nvF('Não deu certo.'); }
   finally { $('optApply').disabled = $('optUndo').disabled = false; }
 }
 $('optScan').onclick = optScan;
 $('optApply').onclick = () => {
   const pk = [...document.querySelectorAll('#optList input[data-pkg]:checked:not(:disabled)')].map((c) => c.dataset.pkg);
-  if (!pk.length) { $('optState').textContent = 'Marque pelo menos um app.'; return; }
-  if (!confirm(`Desativar ${pk.length} ${pk.length === 1 ? 'app' : 'apps'} no celular? Dá para desfazer depois.`)) return;
+  if (!pk.length) { $('optState').textContent = nvF('Marque pelo menos um app.'); return; }
+  if (!confirm(nvF(pk.length === 1 ? 'Desativar {n} app no celular? Dá para desfazer depois.' : 'Desativar {n} apps no celular? Dá para desfazer depois.', { n: pk.length }))) return;
   optRun('/api/phone-optimize/disable', pk, 'Desativando…');
 };
 $('optUndo').onclick = () => optRun('/api/phone-optimize/undo', null, 'Ligando os apps de volta…');
@@ -4899,10 +4898,11 @@ function integKeyId(base) {
 function integHas(cmd, args) { return (cfg.shortcuts || []).some((s) => s.cmd === cmd && (args == null || (s.args || '') === args)); }
 function integAdd(key) {
   cfg.shortcuts = cfg.shortcuts || [];
+  key = { ...key, label: nvF(key.label) };
   cfg.shortcuts.push({ ...key, id: integKeyId(key.id) });
   renderDeck();
   changed();
-  toast(nvT('Tecla adicionada: ') + key.label + nvT('. Clique em Salvar para enviar ao celular.'));
+  toast(nvF('Tecla adicionada: {name}. Clique em Salvar para enviar ao celular.', { name: key.label }));
 }
 const OBS_KEYS = [
   { args: 'record', label: 'Gravar', icon: '⏺️', color: '#dc2626' },
@@ -4913,15 +4913,17 @@ const OBS_KEYS = [
 function integRow(label, added, onAdd) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'btn sm'; b.style.margin = '0 6px 6px 0';
-  b.textContent = (added ? '✓ ' : '＋ ') + label;
+  const mark = document.createElement('span'); mark.textContent = added ? '✓ ' : '＋ ';
+  const txt = document.createElement('span'); txt.textContent = label;
+  b.append(mark, txt);
   b.disabled = added;
-  b.onclick = () => { onAdd(); b.disabled = true; b.textContent = '✓ ' + label; };
+  b.onclick = () => { onAdd(); b.disabled = true; mark.textContent = '✓ '; };
   return b;
 }
 function integPill(ok, text) {
   const p = document.createElement('span');
   p.className = 'hint'; p.style.cssText = 'margin-left:8px;font-weight:600;color:' + (ok ? 'var(--ok)' : 'var(--muted)');
-  p.textContent = text; return p;
+  p.textContent = nvF(text); return p;
 }
 async function openIntegrations() {
   let box = $('pdInteg');
@@ -4940,10 +4942,10 @@ async function openIntegrations() {
   box.append(head, lead, body);
   document.body.appendChild(box);
   let j;
-  try { j = await (await fetch('/api/integrations')).json(); } catch (_) { body.textContent = 'Não deu para consultar o agente.'; return; }
+  try { j = await (await fetch('/api/integrations')).json(); } catch (_) { body.textContent = nvF('Não deu para consultar o agente.'); return; }
   body.textContent = '';
   const section = (name, pill) => { const h = document.createElement('div'); h.style.cssText = 'margin:12px 0 6px;font-weight:700'; h.textContent = name; if (pill) h.appendChild(pill); body.appendChild(h); return h; };
-  const note = (text) => { const p = document.createElement('p'); p.className = 'hint'; p.style.margin = '0 0 6px'; p.textContent = text; body.appendChild(p); return p; };
+  const note = (text) => { const p = document.createElement('p'); p.className = 'hint'; p.style.margin = '0 0 6px'; p.textContent = nvF(text); body.appendChild(p); return p; };
   const wrap = () => { const d = document.createElement('div'); body.appendChild(d); return d; };
 
   // OBS
@@ -4955,25 +4957,25 @@ async function openIntegrations() {
     const row = wrap(); row.className = 'row'; row.style.gap = '8px';
     const pw = document.createElement('input'); pw.type = 'password'; pw.placeholder = 'Senha do WebSocket (se tiver)'; pw.autocomplete = 'off'; pw.style.maxWidth = '240px';
     const go = document.createElement('button'); go.type = 'button'; go.className = 'btn primary sm'; go.textContent = 'Conectar ao OBS';
-    go.onclick = () => { cfg.obs = cfg.obs || {}; cfg.obs.enabled = true; if (pw.value) cfg.obs.password = pw.value; changed(); toast(nvT('Clique em Salvar para conectar ao OBS.')); box.remove(); };
+    go.onclick = () => { cfg.obs = cfg.obs || {}; cfg.obs.enabled = true; if (pw.value) cfg.obs.password = pw.value; changed(); toast(nvF('Clique em Salvar para conectar ao OBS.')); box.remove(); };
     row.append(pw, go);
   } else if (!o.connected) {
     note((o.error ? o.error + '. ' : '') + 'As teclas acendem quando o OBS estiver aberto.');
   }
   const ok = wrap();
   for (const k of OBS_KEYS) ok.appendChild(integRow(k.label, integHas('builtin:obs', k.args), () => integAdd({ id: 'obs-' + k.args, label: k.label, icon: k.icon, color: k.color, hint: 'OBS', cmd: 'builtin:obs', args: k.args, toggle: true })));
-  for (const sc of o.scenes || []) ok.appendChild(integRow('Cena: ' + sc, integHas('builtin:obs', 'scene:' + sc), () => integAdd({ id: 'obs-cena-' + sc, label: sc, icon: '🎬', color: '#475569', hint: 'Cena do OBS', cmd: 'builtin:obs', args: 'scene:' + sc, toggle: true })));
+  for (const sc of o.scenes || []) ok.appendChild(integRow(nvF('Cena: {name}', { name: sc }), integHas('builtin:obs', 'scene:' + sc), () => integAdd({ id: 'obs-cena-' + sc, label: sc, icon: '🎬', color: '#475569', hint: nvF('Cena do OBS'), cmd: 'builtin:obs', args: 'scene:' + sc, toggle: true })));
 
   // Steam
   const st = j.steam;
-  section('Steam', integPill(st.found, st.found ? `${st.games.length} ${st.games.length === 1 ? 'jogo instalado' : 'jogos instalados'}` : 'não encontrado'));
+  section('Steam', integPill(st.found, st.found ? nvF(st.games.length === 1 ? '{n} jogo instalado' : '{n} jogos instalados', { n: st.games.length }) : 'não encontrado'));
   if (!st.games.length) note(st.found ? 'Nenhum jogo instalado.' : 'Instale o Steam neste computador para pôr jogos no Stream Deck.');
   const sg = wrap();
   for (const g of st.games) sg.appendChild(integRow(g.name, integHas('steam://rungameid/' + g.id), () => integAdd({ id: 'steam-' + g.name, label: g.name, icon: '🎮', color: '#1b2838', hint: 'Steam', cmd: 'steam://rungameid/' + g.id })));
 
   const input = (ph, type = 'text') => { const e = document.createElement('input'); e.type = type; e.placeholder = ph; e.autocomplete = 'off'; e.spellcheck = false; e.style.cssText = 'max-width:260px;margin:0 6px 6px 0'; return e; };
   const button = (text, fn, primary) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm' + (primary ? ' primary' : ''); b.style.margin = '0 6px 6px 0'; b.textContent = text; b.onclick = async () => { b.disabled = true; try { await fn(); } finally { b.disabled = false; } }; return b; };
-  const saveThen = async () => { const ok = await save(); if (!ok) toast(nvT('Não deu para salvar.'), true); return ok; };
+  const saveThen = async () => { const ok = await save(); if (!ok) toast(nvF('Não deu para salvar.'), true); return ok; };
 
   // Spotify: tocar/pausar já vem da tela Mídia; teclas tocam uma playlist, álbum ou música
   const sp = j.spotify;
@@ -4982,20 +4984,20 @@ async function openIntegrations() {
   { const row = wrap(); const cid = input('Client ID do Spotify'); cid.value = (cfg.controls && cfg.controls.spotifyClientId) || '';
     const st = document.createElement('div'); st.className = 'hint';
     row.append(cid, button('Conectar ao Spotify', async () => {
-      if (!cid.value.trim()) { st.textContent = 'Cole o Client ID primeiro.'; return; }
+      if (!cid.value.trim()) { st.textContent = nvF('Cole o Client ID primeiro.'); return; }
       cfg.controls = cfg.controls || {}; cfg.controls.spotifyClientId = cid.value.trim(); changed();
       if (!await saveThen()) return;
       const r = await fetch('/api/controls/spotify/connect'); const c = await r.json().catch(() => ({}));
-      if (!r.ok || !c.url) { st.textContent = c.error || 'Não deu para começar a conexão.'; return; }
-      st.textContent = 'No app do Spotify (developer.spotify.com), cadastre este Redirect URI: ' + c.redirectUri + ' . Depois autorize na janela que abriu.';
+      if (!r.ok || !c.url) { st.textContent = c.error || nvF('Não deu para começar a conexão.'); return; }
+      st.textContent = nvF('No app do Spotify (developer.spotify.com), cadastre este Redirect URI: {uri} . Depois autorize na janela que abriu.', { uri: c.redirectUri });
       window.open(c.url, '_blank', 'noopener');
     }), st); }
   { const row = wrap(); const link = input('Link de playlist, álbum ou música'); link.style.maxWidth = '300px'; const name = input('Nome da tecla'); name.style.maxWidth = '160px';
     const st = document.createElement('div'); st.className = 'hint';
     row.append(link, name, button('Adicionar tecla', () => {
       const m = link.value.trim().match(/(?:open\.spotify\.com\/(?:intl-[a-z-]+\/)?|spotify:)(playlist|album|track|episode)[/:]([A-Za-z0-9]{22})/);
-      if (!m) { st.textContent = 'Cole um link do Spotify, ex.: https://open.spotify.com/playlist/…'; return; }
-      const label = name.value.trim() || (m[1] === 'album' ? 'Álbum' : m[1] === 'playlist' ? 'Playlist' : 'Música');
+      if (!m) { st.textContent = nvF('Cole um link do Spotify, ex.: https://open.spotify.com/playlist/…'); return; }
+      const label = name.value.trim() || nvF(m[1] === 'album' ? 'Álbum' : m[1] === 'playlist' ? 'Playlist' : 'Música');
       integAdd({ id: 'spotify-' + label, label, icon: '🎵', color: '#1db954', hint: 'Spotify', cmd: 'builtin:spotify', args: `play:spotify:${m[1]}:${m[2]}` });
       link.value = ''; name.value = ''; st.textContent = '';
     }), st); }
@@ -5011,10 +5013,10 @@ async function openIntegrations() {
   } else {
     const row = wrap(); const st = document.createElement('div'); st.className = 'hint';
     row.append(button('Carregar playlists', async () => {
-      st.textContent = 'Carregando…';
+      st.textContent = nvF('Carregando…');
       const list = await (await fetch('/api/controls/plex/playlists')).json().catch(() => null);
-      if (!Array.isArray(list)) { st.textContent = (list && list.error) || 'Não deu para ler as playlists.'; return; }
-      st.textContent = list.length ? '' : 'Nenhuma playlist de música no servidor.';
+      if (!Array.isArray(list)) { st.textContent = (list && list.error) || nvF('Não deu para ler as playlists.'); return; }
+      st.textContent = list.length ? '' : nvF('Nenhuma playlist de música no servidor.');
       for (const pl of list) row.appendChild(integRow(pl.name, integHas('builtin:plex', 'playlist:' + pl.id), () => integAdd({ id: 'plex-' + pl.name, label: pl.name, icon: '🎶', color: '#e5a00d', hint: 'Plex', cmd: 'builtin:plex', args: 'playlist:' + pl.id })));
     }), st);
   }
@@ -5028,7 +5030,7 @@ async function openIntegrations() {
     id.value = (cfg.discord && cfg.discord.clientId) || '';
     row.append(id, sec, button('Conectar ao Discord', async () => {
       cfg.discord = cfg.discord || {}; cfg.discord.enabled = true; cfg.discord.clientId = id.value.trim(); if (sec.value) cfg.discord.clientSecret = sec.value.trim(); changed();
-      if (await saveThen()) toast(nvT('Aprove o Nuvra Dock na janela do Discord.'));
+      if (await saveThen()) toast(nvF('Aprove o Nuvra Dock na janela do Discord.'));
     }, true));
   }
   const dk = wrap();
