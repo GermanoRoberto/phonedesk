@@ -120,6 +120,9 @@ public sealed class WeatherService
                 var curObj = node["current"]?.AsObject();
                 if (curObj is not null)
                 {
+                    var omCode = curObj["weather_code"]?.GetValue<int>() ?? 0;
+                    var omPrecip = Math.Max(curObj["precipitation"]?.GetValue<double>() ?? 0.0, curObj["rain"]?.GetValue<double>() ?? 0.0);
+                    var omCloud = curObj["cloud_cover"]?.GetValue<double>() ?? 50.0;
                     if (metNo is not null)
                     {
                         var omTemp = curObj["temperature_2m"]?.GetValue<double>() ?? metNo.Temp;
@@ -130,22 +133,10 @@ public sealed class WeatherService
                         curObj["relative_humidity_2m"] = (int)Math.Round(metNo.Humidity);
                         curObj["wind_speed_10m"] = Math.Round(metNo.WindKmh, 1);
                         curObj["precipitation"] = Math.Round(metNo.Precip1h, 2);
-                        curObj["weather_code"] = metNo.WmoCode;
                         curObj["cloud_cover"] = (int)Math.Round(metNo.CloudFraction);
                         node["provider"] = "met.no+open-meteo";
                     }
-                    else
-                    {
-                        // Filtra ruído numérico de garoa/chuvisco (< 0.15 mm e rain < 0.10 mm) quando só Open-Meteo está ativo
-                        var curCode = curObj["weather_code"]?.GetValue<int>() ?? 0;
-                        var curPrecip = curObj["precipitation"]?.GetValue<double>() ?? 0.0;
-                        var curRain = curObj["rain"]?.GetValue<double>() ?? 0.0;
-                        if (curCode is >= 51 and <= 55 && curPrecip < 0.15 && curRain < 0.10)
-                        {
-                            var cloud = curObj["cloud_cover"]?.GetValue<double>() ?? 50.0;
-                            curObj["weather_code"] = CloudFractionToWmo(cloud);
-                        }
-                    }
+                    curObj["weather_code"] = CurrentConditionCode(omCode, omPrecip, omCloud, metNo?.WmoCode, metNo?.Precip1h ?? 0.0, metNo?.CloudFraction);
                 }
             }
             catch (Exception) when (!ct.IsCancellationRequested)
@@ -337,19 +328,7 @@ public sealed class WeatherService
                 || series.GetArrayLength() == 0)
                 return null;
 
-            var nowUtc = DateTimeOffset.UtcNow;
-            var best = series[0];
-            var bestDiff = TimeSpan.MaxValue;
-            var limit = Math.Min(series.GetArrayLength(), 4);
-            for (var i = 0; i < limit; i++)
-            {
-                var item = series[i];
-                if (item.TryGetProperty("time", out var tEl) && DateTimeOffset.TryParse(tEl.GetString(), out var dt))
-                {
-                    var diff = (dt - nowUtc).Duration();
-                    if (diff < bestDiff) { bestDiff = diff; best = item; }
-                }
-            }
+            var best = PickMetNoCurrentStep(series, DateTimeOffset.UtcNow);
 
             if (!best.TryGetProperty("data", out var data)
                 || !data.TryGetProperty("instant", out var instant)
@@ -378,6 +357,46 @@ public sealed class WeatherService
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
         catch { return null; }
+    }
+
+    /// <summary>
+    /// The MET.NO step whose hour we are in: the last step that started at or before now. The nearest step is the next
+    /// hour as soon as the clock passes :30, and its next_1_hours block is then a forecast for the hour after.
+    /// </summary>
+    internal static JsonElement PickMetNoCurrentStep(JsonElement series, DateTimeOffset nowUtc)
+    {
+        var best = series[0];
+        var limit = Math.Min(series.GetArrayLength(), 4);
+        for (var i = 0; i < limit; i++)
+        {
+            var item = series[i];
+            if (item.TryGetProperty("time", out var tEl) && DateTimeOffset.TryParse(tEl.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var dt)
+                && dt <= nowUtc.AddMinutes(5))
+                best = item;
+        }
+        return best;
+    }
+
+    /// <summary>Rain we can actually see now: Open-Meteo's current 15-minute precipitation.</summary>
+    internal const double RainingNowMm = 0.1;
+    /// <summary>MET.NO only gives a forecast for the coming hour; below this amount it is an isolated shower, not rain where you are.</summary>
+    internal const double MetNoRainHourMm = 1.0;
+
+    internal static bool IsPrecipCode(int code) => code is (>= 51 and <= 67) or (>= 71 and <= 77) or (>= 80 and <= 86) or >= 95;
+
+    /// <summary>
+    /// The "now" condition shown on the panel. Rain or storm only when it is falling now (Open-Meteo current precipitation)
+    /// or MET.NO expects a real amount this hour; otherwise fog or the sky's cloudiness. A forecast of 0.2 mm in showers
+    /// used to show "Pancadas de chuva" under the sun.
+    /// </summary>
+    internal static int CurrentConditionCode(int omCode, double omPrecipNow, double omCloud, int? metNoCode, double metNoPrecip1h, double? metNoCloud)
+    {
+        if (IsPrecipCode(omCode) && omPrecipNow >= RainingNowMm) return omCode;
+        if (metNoCode is { } mc && IsPrecipCode(mc) && metNoPrecip1h >= MetNoRainHourMm) return mc;
+        if (omPrecipNow >= RainingNowMm && metNoCode is { } mc2 && IsPrecipCode(mc2)) return mc2;
+        if (omPrecipNow >= RainingNowMm) return 61;
+        if (metNoCode is 45 || (metNoCode is null && omCode is 45 or 48)) return 45;
+        return CloudFractionToWmo(metNoCloud ?? omCloud);
     }
 
     private static int CloudFractionToWmo(double cloudPct) => cloudPct switch
