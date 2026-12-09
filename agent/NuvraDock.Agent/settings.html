@@ -59,7 +59,7 @@ h2 { font-size: 20px; margin: 0 0 4px; }
 .opt-section { margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--line, #e5e7eb); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .field .hint { font-size: 12px; color: var(--muted); }
 #adbFound { overflow-wrap: anywhere; }
-input[type=text], input[type=number], input[type=time], select, textarea {
+input[type=text], input[type=number], input[type=time], input[type=password], select, textarea {
   background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; outline: none; min-width: 0;
 }
 input:focus, select:focus, textarea:focus { border-color: var(--accent); }
@@ -577,7 +577,7 @@ body { background: var(--bg); color: var(--text); }
 .btn:hover:not(:disabled) { transform: translateY(-1px); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 2px rgba(2,132,199,.25); }
 .btn.primary:hover:not(:disabled) { background: #0369a1; }
-input[type=text], input[type=number], input[type=time], input[type=search], select, textarea {
+input[type=text], input[type=number], input[type=time], input[type=search], input[type=password], select, textarea {
   background: var(--panel); border-color: var(--line-strong);
 }
 
@@ -4971,12 +4971,69 @@ async function openIntegrations() {
   const sg = wrap();
   for (const g of st.games) sg.appendChild(integRow(g.name, integHas('steam://rungameid/' + g.id), () => integAdd({ id: 'steam-' + g.name, label: g.name, icon: '🎮', color: '#1b2838', hint: 'Steam', cmd: 'steam://rungameid/' + g.id })));
 
-  // os outros três: só o estado por enquanto
-  const later = [['Spotify', j.spotify], ['Discord', j.discord], ['Plex', j.plex]];
-  for (const [name, v] of later) {
-    section(name, integPill(v.configured, v.configured ? 'configurado' : v.running ? 'aberto' : 'não está aberto'));
-    note(name === 'Spotify' ? 'Tocar, pausar e pular já funcionam pela tela Mídia, sem configurar nada.' : 'Teclas prontas chegam na próxima etapa.');
+  const input = (ph, type = 'text') => { const e = document.createElement('input'); e.type = type; e.placeholder = ph; e.autocomplete = 'off'; e.spellcheck = false; e.style.cssText = 'max-width:260px;margin:0 6px 6px 0'; return e; };
+  const button = (text, fn, primary) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm' + (primary ? ' primary' : ''); b.style.margin = '0 6px 6px 0'; b.textContent = text; b.onclick = async () => { b.disabled = true; try { await fn(); } finally { b.disabled = false; } }; return b; };
+  const saveThen = async () => { const ok = await save(); if (!ok) toast(nvT('Não deu para salvar.'), true); return ok; };
+
+  // Spotify: tocar/pausar já vem da tela Mídia; teclas tocam uma playlist, álbum ou música
+  const sp = j.spotify;
+  section('Spotify', integPill(sp.configured, sp.configured ? 'configurado' : sp.running ? 'aberto' : 'não está aberto'));
+  note('Tocar, pausar e pular já funcionam pela tela Mídia, sem configurar nada. Para teclas que tocam uma playlist, o Spotify pede um Client ID (grátis): crie um app em developer.spotify.com e copie o Client ID.');
+  { const row = wrap(); const cid = input('Client ID do Spotify'); cid.value = (cfg.controls && cfg.controls.spotifyClientId) || '';
+    const st = document.createElement('div'); st.className = 'hint';
+    row.append(cid, button('Conectar ao Spotify', async () => {
+      if (!cid.value.trim()) { st.textContent = 'Cole o Client ID primeiro.'; return; }
+      cfg.controls = cfg.controls || {}; cfg.controls.spotifyClientId = cid.value.trim(); changed();
+      if (!await saveThen()) return;
+      const r = await fetch('/api/controls/spotify/connect'); const c = await r.json().catch(() => ({}));
+      if (!r.ok || !c.url) { st.textContent = c.error || 'Não deu para começar a conexão.'; return; }
+      st.textContent = 'No app do Spotify (developer.spotify.com), cadastre este Redirect URI: ' + c.redirectUri + ' . Depois autorize na janela que abriu.';
+      window.open(c.url, '_blank', 'noopener');
+    }), st); }
+  { const row = wrap(); const link = input('Link de playlist, álbum ou música'); link.style.maxWidth = '300px'; const name = input('Nome da tecla'); name.style.maxWidth = '160px';
+    const st = document.createElement('div'); st.className = 'hint';
+    row.append(link, name, button('Adicionar tecla', () => {
+      const m = link.value.trim().match(/(?:open\.spotify\.com\/(?:intl-[a-z-]+\/)?|spotify:)(playlist|album|track|episode)[/:]([A-Za-z0-9]{22})/);
+      if (!m) { st.textContent = 'Cole um link do Spotify, ex.: https://open.spotify.com/playlist/…'; return; }
+      const label = name.value.trim() || (m[1] === 'album' ? 'Álbum' : m[1] === 'playlist' ? 'Playlist' : 'Música');
+      integAdd({ id: 'spotify-' + label, label, icon: '🎵', color: '#1db954', hint: 'Spotify', cmd: 'builtin:spotify', args: `play:spotify:${m[1]}:${m[2]}` });
+      link.value = ''; name.value = ''; st.textContent = '';
+    }), st); }
+
+  // Plex: playlists do servidor viram teclas
+  const px = j.plex;
+  section('Plex', integPill(px.configured, px.configured ? 'configurado' : px.running ? 'aberto' : 'não está aberto'));
+  if (!px.configured) {
+    note('Informe o endereço do servidor Plex e o token (Plex Web › um item › ⋯ › Obter informações › Ver XML: o valor de X-Plex-Token no endereço).');
+    const row = wrap(); const url = input('http://192.168.0.10:32400'); const tok = input('Token do Plex', 'password');
+    url.value = (cfg.controls && cfg.controls.plexUrl) || '';
+    row.append(url, tok, button('Salvar Plex', async () => { cfg.controls = cfg.controls || {}; cfg.controls.plexUrl = url.value.trim(); if (tok.value) cfg.controls.plexToken = tok.value.trim(); changed(); if (await saveThen()) { box.remove(); openIntegrations(); } }, true));
+  } else {
+    const row = wrap(); const st = document.createElement('div'); st.className = 'hint';
+    row.append(button('Carregar playlists', async () => {
+      st.textContent = 'Carregando…';
+      const list = await (await fetch('/api/controls/plex/playlists')).json().catch(() => null);
+      if (!Array.isArray(list)) { st.textContent = (list && list.error) || 'Não deu para ler as playlists.'; return; }
+      st.textContent = list.length ? '' : 'Nenhuma playlist de música no servidor.';
+      for (const pl of list) row.appendChild(integRow(pl.name, integHas('builtin:plex', 'playlist:' + pl.id), () => integAdd({ id: 'plex-' + pl.name, label: pl.name, icon: '🎶', color: '#e5a00d', hint: 'Plex', cmd: 'builtin:plex', args: 'playlist:' + pl.id })));
+    }), st);
   }
+
+  // Discord: mudo e ensurdecer
+  const dc = j.discord;
+  section('Discord', integPill(dc.configured, dc.configured ? 'configurado' : dc.running ? 'aberto' : 'não está aberto'));
+  if (!dc.configured) {
+    note('O Discord pede um app próprio (grátis): em discord.com/developers/applications crie um aplicativo, em OAuth2 adicione o redirect http://127.0.0.1 e copie o Client ID e o Client Secret. Na primeira vez o Discord pede para você aprovar.');
+    const row = wrap(); const id = input('Client ID'); const sec = input('Client Secret', 'password');
+    id.value = (cfg.discord && cfg.discord.clientId) || '';
+    row.append(id, sec, button('Conectar ao Discord', async () => {
+      cfg.discord = cfg.discord || {}; cfg.discord.enabled = true; cfg.discord.clientId = id.value.trim(); if (sec.value) cfg.discord.clientSecret = sec.value.trim(); changed();
+      if (await saveThen()) toast(nvT('Aprove o Nuvra Dock na janela do Discord.'));
+    }, true));
+  }
+  const dk = wrap();
+  dk.appendChild(integRow('Mudo', integHas('builtin:discord', 'mute'), () => integAdd({ id: 'discord-mute', label: 'Mudo', icon: '🔇', color: '#5865f2', hint: 'Discord', cmd: 'builtin:discord', args: 'mute', toggle: true })));
+  dk.appendChild(integRow('Ensurdecer', integHas('builtin:discord', 'deafen'), () => integAdd({ id: 'discord-deafen', label: 'Ensurdecer', icon: '🎧', color: '#5865f2', hint: 'Discord', cmd: 'builtin:discord', args: 'deafen', toggle: true })));
 }
 $('pdIntegBtn').onclick = openIntegrations;
 $('wpCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') wifiPairWithCode(); });

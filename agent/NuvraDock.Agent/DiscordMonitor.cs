@@ -720,15 +720,22 @@ public sealed partial class DiscordMonitor(ConfigStore config, ILogger<DiscordMo
     /// The widget's buttons: mute, deafen, inputmode (switch between voice activity and push to talk), leave, join (a
     /// voice channel id from the list the agent already sent).
     /// </summary>
-    public async Task<string?> ActAsync(string action, string? channel)
+    public Task<string?> ActAsync(string action, string? channel) => ActAsync(action, channel, fromKey: false);
+
+    /// <summary>A Discord key the user put on the Stream Deck in the Studio (builtin:discord: mute or deafen): that key
+    /// is the consent, so it needs neither a Discord widget nor the global switch.</summary>
+    public Task<string?> KeyActAsync(string action) =>
+        action is "mute" or "deafen" ? ActAsync(action, null, fromKey: true) : Task.FromResult<string?>("unknown action");
+
+    private async Task<string?> ActAsync(string action, string? channel, bool fromKey)
     {
-        if (!ControlAllowed(config.Get()))
+        if (!fromKey && !ControlAllowed(config.Get()))
             return "controlling Discord is turned off in the widget's settings and in Settings › General › Discord";
         await _act.WaitAsync();
         try
         {
             // Checked again here: the widget's option or page may have been switched off while this press was queued.
-            if (!ControlAllowed(config.Get())) return "controlling Discord is turned off in the widget's settings and in Settings › General › Discord";
+            if (!fromKey && !ControlAllowed(config.Get())) return "controlling Discord is turned off in the widget's settings and in Settings › General › Discord";
             var s = _snap;
             if (!s.Connected) return "Discord is not connected";
             switch (action)

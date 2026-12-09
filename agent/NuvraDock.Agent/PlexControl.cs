@@ -326,6 +326,39 @@ public sealed class PlexControl : IDisposable
         finally { _snapshot = null; }
     }
 
+    /// <summary>
+    /// A Plex key the user put on the Stream Deck in the Studio (builtin:plex, Args "playlist:ID"): starts that playlist
+    /// on the configured player. The key itself is the consent, so no Plex widget is needed.
+    /// </summary>
+    public async Task<string?> PlayPlaylistKeyAsync(string id, CancellationToken ct)
+    {
+        if (!Digits(id)) return "Choose a Plex playlist in the Studio";
+        var s = Current();
+        if (s.Url.Length == 0 || s.Token.Length == 0) return NotConfigured;
+        try
+        {
+            var machine = await Identity(s, fresh: false, ct);
+            if (Current() != s) return SettingsChanged;
+            var (_, body) = await Send(HttpMethod.Post,
+                $"{s.Url}/playQueues?type=audio&playlistID={id}&shuffle=0&continuous=0&repeat=0", true, s.Token, ct);
+            var container = Container(body);
+            var queueId = Text(container["playQueueID"]);
+            var selected = Text(container["playQueueSelectedMetadataItemID"]);
+            var key = Digits(selected) ? "/library/metadata/" + selected : Text(Items(container).FirstOrDefault()?["key"]);
+            if (!Digits(queueId) || key is null || !MetadataKey.IsMatch(key)) throw new PlexError(Unreadable);
+            if (Current() != s) return SettingsChanged;
+            var server = new Uri(s.Url);
+            var r = await Command(s, "playMedia?type=music&machineIdentifier=" + Uri.EscapeDataString(machine)
+                + "&protocol=" + server.Scheme + "&address=" + Uri.EscapeDataString(server.Host) + "&port=" + server.Port
+                + "&key=" + Uri.EscapeDataString(key) + "&containerKey=" + Uri.EscapeDataString($"/playQueues/{queueId}?own=1") + "&offset=0", ct);
+            return r.Ok ? null : r.Error;
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        catch (Exception ex) when (ex is PlexError or JsonException or InvalidOperationException or FormatException or ArgumentException)
+        { return ex is PlexError ? ex.Message : Unreadable; }
+        finally { _snapshot = null; }
+    }
+
     private async Task<DeckResult> Command(Settings s, string pathAndQuery, CancellationToken ct)
     {
         var (ok, _) = await Send(HttpMethod.Get, $"{s.Player}/player/playback/{pathAndQuery}&commandID={NextCommand()}", false, null, ct);

@@ -33,3 +33,27 @@ public class IntegrationKeysTests
     [InlineData("ws://192.168.0.9:4455", null)]
     public void ObsPortOnlyWhenLocal(string? url, int? port) => Assert.Equal(port, Integrations.LocalPort(url));
 }
+
+public class AppKeysTests
+{
+    [Fact]
+    public void DiscordKeysFollowDiscord()
+    {
+        Shortcuts.DiscordState = () => (true, false);
+        try
+        {
+            Assert.True(Shortcuts.State(new Shortcut { Id = "m", Cmd = Shortcuts.DiscordCmd, Args = "mute" }, null, null));
+            Assert.False(Shortcuts.State(new Shortcut { Id = "d", Cmd = Shortcuts.DiscordCmd, Args = "deafen" }, null, null));
+            Shortcuts.DiscordState = () => null;
+            Assert.Null(Shortcuts.State(new Shortcut { Id = "m", Cmd = Shortcuts.DiscordCmd, Args = "mute" }, null, null));
+        }
+        finally { Shortcuts.DiscordState = null; }
+    }
+
+    [Theory]
+    [InlineData("spotify:playlist:37i9dQZF1DXcBWIGoYBM5M", true)]
+    [InlineData("spotify:album:4aawyAB9vmqN3uQ7FjRGTy", true)]
+    [InlineData("https://evil.example/x", false)]
+    [InlineData("spotify:playlist:short", false)]
+    public void SpotifyKeysOnlyPlaySpotifyLinks(string uri, bool ok) => Assert.Equal(ok, SpotifyControl.PlaybackUri(uri));
+}

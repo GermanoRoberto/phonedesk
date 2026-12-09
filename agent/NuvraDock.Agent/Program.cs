@@ -138,6 +138,24 @@ var adbReverse = app.Services.GetRequiredService<AdbReverse>();
     var obsMonitor = app.Services.GetRequiredService<ObsMonitor>();
     Shortcuts.ObsAct = obsMonitor.KeyActAsync;
     Shortcuts.ObsState = () => obsMonitor.Snapshot();
+    var spotifyKeys = app.Services.GetRequiredService<SpotifyControl>();
+    var plexKeys = app.Services.GetRequiredService<PlexControl>();
+    var discordKeys = app.Services.GetRequiredService<DiscordMonitor>();
+    var deckKeys = app.Services.GetRequiredService<ControlDeck>();
+    Shortcuts.AppAct = async (cmd, args) =>
+    {
+        string? error = cmd switch
+        {
+            Shortcuts.SpotifyCmd when args.StartsWith("play:", StringComparison.Ordinal) => await spotifyKeys.PlayUriAsync(args["play:".Length..], CancellationToken.None),
+            Shortcuts.PlexCmd when args.StartsWith("playlist:", StringComparison.Ordinal) => await plexKeys.PlayPlaylistKeyAsync(args["playlist:".Length..], CancellationToken.None),
+            Shortcuts.DiscordCmd => await discordKeys.KeyActAsync(args),
+            _ => "unknown key",
+        };
+        // music from a key replaces a radio playing on the PC, like the Control Deck's own playlist buttons
+        if (error is null && cmd is Shortcuts.SpotifyCmd or Shortcuts.PlexCmd) deckKeys.StopAllRadios();
+        return error;
+    };
+    Shortcuts.DiscordState = () => discordKeys.Snapshot() is { Connected: true } d ? (d.Muted, d.Deafened) : null;
 }
 Shortcuts.OnLocked = cfgNow =>
 {
