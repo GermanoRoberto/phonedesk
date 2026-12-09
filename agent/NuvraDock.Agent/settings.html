@@ -1412,6 +1412,17 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
         <p class="hint" style="margin:10px 0 0">O Android desliga a Depuração por Wi-Fi quando o celular reinicia ou troca de rede. Nesse caso é só ligar de novo no celular:
           o pareamento fica guardado e o Nuvra reconecta sozinho, sem código novo.</p>
       </div>
+      <div class="card" id="optCard">
+        <h3>Otimizar celular para painel</h3>
+        <p class="hint" style="margin:0 0 12px">Desativa apps de fábrica que mostram propaganda, coletam dados de uso ou não servem num painel.
+          Nada é apagado: os apps só ficam desligados, e <b>Desfazer tudo</b> liga de volta. Só apps desta lista curta podem ser desativados;
+          telefone, mensagens, câmera, teclado, Play Store, contas e o próprio Nuvra nunca entram. O celular precisa estar conectado.</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="optScan">Ver apps deste celular</button>
+          <button class="btn primary" id="optApply" hidden>Desativar os marcados</button>
+          <button class="btn" id="optUndo" hidden>Desfazer tudo</button>
+          <span class="hint" id="optState" role="status"></span></div>
+        <div id="optList" style="margin-top:12px"></div>
+      </div>
       <div class="card">
         <h3 data-i18n="s.updates.title">Updates</h3>
         <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="updates.auto"><span></span></label> <span data-i18n="s.updates.auto">Install new releases automatically</span></div>
@@ -4822,6 +4833,60 @@ async function wifiPairWithCode(target) {
   finally { $('wpGo').disabled = false; }
 }
 $('wpGo').onclick = () => wifiPairWithCode();
+
+// Otimizar celular para painel: lista o que existe no celular, desativa só o que a pessoa marcar, desfaz tudo
+const OPT_GROUPS = [['ads', 'Propaganda e telemetria'], ['junk', 'Sem uso num painel'], ['ask', 'Você decide (desmarcados)']];
+const OPT_MSG = { 'no-adb': 'O ADB não foi encontrado neste computador.', 'no-phone': 'Conecte o celular (cabo ou Wi-Fi) e tente de novo.' };
+async function optScan() {
+  const st = $('optState'), box = $('optList');
+  st.textContent = 'Lendo os apps do celular…';
+  $('optScan').disabled = true;
+  try {
+    const j = await (await fetch('/api/phone-optimize')).json();
+    if (j.status !== 'ok') { st.textContent = OPT_MSG[j.status] || 'Não deu para ler o celular.'; box.textContent = ''; return; }
+    box.textContent = '';
+    const on = j.items.filter((i) => !i.off);
+    st.textContent = (j.model ? j.model + ': ' : '') + (j.items.length ? `${on.length} ${on.length === 1 ? 'app ligado' : 'apps ligados'} da lista` : 'nenhum app da lista neste celular');
+    for (const [g, title] of OPT_GROUPS) {
+      const items = j.items.filter((i) => i.group === g);
+      if (!items.length) continue;
+      const h = document.createElement('div'); h.className = 'hint'; h.style.cssText = 'margin:10px 0 4px;font-weight:700'; h.textContent = title; box.appendChild(h);
+      for (const i of items) {
+        const l = document.createElement('label'); l.className = 'check';
+        const c = document.createElement('input'); c.type = 'checkbox'; c.dataset.pkg = i.package;
+        c.checked = !i.off && g !== 'ask'; c.disabled = i.off;
+        const t = document.createElement('span');
+        t.textContent = i.label + (i.off ? (i.byNuvra ? ' (desativado pelo Nuvra)' : ' (já desligado)') : '');
+        const code = document.createElement('code'); code.style.cssText = 'margin-left:6px;opacity:.6;font-size:11px'; code.textContent = i.package;
+        l.append(c, ' ', t, code); box.appendChild(l);
+      }
+    }
+    $('optApply').hidden = !on.length;
+    $('optUndo').hidden = !j.undoCount;
+    $('optUndo').textContent = j.undoCount ? `Desfazer tudo (${j.undoCount})` : 'Desfazer tudo';
+  } catch (_) { st.textContent = 'Não deu para ler o celular.'; }
+  finally { $('optScan').disabled = false; }
+}
+async function optRun(path, packages, busyText) {
+  const st = $('optState');
+  st.textContent = busyText;
+  $('optApply').disabled = $('optUndo').disabled = true;
+  try {
+    const j = await (await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ packages }) })).json();
+    await optScan();
+    if (j.status === 'ok') st.textContent += ` · ${j.done.length} feito(s)` + (j.failed.length ? `, ${j.failed.length} não aceito(s) pelo celular` : '');
+    else st.textContent = OPT_MSG[j.status] || 'Não deu certo.';
+  } catch (_) { st.textContent = 'Não deu certo.'; }
+  finally { $('optApply').disabled = $('optUndo').disabled = false; }
+}
+$('optScan').onclick = optScan;
+$('optApply').onclick = () => {
+  const pk = [...document.querySelectorAll('#optList input[data-pkg]:checked:not(:disabled)')].map((c) => c.dataset.pkg);
+  if (!pk.length) { $('optState').textContent = 'Marque pelo menos um app.'; return; }
+  if (!confirm(`Desativar ${pk.length} ${pk.length === 1 ? 'app' : 'apps'} no celular? Dá para desfazer depois.`)) return;
+  optRun('/api/phone-optimize/disable', pk, 'Desativando…');
+};
+$('optUndo').onclick = () => optRun('/api/phone-optimize/undo', null, 'Ligando os apps de volta…');
 $('wpCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') wifiPairWithCode(); });
 $('modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
 const whTry = (fn, ok) => async () => { try { await fn(); toast(tc(ok)); loadPushed(); } catch (e) { toast(e.message, true); } };

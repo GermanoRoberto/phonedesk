@@ -1069,6 +1069,13 @@ app.MapPost("/api/phone/open", async (AdbReverse adb) => { await adb.OpenPanelAs
 // Pair a phone over Wi-Fi with the 6-digit Wireless debugging code (Studio, local port only: not in Lan.AllowedOverLan).
 app.MapPost("/api/wifi-pair", async (WifiPairRequest body, ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
     Results.Json(await WifiPairing.PairAsync(cfg, adb, body.Code, body.Target, ct)));
+// Otimizar celular para painel (Studio, local port only): list, turn off and undo, only packages on PhoneOptimizer.List.
+app.MapGet("/api/phone-optimize", async (ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
+    Results.Json(await PhoneOptimizer.ScanAsync(cfg, adb, ct)));
+app.MapPost("/api/phone-optimize/disable", async (PhoneOptimizeRequest body, ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
+    Results.Json(await PhoneOptimizer.DisableAsync(cfg, adb, body.Packages ?? [], ct)));
+app.MapPost("/api/phone-optimize/undo", async (PhoneOptimizeRequest body, ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
+    Results.Json(await PhoneOptimizer.UndoAsync(cfg, adb, body.Packages, ct)));
 
 // Widget types and page templates for the settings page's layout editor.
 app.MapGet("/api/catalog", () => Results.Text($"{{\"cols\":{Catalog.Cols},\"rows\":{Catalog.Rows},\"widgets\":{Catalog.WidgetsJson},\"templates\":{Catalog.TemplatesJson}}}",
