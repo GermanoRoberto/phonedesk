@@ -290,7 +290,7 @@ input[type=color] { width: 42px; height: 34px; border: 1px solid var(--line); bo
   color: var(--muted);
   font-size: 12.5px;
   cursor: default;
-  transition: all .2s ease;
+  transition: border-color .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
   background: rgba(255, 255, 255, 0.015);
   display: flex;
   align-items: center;
@@ -350,7 +350,7 @@ dd { margin: 0; word-break: break-all; }
 /* ---------------------------------------------------------------- feel: feedback, targets, focus, motion
    Fitts: bigger hit areas, nothing moves under the pointer. Doherty: every control answers within 100 ms
    (hover, press, busy). Zeigarnik: unsaved work is named. Only transform/opacity animate (plus colours). */
-:root { --ease: cubic-bezier(.2, .7, .2, 1); }
+:root { --ease: cubic-bezier(.2, .9, .4, 1); }
 html { scrollbar-gutter: stable; -webkit-tap-highlight-color: transparent; }
 body { -webkit-font-smoothing: antialiased; }
 ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
