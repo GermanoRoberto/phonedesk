@@ -21,7 +21,9 @@ try { firstInstance = single.WaitOne(waitMs); }
 catch (AbandonedMutexException) { firstInstance = true; }
 if (!firstInstance)
 {
-    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"http://127.0.0.1:{Port}/") { UseShellExecute = true }); } catch { }
+    // the running instance opens a signed-in Studio window itself (the Studio key never goes on a command line)
+    var runningConfig = Path.GetFullPath(args.SkipWhile(a => a != "--config").Skip(1).FirstOrDefault() ?? AppPaths.ConfigPath);
+    StudioAuth.OpenRunningStudio(Port, Path.GetDirectoryName(runningConfig) ?? AppPaths.ConfigDir);
     return;
 }
 
@@ -31,6 +33,7 @@ if (!args.Contains("--config")) AppPaths.EnsureConfig();
 var configPath = Path.GetFullPath(args.SkipWhile(a => a != "--config").Skip(1).FirstOrDefault() ?? AppPaths.ConfigPath);
 var configDir = Path.GetDirectoryName(configPath) ?? AppPaths.ConfigDir;
 AppPaths.RestrictConfig(configPath);
+StudioAuth.Init(configDir);
 var configStore = new ConfigStore(configPath);
 configStore.PersistGenerated(); // keep the Wi-Fi token stable across restarts
 var lanCfg = configStore.Get().Lan;
@@ -265,6 +268,10 @@ var authLimiter = new AuthRateLimiter();
 app.Use(async (ctx, next) =>
 {
     var origin = ctx.Request.Headers.Origin.ToString();
+    // Phone-identity headers (X-PhoneBox-*, the app version) change agent state further down. Only a caller that proved
+    // it is the phone (token, USB key) or the signed-in Studio may set them; a tokenless request for a static page on the
+    // LAN web port may not.
+    var phoneIdentityTrusted = true;
     if (ctx.Connection.LocalPort == usb.Port && ctx.Request.IsHttps)
     {
         // the phone over USB: only with its app's key, and only the paths the phone uses
@@ -337,7 +344,9 @@ app.Use(async (ctx, next) =>
             // Exige o mesmo token Bearer tambem em loopback na 8770 (entregue ao app Android via pareamento USB).
             // Valida o token antes do bloqueio de IP para evitar DoS no cliente legitimo quando outro app no celular erra o token.
             var lanLoop = configStore.Get().Lan;
-            if (lanLoop.WebRequireToken && ctx.Request.Path.StartsWithSegments("/api") && !string.IsNullOrEmpty(lanLoop.Token))
+            phoneIdentityTrusted = Program.LanWebTokenOk(lanLoop, ctx.Request.Headers.Authorization, ctx.Request.Query["token"]);
+            if (lanLoop.WebRequireToken && ctx.Request.Path.StartsWithSegments("/api") && !string.IsNullOrEmpty(lanLoop.Token)
+                && ctx.Request.Path != Program.AgentHelloPath)
             {
                 if (!Lan.Matches(ctx.Request.Headers.Authorization, lanLoop.Token) && !Lan.MatchesQuery(ctx.Request.Query["token"], lanLoop.Token))
                 {
@@ -393,7 +402,9 @@ app.Use(async (ctx, next) =>
                 return;
             }
             var lan = configStore.Get().Lan;
-            if (lan.WebRequireToken && ctx.Request.Path.StartsWithSegments("/api") && !string.IsNullOrEmpty(lan.Token))
+            phoneIdentityTrusted = Program.LanWebTokenOk(lan, ctx.Request.Headers.Authorization, ctx.Request.Query["token"]);
+            if (lan.WebRequireToken && ctx.Request.Path.StartsWithSegments("/api") && !string.IsNullOrEmpty(lan.Token)
+                && ctx.Request.Path != Program.AgentHelloPath)
             {
                 if (!Lan.Matches(ctx.Request.Headers.Authorization, lan.Token) && !Lan.MatchesQuery(ctx.Request.Query["token"], lan.Token))
                 {
@@ -432,12 +443,36 @@ app.Use(async (ctx, next) =>
             ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
             return;
         }
+        // 127.0.0.1 is shared by every account on this computer: a connection the OS shows belongs to another user is
+        // refused, whatever it sends (Linux, Windows; see LoopbackPeer).
+        if (LoopbackPeer.Of(ctx) == PeerOwner.Other)
+        {
+            app.Logger.LogWarning("Studio: refused a connection from another user account on this computer ({Method} {Path})", ctx.Request.Method, ctx.Request.Path);
+            ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
+        // Origin and Sec-Fetch-* only stop browsers: any other program sends neither. The Studio key (cookie or header)
+        // proves the caller can read this user's studio.key (see StudioAuth).
+        if (!spotifyCallback && !StudioAuth.IsExempt(ctx.Request) && !StudioAuth.IsAuthenticated(ctx.Request))
+        {
+            ctx.Response.Headers.CacheControl = "no-store";
+            ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            if (HttpMethods.IsGet(ctx.Request.Method) && !ctx.Request.Path.StartsWithSegments("/api"))
+            {
+                ctx.Response.Headers.XContentTypeOptions = "nosniff";
+                ctx.Response.Headers["X-Frame-Options"] = "DENY";
+                ctx.Response.Headers["Content-Security-Policy"] = Program.StudioLoginCsp;
+                ctx.Response.ContentType = "text/html; charset=utf-8";
+                await ctx.Response.WriteAsync(StudioAuth.LoginPage(failed: false));
+            }
+            return;
+        }
     }
     // any request from the app shows the phone is there, not only a state poll: an app on the live stream polls
     // nothing, and a stream that is not yet (or no longer) open must not hide the phone from a permission prompt (#497)
-    if (ctx.Request.Headers.ContainsKey("X-PhoneBox-App"))
+    if (phoneIdentityTrusted && ctx.Request.Headers.ContainsKey("X-PhoneBox-App"))
         Interlocked.Exchange(ref ApprovalStore.PhoneLastSeen, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
-    if (ctx.Request.Headers.TryGetValue("X-PhoneBox-Device", out var device))
+    if (phoneIdentityTrusted && ctx.Request.Headers.TryGetValue("X-PhoneBox-Device", out var device))
     {
         var problem = PhoneRegistry.Touch(device.ToString(), ctx.Request.Headers["X-PhoneBox-Model"].ToString(),
             ctx.Connection.LocalPort == usb.Port ? "USB" : ctx.Connection.LocalPort == Port ? "local" : "Wi-Fi", ctx.Request.Headers["X-PhoneBox-WebView"].ToString());
@@ -448,7 +483,7 @@ app.Use(async (ctx, next) =>
     {
         var remote = ctx.Connection.RemoteIpAddress;
         if (remote is not null && remote.IsIPv4MappedToIPv6) remote = remote.MapToIPv4();
-        if (remote is not null && !IPAddress.IsLoopback(remote) && Program.IsLanWebHeartbeatPath(ctx.Request.Path))
+        if (phoneIdentityTrusted && remote is not null && !IPAddress.IsLoopback(remote) && Program.IsLanWebHeartbeatPath(ctx.Request.Path))
         {
             Interlocked.Exchange(ref ApprovalStore.PhoneLastSeen, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
             if (!ctx.Request.Headers.ContainsKey("X-PhoneBox-Device"))
@@ -461,21 +496,24 @@ app.Use(async (ctx, next) =>
             }
         }
     }
-    if ((ctx.Request.Headers.TryGetValue("X-NuvraDock-App", out var appVersion)
-        || ctx.Request.Headers.TryGetValue("X-PhoneDesk-App", out appVersion)
-        || ctx.Request.Headers.TryGetValue("X-PhoneBox-App", out appVersion))
-        && appVersion.ToString().Length is > 0 and < 32)
+    if (phoneIdentityTrusted)
     {
-        UpdateService.AppVersion = appVersion.ToString();
-    }
-    else
-    {
-        var ua = ctx.Request.Headers.UserAgent.ToString();
-        var uaIdx = ua.IndexOf("NuvraDock/", StringComparison.OrdinalIgnoreCase);
-        if (uaIdx >= 0)
+        if ((ctx.Request.Headers.TryGetValue("X-NuvraDock-App", out var appVersion)
+            || ctx.Request.Headers.TryGetValue("X-PhoneDesk-App", out appVersion)
+            || ctx.Request.Headers.TryGetValue("X-PhoneBox-App", out appVersion))
+            && appVersion.ToString().Length is > 0 and < 32)
         {
-            var v = ua[(uaIdx + 10)..].Split(' ')[0];
-            if (v.Length is > 0 and < 32) UpdateService.AppVersion = v;
+            UpdateService.AppVersion = appVersion.ToString();
+        }
+        else
+        {
+            var ua = ctx.Request.Headers.UserAgent.ToString();
+            var uaIdx = ua.IndexOf("NuvraDock/", StringComparison.OrdinalIgnoreCase);
+            if (uaIdx >= 0)
+            {
+                var v = ua[(uaIdx + 10)..].Split(' ')[0];
+                if (v.Length is > 0 and < 32) UpdateService.AppVersion = v;
+            }
         }
     }
     ctx.Response.Headers.CacheControl = "no-store";
@@ -590,6 +628,52 @@ app.MapPost("/api/restart", (IHostApplicationLifetime life) =>
     AppRestart.Requested = true;
     life.StopApplication();
     return Results.Ok();
+});
+
+// ---------------------------------------------------------------- Studio sign-in (local port only, see StudioAuth)
+app.MapGet(StudioAuth.LoginPath, (HttpContext ctx, string? code) =>
+{
+    ctx.Response.Headers.XContentTypeOptions = "nosniff";
+    ctx.Response.Headers["Content-Security-Policy"] = Program.StudioLoginCsp;
+    if (ctx.Connection.LocalPort != Port) return Results.NotFound();
+    if (StudioAuth.ConsumeLaunchCode(code))
+    {
+        StudioAuth.SetCookie(ctx.Response);
+        return Results.Redirect("/");
+    }
+    return Results.Content(StudioAuth.LoginPage(failed: code is not null), "text/html; charset=utf-8");
+});
+app.MapPost(StudioAuth.LoginPath, async (HttpContext ctx) =>
+{
+    ctx.Response.Headers.XContentTypeOptions = "nosniff";
+    ctx.Response.Headers["Content-Security-Policy"] = Program.StudioLoginCsp;
+    if (ctx.Connection.LocalPort != Port || !ctx.Request.HasFormContentType) return Results.NotFound();
+    var form = await ctx.Request.ReadFormAsync();
+    if (StudioAuth.MatchesKey(form["key"].ToString().Trim()))
+    {
+        StudioAuth.SetCookie(ctx.Response);
+        return Results.Redirect("/", permanent: false, preserveMethod: false);
+    }
+    ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+    return Results.Content(StudioAuth.LoginPage(failed: true), "text/html; charset=utf-8", null, StatusCodes.Status401Unauthorized);
+});
+// a second launch of the agent (same user, it read studio.key) asks this instance for a one-time signed-in address and
+// opens it itself, in the user's own session (a running agent started as a service may have no desktop to open it on)
+app.MapPost(StudioAuth.LaunchPath, (HttpContext ctx) =>
+{
+    if (ctx.Connection.LocalPort != Port) return Results.NotFound();
+    return Results.Json(new { url = StudioAuth.LaunchUrl(Port) });
+});
+// The phone app checks the agent knows the LAN token before it hands the token over (see AgentHelloProof).
+app.MapGet(Program.AgentHelloPath, (HttpContext ctx, string? n, ConfigStore cfg) =>
+{
+    var lan = cfg.Get().Lan;
+    if (string.IsNullOrEmpty(lan.Token) || n is null || n.Length is < 16 or > 64 || !n.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_'))
+        return Results.BadRequest();
+    var remote = ctx.Connection.RemoteIpAddress;
+    if (remote is not null && remote.IsIPv4MappedToIPv6) remote = remote.MapToIPv4();
+    var overUsb = remote is not null && IPAddress.IsLoopback(remote);
+    return Results.Json(new { proof = Program.AgentHelloProof(lan.Token, n, overUsb) });
 });
 
 // ---------------------------------------------------------------- settings & universal web UI (browser)
@@ -779,7 +863,9 @@ app.MapPost("/api/action", async (HttpRequest req, ConfigStore cfg, PushStore pu
         {
             try
             {
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(target) { UseShellExecute = true });
+                // the Studio itself opens signed in (one-time launch code); the other fixed targets open as they are
+                var open = string.Equals(target, $"http://127.0.0.1:{Port}/", StringComparison.OrdinalIgnoreCase) ? StudioAuth.LaunchUrl(Port) : target;
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(open) { UseShellExecute = true });
                 return Results.Json(new { ok = true });
             }
             catch { return Results.BadRequest(new { ok = false }); }
@@ -1025,7 +1111,7 @@ app.MapPost("/api/refresh", (bool? reload, PushStore push) =>
 
 app.MapPost("/api/open-settings", () =>
 {
-    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"http://127.0.0.1:{Port}/") { UseShellExecute = true }); } catch { }
+    StudioAuth.OpenBrowser(StudioAuth.LaunchUrl(Port));
     return Results.Ok(new { ok = true });
 });
 
@@ -1947,10 +2033,28 @@ public partial class Program
     internal static IResult RunShortcutForPhone(AgentConfig cfg, string id, ILogger log, PushStore push, AudioControl audio, bool hold = false) =>
         Shortcuts.Run(cfg, id, log, push, audio, hold) is { } error ? Results.Problem(HintOrGeneric(error)) : Results.Ok();
 
+    /// <summary>Unauthenticated: the phone app asks the agent to prove it holds the LAN token before handing it over.</summary>
+    internal const string AgentHelloPath = "/api/phonedesk/hello";
+
+    internal const string StudioLoginCsp = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
+
+    /// <summary>The LAN web port's token rule for one request: true when no token is required, or the request carries it.</summary>
+    internal static bool LanWebTokenOk(LanConfig lan, string? authorization, string? queryToken) =>
+        !lan.WebRequireToken || string.IsNullOrEmpty(lan.Token)
+        || Lan.Matches(authorization, lan.Token) || Lan.MatchesQuery(queryToken, lan.Token);
+
     /// <summary>
-    /// What the phone may see of a failed shortcut: an error can carry configured command text, so only the agent's own
-    /// fixed hint (it tells the user what to do) goes through as it is; anything else becomes a generic message.
+    /// The proof for <see cref="AgentHelloPath"/>: HMAC-SHA256 keyed with the LAN token over the phone's nonce and the way
+    /// the request arrived ("usb" through adb reverse on loopback, "lan" otherwise). The label stops another app on the
+    /// phone that squats 127.0.0.1:8770 from relaying the nonce to this agent over Wi-Fi and replaying the answer.
     /// </summary>
+    internal static string AgentHelloProof(string token, string nonce, bool overUsb)
+    {
+        var mac = System.Security.Cryptography.HMACSHA256.HashData(System.Text.Encoding.UTF8.GetBytes(token),
+            System.Text.Encoding.UTF8.GetBytes($"nuvradock-hello|{(overUsb ? "usb" : "lan")}|{nonce}"));
+        return Convert.ToHexStringLower(mac);
+    }
+
     internal static bool IsLanWebHeartbeatPath(PathString path) =>
         path == "/api/state" || path == "/api/config" || path == "/api/media"
         || path == "/api/controls/state" || path == "/api/calendar" || path == "/api/feeds"
@@ -2070,6 +2174,10 @@ public partial class Program
             .ToList();
     }
 
+    /// <summary>
+    /// What the phone may see of a failed shortcut: an error can carry configured command text, so only the agent's own
+    /// fixed hint (it tells the user what to do) goes through as it is; anything else becomes a generic message.
+    /// </summary>
     internal static string HintOrGeneric(string error) =>
         error.Contains(KeySender.AccessibilityHint, StringComparison.Ordinal) ? KeySender.AccessibilityHint
         : error.Contains(KeySender.UipiHint, StringComparison.Ordinal) ? KeySender.UipiHint

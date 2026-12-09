@@ -232,7 +232,8 @@ $ErrorActionPreference = 'Stop'
         try {
             Start-Process -FilePath $exePath -WorkingDirectory $InstallDir
             Start-Sleep -Seconds 2
-            Start-Process 'http://127.0.0.1:8765/'
+            # Segunda execucao: o agente que ja esta rodando abre o Studio ja logado (codigo de uso unico).
+            Start-Process -FilePath $exePath -WorkingDirectory $InstallDir
         } catch {
             Write-Host ''
             Write-Warning "O Windows bloqueou a execucao de $exePath ($($_.Exception.Message))."
@@ -245,7 +246,7 @@ $ErrorActionPreference = 'Stop'
 
         Write-Host ''
         Write-Host 'Nuvra Dock instalado e rodando!' -ForegroundColor Green
-        Write-Host '  Studio: http://127.0.0.1:8765/'
+        Write-Host '  Studio: clique no icone do Nuvra Dock (bandeja ou atalho no Iniciar)'
         Write-Host '  Proximo passo no Android:'
         Write-Host '    1. Ative Depuracao USB nas Opcoes do Desenvolvedor.'
         Write-Host '    2. Conecte o cabo USB e toque em "Permitir depuracao USB" na tela do celular.'

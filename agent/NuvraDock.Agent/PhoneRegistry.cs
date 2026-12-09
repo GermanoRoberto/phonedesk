@@ -13,6 +13,8 @@ public static class PhoneRegistry
     private static readonly ConcurrentDictionary<string, PhoneSeen> Seen = new();
     private static readonly ConcurrentDictionary<string, string?> Warned = new();
     private static readonly Lock WarningGate = new();
+    /// <summary>A household has a few phones; the cap keeps a flood of made-up ids from growing the agent's memory.</summary>
+    internal const int MaxPhones = 64;
 
     public static string? Touch(string? id, string? model, string via, string? webView = null)
     {
@@ -20,6 +22,12 @@ public static class PhoneRegistry
         model = string.IsNullOrWhiteSpace(model) ? "Android phone" : new string(model.Where(c => c >= ' ' && c <= '~').Take(40).ToArray());
         var normalized = WebViewDoctor.Normalize(webView);
         Seen[id] = new PhoneSeen(id, model, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), via, normalized);
+        while (Seen.Count > MaxPhones)
+        {
+            var oldest = Seen.Values.MinBy(p => p.LastSeen);
+            if (oldest is null || !Seen.TryRemove(oldest.Id, out _)) break;
+            Warned.TryRemove(oldest.Id, out _);
+        }
         var problem = WebViewDoctor.Diagnose(normalized, model);
         lock (WarningGate)
         {

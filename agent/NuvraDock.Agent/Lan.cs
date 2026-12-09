@@ -172,6 +172,7 @@ public static class Lan
         || path == "/app.js" || path == "/style.css" || path.StartsWithSegments("/panel")
         || path == "/api/weather" || path == "/api/weather/search"
         || path == "/api/phonedesk/weather" || path == "/api/phonedesk/version" || path == "/api/action"
+        || path == "/api/phonedesk/hello"
         || path == "/api/info" || path == "/api/lan" || path == "/api/catalog" || path == "/api/phones"
         || AllowedOverLan(path);
 

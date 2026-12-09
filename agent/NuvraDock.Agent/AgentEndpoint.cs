@@ -4,6 +4,8 @@ namespace PhoneBox.Agent;
 public sealed record AgentEndpoint(int Port = 8765)
 {
     public string SettingsUrl => $"http://127.0.0.1:{Port}/";
+    /// <summary>A one-time address that opens the Studio signed in (see StudioAuth); mint one per click.</summary>
+    public string StudioLaunchUrl() => StudioAuth.LaunchUrl(Port);
     public string MutexName => Port == 8765 ? @"Local\PhoneDesk.Agent" : $@"Local\PhoneDesk.Agent.{Port}";
 
     public static AgentEndpoint FromArgs(string[] args)

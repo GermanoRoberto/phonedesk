@@ -14,6 +14,12 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
 {
     public const string PhoneDeskActivity = "com.nuvradock.app/.MainActivity";
     public const string PanelActivity = "com.nuvradock.app/.MainActivity";
+    /// <summary>
+    /// The app's pairing entry: an activity alias that only holders of android.permission.DUMP (the adb shell) can
+    /// start. The app takes the token and the address only from this entry, never from the launcher activity, which any
+    /// other app on the phone can start.
+    /// </summary>
+    public const string PairEntryActivity = "com.nuvradock.app/.PairEntry";
     private const string LegacyPanelActivity = "net.oxog.phonebox.deskpanel/.MainActivity";
     private const string HomeAlias = "net.oxog.phonebox.deskpanel/.HomeAlias";
     private readonly HashSet<string> _homeSet = [];
@@ -49,8 +55,31 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         if (host is null) return $"am start -n {act}";
         var url = $"http://{host}:{lan.WebPort}/";
         var token = lan.WebRequireToken && !string.IsNullOrWhiteSpace(lan.Token) ? $" --es auth_token \"{lan.Token}\"" : "";
-        return $"am start -n {act} --es url \"{url}\"{token}";
+        return $"am start -n {PairEntryActivity} --es url \"{url}\"{token}";
     }
+
+    /// <summary>
+    /// Opens the panel with <see cref="StartPanelCommand"/>. An app older than the pairing entry (<c>.PairEntry</c>, the
+    /// security update) answers that the activity does not exist: then the panel is opened the old way, through the
+    /// launcher activity, so the cable keeps working until the app is updated too.
+    /// </summary>
+    private async Task StartPanelAsync(string adb, string device, CancellationToken ct, bool anyExit = false)
+    {
+        var command = StartPanelCommand(device);
+        var result = await AdbResult(adb, $"-s {device} shell {command}", ct);
+        if (command.Contains(PairEntryActivity, StringComparison.Ordinal) && IsMissingActivity(result.Output + "\n" + result.Error))
+        {
+            log.LogInformation("{Device}: the app on the phone has no pairing entry yet (older version); opening the panel the old way", device);
+            command = command.Replace(PairEntryActivity, PhoneDeskActivity, StringComparison.Ordinal);
+            result = await AdbResult(adb, $"-s {device} shell {command}", ct);
+        }
+        if (result.ExitCode != 0 && !anyExit) throw new IOException($"ADB exited with code {result.ExitCode}");
+    }
+
+    /// <summary>What <c>am start</c> prints for a component the installed app does not have.</summary>
+    internal static bool IsMissingActivity(string amOutput) =>
+        amOutput.Contains("does not exist", StringComparison.OrdinalIgnoreCase)
+        || amOutput.Contains("Error type 3", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>An adb transport over TCP (Wi-Fi ADB, "IP:port"), not a USB serial or an emulator.</summary>
     internal static bool IsWireless(string device) =>
@@ -515,7 +544,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         foreach (var d in _devices)
         {
             await Adb(adb, $"-s {d} shell input keyevent KEYCODE_WAKEUP", CancellationToken.None);
-            await Adb(adb, $"-s {d} shell {StartPanelCommand(d)}", CancellationToken.None);
+            await StartPanelAsync(adb, d, CancellationToken.None);
         }
     }
 
@@ -536,7 +565,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
             await Adb(adb, $"-s {device} shell input keyevent KEYCODE_WAKEUP", ct);
             // A secure PIN/password keyguard still needs the user's unlock.
             await Adb(adb, $"-s {device} shell wm dismiss-keyguard", ct);
-            await Adb(adb, $"-s {device} shell {StartPanelCommand(device)}", ct);
+            await StartPanelAsync(adb, device, ct);
         }
         log.LogInformation("{Device}: phone screen {State}", device, locked ? "asleep" : "awake");
     }
@@ -656,7 +685,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                     try
                     {
                         await Adb(adb, $"-s {d} shell input keyevent KEYCODE_WAKEUP", ct, anyExit: true);
-                        await Adb(adb, $"-s {d} shell {StartPanelCommand(d)}", ct, anyExit: true);
+                        await StartPanelAsync(adb, d, ct, anyExit: true);
                         log.LogInformation("{Device}: panel opened over Wi-Fi ADB (LAN address)", d);
                     }
                     catch (Exception ex) when (ex is IOException or TimeoutException)
@@ -783,7 +812,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                         log.LogInformation("{Device}: removing legacy PhoneDesk Android packages...", d);
                         await Adb(adb, $"-s {d} uninstall com.phonedesk.app", ct, anyExit: true);
                         await Adb(adb, $"-s {d} uninstall br.com.camilo.phonedesk", ct, anyExit: true);
-                        await Adb(adb, $"-s {d} shell {StartPanelCommand(d)}", ct, anyExit: true);
+                        await StartPanelAsync(adb, d, ct, anyExit: true);
                         log.LogInformation("{Device}: removed legacy PhoneDesk Android package and started Nuvra Dock", d);
                     }
                     catch (Exception ex) when (ex is IOException or TimeoutException) { }
@@ -847,7 +876,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                     catch (Exception ex) when (ex is IOException or TimeoutException or OperationCanceledException or System.ComponentModel.Win32Exception)
                     { log.LogInformation("{Device}: the lock screen could not be stepped over ({Why})", d, ex.Message); }
                 }
-                await Adb(adb, $"-s {d} shell {StartPanelCommand(d)}", ct);
+                await StartPanelAsync(adb, d, ct);
                 log.LogInformation("{Device}: adb reverse set up, panel opened", d);
             }
             // Settings › Display › open on connect is off: the phone stays as it is (the panel opens when the user starts it).
@@ -1476,6 +1505,18 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         var psi = new ProcessStartInfo(adb);
         foreach (var a in args) psi.ArgumentList.Add(a);
         return RunAdb(psi, ct, anyExit, timeoutSec);
+    }
+
+    /// <summary>Runs adb and returns its exit code and both outputs, without throwing on a non-zero exit.</summary>
+    internal static async Task<ToolProcess.Result> AdbResult(string adb, string args, CancellationToken ct, int timeoutSec = 8)
+    {
+        if (SessionEnding) throw new OperationCanceledException("the session is ending");
+        var psi = new ProcessStartInfo(adb, args)
+        {
+            RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true,
+            WorkingDirectory = AppPaths.NeutralCwd,
+        };
+        return await ToolProcess.RunAsync(psi, TimeSpan.FromSeconds(timeoutSec), ct);
     }
 
     private static async Task<string> RunAdb(ProcessStartInfo psi, CancellationToken ct, bool anyExit, int timeoutSec = 8)

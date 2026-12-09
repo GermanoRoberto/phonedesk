@@ -29,12 +29,18 @@ public class MainActivity extends Activity {
     private static final String KEY_LAN_URL = "lan_fallback_url";
     private static final String KEY_AUTH_TOKEN = "usb_auth_token";
     private static final String KEY_TOKEN_HOST = "auth_token_host";
+    /** The pairing entry (activity-alias in the manifest): only the adb shell can start it (android.permission.DUMP). */
+    private static final String PAIR_ENTRY = "com.nuvradock.app.PairEntry";
+    private static final int USB_PORT = 8770;
     private String activeUrl = TARGET_USB_URL;
     private volatile String currentLoadedUrl = TARGET_USB_URL;
     private int usbFailCount = 0;
     private boolean isRetrying = false;
     private boolean hasLoadedPage = false;
     private boolean lastLoadHadError = false;
+    /** Origin (scheme://host:port) of the agent that proved it holds the token for the page now loading; else null. */
+    private volatile String verifiedOrigin = null;
+    private int loadGeneration = 0;
 
     public class PhoneDeskInterface {
         @android.webkit.JavascriptInterface
@@ -67,6 +73,8 @@ public class MainActivity extends Activity {
 
         @android.webkit.JavascriptInterface
         public void saveLanFallbackUrl(final String url) {
+            // only the real panel (served by an agent that proved it holds the token) may change where we reconnect
+            if (!isVerifiedPage(currentLoadedUrl)) return;
             if (isTrustedPanelUrl(url) && !url.contains("127.0.0.1") && !url.contains("localhost")) {
                 getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().putString(KEY_LAN_URL, url).apply();
             }
@@ -76,7 +84,9 @@ public class MainActivity extends Activity {
         public String getAuthToken() {
             // Only the agent itself gets the key: the USB tunnel (127.0.0.1), the address the agent opened us at together
             // with the key, or the Wi-Fi fallback the agent handed over. Another app could open us at any private address.
-            if (!isTokenHost(currentLoadedUrl)) return null;
+            // ...and only after that agent proved it already knows the key (agentProvesKey): a page served by another
+            // app that took 127.0.0.1:8770 while the USB tunnel was down gets nothing.
+            if (!isTokenHost(currentLoadedUrl) || !isVerifiedPage(currentLoadedUrl)) return null;
             return getSavedAuthToken();
         }
 
@@ -173,9 +183,39 @@ public class MainActivity extends Activity {
         return "127.0.0.1".equals(h) || "localhost".equals(h);
     }
 
+    private boolean isVerifiedPage(String url) {
+        String o = originOf(url);
+        return o != null && o.equals(verifiedOrigin);
+    }
+
+    private static String originOf(String url) {
+        try {
+            Uri u = Uri.parse(url);
+            String scheme = u.getScheme(), host = u.getHost();
+            if (scheme == null || host == null) return null;
+            scheme = scheme.toLowerCase(java.util.Locale.ROOT);
+            int port = u.getPort();
+            if (port < 0) port = "https".equals(scheme) ? 443 : 80;
+            return scheme + "://" + host.toLowerCase(java.util.Locale.ROOT) + ":" + port;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static int portOf(String url) {
+        try {
+            Uri u = Uri.parse(url);
+            int port = u.getPort();
+            return port >= 0 ? port : ("https".equalsIgnoreCase(u.getScheme()) ? 443 : 80);
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
     private boolean isTokenHost(String url) {
         if (!isTrustedPanelUrl(url)) return false;
-        if (isLoopbackUrl(url)) return true;
+        // the USB tunnel is 127.0.0.1:8770 only; any other loopback port belongs to some other app on this phone
+        if (isLoopbackUrl(url)) return portOf(url) == USB_PORT;
         String h = hostOf(url);
         if (h == null) return false;
         String tokenHost = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getString(KEY_TOKEN_HOST, null);
@@ -192,8 +232,13 @@ public class MainActivity extends Activity {
         return true;
     }
 
+    /** True for an intent that came through the DUMP-protected pairing entry (the agent's adb shell), not from another app. */
+    private static boolean fromPairEntry(Intent intent) {
+        return intent != null && intent.getComponent() != null && PAIR_ENTRY.equals(intent.getComponent().getClassName());
+    }
+
     private void captureIntentAuthToken(Intent intent) {
-        if (intent == null || !intent.hasExtra("auth_token")) return;
+        if (!fromPairEntry(intent) || !intent.hasExtra("auth_token")) return;
         String t = intent.getStringExtra("auth_token");
         if (isValidTokenFormat(t)) {
             // the address that came with the key is the agent's own (Wi-Fi ADB opens us at the computer's LAN address)
@@ -208,20 +253,113 @@ public class MainActivity extends Activity {
         return isValidTokenFormat(t) ? t : null;
     }
 
-    private java.util.Map<String, String> getAppHeaders() {
+    private java.util.Map<String, String> getAppHeaders(String token) {
         java.util.Map<String, String> h = new java.util.HashMap<>();
         h.put("X-NuvraDock-App", APP_VERSION);
         h.put("X-PhoneDesk-App", APP_VERSION);
         h.put("X-PhoneBox-App", APP_VERSION);
-        String tok = getSavedAuthToken();
-        if (tok != null) h.put("Authorization", "Bearer " + tok);
+        if (token != null) h.put("Authorization", "Bearer " + token);
         return h;
     }
 
-    private void loadAppUrl(String url) {
-        if (webView != null && url != null && isTrustedPanelUrl(url)) {
-            currentLoadedUrl = url;
-            webView.loadUrl(url, getAppHeaders());
+    /**
+     * Loads a panel address. The token goes along only to the agent's own address (isTokenHost) and only after the
+     * agent there proved it already knows the token (agentProvesKey). An agent that answers without the proof (an older
+     * agent, or not the agent) gets the page loaded without the token. When nobody answers in time (the tunnel or the
+     * Wi-Fi is not up yet), the page is NOT loaded without the token, which would leave a panel with no data that never
+     * retries: before the first page it counts as a failed load (retried in 2 s), and with a page already shown that
+     * page stays as it is and the panel's own reconnect tries again later.
+     */
+    private void loadAppUrl(final String url) {
+        if (webView == null || url == null || !isTrustedPanelUrl(url)) return;
+        final int generation = ++loadGeneration;
+        final String previousUrl = currentLoadedUrl;
+        final String previousVerified = verifiedOrigin;
+        currentLoadedUrl = url;
+        verifiedOrigin = null;
+        final String token = getSavedAuthToken();
+        if (token == null || !isTokenHost(url)) {
+            webView.loadUrl(url, getAppHeaders(null));
+            return;
+        }
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final int proof = agentProvesKey(url, token);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (generation != loadGeneration || webView == null) return; // a newer load took over
+                        if (proof == PROOF_UNREACHABLE) {
+                            if (!hasLoadedPage) {
+                                handleLoadError();
+                            } else {
+                                currentLoadedUrl = previousUrl;
+                                verifiedOrigin = previousVerified;
+                            }
+                            return;
+                        }
+                        boolean proved = proof == PROOF_OK;
+                        verifiedOrigin = proved ? originOf(url) : null;
+                        webView.loadUrl(url, getAppHeaders(proved ? token : null));
+                    }
+                });
+            }
+        }, "nuvradock-verify").start();
+    }
+
+    private static final int PROOF_OK = 0;
+    /** Something answered, but without a valid proof: an older agent (no /api/phonedesk/hello) or not the agent. */
+    private static final int PROOF_WRONG = 1;
+    /** Nothing answered in time: try again later instead of loading without the token. */
+    private static final int PROOF_UNREACHABLE = 2;
+
+    /**
+     * Asks the agent at url's origin for HMAC-SHA256(token, "nuvradock-hello|usb|lan|nonce") over a fresh nonce
+     * (GET /api/phonedesk/hello, see Program.AgentHelloProof). Only the real agent knows the token, so another app that
+     * listens on 127.0.0.1:8770 while the USB tunnel is down cannot answer; the "usb"/"lan" label stops it from relaying
+     * the nonce to the agent over Wi-Fi.
+     */
+    private static int agentProvesKey(String url, String token) {
+        java.net.HttpURLConnection conn = null;
+        try {
+            String origin = originOf(url);
+            if (origin == null) return PROOF_WRONG;
+            byte[] raw = new byte[24];
+            new java.security.SecureRandom().nextBytes(raw);
+            StringBuilder nonce = new StringBuilder();
+            for (byte b : raw) nonce.append(String.format(java.util.Locale.ROOT, "%02x", b));
+            conn = (java.net.HttpURLConnection) new java.net.URL(origin + "/api/phonedesk/hello?n=" + nonce).openConnection();
+            conn.setConnectTimeout(2500);
+            conn.setReadTimeout(2500);
+            conn.setUseCaches(false);
+            conn.setInstanceFollowRedirects(false);
+            int code;
+            try {
+                code = conn.getResponseCode();
+            } catch (java.io.IOException e) {
+                return PROOF_UNREACHABLE; // refused, timed out, no route
+            }
+            if (code != 200) return PROOF_WRONG;
+            java.io.InputStream in = conn.getInputStream();
+            java.io.ByteArrayOutputStream body = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[1024];
+            int n;
+            while ((n = in.read(buf)) > 0 && body.size() < 4096) body.write(buf, 0, n);
+            String proof = new org.json.JSONObject(body.toString("UTF-8")).optString("proof", "");
+            javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
+            mac.init(new javax.crypto.spec.SecretKeySpec(token.getBytes("UTF-8"), "HmacSHA256"));
+            String label = isLoopbackUrl(url) ? "usb" : "lan";
+            byte[] expected = mac.doFinal(("nuvradock-hello|" + label + "|" + nonce).getBytes("UTF-8"));
+            StringBuilder hex = new StringBuilder();
+            for (byte b : expected) hex.append(String.format(java.util.Locale.ROOT, "%02x", b));
+            return java.security.MessageDigest.isEqual(hex.toString().getBytes("UTF-8"), proof.getBytes("UTF-8")) ? PROOF_OK : PROOF_WRONG;
+        } catch (java.io.IOException e) {
+            return PROOF_UNREACHABLE; // the answer was cut off
+        } catch (Exception e) {
+            return PROOF_WRONG;
+        } finally {
+            if (conn != null) conn.disconnect();
         }
     }
 
@@ -403,7 +541,8 @@ public class MainActivity extends Activity {
     }
 
     private static String extractTrustedIntentUrl(Intent intent) {
-        if (intent == null) return null;
+        // the launcher activity is exported: an address from any other app is ignored, only the pairing entry counts
+        if (!fromPairEntry(intent)) return null;
         String candidate = null;
         if (intent.hasExtra("url")) candidate = intent.getStringExtra("url");
         else if (intent.getData() != null) candidate = intent.getData().toString();
@@ -414,7 +553,7 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        boolean hadToken = intent != null && intent.hasExtra("auth_token");
+        boolean hadToken = fromPairEntry(intent) && intent.hasExtra("auth_token");
         captureIntentAuthToken(intent);
         String u = extractTrustedIntentUrl(intent);
         if ((u != null || hadToken) && webView != null) {
