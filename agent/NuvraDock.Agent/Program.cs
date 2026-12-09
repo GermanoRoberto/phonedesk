@@ -134,6 +134,11 @@ var app = builder.Build();
 }
 
 var adbReverse = app.Services.GetRequiredService<AdbReverse>();
+{
+    var obsMonitor = app.Services.GetRequiredService<ObsMonitor>();
+    Shortcuts.ObsAct = obsMonitor.KeyActAsync;
+    Shortcuts.ObsState = () => obsMonitor.Snapshot();
+}
 Shortcuts.OnLocked = cfgNow =>
 {
     if (cfgNow.Display.LockPhoneWithShortcut)
@@ -1066,6 +1071,9 @@ app.MapPost("/api/phone-mic/setup", async (ConfigStore cfg, CancellationToken ct
     return Results.Json(r);
 });
 app.MapPost("/api/phone/open", async (AdbReverse adb) => { await adb.OpenPanelAsync(); return Results.Ok(); });
+// Studio › Apps e jogos: which integrations are installed, running and connected (local port only).
+app.MapGet("/api/integrations", async (ConfigStore cfg, ObsMonitor obs, SteamLibrary steam) =>
+    Results.Json(await Integrations.SnapshotAsync(cfg.Get(), obs, steam)));
 // Pair a phone over Wi-Fi with the 6-digit Wireless debugging code (Studio, local port only: not in Lan.AllowedOverLan).
 app.MapPost("/api/wifi-pair", async (WifiPairRequest body, ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
     Results.Json(await WifiPairing.PairAsync(cfg, adb, body.Code, body.Target, ct)));

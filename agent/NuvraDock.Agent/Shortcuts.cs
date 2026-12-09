@@ -17,6 +17,28 @@ public static class Shortcuts
     /// </summary>
     public static Action<AgentConfig>? OnLocked { get; set; }
 
+    /// <summary>builtin:obs keys (Args: record, stream, pause, mic or scene:NAME): the agent hooks OBS in here.</summary>
+    public static Func<string, Task<string?>>? ObsAct { get; set; }
+    /// <summary>The OBS state for the builtin:obs keys' light; null while OBS is not connected.</summary>
+    public static Func<ObsSnapshot?>? ObsState { get; set; }
+    public const string ObsCmd = "builtin:obs";
+
+    /// <summary>Whether an OBS key is lit: recording, streaming, paused, the mic live or the scene on air.</summary>
+    internal static bool? ObsKeyOn(string? args, ObsSnapshot? o)
+    {
+        if (o is null || !o.Connected) return null;
+        var a = (args ?? "").Trim();
+        if (a.StartsWith("scene:", StringComparison.Ordinal)) return o.Scene == a["scene:".Length..];
+        return a switch
+        {
+            "record" => o.Recording,
+            "stream" => o.Streaming,
+            "pause" => o.RecordPaused,
+            "mic" => o.MicMuted is { } m ? !m : null,
+            _ => null,
+        };
+    }
+
     /// <summary>Locks the computer for builtin:lock. A test replaces it, so running the tests never locks the machine.</summary>
     internal static Action LockComputer { get; set; } = PlatformLock;
 
@@ -52,7 +74,7 @@ public static class Shortcuts
         var on = State(sc, push, audio) ?? false;
         var target = on && sc.OffCmd is not null ? new Shortcut { Label = sc.Label, Cmd = sc.OffCmd, Args = sc.OffArgs, Cwd = sc.Cwd } : sc;
         var err = Execute(target, log, cfg, depth, push, audio);
-        if (err is null && sc.StateKey is null && sc.Cmd is not ("builtin:mute" or PhoneDevices.MicCmd)) Remembered[sc.Id] = !on;
+        if (err is null && sc.StateKey is null && sc.Cmd is not ("builtin:mute" or PhoneDevices.MicCmd or ObsCmd)) Remembered[sc.Id] = !on;
         return err;
     }
 
@@ -60,7 +82,7 @@ public static class Shortcuts
     public static Dictionary<string, bool>? States(AgentConfig cfg, PushStore push, AudioControl audio)
     {
         Dictionary<string, bool>? map = null;
-        foreach (var sc in cfg.Shortcuts.Where(s => s.Toggle || s.Cmd is "builtin:mute" or PhoneDevices.MicCmd))
+        foreach (var sc in cfg.Shortcuts.Where(s => s.Toggle || s.Cmd is "builtin:mute" or PhoneDevices.MicCmd or ObsCmd))
             if (State(sc, push, audio) is { } on) (map ??= [])[sc.Id] = on;
         return map;
     }
@@ -70,6 +92,7 @@ public static class Shortcuts
         if (sc.Cmd == "builtin:mute" && sc.StateKey is null) return audio?.Snapshot()?.Muted;
         // the phone mic key is lit while the mic is live and not muted
         if (sc.Cmd == PhoneDevices.MicCmd && sc.StateKey is null) return PhoneDevices.MicOn;
+        if (sc.Cmd == ObsCmd && sc.StateKey is null) return ObsKeyOn(sc.Args, ObsState?.Invoke());
         if (sc.StateKey is not null) return PushIsOn(push, sc.StateKey);
         return Remembered.TryGetValue(sc.Id, out var r) && r;
     }
@@ -275,6 +298,11 @@ public static class Shortcuts
                         }
                         Thread.Sleep(40);
                     }
+                    break;
+                case ObsCmd:
+                    // the OBS request itself is async; a key waits for OBS's answer (a few ms on this computer)
+                    var obsError = ObsAct is null ? "OBS is not available" : ObsAct(sc.Args ?? "").GetAwaiter().GetResult();
+                    if (obsError is not null) throw new InvalidOperationException(obsError);
                     break;
                 case "builtin:wake":
                     // "packets sent", never "the machine is up"

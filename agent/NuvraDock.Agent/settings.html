@@ -762,6 +762,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 
     <div class="pd-rail-foot">
       <button type="button" id="pdAppsBtn" class="pd-apps-btn">＋ Programas instalados</button>
+      <button type="button" id="pdIntegBtn" class="pd-apps-btn" style="margin-top:8px">＋ Apps e jogos</button>
     </div>
   </aside>
 
@@ -4887,6 +4888,97 @@ $('optApply').onclick = () => {
   optRun('/api/phone-optimize/disable', pk, 'Desativando…');
 };
 $('optUndo').onclick = () => optRun('/api/phone-optimize/undo', null, 'Ligando os apps de volta…');
+
+// Apps e jogos: detecta OBS, Steam, Spotify, Discord e Plex e põe teclas prontas no Stream Deck
+function integKeyId(base) {
+  const b = String(base).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'app';
+  let id = b, n = 2;
+  while ((cfg.shortcuts || []).some((s) => s.id === id)) id = b + '-' + (n++);
+  return id;
+}
+function integHas(cmd, args) { return (cfg.shortcuts || []).some((s) => s.cmd === cmd && (args == null || (s.args || '') === args)); }
+function integAdd(key) {
+  cfg.shortcuts = cfg.shortcuts || [];
+  cfg.shortcuts.push({ ...key, id: integKeyId(key.id) });
+  renderDeck();
+  changed();
+  toast(nvT('Tecla adicionada: ') + key.label + nvT('. Clique em Salvar para enviar ao celular.'));
+}
+const OBS_KEYS = [
+  { args: 'record', label: 'Gravar', icon: '⏺️', color: '#dc2626' },
+  { args: 'stream', label: 'Transmitir', icon: '📡', color: '#7c3aed' },
+  { args: 'pause', label: 'Pausar gravação', icon: '⏸️', color: '#f59e0b' },
+  { args: 'mic', label: 'Microfone', icon: '🎙️', color: '#0ea5e9' },
+];
+function integRow(label, added, onAdd) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn sm'; b.style.margin = '0 6px 6px 0';
+  b.textContent = (added ? '✓ ' : '＋ ') + label;
+  b.disabled = added;
+  b.onclick = () => { onAdd(); b.disabled = true; b.textContent = '✓ ' + label; };
+  return b;
+}
+function integPill(ok, text) {
+  const p = document.createElement('span');
+  p.className = 'hint'; p.style.cssText = 'margin-left:8px;font-weight:600;color:' + (ok ? 'var(--ok)' : 'var(--muted)');
+  p.textContent = text; return p;
+}
+async function openIntegrations() {
+  let box = $('pdInteg');
+  if (box) { box.remove(); return; }
+  box = document.createElement('div');
+  box.id = 'pdInteg'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Apps e jogos');
+  box.style.cssText = 'position:fixed;left:280px;bottom:24px;width:min(560px,calc(100vw - 32px));max-height:78vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:60;padding:14px 16px';
+  if (window.innerWidth <= 900) box.style.left = '16px';
+  const head = document.createElement('div'); head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px';
+  const ttl = document.createElement('b'); ttl.textContent = 'Apps e jogos';
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'btn sm'; x.textContent = '✕'; x.setAttribute('aria-label', 'Fechar'); x.onclick = () => box.remove();
+  head.append(ttl, x);
+  const lead = document.createElement('p'); lead.className = 'hint'; lead.style.margin = '0 0 10px';
+  lead.textContent = 'O Nuvra procura estes apps neste computador. Toque para pôr uma tecla pronta no Stream Deck e depois clique em Salvar.';
+  const body = document.createElement('div'); body.textContent = 'Procurando…';
+  box.append(head, lead, body);
+  document.body.appendChild(box);
+  let j;
+  try { j = await (await fetch('/api/integrations')).json(); } catch (_) { body.textContent = 'Não deu para consultar o agente.'; return; }
+  body.textContent = '';
+  const section = (name, pill) => { const h = document.createElement('div'); h.style.cssText = 'margin:12px 0 6px;font-weight:700'; h.textContent = name; if (pill) h.appendChild(pill); body.appendChild(h); return h; };
+  const note = (text) => { const p = document.createElement('p'); p.className = 'hint'; p.style.margin = '0 0 6px'; p.textContent = text; body.appendChild(p); return p; };
+  const wrap = () => { const d = document.createElement('div'); body.appendChild(d); return d; };
+
+  // OBS
+  const o = j.obs;
+  section('OBS Studio', integPill(o.connected, o.connected ? 'conectado' : o.running ? 'aberto' : 'não está aberto'));
+  if (!o.enabled) {
+    note(o.websocket ? 'O OBS está aberto com o servidor WebSocket ligado. Conecte para usar as teclas.'
+      : 'No OBS: Ferramentas › Configurações do servidor WebSocket › Ativar servidor WebSocket. Se ele mostrar uma senha, copie para cá.');
+    const row = wrap(); row.className = 'row'; row.style.gap = '8px';
+    const pw = document.createElement('input'); pw.type = 'password'; pw.placeholder = 'Senha do WebSocket (se tiver)'; pw.autocomplete = 'off'; pw.style.maxWidth = '240px';
+    const go = document.createElement('button'); go.type = 'button'; go.className = 'btn primary sm'; go.textContent = 'Conectar ao OBS';
+    go.onclick = () => { cfg.obs = cfg.obs || {}; cfg.obs.enabled = true; if (pw.value) cfg.obs.password = pw.value; changed(); toast(nvT('Clique em Salvar para conectar ao OBS.')); box.remove(); };
+    row.append(pw, go);
+  } else if (!o.connected) {
+    note((o.error ? o.error + '. ' : '') + 'As teclas acendem quando o OBS estiver aberto.');
+  }
+  const ok = wrap();
+  for (const k of OBS_KEYS) ok.appendChild(integRow(k.label, integHas('builtin:obs', k.args), () => integAdd({ id: 'obs-' + k.args, label: k.label, icon: k.icon, color: k.color, hint: 'OBS', cmd: 'builtin:obs', args: k.args, toggle: true })));
+  for (const sc of o.scenes || []) ok.appendChild(integRow('Cena: ' + sc, integHas('builtin:obs', 'scene:' + sc), () => integAdd({ id: 'obs-cena-' + sc, label: sc, icon: '🎬', color: '#475569', hint: 'Cena do OBS', cmd: 'builtin:obs', args: 'scene:' + sc, toggle: true })));
+
+  // Steam
+  const st = j.steam;
+  section('Steam', integPill(st.found, st.found ? `${st.games.length} ${st.games.length === 1 ? 'jogo instalado' : 'jogos instalados'}` : 'não encontrado'));
+  if (!st.games.length) note(st.found ? 'Nenhum jogo instalado.' : 'Instale o Steam neste computador para pôr jogos no Stream Deck.');
+  const sg = wrap();
+  for (const g of st.games) sg.appendChild(integRow(g.name, integHas('steam://rungameid/' + g.id), () => integAdd({ id: 'steam-' + g.name, label: g.name, icon: '🎮', color: '#1b2838', hint: 'Steam', cmd: 'steam://rungameid/' + g.id })));
+
+  // os outros três: só o estado por enquanto
+  const later = [['Spotify', j.spotify], ['Discord', j.discord], ['Plex', j.plex]];
+  for (const [name, v] of later) {
+    section(name, integPill(v.configured, v.configured ? 'configurado' : v.running ? 'aberto' : 'não está aberto'));
+    note(name === 'Spotify' ? 'Tocar, pausar e pular já funcionam pela tela Mídia, sem configurar nada.' : 'Teclas prontas chegam na próxima etapa.');
+  }
+}
+$('pdIntegBtn').onclick = openIntegrations;
 $('wpCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') wifiPairWithCode(); });
 $('modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
 const whTry = (fn, ok) => async () => { try { await fn(); toast(tc(ok)); loadPushed(); } catch (e) { toast(e.message, true); } };
