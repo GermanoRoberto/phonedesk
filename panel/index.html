@@ -2132,7 +2132,7 @@
     <div class="page rd-home" data-page="home" data-layout="split" id="pageHome">
       <div id="pdWallpaper"></div>
       <div id="pdWallpaperDim"></div>
-      <div class="rd-bar rd-bar-home"><div class="rd-t"></div><div class="rd-r"><span class="rd-conn"><i></i><span class="rd-conn-txt">PC conectado</span></span></div></div>
+      <div class="rd-bar rd-bar-home"><div class="rd-t"></div><div class="rd-r"><span class="rd-conn"><i></i><span class="rd-conn-txt">Conectando…</span></span></div></div>
       <div class="rd-home-wrap">
         <div class="rd-clockcol">
       <div class="standby-clock-container" id="standbyClockBox" onclick="cycleClockStyle()" title="Toque para alternar o estilo do relógio">
@@ -4154,8 +4154,22 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       sparkPath(document.getElementById('netSpark'), SPARK.net, ck, 0);
     }
 
+    // texto ao lado do ponto nas barras do topo: antes ficava "PC conectado" fixo, mesmo com o ponto vermelho
+    let connShown = '';
+    function setConnText(online, host) {
+      const via = /^(127\.0\.0\.1|localhost|\[?::1\]?)$/i.test(location.hostname) ? 'USB' : 'Wi-Fi';
+      const home = online ? (IS_PREVIEW ? (host || 'PC') : `${host || 'PC'} · ${via}`) : 'PC desconectado';
+      const short = online ? 'PC' : 'PC desconectado';
+      const sig = home + '|' + short;
+      if (sig === connShown) return;
+      connShown = sig;
+      document.querySelectorAll('.rd-conn-txt').forEach((el) => {
+        el.textContent = el.closest('.rd-bar-home') ? home : short;
+      });
+    }
     function markStateFailure() {
       document.documentElement.classList.add('rd-offline');
+      setConnText(false);
       const netStatusEl = document.getElementById('netStatus');
       netStatusEl.textContent = 'PC offline';
       netStatusEl.classList.remove('status-ok');
@@ -4241,6 +4255,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
 
         document.getElementById('pcUptime').textContent = fmtUptime(pc.uptimeSec);
         document.documentElement.classList.remove('rd-offline');
+        setConnText(true, d.host);
         const hwSub = document.getElementById('hwSub');
         if (hwSub) hwSub.textContent = [d.host, pc.uptimeSec ? `ativo há ${fmtUptime(pc.uptimeSec)}` : ''].filter(Boolean).join(' · ');
         const cpuT = document.getElementById('cpuTemp');
