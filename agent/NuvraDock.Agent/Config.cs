@@ -52,7 +52,7 @@ public sealed class AgentConfig
     public SteamConfig Steam { get; set; } = new();
     /// <summary>The phone's microphone, played into a virtual audio cable (Windows; off by default).</summary>
     public PhoneMicConfig PhoneMic { get; set; } = new();
-    public string DeviceName { get; set; } = "PhoneDesk";
+    public string DeviceName { get; set; } = "Nuvra Dock";
     public string TelemetryMode { get; set; } = "workstation";
     public List<ButtonConfig>? Buttons { get; set; }
     [JsonExtensionData]
@@ -1024,7 +1024,7 @@ public sealed partial class ConfigStore(string path)
             }
             if (c.Extra.Count == 0) c.Extra = null;
         }
-        c.DeviceName = string.IsNullOrWhiteSpace(c.DeviceName) ? "PhoneDesk" : Cap(c.DeviceName.Trim(), 80);
+        c.DeviceName = string.IsNullOrWhiteSpace(c.DeviceName) || c.DeviceName.Trim() == "PhoneDesk" ? "Nuvra Dock" : Cap(c.DeviceName.Trim(), 80);
         c.TelemetryMode = string.Equals(c.TelemetryMode?.Trim(), "gamer", StringComparison.OrdinalIgnoreCase) ? "gamer" : "workstation";
         c.CodexBar ??= new();
         c.CodexBar.Providers = (c.CodexBar.Providers ?? []).Where(p => p is "claude" or "codex" or "antigravity").Distinct().ToArray();

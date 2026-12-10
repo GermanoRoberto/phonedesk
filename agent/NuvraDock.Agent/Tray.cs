@@ -59,16 +59,16 @@ public sealed class Tray : IHostedService
         {
             return key switch
             {
-                "tooltipConnected" => "Nuvra Dock conectado",
-                "tooltipWaiting" => "Nuvra Dock aguardando celular",
+                "tooltipConnected" => "Nuvra Dock: celular conectado",
+                "tooltipWaiting" => "Nuvra Dock: aguardando celular",
                 "settings" => "Configurações",
-                "openPanel" => "Abrir Painel",
-                "editConfig" => "Editar Configuração",
-                "openLog" => "Abrir Log",
+                "openPanel" => "Abrir painel no celular",
+                "editConfig" => "Editar config.json",
+                "openLog" => "Abrir o log",
                 "autostart" => "Iniciar com o Windows",
                 "quit" => "Sair",
-                "connected" => "Conectado ({0})",
-                "disconnected" => "Aguardando conexão",
+                "connected" => "Celular conectado ({0})",
+                "disconnected" => "Nenhum celular conectado",
                 _ => key
             };
         }
@@ -97,7 +97,7 @@ public sealed class Tray : IHostedService
             autostart.Click += (_, _) => { ToggleAutostart(UiCulture()); autostart.Checked = File.Exists(AppPaths.StartupShortcut); };
 
             var menu = new ContextMenuStrip();
-            menu.Items.Add(new ToolStripMenuItem($"PhoneDesk {AppPaths.Version}") { Enabled = false });
+            menu.Items.Add(new ToolStripMenuItem($"Nuvra Dock {AppPaths.Version}") { Enabled = false });
             menu.Items.Add(status);
             menu.Items.Add(new ToolStripSeparator());
             var settings = new ToolStripMenuItem("", null, (_, _) => OpenUrl(_endpoint.StudioLaunchUrl())) { Font = new Font(menu.Font, FontStyle.Bold) };
@@ -172,13 +172,13 @@ public sealed class Tray : IHostedService
             dynamic lnk = shell.CreateShortcut(AppPaths.StartupShortcut);
             lnk.TargetPath = Environment.ProcessPath;
             lnk.WorkingDirectory = Path.GetDirectoryName(Environment.ProcessPath);
-            lnk.Description = "PhoneDesk agent";
+            lnk.Description = "Nuvra Dock";
             lnk.Save();
         }
         catch (Exception ex)
         {
             var options = culture.TextInfo.IsRightToLeft ? MessageBoxOptions.RightAlign | MessageBoxOptions.RtlReading : 0;
-            MessageBox.Show(string.Format(culture, Text("autostartError", culture), ex.Message), "PhoneDesk",
+            MessageBox.Show(string.Format(culture, Text("autostartError", culture), ex.Message), "Nuvra Dock",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1, options);
         }
     }

@@ -19,7 +19,7 @@
         <value>Abrir panel en el teléfono</value>
     </data>
     <data xml:space="preserve" name="editConfig">
-        <value>Edit config.json</value>
+        <value>Editar config.json</value>
     </data>
     <data xml:space="preserve" name="openLog">
         <value>Abrir el registro</value>
@@ -37,10 +37,10 @@
         <value>No hay teléfono conectado</value>
     </data>
     <data xml:space="preserve" name="tooltipConnected">
-        <value>PhoneBox — teléfono conectado</value>
+        <value>Nuvra Dock: teléfono conectado</value>
     </data>
     <data xml:space="preserve" name="tooltipWaiting">
-        <value>PhoneBox — esperando por teléfono</value>
+        <value>Nuvra Dock: esperando por teléfono</value>
     </data>
     <data xml:space="preserve" name="autostartError">
         <value>No se pudo cambiar el acceso directo de inicio: {0}</value>

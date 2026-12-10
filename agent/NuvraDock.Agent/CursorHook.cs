@@ -42,8 +42,8 @@ public static class CursorHook
         "deny" => new
         {
             permission = "deny",
-            user_message = "Denied from the PhoneBox panel.",
-            agent_message = "The user denied this from the PhoneBox panel on their phone.",
+            user_message = "Denied from the Nuvra Dock panel.",
+            agent_message = "The user denied this from the Nuvra Dock panel on their phone.",
         },
         _ => null,
     };
@@ -282,7 +282,7 @@ public static class CursorHook
         }
         catch (JsonException ex)
         {
-            return $"{installsPath}: not a list of the WSL hooks.json files PhoneBox installed to ({ex.Message}); fix or delete it";
+            return $"{installsPath}: not a list of the WSL hooks.json files Nuvra Dock installed to ({ex.Message}); fix or delete it";
         }
     }
 

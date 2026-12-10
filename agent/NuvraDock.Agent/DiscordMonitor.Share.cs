@@ -276,7 +276,7 @@ public sealed partial class DiscordMonitor
             var cfg = config.Get();
             if (!WidgetControl(cfg)) return new("control", "controlling Discord is turned off in the widget's settings");
             if (!cfg.Discord.ScreenShare) return new("off", "screen share is turned off");
-            return ShareOn ? null : new("notAllowed", "Discord has not allowed PhoneBox to share the screen");
+            return ShareOn ? null : new("notAllowed", "Discord has not allowed Nuvra Dock to share the screen");
         }
     }
 }
