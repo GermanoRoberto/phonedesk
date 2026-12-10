@@ -79,6 +79,7 @@ function render(l, page) {
     news: pageUrl(l.code, 'novidades'),
     langMenu: menu,
     themeNames: '',
+    imgNote: l.code === 'pt' ? '' : `\n      <p class="img-note">${T('common.imgNote')}</p>`,
     releases: page === 'novidades' ? renderReleases(l, T) : ''
   };
   return templates[page].replace(/\{\{(\$?)([^}]+)\}\}/g, (_, isVar, k) => {
