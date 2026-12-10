@@ -482,7 +482,7 @@ public sealed partial class DiscordMonitor(ConfigStore config, ILogger<DiscordMo
         if (_images.TryGetValue(key, out var hit)) return hit;
         try
         {
-            using var res = await ImageHttp.GetAsync($"https://cdn.discordapp.com/{(kind == "guild" ? "icons" : "avatars")}/{id}/{hash}.png?size=64", ct);
+            using var res = await ImageHttp.GetAsync($"https://cdn.discordapp.com/{(kind == "guild" ? "icons" : "avatars")}/{id}/{hash}.png?size=128", ct);
             if (!res.IsSuccessStatusCode) return null;
             var data = await res.Content.ReadAsByteArrayAsync(ct);
             if (data.Length is 0 or > 512 * 1024 || PhotoFrame.MimeOf(data) is not { } mime) return null;
