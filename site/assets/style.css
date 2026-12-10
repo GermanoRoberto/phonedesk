@@ -131,6 +131,8 @@ a { color: inherit; }
   font: inherit; font-size: 14px; color: var(--muted); background: transparent; border: 1px solid var(--line);
   padding: 6px 14px; border-radius: 999px; cursor: pointer;
 }
+/* aviso discreto: prints em português nas páginas traduzidas */
+.img-note { margin: 12px auto 0; max-width: 46ch; text-align: center; font-size: 13px; color: var(--muted); }
 .screen-tabs button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 
 /* Abertura em duas colunas no PC: texto à esquerda, celular à direita */
