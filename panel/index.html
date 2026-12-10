@@ -1959,6 +1959,59 @@
     .rd-key .rd-key-l { font-size: 15px; font-weight: 700; white-space: normal; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .rd-key .rd-key-s { font-size: 12px; }
 
+    /* ---------- Telas de apps: OBS / Discord no lugar dos atalhos ---------- */
+    .rd-flip { border: 1px solid var(--pd-card-border); background: var(--rd-s2); color: var(--pd-text); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; }
+    .rd-app { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+    .rd-app-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; flex: 1.2; min-height: 0; }
+    .rd-app-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 0 0 auto; min-height: 96px; }
+    .rd-ab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; color: var(--pd-text); text-align: center; transition: background var(--m-state) var(--m-ease), border-color var(--m-state) var(--m-ease); }
+    .rd-ab b { font-size: 15px; font-weight: 700; }
+    .rd-ab small { font-size: 12.5px; color: var(--pd-muted); font-variant-numeric: tabular-nums; min-height: 1.2em; }
+    .rd-ab-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--rd-s2); color: var(--pd-text); transition: background var(--m-state) var(--m-ease); }
+    .rd-ab-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .rd-ab.on[data-k="rec"] { border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.14); }
+    .rd-ab.on[data-k="rec"] .rd-ab-ic { background: #dc2626; color: #fff; }
+    .rd-ab.on[data-k="live"] { border-color: rgba(168, 85, 247, 0.6); background: rgba(168, 85, 247, 0.14); }
+    .rd-ab.on[data-k="live"] .rd-ab-ic { background: #7c3aed; color: #fff; }
+    .rd-ab.on[data-k="warn"] { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.14); }
+    .rd-ab.on[data-k="warn"] .rd-ab-ic { background: #f59e0b; color: #111; }
+    .rd-ab.on small { color: var(--pd-text); }
+    .rd-ab[disabled] { opacity: 0.4; pointer-events: none; }
+    .rd-app-scenes { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: 58px; gap: 10px; min-height: 0; align-content: start; }
+    .rd-scene { padding: 0 14px; display: flex; align-items: center; font-size: 14.5px; font-weight: 600; color: var(--pd-text); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-scene.on { border-color: var(--pd-accent); background: var(--pd-accent-soft, rgba(45, 212, 191, 0.16)); }
+    .rd-dc { flex: 1; min-height: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .rd-dc-h { display: flex; align-items: baseline; gap: 10px; }
+    .rd-dc-h b { font-size: 18px; font-weight: 700; color: var(--pd-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-dc-h small { font-size: 12.5px; color: var(--pd-muted); }
+    .rd-dc-people { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: 48px; gap: 8px; align-content: start; padding: 4px; }
+    .rd-dc-p { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 14px; color: var(--pd-text); }
+    .rd-dc-av { width: 36px; height: 36px; border-radius: 50%; flex: none; background: #5865f2; color: #fff; display: grid; place-items: center; font-weight: 700; overflow: hidden; box-shadow: 0 0 0 2px transparent; transition: box-shadow var(--m-press) var(--m-ease); }
+    .rd-dc-av img { width: 100%; height: 100%; object-fit: cover; }
+    .rd-dc-p.speaking .rd-dc-av { box-shadow: 0 0 0 3px #23a55a; }
+    .rd-dc-p span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-dc-p.muted span { color: var(--pd-muted); }
+    .rd-dc-empty { color: var(--pd-muted); font-size: 14px; }
+    @media (orientation: portrait), (max-width: 640px) {
+      .rd-app-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rd-app-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* ---------- Mídia vira Spotify ---------- */
+    .rd-sp #mediaApp { background: #1db954; color: #000; border-color: transparent; }
+    .rd-sp .rd-pl { background: #1db954; color: #000; }
+    .rd-sp .rd-prog-fill { background: #1db954; }
+    .rd-sp .rd-art-fb { color: #1db954; }
+    .rd-sp:not(.has-art) .rd-ambient { --amb: rgba(29, 185, 84, 0.7); opacity: 0.4; }
+    .rd-sp-side { width: clamp(170px, 26vw, 260px); flex: none; align-self: stretch; display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 6px 0; }
+    .rd-sp-q { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
+    .rd-sp-i { display: flex; align-items: center; gap: 10px; padding: 8px; min-width: 0; color: var(--pd-text); text-align: left; }
+    .rd-sp-i img, .rd-sp-i .rd-sp-ph { width: 40px; height: 40px; border-radius: 8px; flex: none; object-fit: cover; background: var(--rd-s2); }
+    .rd-sp-i b { display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-sp-i small { display: block; font-size: 12px; color: var(--pd-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-sp-i > div { min-width: 0; }
+    @media (orientation: portrait), (max-width: 760px) { .rd-sp-side { display: none !important; } }
+
     /* ---------- Mídia ---------- */
     .rd-media .rd-ambient { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity var(--m-state) var(--m-ease); background: radial-gradient(50% 75% at 22% 55%, var(--amb, var(--pd-accent-soft)), transparent 72%); pointer-events: none; }
     .rd-media.has-art .rd-ambient { opacity: 0.55; }
@@ -2307,9 +2360,32 @@
 
     <!-- TELA 2: ATALHOS (STREAM DECK) -->
     <div class="page rd-page" data-page="deck">
-      <div class="rd-bar"><div class="rd-t"><b>Atalhos</b><span id="deckSub"></span></div><div class="rd-r"><span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk wall-clock">--:--</span></div></div>
+      <div class="rd-bar"><div class="rd-t"><b id="deckTitle">Atalhos</b><span id="deckSub"></span></div><div class="rd-r"><button type="button" class="rd-flip tactile" id="deckFlip" style="display: none;" onclick="flipAppScreen()"></button><span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk wall-clock">--:--</span></div></div>
       <div class="rd-deck scroll-y" id="deckGrid">
         <div class="rd-empty">Carregando atalhos...</div>
+      </div>
+      <!-- OBS no lugar dos atalhos (Studio › Apps e jogos › Telas do painel) -->
+      <div class="rd-app" id="deckObs" style="display: none;">
+        <div class="rd-app-row">
+          <button type="button" class="rd-card rd-ab tactile" id="obsRec" data-k="rec" onclick="appAct('obs', 'record')"><span class="rd-ab-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="currentColor" stroke="none"/></svg></span><b>Gravar</b><small id="obsRecT"></small></button>
+          <button type="button" class="rd-card rd-ab tactile" id="obsStream" data-k="live" onclick="appAct('obs', 'stream')"><span class="rd-ab-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/></svg></span><b>Transmitir</b><small id="obsStreamT"></small></button>
+          <button type="button" class="rd-card rd-ab tactile" id="obsPause" data-k="warn" onclick="appAct('obs', 'pause')"><span class="rd-ab-ic"><svg viewBox="0 0 24 24"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg></span><b>Pausar</b><small id="obsPauseT"></small></button>
+          <button type="button" class="rd-card rd-ab tactile" id="obsMic" data-k="rec" onclick="appAct('obs', 'mic')"><span class="rd-ab-ic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg></span><b>Microfone</b><small id="obsMicT"></small></button>
+        </div>
+        <div class="rd-lbl">Cenas</div>
+        <div class="rd-app-scenes scroll-y" id="obsScenes"></div>
+      </div>
+      <!-- Discord no lugar dos atalhos -->
+      <div class="rd-app" id="deckDiscord" style="display: none;">
+        <div class="rd-card rd-dc">
+          <div class="rd-dc-h"><b id="dcChan"></b><small id="dcCount"></small></div>
+          <div class="rd-dc-people scroll-y" id="dcPeople"></div>
+        </div>
+        <div class="rd-app-row rd-app-row3">
+          <button type="button" class="rd-card rd-ab tactile" id="dcMute" data-k="rec" onclick="appAct('discord', 'mute')"><span class="rd-ab-ic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg></span><b>Mudo</b><small id="dcMuteT"></small></button>
+          <button type="button" class="rd-card rd-ab tactile" id="dcDeaf" data-k="rec" onclick="appAct('discord', 'deafen')"><span class="rd-ab-ic"><svg viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><b>Ensurdecer</b><small id="dcDeafT"></small></button>
+          <button type="button" class="rd-card rd-ab tactile" id="dcLeave" data-k="rec" onclick="appAct('discord', 'leave')"><span class="rd-ab-ic"><svg viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" y1="2" x2="2" y2="22"/></svg></span><b>Sair do canal</b><small></small></button>
+        </div>
       </div>
     </div>
 
@@ -2355,6 +2431,11 @@
             </div>
           </div>
           <div id="audioDeviceName" class="rd-dev">Carregando saída de áudio...</div>
+        </div>
+        <!-- Spotify conectado no Studio: a fila -->
+        <div class="rd-sp-side" id="spSide" style="display: none;">
+          <div class="rd-lbl">A seguir</div>
+          <div class="rd-sp-q" id="spQueue"></div>
         </div>
       </div>
       <!-- nada tocando -->
@@ -3291,10 +3372,155 @@
       for (const sc of shortcuts) {
         grid.appendChild(buildKey(sc, () => runShortcut(sc.id, deckLabel(sc))));
       }
-      const sub = document.getElementById('deckSub');
-      if (sub) sub.textContent = T(shortcuts.length === 1 ? '{n} tecla · toque para executar no PC' : '{n} teclas · toque para executar no PC', { n: shortcuts.length });
+      deckSubText = T(shortcuts.length === 1 ? '{n} tecla · toque para executar no PC' : '{n} teclas · toque para executar no PC', { n: shortcuts.length });
+      if (appView === 'deck') { const sub = document.getElementById('deckSub'); if (sub) sub.textContent = deckSubText; }
       renderMediaQuick();
     }
+
+    // ---- Tela Atalhos vira OBS ou Discord (Studio › Apps e jogos › Telas do painel: display.deckScreen) ----
+    // App fechado ou desconectado: os atalhos voltam, com um aviso no título. O botão no topo alterna app ↔ atalhos.
+    let deckSubText = '';
+    let appView = 'deck';        // o que está na tela agora: deck, obs ou discord
+    let appShowKeys = false;     // o usuário tocou em "Atalhos" para ver as teclas por um momento
+    let appPollAt = 0;
+    const APP_NAMES = { obs: 'OBS', discord: 'Discord' };
+    function deckScreenPref() {
+      const v = currentCfg && currentCfg.display && currentCfg.display.deckScreen;
+      return v === 'obs' || v === 'discord' ? v : 'deck';
+    }
+    function setAppView(view, kind, note) {
+      appView = view;
+      const grid = document.getElementById('deckGrid');
+      const obs = document.getElementById('deckObs');
+      const dc = document.getElementById('deckDiscord');
+      if (grid) grid.style.display = view === 'deck' ? '' : 'none';
+      if (obs) obs.style.display = view === 'obs' ? '' : 'none';
+      if (dc) dc.style.display = view === 'discord' ? '' : 'none';
+      const title = document.getElementById('deckTitle');
+      if (title) title.textContent = view === 'deck' ? 'Atalhos' : APP_NAMES[view];
+      const sub = document.getElementById('deckSub');
+      if (sub && view === 'deck') sub.textContent = note || deckSubText;
+      const flip = document.getElementById('deckFlip');
+      if (flip) {
+        const can = kind && kind !== 'deck' && (view !== 'deck' || appShowKeys);
+        flip.style.display = can ? '' : 'none';
+        if (can) flip.textContent = view === 'deck' ? APP_NAMES[kind] : 'Atalhos';
+      }
+    }
+    function flipAppScreen() {
+      haptic();
+      appShowKeys = !appShowKeys;
+      appPollAt = 0;
+      pollAppScreen();
+    }
+    function fmtLong(ms) {
+      const s = Math.max(0, Math.floor((ms || 0) / 1000));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+      return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(x).padStart(2, '0');
+    }
+    async function pollAppScreen() {
+      const kind = deckScreenPref();
+      if (kind === 'deck') { appShowKeys = false; if (appView !== 'deck' || document.getElementById('deckFlip').style.display !== 'none') setAppView('deck'); return; }
+      // rápido com a tela Atalhos aberta, devagar fora dela (só para o aviso e o retorno estarem prontos)
+      const onDeck = activeIds[cur] === 'deck';
+      const now = Date.now();
+      if (document.hidden || (!onDeck && now - appPollAt < 15000)) return;
+      appPollAt = now;
+      let d = null;
+      try { const r = await fetch('/api/' + kind); d = r.ok ? await r.json() : null; } catch (_) {}
+      if (deckScreenPref() !== kind) return;
+      const snap = d && d.snapshot;
+      if (!d || !d.enabled || !snap || !snap.connected) {
+        appShowKeys = false;
+        setAppView('deck', 'deck', d && !d.enabled ? T('Ligue o {app} no Studio do PC', { app: APP_NAMES[kind] }) : T('{app} fechado · mostrando os atalhos', { app: APP_NAMES[kind] }));
+        return;
+      }
+      if (appShowKeys) { setAppView('deck', kind); return; }
+      setAppView(kind, kind);
+      if (kind === 'obs') renderObs(snap); else renderDiscord(snap);
+    }
+    function setOn(id, on, text) {
+      const b = document.getElementById(id);
+      if (!b) return;
+      b.classList.toggle('on', !!on);
+      const t = document.getElementById(id + 'T');
+      if (t && text !== undefined) t.textContent = text;
+    }
+    function renderObs(o) {
+      setOn('obsRec', o.recording, o.recording ? fmtLong(o.recordMs) : 'Parado');
+      setOn('obsStream', o.streaming, o.streaming ? fmtLong(o.streamMs) : 'Fora do ar');
+      setOn('obsPause', o.recording && o.recordPaused, o.recording ? (o.recordPaused ? 'Pausado' : 'Gravando') : '');
+      document.getElementById('obsPause').disabled = !o.recording;
+      const mic = document.getElementById('obsMic');
+      mic.disabled = !o.micName;
+      setOn('obsMic', o.micMuted === true, !o.micName ? 'Sem microfone' : (o.micMuted ? 'Mudo' : 'Ligado'));
+      const sub = document.getElementById('deckSub');
+      if (sub) sub.textContent = o.scene ? T('Cena: {scene}', { scene: o.scene }) : '';
+      const box = document.getElementById('obsScenes');
+      const sig = JSON.stringify([o.scenes, o.scene]);
+      if (box.dataset.sig === sig) return;
+      box.dataset.sig = sig;
+      box.textContent = '';
+      for (const name of (o.scenes || []).slice(0, 24)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rd-card rd-scene tactile' + (name === o.scene ? ' on' : '');
+        b.textContent = name;
+        b.onclick = () => appAct('obs', 'scene', name);
+        box.appendChild(b);
+      }
+    }
+    function renderDiscord(dc) {
+      const inCall = !!dc.channelId;
+      const members = dc.members || [];
+      document.getElementById('dcChan').textContent = inCall ? (dc.channelName || 'Canal de voz') : 'Fora de canal de voz';
+      document.getElementById('dcCount').textContent = inCall ? T(members.length === 1 ? '{n} pessoa' : '{n} pessoas', { n: members.length }) : '';
+      const sub = document.getElementById('deckSub');
+      if (sub) sub.textContent = dc.user || '';
+      setOn('dcMute', dc.muted, dc.muted ? 'Ligado' : 'Desligado');
+      setOn('dcDeaf', dc.deafened, dc.deafened ? 'Ligado' : 'Desligado');
+      document.getElementById('dcLeave').disabled = !inCall;
+      const box = document.getElementById('dcPeople');
+      const sig = JSON.stringify(members);
+      if (box.dataset.sig === sig) return;
+      box.dataset.sig = sig;
+      box.textContent = '';
+      if (!inCall) {
+        const e = document.createElement('div');
+        e.className = 'rd-dc-empty';
+        e.textContent = 'Entre num canal de voz no Discord para ver quem está nele.';
+        box.appendChild(e);
+        return;
+      }
+      for (const m of members.slice(0, 40)) {
+        const row = document.createElement('div');
+        row.className = 'rd-dc-p' + (m.speaking ? ' speaking' : '') + (m.muted || m.deafened ? ' muted' : '');
+        const av = document.createElement('div');
+        av.className = 'rd-dc-av';
+        av.textContent = (m.name || '?').trim().charAt(0).toUpperCase();
+        if (m.avatar) {
+          const img = document.createElement('img');
+          img.alt = '';
+          img.onload = () => { av.textContent = ''; av.appendChild(img); };
+          img.src = `/api/discord/img?kind=user&id=${encodeURIComponent(m.id)}&hash=${encodeURIComponent(m.avatar)}`;
+        }
+        const nm = document.createElement('span');
+        nm.textContent = m.name || '';
+        row.appendChild(av); row.appendChild(nm);
+        box.appendChild(row);
+      }
+    }
+    async function appAct(kind, action, scene) {
+      haptic();
+      try {
+        const q = scene ? '?scene=' + encodeURIComponent(scene) : '';
+        const r = await fetch(`/api/${kind}/${action}${q}`, { method: 'POST' });
+        if (!r.ok) showToast(T('O {app} não aceitou o comando', { app: APP_NAMES[kind] }));
+      } catch (_) { showToast('Sem conexão com o computador'); }
+      appPollAt = 0;
+      setTimeout(pollAppScreen, 250);
+    }
+    if (new URLSearchParams(location.search).get('preview') !== '1') setInterval(pollAppScreen, 2000);
 
     // cor sólida de um fundo (o primeiro #hex de um degradê) para o brilho da tecla
     function solidOf(bg) {
@@ -3864,6 +4090,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       const durEl = document.getElementById('mediaDur');
 
       setMediaMode(!!(m && m.title), m);
+      setSpotifyMode(!!(m && m.title && /spotify/i.test(m.app || '')));
       if (!m || !m.title) {
         appEl.textContent = 'Mídia';
         titleEl.textContent = 'Nada tocando no PC';
@@ -3915,6 +4142,55 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         img.style.display = 'none';
         fb.style.display = 'flex';
         mediaArtLoaded(null);
+      }
+    }
+
+    // ---- Mídia vira Spotify enquanto ele toca no PC (display.spotifyScreen, ligado por padrão) ----
+    // Não precisa de conta: o Windows diz qual app toca. Com a conta conectada no Studio, mostra também a fila.
+    let spOn = false, spAt = 0, spWait = 8000;
+    function setSpotifyMode(isSpotify) {
+      const d = currentCfg && currentCfg.display;
+      const on = isSpotify && !(d && d.spotifyScreen === false);
+      const page = document.getElementById('pageMedia');
+      if (page) page.classList.toggle('rd-sp', on);
+      if (!on) { if (spOn) { spOn = false; document.getElementById('spSide').style.display = 'none'; } return; }
+      spOn = true;
+      const now = Date.now();
+      if (activeIds[cur] !== 'media' || now - spAt < spWait) return;
+      spAt = now;
+      fetch('/api/controls/spotify/state').then((r) => (r.ok ? r.json() : null)).then(renderSpotifyQueue).catch(() => renderSpotifyQueue(null));
+    }
+    function renderSpotifyQueue(st) {
+      const side = document.getElementById('spSide');
+      const box = document.getElementById('spQueue');
+      const q = st && st.connected && Array.isArray(st.queue) ? st.queue.filter(Boolean).slice(0, 4) : [];
+      spWait = st && st.connected ? 8000 : 60000;   // sem conta conectada: pergunta raramente
+      if (!spOn || !q.length) { side.style.display = 'none'; return; }
+      side.style.display = '';
+      const sig = JSON.stringify(q);
+      if (box.dataset.sig === sig) return;
+      box.dataset.sig = sig;
+      box.textContent = '';
+      for (const t of q) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rd-card rd-sp-i tactile';
+        if (t.image) { const img = document.createElement('img'); img.alt = ''; img.src = t.image; b.appendChild(img); }
+        else { const ph = document.createElement('div'); ph.className = 'rd-sp-ph'; b.appendChild(ph); }
+        const tx = document.createElement('div');
+        const bb = document.createElement('b'); bb.textContent = t.name || '';
+        const sm = document.createElement('small'); sm.textContent = t.artist || '';
+        tx.appendChild(bb); tx.appendChild(sm); b.appendChild(tx);
+        b.onclick = async () => {
+          haptic();
+          try {
+            const r = await fetch('/api/controls/spotify/action/play-queued?id=' + encodeURIComponent(t.id || ''), { method: 'POST' });
+            const d = r.ok ? await r.json().catch(() => null) : null;
+            if (!d || d.ok === false) showToast('O Spotify não aceitou o comando');
+          } catch (_) { showToast('Sem conexão com o computador'); }
+          spAt = 0; setTimeout(fetchState, 600);
+        };
+        box.appendChild(b);
       }
     }
 

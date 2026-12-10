@@ -763,11 +763,12 @@ public sealed partial class DiscordMonitor(ConfigStore config, ILogger<DiscordMo
     }
 
     /// <summary>
-    /// Control needs a Discord widget with the control option on, on a page that is enabled, or the global
+    /// Control needs a Discord widget with the control option on, on a page that is enabled, Discord chosen in the
+    /// Studio as the panel's Stream Deck screen, or the global
     /// <see cref="DiscordConfig.AllowControl"/> switch (off by default) for shortcuts and custom widgets.
     /// </summary>
     public static bool ControlAllowed(AgentConfig cfg) =>
-        cfg.Discord.AllowControl || WidgetControl(cfg);
+        cfg.Discord.AllowControl || cfg.Display.DeckScreen == "discord" || WidgetControl(cfg);
 
     /// <summary>A Discord widget with the control option on, on a page that is enabled: the global switch does not count.</summary>
     public static bool WidgetControl(AgentConfig cfg) =>
