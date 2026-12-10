@@ -317,15 +317,15 @@ input[type=color] { width: 42px; height: 34px; border: 1px solid var(--line); bo
 .results small { color: var(--muted); }
 
 /* Technical editors and sliders keep physical left-to-right navigation in RTL settings. */
-[dir="rtl"] :is(#general, #shortcuts, #rules) input[type="range"],
-[dir="rtl"] :is(#general, #shortcuts, #rules) .technical-input,
-[dir="rtl"] #general :is(input[type="password"], input[data-bind$="url" i], input[data-bind$="path" i],
+[dir="rtl"] :is(#general, #phone, #screen, #shortcuts, #rules) input[type="range"],
+[dir="rtl"] :is(#general, #phone, #screen, #shortcuts, #rules) .technical-input,
+[dir="rtl"] :is(#general, #phone, #screen) :is(input[type="password"], input[data-bind$="url" i], input[data-bind$="path" i],
                          input[data-bind$="host" i], input[data-bind$="key" i], input[data-bind$="id" i]),
-[dir="rtl"] #general :is(#nbv, #appearanceSettings output),
+[dir="rtl"] :is(#general, #phone, #screen) :is(#nbv, #appearanceSettings output),
 [dir="rtl"] #webhooks :is(.cmdline, .items td.val),
 [dir="rtl"] #advanced #info dd { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] #controlSettings .field input[type="checkbox"] { align-self: start; }
-[dir="rtl"] #general #adbFound, [dir="rtl"] #advanced #info dd { overflow-wrap: anywhere; min-width: 0; }
+[dir="rtl"] #phone #adbFound, [dir="rtl"] #advanced #info dd { overflow-wrap: anywhere; min-width: 0; }
 [dir="rtl"] textarea.json { direction: ltr; text-align: left; overflow: auto; white-space: pre; }
 textarea.json { width: 100%; min-height: 420px; font: 12.5px/1.5 Consolas, "Cascadia Mono", monospace; resize: vertical; }
 code { background: var(--panel-2); padding: 1px 6px; border-radius: 5px; font-size: 12.5px; }
@@ -423,6 +423,9 @@ nav a[href="#pages"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csv
 nav a[href="#shortcuts"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M10%208h.01M12%2012h.01M14%208h.01M16%2012h.01M18%208h.01M6%208h.01M7%2016h10M8%2012h.01'/%3E%3Crect%20width='20'%20height='16'%20x='2'%20y='4'%20rx='2'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M10%208h.01M12%2012h.01M14%208h.01M16%2012h.01M18%208h.01M6%208h.01M7%2016h10M8%2012h.01'/%3E%3Crect%20width='20'%20height='16'%20x='2'%20y='4'%20rx='2'/%3E%3C/svg%3E"); }
 nav a[href="#rules"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpolygon%20points='13%202%203%2014%2012%2014%2011%2022%2021%2010%2012%2010%2013%202'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpolygon%20points='13%202%203%2014%2012%2014%2011%2022%2021%2010%2012%2010%2013%202'/%3E%3C/svg%3E"); }
 nav a[href="#webhooks"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M9%2017H7A5%205%200%200%201%207%207h2'/%3E%3Cpath%20d='M15%207h2a5%205%200%201%201%200%2010h-2'/%3E%3Cline%20x1='8'%20x2='16'%20y1='12'%20y2='12'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M9%2017H7A5%205%200%200%201%207%207h2'/%3E%3Cpath%20d='M15%207h2a5%205%200%201%201%200%2010h-2'/%3E%3Cline%20x1='8'%20x2='16'%20y1='12'%20y2='12'/%3E%3C/svg%3E"); }
+nav a[href="#phone"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='6'%20y='2'%20width='12'%20height='20'%20rx='2'/%3E%3Cline%20x1='11'%20x2='13'%20y1='18'%20y2='18'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='6'%20y='2'%20width='12'%20height='20'%20rx='2'/%3E%3Cline%20x1='11'%20x2='13'%20y1='18'%20y2='18'/%3E%3C/svg%3E"); }
+nav a[href="#screen"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='2'%20y='3'%20width='20'%20height='14'%20rx='2'/%3E%3Cline%20x1='8'%20x2='16'%20y1='21'%20y2='21'/%3E%3Cline%20x1='12'%20x2='12'%20y1='17'%20y2='21'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='2'%20y='3'%20width='20'%20height='14'%20rx='2'/%3E%3Cline%20x1='8'%20x2='16'%20y1='21'%20y2='21'/%3E%3Cline%20x1='12'%20x2='12'%20y1='17'%20y2='21'/%3E%3C/svg%3E"); }
+nav a[href="#apps"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cline%20x1='6'%20x2='10'%20y1='12'%20y2='12'/%3E%3Cline%20x1='8'%20x2='8'%20y1='10'%20y2='14'/%3E%3Cline%20x1='15'%20x2='15.01'%20y1='13'%20y2='13'/%3E%3Cline%20x1='18'%20x2='18.01'%20y1='11'%20y2='11'/%3E%3Crect%20x='2'%20y='6'%20width='20'%20height='12'%20rx='2'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cline%20x1='6'%20x2='10'%20y1='12'%20y2='12'/%3E%3Cline%20x1='8'%20x2='8'%20y1='10'%20y2='14'/%3E%3Cline%20x1='15'%20x2='15.01'%20y1='13'%20y2='13'/%3E%3Cline%20x1='18'%20x2='18.01'%20y1='11'%20y2='11'/%3E%3Crect%20x='2'%20y='6'%20width='20'%20height='12'%20rx='2'/%3E%3C/svg%3E"); }
 nav a[href="#general"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cline%20x1='21'%20x2='14'%20y1='4'%20y2='4'/%3E%3Cline%20x1='10'%20x2='3'%20y1='4'%20y2='4'/%3E%3Cline%20x1='21'%20x2='12'%20y1='12'%20y2='12'/%3E%3Cline%20x1='8'%20x2='3'%20y1='12'%20y2='12'/%3E%3Cline%20x1='21'%20x2='16'%20y1='20'%20y2='20'/%3E%3Cline%20x1='12'%20x2='3'%20y1='20'%20y2='20'/%3E%3Cline%20x1='14'%20x2='14'%20y1='2'%20y2='6'/%3E%3Cline%20x1='8'%20x2='8'%20y1='10'%20y2='14'/%3E%3Cline%20x1='16'%20x2='16'%20y1='18'%20y2='22'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cline%20x1='21'%20x2='14'%20y1='4'%20y2='4'/%3E%3Cline%20x1='10'%20x2='3'%20y1='4'%20y2='4'/%3E%3Cline%20x1='21'%20x2='12'%20y1='12'%20y2='12'/%3E%3Cline%20x1='8'%20x2='3'%20y1='12'%20y2='12'/%3E%3Cline%20x1='21'%20x2='16'%20y1='20'%20y2='20'/%3E%3Cline%20x1='12'%20x2='3'%20y1='20'%20y2='20'/%3E%3Cline%20x1='14'%20x2='14'%20y1='2'%20y2='6'/%3E%3Cline%20x1='8'%20x2='8'%20y1='10'%20y2='14'/%3E%3Cline%20x1='16'%20x2='16'%20y1='18'%20y2='22'/%3E%3C/svg%3E"); }
 nav a[href="#advanced"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpolyline%20points='4%2017%2010%2011%204%205'/%3E%3Cline%20x1='12'%20x2='20'%20y1='19'%20y2='19'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpolyline%20points='4%2017%2010%2011%204%205'/%3E%3Cline%20x1='12'%20x2='20'%20y1='19'%20y2='19'/%3E%3C/svg%3E"); }
 
@@ -755,6 +758,9 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
         <a href="#themes">Temas</a>
         <a href="#rules" class="pd-legacy" hidden>Rules</a>
         <a href="#webhooks" class="pd-legacy" hidden>Webhooks</a>
+        <a href="#phone">Celular</a>
+        <a href="#screen">Tela</a>
+        <a href="#apps">Apps e jogos</a>
         <a href="#general">Geral</a>
         <a href="#advanced" class="pd-legacy" hidden>Advanced</a>
       </nav>
@@ -762,7 +768,6 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 
     <div class="pd-rail-foot">
       <button type="button" id="pdAppsBtn" class="pd-apps-btn">＋ Programas instalados</button>
-      <button type="button" id="pdIntegBtn" class="pd-apps-btn" style="margin-top:8px">＋ Apps e jogos</button>
     </div>
   </aside>
 
@@ -945,12 +950,260 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
       <div id="ruleList"></div>
     </section>
 
+    <section id="phone">
+      <h2>Celular</h2>
+      <p class="lead">Conexão por cabo ou Wi-Fi, otimização do celular e modo quiosque.</p>
+      <div class="card">
+        <h3 data-i18n="s.conn.title">Phone connection</h3>
+        <div class="grid2">
+          <div class="field"><label data-i18n="s.conn.phoneToUse">Phone to use</label><select id="serial"></select><span class="hint" data-i18n="s.conn.phoneToUseHint">If several Android devices are connected, choose which one runs the panel.</span>
+            <div class="row" id="appMissing" hidden style="margin-top:8px"><button class="btn primary sm" id="installApp" data-i18n="s.conn.installApp">Install the phone app</button><span class="hint" id="appMissingText"></span></div></div>
+          <div class="field"><label data-i18n="s.conn.adbPath">Path to adb.exe (empty = auto-detect)</label><input type="text" data-bind="adbPath" placeholder="auto-detected"><span class="hint" id="adbFound"></span></div>
+        </div>
+        <p id="usbProblem" hidden style="margin:10px 0 0;font-size:13px;color:var(--warn)"></p>
+        <p id="webviewProblem" hidden style="margin:10px 0 0;font-size:13px;color:var(--warn)"></p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="s.wifi.title">Wi-Fi &amp; Tailscale</h3>
+        <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="lan.enabled"><span></span></label> <span data-i18n="s.wifi.enable">Let the phone connect without the USB cable</span></div>
+        <p class="hint" style="margin:0 0 12px" data-i18n-html="s.wifi.lead">Pair a phone by plugging it in once over USB after turning this on (and restarting), or without a cable:
+          <b>Pair a phone over Wi-Fi</b> shows a QR code to scan with the phone's camera.
+          The phone then talks HTTPS to this PC, trusts only this PC's certificate and has to present a secret key.
+          The phone and this PC must be on the same network &mdash; or both on <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, which also works from another place or across separate Wi-Fi networks.
+          Windows Firewall asks once &mdash; allow it (tick the network type Tailscale uses, too).</p>
+        <div class="grid2">
+          <div class="field"><label data-i18n="s.wifi.port">Port</label><input type="number" min="1024" max="65535" data-bind="lan.port" data-type="int"></div>
+          <div class="field"><label data-i18n="s.wifi.addresses">Addresses offered to the phone</label><div id="lanHosts" class="hint">—</div></div>
+        </div>
+        <div class="grid2" style="margin-top:8px">
+          <div class="field"><label>Interface da porta Web HTTP (8770)</label><input type="text" data-bind="lan.webBindAddress" placeholder="0.0.0.0 (todas as interfaces)"></div>
+          <div class="field"><label>ADB Wi-Fi automático (opt-in)</label><div class="row" style="margin-top:4px"><label class="switch"><input type="checkbox" data-bind="lan.adbWifiAuto"><span></span></label> <span class="hint" style="margin:0">Provisionar <code>adb tcpip 5555</code> ao conectar USB</span></div></div>
+        </div>
+        <div class="row"><button class="btn primary" id="lanPair" data-i18n="s.wifi.pair">Pair a phone over Wi-Fi</button><button class="btn" id="lanRegen" data-i18n="s.wifi.newKey">New key (unpair phones)</button><span class="hint" id="lanStatus"></span></div>
+        <p class="hint" style="margin:10px 0 0"><b>Segurança:</b> O pareamento por QR Code usa HTTPS com certificado próprio e token secreto (porta <code>8766</code>). A porta web <code>8770</code> exige token por padrão (<code>webRequireToken: true</code>), mas trafega em HTTP puro na rede local. O fallback <code>adb tcpip 5555</code> vem <b>desativado por padrão</b> porque mantém a porta de depuração ADB aberta na rede local (sem TLS).</p>
+      </div>
+      <div class="card" id="wifiPairCard">
+        <h3>Conectar sem cabo (código de 6 dígitos)</h3>
+        <p class="hint" style="margin:0 0 12px">Para celular com Android 11 ou mais novo, no mesmo Wi-Fi deste computador. No celular, abra Configurações › Opções do desenvolvedor › Depuração por Wi-Fi, ligue e toque em Parear dispositivo com código de pareamento. Digite aqui o código que aparecer. O Nuvra acha o celular e a porta sozinho.</p>
+        <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <div class="field" style="margin:0;max-width:200px"><label for="wpCode">Código de pareamento</label>
+            <input type="text" id="wpCode" inputmode="numeric" maxlength="7" autocomplete="off" spellcheck="false" placeholder="123456" style="letter-spacing:0.2em;font-variant-numeric:tabular-nums"></div>
+          <button class="btn primary" id="wpGo">Parear e conectar</button>
+          <span class="hint" id="wpState" role="status"></span>
+        </div>
+        <div class="row" id="wpChoices" hidden style="gap:8px;margin-top:10px;flex-wrap:wrap"></div>
+        <p class="hint" style="margin:10px 0 0">O Android desliga a Depuração por Wi-Fi quando o celular reinicia ou troca de rede. Nesse caso é só ligar de novo no celular: o pareamento fica guardado e o Nuvra reconecta sozinho, sem código novo.</p>
+      </div>
+      <div class="card" id="optCard">
+        <h3>Otimizar celular para painel</h3>
+        <p class="hint" style="margin:0 0 12px">Desativa apps de fábrica que mostram propaganda, coletam dados de uso ou não servem num painel. Nada é apagado: os apps só ficam desligados, e Desfazer tudo liga de volta. Só apps desta lista curta podem ser desativados; telefone, mensagens, câmera, teclado, Play Store, contas e o próprio Nuvra nunca entram. O celular precisa estar conectado.</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="optScan">Ver apps deste celular</button>
+          <button class="btn primary" id="optApply" hidden>Desativar os marcados</button>
+          <button class="btn" id="optUndo" hidden>Desfazer tudo</button>
+          <span class="hint" id="optState" role="status"></span></div>
+        <div id="optList" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="s.kiosk.title">Kiosk</h3>
+        <p class="hint" style="margin:0 0 12px" data-i18n="s.kiosk.lead">Keep the phone on the panel. Neither needs root.</p>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.pin"> <span data-i18n="s.kiosk.pin">Pin the panel: Home and Recents stay on it (Android asks once; hold Back and Overview together to unpin)</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.homeScreen"> <span data-i18n="s.kiosk.homeScreen">Use the panel as the phone's home screen: it starts after a reboot and Home returns to it (turn off to get your launcher back)</span></label>
+        <label class="check"><input type="checkbox" data-bind="display.keepAwake"> <span data-i18n="s.kiosk.keepAwake">Keep the phone awake: turn off Android's screen saver (it starts on the charger) and keep the screen on while plugged in (set over USB)</span></label>
+        <label class="check"><input type="checkbox" data-bind="display.openOnConnect"> <span data-i18n="s.kiosk.openOnConnect">Open Nuvra Dock when the phone is plugged in: wake the phone and bring the panel to the front whenever it connects over USB</span></label>
+        <label class="check"><input type="checkbox" data-bind="display.wakeOnUnlock"> <span data-i18n="s.kiosk.wakeOnUnlock">Wake and unlock: when Nuvra Dock opens over USB, step over a swipe-only lock screen (a PIN, pattern or password is never passed)</span></label>
+        <label class="check" id="followComputerLockOption" style="display:none"><input type="checkbox" data-bind="display.followComputerLock"> <span data-i18n="s.kiosk.followLock">Follow the computer lock: turn the phone screen off when macOS locks; wake it and open Nuvra Dock when macOS unlocks (ADB required)</span></label>
+        <label class="check"><input type="checkbox" data-bind="display.lockPhoneWithShortcut"> <span data-i18n="s.kiosk.lockPhoneWithShortcut">Sleep the phone with the Lock shortcut: also turn the phone screen off whenever the Lock shortcut is run (ADB required)</span></label>
+      </div>
+
+      <div class="card pd-legacy">
+        <h3 data-i18n="s.battery.title">Battery care</h3>
+        <p class="hint" style="margin:0 0 12px"><span data-i18n="s.battery.leadHead">A phone that is plugged in all the time wears its battery out. Nuvra Dock can keep it between two</span>
+          <span data-i18n="s.battery.leadMid">levels by switching the phone's power on and off. Phones cannot stop charging by themselves without root, so the power is switched</span>
+          <span data-i18n-html="s.battery.leadTail">where it comes from: a <b>smart plug in Home Assistant</b> (the phone on its own charger), or two <b>shortcuts</b>, for example
+          <code>uhubctl</code> for a USB hub with switchable ports. Without USB power the panel keeps running over Wi-Fi.</span></p>
+        <div class="row" style="margin-bottom:12px"><label class="switch"><input type="checkbox" data-bind="charge.enabled"><span></span></label> <span data-i18n="s.battery.keepBetween">Keep the battery between</span>
+          <input type="number" min="5" max="95" data-bind="charge.min" data-type="int" style="width:70px"> % <span id="chargeRangeAnd">and</span>
+          <input type="number" min="10" max="100" data-bind="charge.max" data-type="int" style="width:70px"> %</div>
+        <div class="grid2">
+          <div class="field"><label data-i18n="s.battery.method">Switch the power with</label><select data-bind="charge.method"><option value="ha" data-i18n="s.battery.methodHa">a Home Assistant switch (smart plug)</option><option value="shortcuts" data-i18n="s.battery.methodShortcuts">two shortcuts (power on / power off)</option></select></div>
+          <div class="field" id="chargeHa"><label data-i18n="s.battery.entity">Switch entity</label><input type="text" data-bind="charge.entity" placeholder="switch.phone_charger" spellcheck="false"></div>
+          <div class="field" id="chargeOn" hidden><label data-i18n="s.battery.onShortcut">Shortcut: power on</label><select id="chargeOnSel" onchange="cfg.charge.onShortcut = this.value || null; changed()"></select></div>
+          <div class="field" id="chargeOff" hidden><label data-i18n="s.battery.offShortcut">Shortcut: power off</label><select id="chargeOffSel" onchange="cfg.charge.offShortcut = this.value || null; changed()"></select></div>
+        </div>
+        <div class="row" style="gap:8px"><button class="btn sm" onclick="chargeTest('off')" data-i18n="s.battery.testOff">Test: power off</button><button class="btn sm" onclick="chargeTest('on')" data-i18n="s.battery.testOn">Test: power on</button>
+          <span class="hint" id="chargeState"></span></div>
+      </div>
+
+    </section>
+
+    <section id="screen">
+      <h2>Tela</h2>
+      <p class="lead">StandBy Puro, modo noturno, brilho e proteção da tela do celular.</p>
+      <div class="card">
+        <h3>StandBy Puro &amp; Modo Noturno</h3>
+        <p class="hint" style="margin:0 0 12px">Tela exclusiva com o relógio branco e o clima do dia no canto, sem as outras telas. Toque nela à noite para liberar o painel por 5 minutos; com o computador desligado, o toque acende o brilho máximo por 15 segundos.</p>
+        <div class="row" style="margin-bottom:12px"><label class="switch"><input type="checkbox" data-bind="night.enabled"><span></span></label> <span>Mostrar o StandBy Puro no horário noturno</span></div>
+        <div class="grid2">
+          <div class="row" style="gap:10px">
+            <div class="field" style="flex:1"><label>Das</label><input type="time" data-bind="night.start"></div>
+            <div class="field" style="flex:1"><label>Até</label><input type="time" data-bind="night.end"></div>
+          </div>
+          <div class="field"><label><span>Brilho do StandBy Puro: </span><span id="nbv"></span></label><input type="range" min="0.01" max="1" step="0.01" data-bind="night.brightness" data-type="num"></div>
+        </div>
+        <label class="check" style="margin-top:10px"><input type="checkbox" data-bind="night.autoCurve"> <span>Reduzir brilho automaticamente pela curva solar à noite (usa o brilho acima como teto de dia e reduz até 4% na madrugada)</span></label>
+        <label class="check" style="margin-top:10px"><input type="checkbox" data-bind="display.nightWhenUnreachable"> <span>Mostrar o StandBy Puro quando o computador estiver desligado ou inacessível</span></label>
+        <div class="field" style="max-width:420px"><label>Minutos sem o computador antes do StandBy Puro</label><input type="number" min="1" max="30" data-bind="display.unreachableNightDelayMin" data-type="int"></div>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn sm" onclick="location.hash='#pages'; setTimeout(() => window.nvPreviewStandby && window.nvPreviewStandby(), 150)">Visualizar StandBy Puro</button></div>
+      </div>
+
+
+      <div class="card">
+        <h3 data-i18n="s.display.title">Display</h3>
+        <!-- NOTA DE MANUTENÇÃO: tema, relógio, layout, cor de destaque e papel de parede são editados só em Temas.
+             Os campos abaixo ficam ocultos (pd-legacy) mas continuam no DOM porque o código do Studio os sincroniza;
+             manter os 3 <select> alinhados com PD_PRESETS, PD_CLOCK_STYLES e PD_CLOCK_LAYOUTS (final deste arquivo) e com index.html -->
+        <p class="hint" style="margin:0 0 12px">Tema, relógio, layout da tela inicial, cor de destaque e papel de parede ficam em <a href="#themes">Temas</a>.</p>
+        <div class="row pd-legacy" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
+          <div class="field" style="margin:0"><label>Estilo do Relógio</label>
+            <select data-bind="display.clockStyle">
+              <option value="standard">Padrão Mint (Original)</option>
+              <option value="flip">Placas Flip (Mecânico)</option>
+              <option value="outline">Vazado Duo Outline</option>
+              <option value="white">Branco Puro (Apple StandBy)</option>
+              <option value="analog">Analógico Suíço</option>
+              <option value="stacked">Empilhado</option>
+              <option value="editorial">Editorial</option>
+              <option value="matrix">Matriz LED</option>
+              <option value="mono">Monoespaçado</option>
+              <option value="round">Arredondado</option>
+              <option value="gradient">Degradê</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0"><label>Layout da Tela Inicial</label>
+            <select data-bind="display.clockLayout">
+              <option value="split">Com Agenda &amp; Clima à direita</option>
+              <option value="center">Centralizado na tela cheia</option>
+              <option value="minimal-corner">Minimalista Canto</option>
+              <option value="glass-card">Painel Glass</option>
+            </select>
+          </div>
+          <label class="check" style="margin:0 0 6px"><input type="checkbox" data-bind="display.liquidGlass"> <span data-i18n="s.nv.liquidGlass">Efeito vidro líquido em todos os temas (cards de vidro com as cores do tema)</span></label>
+        </div>
+        <div class="row" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
+          <div class="field pd-legacy" style="margin:0"><label data-i18n="lang.label">Language</label>
+            <select data-bind="display.language" id="displayLangSel"></select></div>
+          <div class="field pd-legacy" style="margin:0"><label data-i18n="s.display.theme">Theme</label>
+            <select data-bind="display.theme">
+              <option value="standby-oled">OLED StandBy (Preto Absoluto)</option>
+              <option value="cobalt-desk">Cobalt Desk (Azul Executivo)</option>
+              <option value="carbon-pro">Carbon Pro (Grafite Metálico)</option>
+              <option value="amber-night">Amber Desk (Âmbar Noturno)</option>
+              <option value="nordic-light">Nordic Light (Claro Diurno)</option>
+              <option value="crimson-studio">Crimson Studio</option>
+              <option value="forest-moss">Forest Moss</option>
+              <option value="sunset-slate">Sunset Slate</option>
+              <option value="aurora-teal">Aurora Boreal</option>
+              <option value="cyber-violet">Cyber Violet</option>
+              <option value="espresso-gold">Espresso Gold</option>
+              <option value="tokyo-sakura">Tokyo Sakura</option>
+              <option value="ocean-mint">Ocean Mint</option>
+              <option value="solar-coral">Solar Coral</option>
+              <option value="monochrome-ink">Mono Ink</option>
+              <option value="matcha-cream">Matcha Cream</option>
+              <option value="apple-standby">Apple StandBy</option>
+              <option value="nest-hub">Nest Hub Clean</option>
+              <option value="nothing-led">Nothing / LED</option>
+              <option value="braun-desk">Braun Industrial</option>
+              <option value="paper-eink">Paper E-Ink</option>
+              <option value="crt-terminal">Retro CRT</option>
+              <option value="gaming-hud">Gaming HUD</option>
+              <option value="tahoe-glass">Tahoe Glass</option>
+              <option value="vidro-liquido">Vidro Líquido</option>
+              <option value="expressivo">Expressivo</option>
+              <option value="brutalista">Brutalista</option>
+              <option value="malha-aurora">Malha Aurora</option>
+              <option value="custom">Personalizado (Workspace › Temas)</option>
+            </select></div>
+          <div class="field pd-legacy" style="margin:0"><label data-i18n="s.display.accent">Accent colour</label><input type="color" data-bind="display.accent" style="width:56px;height:36px;padding:2px"></div>
+          <label class="check pd-legacy" style="margin-bottom:8px"><input type="checkbox" data-bind="display.artTint"> <span data-i18n="s.display.artTint">Tint the background with the album art</span></label>
+        </div>
+        <div class="field pd-legacy" style="max-width:640px"><label data-i18n="s.display.wallpaper">Wallpaper</label>
+          <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
+            <img id="wallpaperPreview" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:none">
+            <input type="file" id="wallpaperFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none">
+            <button class="btn sm" type="button" id="wallpaperUpload" data-i18n="s.display.wallpaperUpload">Choose a picture…</button>
+            <button class="btn sm" type="button" id="wallpaperRemove" data-i18n="s.k.remove" style="display:none">Remove</button>
+            <div class="field" style="margin:0;width:110px"><label data-i18n="s.display.wallpaperDim">Darken (%)</label><input type="number" min="0" max="90" data-bind="display.wallpaper.dim" data-type="int"></div>
+            <div class="field" style="margin:0;width:110px"><label data-i18n="s.display.wallpaperBlur">Blur (px)</label><input type="number" min="0" max="20" data-bind="display.wallpaper.blur" data-type="int"></div>
+          </div>
+          <span class="hint" data-i18n="s.display.wallpaperHint">A JPEG, PNG or WEBP picture (up to 4 MB) behind every page. It is saved at once; Darken and Blur are saved with the other settings.</span></div>
+        <div class="field pd-legacy" style="max-width:420px"><label data-i18n="s.display.orientation">Orientation</label>
+          <select data-bind="display.orientation"><option value="landscape" data-i18n="s.display.orientation.landscape">Landscape</option><option value="portrait" data-i18n="s.display.orientation.portrait">Portrait</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select>
+          <span class="hint" data-i18n="s.display.orientationHint">You design pages in landscape; in portrait the panel arranges the widgets by itself, top to bottom. Tablets use the same pages, just bigger.</span></div>
+        <div class="field" style="max-width:420px"><label data-i18n="s.display.volumeKeysMode">Botões de volume do celular</label>
+          <select data-bind="display.volumeKeysMode">
+            <option value="pages" data-i18n="s.display.volumeKeysMode.pages">Trocar de tela</option>
+            <option value="pcvolume" data-i18n="s.display.volumeKeysMode.pcvolume">Volume do PC</option>
+            <option value="off" data-i18n="s.display.volumeKeysMode.off">Desligado (volume do celular)</option>
+          </select>
+          <span class="hint" data-i18n="s.display.volumeKeysModeHint">Útil em celular com a tela ruim de tocar: o botão de baixar vai para a próxima tela e o de aumentar volta.</span></div>
+        <div class="field" style="max-width:420px"><label data-i18n="s.display.timeFormat">Time format</label>
+          <select data-bind="display.hour12" data-type="hour12"><option value="false" data-i18n="s.display.h24">24-hour (14:05)</option><option value="true" data-i18n="s.display.h12">12-hour (2:05 PM)</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select></div>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.showSeconds"> <span data-i18n="s.display.showSeconds">Show seconds on the clock</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.vibrate"> <span data-i18n="s.display.vibrate">Vibrate when a session finishes or needs input</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.finishToast"> <span data-i18n="s.display.finishToast">Show a message when a session finishes</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.finishSound"> <span data-i18n="s.display.finishSound">Sound when a session finishes</span></label>
+        <div class="field pd-legacy" style="max-width:420px"><label data-i18n="s.display.finishSoundVolume">Sound volume (% of the phone's media volume)</label><input type="number" min="10" max="100" data-bind="display.finishSoundVolume" data-type="int"></div>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.volumeKeys"> <span data-i18n="s.display.volumeKeys">The phone's volume keys switch pages</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.autoBrightness"> <span data-i18n="s.display.autoBrightness">Brightness follows the room (light sensor)</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.nightWhenDark"> <span data-i18n="s.display.nightWhenDark">Show the night screen whenever the room is dark</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.proximityWake"> <span data-i18n="s.display.proximityWake">A hand near the phone wakes the night screen</span></label>
+        <label class="check pd-legacy"><input type="checkbox" data-bind="display.controlsTop"> <span data-i18n="s.display.controlsTop">Page dots and the Allow / Deny buttons at the top of the screen</span></label>
+        <div class="row pd-legacy" style="gap:16px;margin-top:8px;align-items:flex-end;flex-wrap:wrap">
+          <div class="field" style="margin:0"><label data-i18n="s.display.pageBar">Page navigation</label>
+            <select data-bind="display.pageBar"><option value="dots" data-i18n="s.display.pageBar.dots">Dots</option><option value="auto" data-i18n="s.display.pageBar.auto">Page bar when you touch the dots</option><option value="bar" data-i18n="s.display.pageBar.bar">Page bar, always shown</option><option value="hidden" data-i18n="s.display.pageBar.hidden">Hidden</option></select></div>
+          <div class="field" style="margin:0"><label data-i18n="s.display.pageBarSide">Page bar position</label>
+            <select data-bind="display.pageBarSide"><option value="bottom" data-i18n="s.display.pageBarSide.bottom">Bottom</option><option value="left" data-i18n="s.display.pageBarSide.left">Left</option><option value="right" data-i18n="s.display.pageBarSide.right">Right</option></select></div>
+        </div>
+        <span class="hint pd-legacy" data-i18n="s.display.pageBarHint">The page bar shows each page's icon and name; tap one to go there. Always shown, it takes a strip of the screen and the pages get a little smaller.</span>
+      </div>
+
+      <div class="card pd-legacy">
+        <h3 data-i18n="s.oled.title">OLED burn-in protection</h3>
+        <p class="hint" style="margin:0 0 12px" data-i18n="s.oled.lead">For OLED screens that show the same page for hours. The AMOLED black theme and the night screen help too.</p>
+        <label class="check"><input type="checkbox" data-bind="display.pixelShift"> <span data-i18n="s.oled.pixelShift">Move the panel by a few pixels every 2 minutes, and the night clock around the screen</span></label>
+        <div class="field" style="max-width:420px;margin-top:8px"><label data-i18n="s.oled.idleDim">Dim the panel after (minutes without a touch, 0 = never)</label><input type="number" min="0" max="1440" data-bind="display.idleDimMin" data-type="int">
+          <span class="hint" data-i18n="s.oled.idleDimHint">A touch brightens it again without pressing anything; so do a page switch, a notification and a permission prompt.</span></div>
+      </div>
+
+      <div class="card pd-legacy">
+        <h3 data-i18n="s.pageSwitch.title">Page switching</h3>
+        <p class="hint" style="margin:0 0 12px" data-i18n="s.pageSwitch.lead">How rules, webhooks and the idle return change the page. Instead of jumping, the phone shows “Claude needs me — switching to AI in 3…” with Stay and Go now, then fades over. It never pulls a page away while you are using the panel, and rules that fire one after another wait their turn instead of bouncing the screen back and forth.</p>
+        <div class="grid2">
+          <div class="field"><label data-i18n="s.pageSwitch.homePage">Home page</label><select id="homePageSel" onchange="cfg.display.homePage = this.value || null; changed(); renderPageEditor()"></select>
+            <span class="hint" data-i18n="s.pageSwitch.homePageHint">Where the idle return and the Back key go.</span></div>
+          <div class="field"><label data-i18n="s.pageSwitch.backHome">Back home after (seconds without a touch, 0 = never)</label><input type="number" min="0" max="3600" data-bind="display.idleReturnSec" data-type="int">
+            <span class="hint" data-i18n="s.pageSwitch.backHomePerPage">Each page can override this (page editor › Back home after).</span></div>
+          <div class="field"><label data-i18n="s.pageSwitch.countdown">Countdown before switching (seconds, 0 = at once)</label><input type="number" min="0" max="30" data-bind="display.switchCountdownSec" data-type="int"></div>
+          <div class="field"><label data-i18n="s.pageSwitch.grace">Don't interrupt for (seconds after I touch the panel)</label><input type="number" min="0" max="600" data-bind="display.touchGraceSec" data-type="int"></div>
+          <div class="field"><label data-i18n="s.pageSwitch.minDwell">At least (seconds between two automatic switches)</label><input type="number" min="0" max="600" data-bind="display.minDwellSec" data-type="int"></div>
+          <div class="field"><label data-i18n="s.pageSwitch.holdMax">A rule keeps its page at most (minutes, 0 = while it lasts)</label><input type="number" min="0" max="1440" data-bind="display.holdMaxMin" data-type="int">
+            <span class="hint" data-i18n="s.pageSwitch.holdMaxHint">After that the panel goes home when nobody touches it.</span></div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="apps">
+      <h2>Apps e jogos</h2>
+      <div class="card"><div id="appsHost"></div></div>
+    </section>
+
     <section id="general">
       <h2>Geral</h2>
       <div class="card pd-legacy" id="appearanceSettings"></div>
       <div class="card pd-legacy" id="controlSettings"></div>
-      <p class="lead">Clima, StandBy Puro, aparência, agenda, notícias e a conexão com o celular.</p>
-
+      <p class="lead">Clima, agenda, notícias e atualizações.</p>
       <div class="card">
         <h3 data-i18n="s.weather.title">Weather</h3>
         <div class="field">
@@ -1116,189 +1369,6 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
         <p class="hint" style="margin:6px 0 0" data-i18n="s.phoneMic.muteNote">Mute only silences the mic on this computer; while the phone mic is on, the phone keeps recording. Turn it off to stop recording.</p>
       </div>
 
-      <div class="card">
-        <h3>StandBy Puro &amp; Modo Noturno</h3>
-        <p class="hint" style="margin:0 0 12px">Tela exclusiva com o relógio branco e o clima do dia no canto, sem as outras telas. Toque nela à noite para liberar o painel por 5 minutos; com o computador desligado, o toque acende o brilho máximo por 15 segundos.</p>
-        <div class="row" style="margin-bottom:12px"><label class="switch"><input type="checkbox" data-bind="night.enabled"><span></span></label> <span>Mostrar o StandBy Puro no horário noturno</span></div>
-        <div class="grid2">
-          <div class="row" style="gap:10px">
-            <div class="field" style="flex:1"><label>Das</label><input type="time" data-bind="night.start"></div>
-            <div class="field" style="flex:1"><label>Até</label><input type="time" data-bind="night.end"></div>
-          </div>
-          <div class="field"><label><span>Brilho do StandBy Puro: </span><span id="nbv"></span></label><input type="range" min="0.01" max="1" step="0.01" data-bind="night.brightness" data-type="num"></div>
-        </div>
-        <label class="check" style="margin-top:10px"><input type="checkbox" data-bind="night.autoCurve"> <span>Reduzir brilho automaticamente pela curva solar à noite (usa o brilho acima como teto de dia e reduz até 4% na madrugada)</span></label>
-        <label class="check" style="margin-top:10px"><input type="checkbox" data-bind="display.nightWhenUnreachable"> <span>Mostrar o StandBy Puro quando o computador estiver desligado ou inacessível</span></label>
-        <div class="field" style="max-width:420px"><label>Minutos sem o computador antes do StandBy Puro</label><input type="number" min="1" max="30" data-bind="display.unreachableNightDelayMin" data-type="int"></div>
-        <div class="row" style="margin-top:8px"><button type="button" class="btn sm" onclick="location.hash='#pages'; setTimeout(() => window.nvPreviewStandby && window.nvPreviewStandby(), 150)">Visualizar StandBy Puro</button></div>
-      </div>
-
-      <div class="card">
-        <h3 data-i18n="s.display.title">Display</h3>
-        <!-- NOTA DE MANUTENÇÃO: tema, relógio, layout, cor de destaque e papel de parede são editados só em Temas.
-             Os campos abaixo ficam ocultos (pd-legacy) mas continuam no DOM porque o código do Studio os sincroniza;
-             manter os 3 <select> alinhados com PD_PRESETS, PD_CLOCK_STYLES e PD_CLOCK_LAYOUTS (final deste arquivo) e com index.html -->
-        <p class="hint" style="margin:0 0 12px">Tema, relógio, layout da tela inicial, cor de destaque e papel de parede ficam em <a href="#themes">Temas</a>.</p>
-        <div class="row pd-legacy" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
-          <div class="field" style="margin:0"><label>Estilo do Relógio</label>
-            <select data-bind="display.clockStyle">
-              <option value="standard">Padrão Mint (Original)</option>
-              <option value="flip">Placas Flip (Mecânico)</option>
-              <option value="outline">Vazado Duo Outline</option>
-              <option value="white">Branco Puro (Apple StandBy)</option>
-              <option value="analog">Analógico Suíço</option>
-              <option value="stacked">Empilhado</option>
-              <option value="editorial">Editorial</option>
-              <option value="matrix">Matriz LED</option>
-              <option value="mono">Monoespaçado</option>
-              <option value="round">Arredondado</option>
-              <option value="gradient">Degradê</option>
-            </select>
-          </div>
-          <div class="field" style="margin:0"><label>Layout da Tela Inicial</label>
-            <select data-bind="display.clockLayout">
-              <option value="split">Com Agenda &amp; Clima à direita</option>
-              <option value="center">Centralizado na tela cheia</option>
-              <option value="minimal-corner">Minimalista Canto</option>
-              <option value="glass-card">Painel Glass</option>
-            </select>
-          </div>
-          <label class="check" style="margin:0 0 6px"><input type="checkbox" data-bind="display.liquidGlass"> <span data-i18n="s.nv.liquidGlass">Efeito vidro líquido em todos os temas (cards de vidro com as cores do tema)</span></label>
-        </div>
-        <div class="row" style="gap:16px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
-          <div class="field pd-legacy" style="margin:0"><label data-i18n="lang.label">Language</label>
-            <select data-bind="display.language" id="displayLangSel"></select></div>
-          <div class="field pd-legacy" style="margin:0"><label data-i18n="s.display.theme">Theme</label>
-            <select data-bind="display.theme">
-              <option value="standby-oled">OLED StandBy (Preto Absoluto)</option>
-              <option value="cobalt-desk">Cobalt Desk (Azul Executivo)</option>
-              <option value="carbon-pro">Carbon Pro (Grafite Metálico)</option>
-              <option value="amber-night">Amber Desk (Âmbar Noturno)</option>
-              <option value="nordic-light">Nordic Light (Claro Diurno)</option>
-              <option value="crimson-studio">Crimson Studio</option>
-              <option value="forest-moss">Forest Moss</option>
-              <option value="sunset-slate">Sunset Slate</option>
-              <option value="aurora-teal">Aurora Boreal</option>
-              <option value="cyber-violet">Cyber Violet</option>
-              <option value="espresso-gold">Espresso Gold</option>
-              <option value="tokyo-sakura">Tokyo Sakura</option>
-              <option value="ocean-mint">Ocean Mint</option>
-              <option value="solar-coral">Solar Coral</option>
-              <option value="monochrome-ink">Mono Ink</option>
-              <option value="matcha-cream">Matcha Cream</option>
-              <option value="apple-standby">Apple StandBy</option>
-              <option value="nest-hub">Nest Hub Clean</option>
-              <option value="nothing-led">Nothing / LED</option>
-              <option value="braun-desk">Braun Industrial</option>
-              <option value="paper-eink">Paper E-Ink</option>
-              <option value="crt-terminal">Retro CRT</option>
-              <option value="gaming-hud">Gaming HUD</option>
-              <option value="tahoe-glass">Tahoe Glass</option>
-              <option value="vidro-liquido">Vidro Líquido</option>
-              <option value="expressivo">Expressivo</option>
-              <option value="brutalista">Brutalista</option>
-              <option value="malha-aurora">Malha Aurora</option>
-              <option value="custom">Personalizado (Workspace › Temas)</option>
-            </select></div>
-          <div class="field pd-legacy" style="margin:0"><label data-i18n="s.display.accent">Accent colour</label><input type="color" data-bind="display.accent" style="width:56px;height:36px;padding:2px"></div>
-          <label class="check pd-legacy" style="margin-bottom:8px"><input type="checkbox" data-bind="display.artTint"> <span data-i18n="s.display.artTint">Tint the background with the album art</span></label>
-        </div>
-        <div class="field pd-legacy" style="max-width:640px"><label data-i18n="s.display.wallpaper">Wallpaper</label>
-          <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
-            <img id="wallpaperPreview" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:none">
-            <input type="file" id="wallpaperFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none">
-            <button class="btn sm" type="button" id="wallpaperUpload" data-i18n="s.display.wallpaperUpload">Choose a picture…</button>
-            <button class="btn sm" type="button" id="wallpaperRemove" data-i18n="s.k.remove" style="display:none">Remove</button>
-            <div class="field" style="margin:0;width:110px"><label data-i18n="s.display.wallpaperDim">Darken (%)</label><input type="number" min="0" max="90" data-bind="display.wallpaper.dim" data-type="int"></div>
-            <div class="field" style="margin:0;width:110px"><label data-i18n="s.display.wallpaperBlur">Blur (px)</label><input type="number" min="0" max="20" data-bind="display.wallpaper.blur" data-type="int"></div>
-          </div>
-          <span class="hint" data-i18n="s.display.wallpaperHint">A JPEG, PNG or WEBP picture (up to 4 MB) behind every page. It is saved at once; Darken and Blur are saved with the other settings.</span></div>
-        <div class="field pd-legacy" style="max-width:420px"><label data-i18n="s.display.orientation">Orientation</label>
-          <select data-bind="display.orientation"><option value="landscape" data-i18n="s.display.orientation.landscape">Landscape</option><option value="portrait" data-i18n="s.display.orientation.portrait">Portrait</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select>
-          <span class="hint" data-i18n="s.display.orientationHint">You design pages in landscape; in portrait the panel arranges the widgets by itself, top to bottom. Tablets use the same pages, just bigger.</span></div>
-        <div class="field" style="max-width:420px"><label data-i18n="s.display.volumeKeysMode">Botões de volume do celular</label>
-          <select data-bind="display.volumeKeysMode">
-            <option value="pages" data-i18n="s.display.volumeKeysMode.pages">Trocar de tela</option>
-            <option value="pcvolume" data-i18n="s.display.volumeKeysMode.pcvolume">Volume do PC</option>
-            <option value="off" data-i18n="s.display.volumeKeysMode.off">Desligado (volume do celular)</option>
-          </select>
-          <span class="hint" data-i18n="s.display.volumeKeysModeHint">Útil em celular com a tela ruim de tocar: o botão de baixar vai para a próxima tela e o de aumentar volta.</span></div>
-        <div class="field" style="max-width:420px"><label data-i18n="s.display.timeFormat">Time format</label>
-          <select data-bind="display.hour12" data-type="hour12"><option value="false" data-i18n="s.display.h24">24-hour (14:05)</option><option value="true" data-i18n="s.display.h12">12-hour (2:05 PM)</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select></div>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.showSeconds"> <span data-i18n="s.display.showSeconds">Show seconds on the clock</span></label>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.vibrate"> <span data-i18n="s.display.vibrate">Vibrate when a session finishes or needs input</span></label>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.finishToast"> <span data-i18n="s.display.finishToast">Show a message when a session finishes</span></label>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.finishSound"> <span data-i18n="s.display.finishSound">Sound when a session finishes</span></label>
-        <div class="field pd-legacy" style="max-width:420px"><label data-i18n="s.display.finishSoundVolume">Sound volume (% of the phone's media volume)</label><input type="number" min="10" max="100" data-bind="display.finishSoundVolume" data-type="int"></div>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.volumeKeys"> <span data-i18n="s.display.volumeKeys">The phone's volume keys switch pages</span></label>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.autoBrightness"> <span data-i18n="s.display.autoBrightness">Brightness follows the room (light sensor)</span></label>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.nightWhenDark"> <span data-i18n="s.display.nightWhenDark">Show the night screen whenever the room is dark</span></label>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.proximityWake"> <span data-i18n="s.display.proximityWake">A hand near the phone wakes the night screen</span></label>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.controlsTop"> <span data-i18n="s.display.controlsTop">Page dots and the Allow / Deny buttons at the top of the screen</span></label>
-        <div class="row pd-legacy" style="gap:16px;margin-top:8px;align-items:flex-end;flex-wrap:wrap">
-          <div class="field" style="margin:0"><label data-i18n="s.display.pageBar">Page navigation</label>
-            <select data-bind="display.pageBar"><option value="dots" data-i18n="s.display.pageBar.dots">Dots</option><option value="auto" data-i18n="s.display.pageBar.auto">Page bar when you touch the dots</option><option value="bar" data-i18n="s.display.pageBar.bar">Page bar, always shown</option><option value="hidden" data-i18n="s.display.pageBar.hidden">Hidden</option></select></div>
-          <div class="field" style="margin:0"><label data-i18n="s.display.pageBarSide">Page bar position</label>
-            <select data-bind="display.pageBarSide"><option value="bottom" data-i18n="s.display.pageBarSide.bottom">Bottom</option><option value="left" data-i18n="s.display.pageBarSide.left">Left</option><option value="right" data-i18n="s.display.pageBarSide.right">Right</option></select></div>
-        </div>
-        <span class="hint pd-legacy" data-i18n="s.display.pageBarHint">The page bar shows each page's icon and name; tap one to go there. Always shown, it takes a strip of the screen and the pages get a little smaller.</span>
-      </div>
-
-      <div class="card pd-legacy">
-        <h3 data-i18n="s.oled.title">OLED burn-in protection</h3>
-        <p class="hint" style="margin:0 0 12px" data-i18n="s.oled.lead">For OLED screens that show the same page for hours. The AMOLED black theme and the night screen help too.</p>
-        <label class="check"><input type="checkbox" data-bind="display.pixelShift"> <span data-i18n="s.oled.pixelShift">Move the panel by a few pixels every 2 minutes, and the night clock around the screen</span></label>
-        <div class="field" style="max-width:420px;margin-top:8px"><label data-i18n="s.oled.idleDim">Dim the panel after (minutes without a touch, 0 = never)</label><input type="number" min="0" max="1440" data-bind="display.idleDimMin" data-type="int">
-          <span class="hint" data-i18n="s.oled.idleDimHint">A touch brightens it again without pressing anything; so do a page switch, a notification and a permission prompt.</span></div>
-      </div>
-
-      <div class="card pd-legacy">
-        <h3 data-i18n="s.pageSwitch.title">Page switching</h3>
-        <p class="hint" style="margin:0 0 12px" data-i18n="s.pageSwitch.lead">How rules, webhooks and the idle return change the page. Instead of jumping, the phone shows “Claude needs me — switching to AI in 3…” with Stay and Go now, then fades over. It never pulls a page away while you are using the panel, and rules that fire one after another wait their turn instead of bouncing the screen back and forth.</p>
-        <div class="grid2">
-          <div class="field"><label data-i18n="s.pageSwitch.homePage">Home page</label><select id="homePageSel" onchange="cfg.display.homePage = this.value || null; changed(); renderPageEditor()"></select>
-            <span class="hint" data-i18n="s.pageSwitch.homePageHint">Where the idle return and the Back key go.</span></div>
-          <div class="field"><label data-i18n="s.pageSwitch.backHome">Back home after (seconds without a touch, 0 = never)</label><input type="number" min="0" max="3600" data-bind="display.idleReturnSec" data-type="int">
-            <span class="hint" data-i18n="s.pageSwitch.backHomePerPage">Each page can override this (page editor › Back home after).</span></div>
-          <div class="field"><label data-i18n="s.pageSwitch.countdown">Countdown before switching (seconds, 0 = at once)</label><input type="number" min="0" max="30" data-bind="display.switchCountdownSec" data-type="int"></div>
-          <div class="field"><label data-i18n="s.pageSwitch.grace">Don't interrupt for (seconds after I touch the panel)</label><input type="number" min="0" max="600" data-bind="display.touchGraceSec" data-type="int"></div>
-          <div class="field"><label data-i18n="s.pageSwitch.minDwell">At least (seconds between two automatic switches)</label><input type="number" min="0" max="600" data-bind="display.minDwellSec" data-type="int"></div>
-          <div class="field"><label data-i18n="s.pageSwitch.holdMax">A rule keeps its page at most (minutes, 0 = while it lasts)</label><input type="number" min="0" max="1440" data-bind="display.holdMaxMin" data-type="int">
-            <span class="hint" data-i18n="s.pageSwitch.holdMaxHint">After that the panel goes home when nobody touches it.</span></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 data-i18n="s.kiosk.title">Kiosk</h3>
-        <p class="hint" style="margin:0 0 12px" data-i18n="s.kiosk.lead">Keep the phone on the panel. Neither needs root.</p>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.pin"> <span data-i18n="s.kiosk.pin">Pin the panel: Home and Recents stay on it (Android asks once; hold Back and Overview together to unpin)</span></label>
-        <label class="check pd-legacy"><input type="checkbox" data-bind="display.homeScreen"> <span data-i18n="s.kiosk.homeScreen">Use the panel as the phone's home screen: it starts after a reboot and Home returns to it (turn off to get your launcher back)</span></label>
-        <label class="check"><input type="checkbox" data-bind="display.keepAwake"> <span data-i18n="s.kiosk.keepAwake">Keep the phone awake: turn off Android's screen saver (it starts on the charger) and keep the screen on while plugged in (set over USB)</span></label>
-        <label class="check"><input type="checkbox" data-bind="display.openOnConnect"> <span data-i18n="s.kiosk.openOnConnect">Open Nuvra Dock when the phone is plugged in: wake the phone and bring the panel to the front whenever it connects over USB</span></label>
-        <label class="check"><input type="checkbox" data-bind="display.wakeOnUnlock"> <span data-i18n="s.kiosk.wakeOnUnlock">Wake and unlock: when Nuvra Dock opens over USB, step over a swipe-only lock screen (a PIN, pattern or password is never passed)</span></label>
-        <label class="check" id="followComputerLockOption" style="display:none"><input type="checkbox" data-bind="display.followComputerLock"> <span data-i18n="s.kiosk.followLock">Follow the computer lock: turn the phone screen off when macOS locks; wake it and open Nuvra Dock when macOS unlocks (ADB required)</span></label>
-        <label class="check"><input type="checkbox" data-bind="display.lockPhoneWithShortcut"> <span data-i18n="s.kiosk.lockPhoneWithShortcut">Sleep the phone with the Lock shortcut: also turn the phone screen off whenever the Lock shortcut is run (ADB required)</span></label>
-      </div>
-
-      <div class="card pd-legacy">
-        <h3 data-i18n="s.battery.title">Battery care</h3>
-        <p class="hint" style="margin:0 0 12px"><span data-i18n="s.battery.leadHead">A phone that is plugged in all the time wears its battery out. Nuvra Dock can keep it between two</span>
-          <span data-i18n="s.battery.leadMid">levels by switching the phone's power on and off. Phones cannot stop charging by themselves without root, so the power is switched</span>
-          <span data-i18n-html="s.battery.leadTail">where it comes from: a <b>smart plug in Home Assistant</b> (the phone on its own charger), or two <b>shortcuts</b>, for example
-          <code>uhubctl</code> for a USB hub with switchable ports. Without USB power the panel keeps running over Wi-Fi.</span></p>
-        <div class="row" style="margin-bottom:12px"><label class="switch"><input type="checkbox" data-bind="charge.enabled"><span></span></label> <span data-i18n="s.battery.keepBetween">Keep the battery between</span>
-          <input type="number" min="5" max="95" data-bind="charge.min" data-type="int" style="width:70px"> % <span id="chargeRangeAnd">and</span>
-          <input type="number" min="10" max="100" data-bind="charge.max" data-type="int" style="width:70px"> %</div>
-        <div class="grid2">
-          <div class="field"><label data-i18n="s.battery.method">Switch the power with</label><select data-bind="charge.method"><option value="ha" data-i18n="s.battery.methodHa">a Home Assistant switch (smart plug)</option><option value="shortcuts" data-i18n="s.battery.methodShortcuts">two shortcuts (power on / power off)</option></select></div>
-          <div class="field" id="chargeHa"><label data-i18n="s.battery.entity">Switch entity</label><input type="text" data-bind="charge.entity" placeholder="switch.phone_charger" spellcheck="false"></div>
-          <div class="field" id="chargeOn" hidden><label data-i18n="s.battery.onShortcut">Shortcut: power on</label><select id="chargeOnSel" onchange="cfg.charge.onShortcut = this.value || null; changed()"></select></div>
-          <div class="field" id="chargeOff" hidden><label data-i18n="s.battery.offShortcut">Shortcut: power off</label><select id="chargeOffSel" onchange="cfg.charge.offShortcut = this.value || null; changed()"></select></div>
-        </div>
-        <div class="row" style="gap:8px"><button class="btn sm" onclick="chargeTest('off')" data-i18n="s.battery.testOff">Test: power off</button><button class="btn sm" onclick="chargeTest('on')" data-i18n="s.battery.testOn">Test: power on</button>
-          <span class="hint" id="chargeState"></span></div>
-      </div>
-
       <div class="card pd-legacy">
         <h3 data-i18n="s.cursor.title">Cursor sessions</h3>
         <p class="hint" style="margin:0 0 12px" data-i18n="s.cursor.hint">Show recent Cursor agent chats on the AI sessions widget (off by default). Only the last message's role is kept; chat text is never shown, stored or sent. Project names use the folder basename from Cursor's workspaceStorage.</p>
@@ -1364,60 +1434,10 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
         </div>
       </div>
 
-      <div class="card">
-        <h3 data-i18n="s.conn.title">Phone connection</h3>
-        <div class="grid2">
-          <div class="field"><label data-i18n="s.conn.phoneToUse">Phone to use</label><select id="serial"></select><span class="hint" data-i18n="s.conn.phoneToUseHint">If several Android devices are connected, choose which one runs the panel.</span>
-            <div class="row" id="appMissing" hidden style="margin-top:8px"><button class="btn primary sm" id="installApp" data-i18n="s.conn.installApp">Install the phone app</button><span class="hint" id="appMissingText"></span></div></div>
-          <div class="field"><label data-i18n="s.conn.adbPath">Path to adb.exe (empty = auto-detect)</label><input type="text" data-bind="adbPath" placeholder="auto-detected"><span class="hint" id="adbFound"></span></div>
-        </div>
-        <p id="usbProblem" hidden style="margin:10px 0 0;font-size:13px;color:var(--warn)"></p>
-        <p id="webviewProblem" hidden style="margin:10px 0 0;font-size:13px;color:var(--warn)"></p>
-      </div>
       <div class="card pd-legacy">
         <h3 data-i18n="s.phones.title">Phones</h3>
         <p class="hint" style="margin:0 0 12px" data-i18n="s.phones.lead">Several phones (or a phone and a tablet) can use this computer at once, over USB or Wi-Fi. Give each one a name and choose the pages it shows; a phone shows all pages until you choose.</p>
         <div id="phoneList"><p class="hint" data-i18n="s.phones.empty">No phone has connected yet.</p></div>
-      </div>
-      <div class="card">
-        <h3 data-i18n="s.wifi.title">Wi-Fi &amp; Tailscale</h3>
-        <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="lan.enabled"><span></span></label> <span data-i18n="s.wifi.enable">Let the phone connect without the USB cable</span></div>
-        <p class="hint" style="margin:0 0 12px" data-i18n-html="s.wifi.lead">Pair a phone by plugging it in once over USB after turning this on (and restarting), or without a cable:
-          <b>Pair a phone over Wi-Fi</b> shows a QR code to scan with the phone's camera.
-          The phone then talks HTTPS to this PC, trusts only this PC's certificate and has to present a secret key.
-          The phone and this PC must be on the same network &mdash; or both on <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, which also works from another place or across separate Wi-Fi networks.
-          Windows Firewall asks once &mdash; allow it (tick the network type Tailscale uses, too).</p>
-        <div class="grid2">
-          <div class="field"><label data-i18n="s.wifi.port">Port</label><input type="number" min="1024" max="65535" data-bind="lan.port" data-type="int"></div>
-          <div class="field"><label data-i18n="s.wifi.addresses">Addresses offered to the phone</label><div id="lanHosts" class="hint">—</div></div>
-        </div>
-        <div class="grid2" style="margin-top:8px">
-          <div class="field"><label>Interface da porta Web HTTP (8770)</label><input type="text" data-bind="lan.webBindAddress" placeholder="0.0.0.0 (todas as interfaces)"></div>
-          <div class="field"><label>ADB Wi-Fi automático (opt-in)</label><div class="row" style="margin-top:4px"><label class="switch"><input type="checkbox" data-bind="lan.adbWifiAuto"><span></span></label> <span class="hint" style="margin:0">Provisionar <code>adb tcpip 5555</code> ao conectar USB</span></div></div>
-        </div>
-        <div class="row"><button class="btn primary" id="lanPair" data-i18n="s.wifi.pair">Pair a phone over Wi-Fi</button><button class="btn" id="lanRegen" data-i18n="s.wifi.newKey">New key (unpair phones)</button><span class="hint" id="lanStatus"></span></div>
-        <p class="hint" style="margin:10px 0 0"><b>Segurança:</b> O pareamento por QR Code usa HTTPS com certificado próprio e token secreto (porta <code>8766</code>). A porta web <code>8770</code> exige token por padrão (<code>webRequireToken: true</code>), mas trafega em HTTP puro na rede local. O fallback <code>adb tcpip 5555</code> vem <b>desativado por padrão</b> porque mantém a porta de depuração ADB aberta na rede local (sem TLS).</p>
-      </div>
-      <div class="card" id="wifiPairCard">
-        <h3>Conectar sem cabo (código de 6 dígitos)</h3>
-        <p class="hint" style="margin:0 0 12px">Para celular com Android 11 ou mais novo, no mesmo Wi-Fi deste computador. No celular, abra Configurações › Opções do desenvolvedor › Depuração por Wi-Fi, ligue e toque em Parear dispositivo com código de pareamento. Digite aqui o código que aparecer. O Nuvra acha o celular e a porta sozinho.</p>
-        <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
-          <div class="field" style="margin:0;max-width:200px"><label for="wpCode">Código de pareamento</label>
-            <input type="text" id="wpCode" inputmode="numeric" maxlength="7" autocomplete="off" spellcheck="false" placeholder="123456" style="letter-spacing:0.2em;font-variant-numeric:tabular-nums"></div>
-          <button class="btn primary" id="wpGo">Parear e conectar</button>
-          <span class="hint" id="wpState" role="status"></span>
-        </div>
-        <div class="row" id="wpChoices" hidden style="gap:8px;margin-top:10px;flex-wrap:wrap"></div>
-        <p class="hint" style="margin:10px 0 0">O Android desliga a Depuração por Wi-Fi quando o celular reinicia ou troca de rede. Nesse caso é só ligar de novo no celular: o pareamento fica guardado e o Nuvra reconecta sozinho, sem código novo.</p>
-      </div>
-      <div class="card" id="optCard">
-        <h3>Otimizar celular para painel</h3>
-        <p class="hint" style="margin:0 0 12px">Desativa apps de fábrica que mostram propaganda, coletam dados de uso ou não servem num painel. Nada é apagado: os apps só ficam desligados, e Desfazer tudo liga de volta. Só apps desta lista curta podem ser desativados; telefone, mensagens, câmera, teclado, Play Store, contas e o próprio Nuvra nunca entram. O celular precisa estar conectado.</p>
-        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="optScan">Ver apps deste celular</button>
-          <button class="btn primary" id="optApply" hidden>Desativar os marcados</button>
-          <button class="btn" id="optUndo" hidden>Desfazer tudo</button>
-          <span class="hint" id="optState" role="status"></span></div>
-        <div id="optList" style="margin-top:12px"></div>
       </div>
       <div class="card">
         <h3 data-i18n="s.updates.title">Updates</h3>
@@ -1962,7 +1982,7 @@ function renderPageEditor() {
       icon(def ? def.icon : 'clock', 'm'), def ? def.title : 'StandBy Puro'),
     h('p', { class: 'hint', style: { margin: 0 } }, def
       ? def.desc + (p.enabled === false ? nvT(' (desligada: não aparece no celular)') : '')
-      : 'Relógio branco e clima do dia sobre preto absoluto, sem as outras telas, pontos ou botões. Entra quando o computador fica inacessível ou no horário noturno; brilho em Geral › StandBy Puro.')));
+      : 'Relógio branco e clima do dia sobre preto absoluto, sem as outras telas, pontos ou botões. Entra quando o computador fica inacessível ou no horário noturno; brilho em Tela › StandBy Puro.')));
   $('peRest').replaceChildren();
   queuePreview();
 }
@@ -3433,7 +3453,7 @@ async function chargeTest(action) {
   pollCharge();
 }
 async function pollCharge() {
-  if (!$('general').classList.contains('on')) return;
+  if (!$('phone').classList.contains('on')) return;
   try {
     const s = await (await fetch('/api/charge')).json();
     const p = s.phone;
@@ -4926,21 +4946,15 @@ function integPill(ok, text) {
   p.textContent = nvF(text); return p;
 }
 async function openIntegrations() {
-  let box = $('pdInteg');
-  if (box) { box.remove(); return; }
-  box = document.createElement('div');
-  box.id = 'pdInteg'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Apps e jogos');
-  box.style.cssText = 'position:fixed;left:280px;bottom:24px;width:min(560px,calc(100vw - 32px));max-height:78vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:60;padding:14px 16px';
-  if (window.innerWidth <= 900) box.style.left = '16px';
-  const head = document.createElement('div'); head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px';
-  const ttl = document.createElement('b'); ttl.textContent = 'Apps e jogos';
-  const x = document.createElement('button'); x.type = 'button'; x.className = 'btn sm'; x.textContent = '✕'; x.setAttribute('aria-label', 'Fechar'); x.onclick = () => box.remove();
-  head.append(ttl, x);
+  // página "Apps e jogos" da barra lateral (antes era uma janela flutuante)
+  const box = $('appsHost');
+  if (!box) return;
+  box.textContent = '';
+  const close = () => openIntegrations();
   const lead = document.createElement('p'); lead.className = 'hint'; lead.style.margin = '0 0 10px';
   lead.textContent = 'O Nuvra procura estes apps neste computador. Toque para pôr uma tecla pronta no Stream Deck e depois clique em Salvar.';
   const body = document.createElement('div'); body.textContent = 'Procurando…';
-  box.append(head, lead, body);
-  document.body.appendChild(box);
+  box.append(lead, body);
   let j;
   try { j = await (await fetch('/api/integrations')).json(); } catch (_) { body.textContent = nvF('Não deu para consultar o agente.'); return; }
   body.textContent = '';
@@ -4957,7 +4971,7 @@ async function openIntegrations() {
     const row = wrap(); row.className = 'row'; row.style.gap = '8px';
     const pw = document.createElement('input'); pw.type = 'password'; pw.placeholder = 'Senha do WebSocket (se tiver)'; pw.autocomplete = 'off'; pw.style.maxWidth = '240px';
     const go = document.createElement('button'); go.type = 'button'; go.className = 'btn primary sm'; go.textContent = 'Conectar ao OBS';
-    go.onclick = () => { cfg.obs = cfg.obs || {}; cfg.obs.enabled = true; if (pw.value) cfg.obs.password = pw.value; changed(); toast(nvF('Clique em Salvar para conectar ao OBS.')); box.remove(); };
+    go.onclick = () => { cfg.obs = cfg.obs || {}; cfg.obs.enabled = true; if (pw.value) cfg.obs.password = pw.value; changed(); toast(nvF('Clique em Salvar para conectar ao OBS.')); close(); };
     row.append(pw, go);
   } else if (!o.connected) {
     note((o.error ? o.error + '. ' : '') + 'As teclas acendem quando o OBS estiver aberto.');
@@ -5009,7 +5023,7 @@ async function openIntegrations() {
     note('Informe o endereço do servidor Plex e o token (Plex Web › um item › ⋯ › Obter informações › Ver XML: o valor de X-Plex-Token no endereço).');
     const row = wrap(); const url = input('http://192.168.0.10:32400'); const tok = input('Token do Plex', 'password');
     url.value = (cfg.controls && cfg.controls.plexUrl) || '';
-    row.append(url, tok, button('Salvar Plex', async () => { cfg.controls = cfg.controls || {}; cfg.controls.plexUrl = url.value.trim(); if (tok.value) cfg.controls.plexToken = tok.value.trim(); changed(); if (await saveThen()) { box.remove(); openIntegrations(); } }, true));
+    row.append(url, tok, button('Salvar Plex', async () => { cfg.controls = cfg.controls || {}; cfg.controls.plexUrl = url.value.trim(); if (tok.value) cfg.controls.plexToken = tok.value.trim(); changed(); if (await saveThen()) { close(); openIntegrations(); } }, true));
   } else {
     const row = wrap(); const st = document.createElement('div'); st.className = 'hint';
     row.append(button('Carregar playlists', async () => {
@@ -5037,7 +5051,6 @@ async function openIntegrations() {
   dk.appendChild(integRow('Mudo', integHas('builtin:discord', 'mute'), () => integAdd({ id: 'discord-mute', label: 'Mudo', icon: '🔇', color: '#5865f2', hint: 'Discord', cmd: 'builtin:discord', args: 'mute', toggle: true })));
   dk.appendChild(integRow('Ensurdecer', integHas('builtin:discord', 'deafen'), () => integAdd({ id: 'discord-deafen', label: 'Ensurdecer', icon: '🎧', color: '#5865f2', hint: 'Discord', cmd: 'builtin:discord', args: 'deafen', toggle: true })));
 }
-$('pdIntegBtn').onclick = openIntegrations;
 $('wpCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') wifiPairWithCode(); });
 $('modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
 const whTry = (fn, ok) => async () => { try { await fn(); toast(tc(ok)); loadPushed(); } catch (e) { toast(e.message, true); } };
@@ -5089,6 +5102,7 @@ function route() {
   const activeNav = document.querySelector('nav a.on');
   if ($('pdSectionTitle') && activeNav) $('pdSectionTitle').textContent = activeNav.textContent.trim();
   if (id === 'webhooks') loadPushed();
+  if (id === 'apps') openIntegrations();
   if (id === 'themes' && typeof ensureThemePreview === 'function') ensureThemePreview();
   requestAnimationFrame(() => window.scrollTo(0, 0));
   fitLeads();
