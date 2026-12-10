@@ -1981,9 +1981,16 @@
     .rd-scene { padding: 0 14px; display: flex; align-items: center; font-size: 14.5px; font-weight: 600; color: var(--pd-text); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rd-scene.on { border-color: var(--pd-accent); background: var(--pd-accent-soft, rgba(45, 212, 191, 0.16)); }
     .rd-dc { flex: 1; min-height: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-    .rd-dc-h { display: flex; align-items: baseline; gap: 10px; }
+    .rd-dc-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .rd-dc-h b { font-size: 18px; font-weight: 700; color: var(--pd-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .rd-dc-h small { font-size: 12.5px; color: var(--pd-muted); }
+    .rd-dc-h small { font-size: 12.5px; color: var(--pd-muted); white-space: nowrap; flex: none; }
+    /* servidor do canal: ícone + nome + › (vazio fora de canal) */
+    .rd-dc-srv { display: flex; align-items: center; gap: 7px; min-width: 0; max-width: 45%; font-size: 15px; color: var(--pd-muted); }
+    .rd-dc-srv:empty { display: none; }
+    .rd-dc-srv span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-dc-srv i { font-style: normal; flex: none; }
+    .rd-dc-srv-ic { width: 24px; height: 24px; border-radius: 7px; flex: none; background: #5865f2; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; overflow: hidden; }
+    .rd-dc-srv-ic img { width: 100%; height: 100%; object-fit: cover; }
     .rd-dc-people { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: 48px; gap: 8px; align-content: start; padding: 4px; }
     .rd-dc-p { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 14px; color: var(--pd-text); }
     .rd-dc-av { width: 36px; height: 36px; border-radius: 50%; flex: none; background: #5865f2; color: #fff; display: grid; place-items: center; font-weight: 700; overflow: hidden; box-shadow: 0 0 0 2px transparent; transition: box-shadow var(--m-press) var(--m-ease); }
@@ -1992,6 +1999,20 @@
     .rd-dc-p span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rd-dc-p.muted span { color: var(--pd-muted); }
     .rd-dc-empty { color: var(--pd-muted); font-size: 14px; }
+    /* Avatar maior quanto menos gente no canal (data-size posto por renderDiscord). Sem data-size: lista compacta. */
+    .rd-dc-people[data-size="xl"], .rd-dc-people[data-size="l"] { grid-auto-rows: auto; justify-content: center; align-content: center; gap: 18px 22px; }
+    .rd-dc-people[data-size="xl"] { grid-template-columns: repeat(auto-fit, minmax(130px, 170px)); }
+    .rd-dc-people[data-size="l"] { grid-template-columns: repeat(auto-fit, minmax(110px, 140px)); }
+    .rd-dc-people[data-size="xl"] .rd-dc-p, .rd-dc-people[data-size="l"] .rd-dc-p { flex-direction: column; justify-content: center; gap: 8px; }
+    .rd-dc-people[data-size="xl"] .rd-dc-p span, .rd-dc-people[data-size="l"] .rd-dc-p span { max-width: 100%; }
+    .rd-dc-people[data-size="xl"] .rd-dc-p { font-size: 17px; }
+    .rd-dc-people[data-size="xl"] .rd-dc-av { width: 96px; height: 96px; font-size: 38px; }
+    .rd-dc-people[data-size="l"] .rd-dc-p { font-size: 15.5px; }
+    .rd-dc-people[data-size="l"] .rd-dc-av { width: 72px; height: 72px; font-size: 28px; }
+    .rd-dc-people[data-size="xl"] .rd-dc-p.speaking .rd-dc-av, .rd-dc-people[data-size="l"] .rd-dc-p.speaking .rd-dc-av { box-shadow: 0 0 0 4px #23a55a; }
+    .rd-dc-people[data-size="m"] { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); grid-auto-rows: 64px; gap: 10px; }
+    .rd-dc-people[data-size="m"] .rd-dc-p { font-size: 15px; gap: 11px; }
+    .rd-dc-people[data-size="m"] .rd-dc-av { width: 52px; height: 52px; font-size: 20px; }
     @media (orientation: portrait), (max-width: 640px) {
       .rd-app-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .rd-app-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2378,7 +2399,7 @@
       <!-- Discord no lugar dos atalhos -->
       <div class="rd-app" id="deckDiscord" style="display: none;">
         <div class="rd-card rd-dc">
-          <div class="rd-dc-h"><b id="dcChan"></b><small id="dcCount"></small></div>
+          <div class="rd-dc-h"><span class="rd-dc-srv" id="dcSrv"></span><b id="dcChan"></b><small id="dcCount"></small></div>
           <div class="rd-dc-people scroll-y" id="dcPeople"></div>
         </div>
         <div class="rd-app-row rd-app-row3">
@@ -3475,6 +3496,7 @@
       const members = dc.members || [];
       document.getElementById('dcChan').textContent = inCall ? (dc.channelName || 'Canal de voz') : 'Fora de canal de voz';
       document.getElementById('dcCount').textContent = inCall ? T(members.length === 1 ? '{n} pessoa' : '{n} pessoas', { n: members.length }) : '';
+      renderDiscordServer(dc, inCall);
       const sub = document.getElementById('deckSub');
       if (sub) sub.textContent = dc.user || '';
       setOn('dcMute', dc.muted, dc.muted ? 'Ligado' : 'Desligado');
@@ -3485,6 +3507,9 @@
       if (box.dataset.sig === sig) return;
       box.dataset.sig = sig;
       box.textContent = '';
+      // quanto menos gente, maior o avatar; com 9 ou mais fica a lista compacta
+      const n = inCall ? members.length : 0;
+      if (n >= 1 && n <= 8) box.dataset.size = n <= 2 ? 'xl' : n <= 4 ? 'l' : 'm'; else delete box.dataset.size;
       if (!inCall) {
         const e = document.createElement('div');
         e.className = 'rd-dc-empty';
@@ -3509,6 +3534,36 @@
         row.appendChild(av); row.appendChild(nm);
         box.appendChild(row);
       }
+    }
+    // Servidor do canal atual no título. O snapshot não traz o servidor do canal em que você está, mas traz a lista
+    // de canais de voz com o servidor de cada um: procura o canal atual nela. Chamada privada/em grupo não tem servidor.
+    function renderDiscordServer(dc, inCall) {
+      const el = document.getElementById('dcSrv');
+      const priv = dc.channelKind === 'call' || dc.channelKind === 'group call';
+      const ch = inCall && !priv ? (dc.channels || []).find((c) => c.id === dc.channelId) : null;
+      const name = priv && inCall ? 'Chamada privada' : (ch && ch.guild) || '';
+      const sig = JSON.stringify([name, ch && ch.guildId, ch && ch.guildIcon]);
+      if (el.dataset.sig === sig) return;
+      el.dataset.sig = sig;
+      el.textContent = '';
+      if (!name) return;
+      if (ch && ch.guildId) {
+        const ic = document.createElement('span');
+        ic.className = 'rd-dc-srv-ic';
+        ic.textContent = name.trim().charAt(0).toUpperCase();
+        if (ch.guildIcon) {
+          const img = document.createElement('img');
+          img.alt = '';
+          img.onload = () => { ic.textContent = ''; ic.appendChild(img); };
+          img.src = `/api/discord/img?kind=guild&id=${encodeURIComponent(ch.guildId)}&hash=${encodeURIComponent(ch.guildIcon)}`;
+        }
+        el.appendChild(ic);
+      }
+      const nm = document.createElement('span');
+      nm.textContent = name;
+      const sep = document.createElement('i');
+      sep.textContent = '›';
+      el.appendChild(nm); el.appendChild(sep);
     }
     async function appAct(kind, action, scene) {
       haptic();
