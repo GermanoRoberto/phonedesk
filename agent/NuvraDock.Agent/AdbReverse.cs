@@ -891,7 +891,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
                 var r = await Adb(adb, $"-s {d} shell cmd package set-home-activity {HomeAlias}", ct, anyExit: true);
                 if (!r.Contains("Success")) continue; // the app has not enabled its home entry yet; try again shortly
                 _homeSet.Add(d);
-                log.LogInformation("{Device}: PhoneBox is now the home app", d);
+                log.LogInformation("{Device}: Nuvra Dock is now the home app", d);
             }
         }
         else _homeSet.Clear();
@@ -935,7 +935,7 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
         }
         usb.Forget(d);
         if (!_oldApp.Add(d)) return;
-        log.LogWarning("{Device}: the PhoneBox app on the phone is too old for this agent's USB connection; update it from the settings page", d);
+        log.LogWarning("{Device}: the Nuvra Dock app on the phone is too old for this agent's USB connection; update it from the settings page", d);
         // it can't report its version over USB any more, so the update check takes it from here
         if (UsbLink.ParseVersionName(dump) is { } version)
             UpdateService.AppVersion ??= version;
@@ -1267,6 +1267,26 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
             fallbackPrivateIp ??= inetMatch.Groups[1].Value;
         }
         return fallbackPrivateIp;
+    }
+
+    /// <summary>
+    /// A phone paired in the Studio with the Wireless debugging code: remembered by its serial, so the round below finds
+    /// it again by its mDNS announcement after a restart or a new address (its connect port changes every time).
+    /// </summary>
+    internal async Task RememberPairedPhoneAsync(string serial, string target, CancellationToken ct)
+    {
+        var colon = target.LastIndexOf(':');
+        if (colon <= 0) return;
+        var ip = target[..colon];
+        var held = await _round.WaitAsync(TimeSpan.FromSeconds(15), ct);
+        try
+        {
+            var map = LoadWifiDevices();
+            if (!map.TryGetValue(serial, out var had) || had != ip) { map[serial] = ip; SaveWifiDevices(map); }
+            if (held) _wifiSerials[target] = serial;
+            log.LogInformation("{Serial}: paired over Wi-Fi with a code, connected at {Target}", serial, target);
+        }
+        finally { if (held) _round.Release(); }
     }
 
     private Dictionary<string, string> LoadWifiDevices()

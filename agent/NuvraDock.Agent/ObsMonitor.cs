@@ -155,6 +155,23 @@ public sealed partial class ObsMonitor(ConfigStore config, ILogger<ObsMonitor> l
     {
         if (!config.Get().Widgets(enabledPagesOnly: true).Any(w => (w.Type == "obs" || w.Type.StartsWith("obs-")) && w.Bool("control") == true))
             return "controlling OBS is turned off in the widget's settings";
+        return await DoAsync(action, scene);
+    }
+
+    /// <summary>
+    /// An OBS key the user put on the Stream Deck in the Studio (builtin:obs): that key is the consent, so it does not
+    /// need an OBS widget with Control on. Args: record, stream, pause, mic or scene:NAME.
+    /// </summary>
+    public Task<string?> KeyActAsync(string args)
+    {
+        if (!config.Get().Obs.Enabled) return Task.FromResult<string?>("OBS is not connected (turn it on in the Studio)");
+        if (!_snap.Connected) return Task.FromResult<string?>("OBS is not running or its WebSocket server is off");
+        var a = (args ?? "").Trim();
+        return a.StartsWith("scene:", StringComparison.Ordinal) ? DoAsync("scene", a["scene:".Length..]) : DoAsync(a, null);
+    }
+
+    private async Task<string?> DoAsync(string action, string? scene)
+    {
         try
         {
             switch (action)

@@ -134,6 +134,29 @@ var app = builder.Build();
 }
 
 var adbReverse = app.Services.GetRequiredService<AdbReverse>();
+{
+    var obsMonitor = app.Services.GetRequiredService<ObsMonitor>();
+    Shortcuts.ObsAct = obsMonitor.KeyActAsync;
+    Shortcuts.ObsState = () => obsMonitor.Snapshot();
+    var spotifyKeys = app.Services.GetRequiredService<SpotifyControl>();
+    var plexKeys = app.Services.GetRequiredService<PlexControl>();
+    var discordKeys = app.Services.GetRequiredService<DiscordMonitor>();
+    var deckKeys = app.Services.GetRequiredService<ControlDeck>();
+    Shortcuts.AppAct = async (cmd, args) =>
+    {
+        string? error = cmd switch
+        {
+            Shortcuts.SpotifyCmd when args.StartsWith("play:", StringComparison.Ordinal) => await spotifyKeys.PlayUriAsync(args["play:".Length..], CancellationToken.None),
+            Shortcuts.PlexCmd when args.StartsWith("playlist:", StringComparison.Ordinal) => await plexKeys.PlayPlaylistKeyAsync(args["playlist:".Length..], CancellationToken.None),
+            Shortcuts.DiscordCmd => await discordKeys.KeyActAsync(args),
+            _ => "unknown key",
+        };
+        // music from a key replaces a radio playing on the PC, like the Control Deck's own playlist buttons
+        if (error is null && cmd is Shortcuts.SpotifyCmd or Shortcuts.PlexCmd) deckKeys.StopAllRadios();
+        return error;
+    };
+    Shortcuts.DiscordState = () => discordKeys.Snapshot() is { Connected: true } d ? (d.Muted, d.Deafened) : null;
+}
 Shortcuts.OnLocked = cfgNow =>
 {
     if (cfgNow.Display.LockPhoneWithShortcut)
@@ -198,7 +221,7 @@ app.MapPost("/api/controls/spotify/disconnect", async (SpotifyControl spotify, C
 app.MapGet("/api/controls/spotify/callback", async (string? state, string? code, SpotifyControl spotify, CancellationToken ct) =>
 {
     try { return state is not null && code is not null && await spotify.Complete(state, code, ct)
-        ? Results.Text("Spotify connected. Return to PhoneBox settings; this tab can be closed.", "text/plain")
+        ? Results.Text("Spotify connected. Return to the Nuvra Dock Studio; this tab can be closed.", "text/plain")
         : Results.BadRequest("Spotify sign-in expired or was refused. Start again from desktop settings."); }
     catch { return Results.BadRequest("Spotify sign-in failed. Start again from desktop settings."); }
 });
@@ -1066,6 +1089,19 @@ app.MapPost("/api/phone-mic/setup", async (ConfigStore cfg, CancellationToken ct
     return Results.Json(r);
 });
 app.MapPost("/api/phone/open", async (AdbReverse adb) => { await adb.OpenPanelAsync(); return Results.Ok(); });
+// Studio › Apps e jogos: which integrations are installed, running and connected (local port only).
+app.MapGet("/api/integrations", async (ConfigStore cfg, ObsMonitor obs, SteamLibrary steam) =>
+    Results.Json(await Integrations.SnapshotAsync(cfg.Get(), obs, steam)));
+// Pair a phone over Wi-Fi with the 6-digit Wireless debugging code (Studio, local port only: not in Lan.AllowedOverLan).
+app.MapPost("/api/wifi-pair", async (WifiPairRequest body, ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
+    Results.Json(await WifiPairing.PairAsync(cfg, adb, body.Code, body.Target, ct)));
+// Otimizar celular para painel (Studio, local port only): list, turn off and undo, only packages on PhoneOptimizer.List.
+app.MapGet("/api/phone-optimize", async (ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
+    Results.Json(await PhoneOptimizer.ScanAsync(cfg, adb, ct)));
+app.MapPost("/api/phone-optimize/disable", async (PhoneOptimizeRequest body, ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
+    Results.Json(await PhoneOptimizer.DisableAsync(cfg, adb, body.Packages ?? [], ct)));
+app.MapPost("/api/phone-optimize/undo", async (PhoneOptimizeRequest body, ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
+    Results.Json(await PhoneOptimizer.UndoAsync(cfg, adb, body.Packages, ct)));
 
 // Widget types and page templates for the settings page's layout editor.
 app.MapGet("/api/catalog", () => Results.Text($"{{\"cols\":{Catalog.Cols},\"rows\":{Catalog.Rows},\"widgets\":{Catalog.WidgetsJson},\"templates\":{Catalog.TemplatesJson}}}",

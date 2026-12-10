@@ -52,7 +52,7 @@ public sealed class AgentConfig
     public SteamConfig Steam { get; set; } = new();
     /// <summary>The phone's microphone, played into a virtual audio cable (Windows; off by default).</summary>
     public PhoneMicConfig PhoneMic { get; set; } = new();
-    public string DeviceName { get; set; } = "PhoneDesk";
+    public string DeviceName { get; set; } = "Nuvra Dock";
     public string TelemetryMode { get; set; } = "workstation";
     public List<ButtonConfig>? Buttons { get; set; }
     [JsonExtensionData]
@@ -106,7 +106,7 @@ public sealed class AgentConfig
         shortcuts = Shortcuts.Select(s =>
         {
             var pic = shortcutIcon?.Invoke(s);
-            return new { s.Id, s.Label, s.Icon, s.Color, hint = string.IsNullOrWhiteSpace(s.Hint) ? null : s.Hint.Trim(), toggle = s.Toggle || s.Cmd is "builtin:mute" or PhoneDevices.MicCmd, hold = s.LongPress is not null, cycle = s.Cmd == "builtin:cycle" && s.Cycle is { Count: > 0 }, iconRev = pic?.Rev, iconUpload = pic?.Upload == true };
+            return new { s.Id, s.Label, s.Icon, s.Color, hint = string.IsNullOrWhiteSpace(s.Hint) ? null : s.Hint.Trim(), toggle = s.Toggle || s.Cmd is "builtin:mute" or PhoneDevices.MicCmd or PhoneBox.Agent.Shortcuts.ObsCmd or PhoneBox.Agent.Shortcuts.DiscordCmd, hold = s.LongPress is not null, cycle = s.Cmd == "builtin:cycle" && s.Cycle is { Count: > 0 }, iconRev = pic?.Rev, iconUpload = pic?.Upload == true };
         }),
         deviceName = DeviceName,
         device_name = DeviceName,
@@ -132,6 +132,10 @@ public sealed class AgentConfig
         "builtin:cycle" => "cycle",
         "builtin:wake" => "wake",
         PhoneDevices.MicCmd => "mic",
+        PhoneBox.Agent.Shortcuts.ObsCmd => "obs",
+        PhoneBox.Agent.Shortcuts.SpotifyCmd => "spotify",
+        PhoneBox.Agent.Shortcuts.PlexCmd => "plex",
+        PhoneBox.Agent.Shortcuts.DiscordCmd => "discord",
         _ => "launch",
     };
 
@@ -1020,7 +1024,7 @@ public sealed partial class ConfigStore(string path)
             }
             if (c.Extra.Count == 0) c.Extra = null;
         }
-        c.DeviceName = string.IsNullOrWhiteSpace(c.DeviceName) ? "PhoneDesk" : Cap(c.DeviceName.Trim(), 80);
+        c.DeviceName = string.IsNullOrWhiteSpace(c.DeviceName) || c.DeviceName.Trim() == "PhoneDesk" ? "Nuvra Dock" : Cap(c.DeviceName.Trim(), 80);
         c.TelemetryMode = string.Equals(c.TelemetryMode?.Trim(), "gamer", StringComparison.OrdinalIgnoreCase) ? "gamer" : "workstation";
         c.CodexBar ??= new();
         c.CodexBar.Providers = (c.CodexBar.Providers ?? []).Where(p => p is "claude" or "codex" or "antigravity").Distinct().ToArray();

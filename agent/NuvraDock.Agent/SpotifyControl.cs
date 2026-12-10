@@ -312,6 +312,26 @@ public sealed class SpotifyControl : IDisposable
         }
         return false;
     }
+    /// <summary>
+    /// A Spotify key the user put on the Stream Deck in the Studio (builtin:spotify, Args "play:URI"): plays a playlist,
+    /// album, track or episode. The key itself is the consent; the URI is checked like a configured playlist's.
+    /// </summary>
+    public async Task<string?> PlayUriAsync(string uri, CancellationToken ct)
+    {
+        if (!PlaybackUri(uri)) return "Not a Spotify link";
+        try
+        {
+            var body = uri.StartsWith("spotify:track:", StringComparison.Ordinal) || uri.StartsWith("spotify:episode:", StringComparison.Ordinal)
+                ? new JsonObject { ["uris"] = new JsonArray(uri) }
+                : new JsonObject { ["context_uri"] = uri };
+            await Request(HttpMethod.Put, "me/player/play" + DeviceQuery(), body, ct);
+            _snapshot = null;
+            return null;
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        catch (Exception ex) when (ex is IOException or HttpRequestException or JsonException or OperationCanceledException)
+        { return ex is IOException ? ex.Message : "Spotify is unavailable"; }
+    }
     private string DeviceQuery() => _config.Get().Controls.SpotifyDevice is { Length: > 0 } id ? "?device_id=" + Uri.EscapeDataString(id) : "";
     public void Dispose() { _http.Dispose(); _tokenGate.Dispose(); _readGate.Dispose(); }
 }
