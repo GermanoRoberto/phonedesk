@@ -1,10 +1,9 @@
 # Site do Nuvra Dock
 
-Página de apresentação do Nuvra Dock, feita em HTML, CSS e JavaScript puros (sem framework e sem etapa de build).
+Página de apresentação do Nuvra Dock, feita em HTML, CSS e JavaScript puros (sem framework). A Vercel não roda build: as páginas de cada idioma são geradas no computador por `site-src/build.mjs` e entram prontas no repositório.
 
-- `index.html`: português (raiz `/`)
-- `en/index.html`: inglês (`/en/`)
-- `novidades.html` e `en/novidades.html`: o que mudou em cada versão, em linguagem de usuário (`/novidades` e `/en/novidades`)
+- `index.html` e `novidades.html`: português (raiz `/` e `/novidades`)
+- `<idioma>/index.html` e `<idioma>/novidades.html`: os outros 21 idiomas (`/en/`, `/es/`, `/ar/`, `/zh-hant/` ...). **Não edite à mão**: são geradas.
 - `404.html`: página de erro
 - `assets/`: estilo, script, ícone, imagem de compartilhamento (`og.jpg`) e prints das telas em WebP (`assets/img/`, gerados a partir de `docs/screenshots/`)
 - `vercel.json`: endereços limpos, cache dos arquivos, cabeçalhos de segurança e o comando que evita publicar de novo quando nada mudou nesta pasta
@@ -37,6 +36,21 @@ Quando os prints de `docs/screenshots/` mudarem, gere os WebP de novo (largura 1
 
 A seção de temas usa as mesmas cores de `panel/index.html` (`PHONEDESK_THEMES` e `PHONEDESK_THEMES_VIBRANT`). Se um tema mudar no app, atualize a tabela em `assets/site.js`. Os temas com nome de marca de terceiros (Apple StandBy, Nest Hub Clean, Nothing / LED, Braun Industrial e Tahoe Glass) ficaram fora da página de propósito.
 
+## Idiomas
+
+- Modelos: `site-src/templates/index.html` e `novidades.html`, com `{{chave}}` no lugar de cada texto.
+- Textos: um arquivo por idioma em `site-src/i18n/<idioma>.json`. Lista de idiomas em `site-src/languages.json` (o árabe tem `dir: rtl`).
+- Gerar as páginas: `node site-src/build.mjs` (Node 18+). Para conferir sem gravar: `node site-src/build.mjs --check` (acusa texto faltando em algum idioma ou página desatualizada).
+- Os nomes de telas e opções seguem as traduções do próprio app (`panel/locale-nuvra.js` e `panel/locale-panel.js`).
+
+Detecção automática (`assets/lang.js`): só na raiz em português (`/` e `/novidades`). Se o navegador estiver em outro idioma suportado, leva para a pasta dele; idioma não suportado vai para o inglês; chinês de Taiwan/Hong Kong vai para `zh-hant`. Quem escolhe um idioma no menu do topo tem a escolha lembrada no navegador e não é mais redirecionado. Robôs de busca não são redirecionados, e cada página aponta para as outras pelo `hreflang`.
+
 ## Novidades
 
-A cada versão nova, acrescente um bloco `<article class="rel">` no topo de `novidades.html` e de `en/novidades.html`, com "O que tem de novo" e "O que foi corrigido" em linguagem simples (sem nomes de arquivos ou funções), e mova o selo "Versão atual" para ele. O `CHANGELOG.md` continua sendo o registro técnico.
+A cada versão nova:
+
+1. Acrescente a versão no topo de `site-src/releases.json` (a primeira da lista recebe o selo "Versão atual").
+2. Em cada `site-src/i18n/<idioma>.json`, acrescente os textos dela em `releases` (mesma quantidade de itens do português), em linguagem simples, sem nomes de arquivos ou funções.
+3. Rode `node site-src/build.mjs` e envie `site/` junto.
+
+O `CHANGELOG.md` continua sendo o registro técnico.

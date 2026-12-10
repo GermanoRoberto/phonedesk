@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="{{$htmlLang}}"{{$dir}}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+{{$alternates}}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{meta.title}}">
+  <meta property="og:description" content="{{meta.ogDescription}}">
+  <meta property="og:image" content="/assets/og.jpg">
+  <meta property="og:locale" content="{{$ogLocale}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+{{$langScript}}  <script src="/assets/site.js" defer></script>
+</head>
+<body{{$bodyData}}>
+<a class="skip" href="#conteudo">{{common.skip}}</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{$home}}"><img src="/assets/icon.svg" alt="" width="30" height="30">Nuvra Dock</a>
+    <nav class="nav" aria-label="{{nav.label}}">
+      <a href="#recursos">{{nav.features}}</a>
+      <a href="#como-funciona">{{nav.how}}</a>
+      <a href="#temas">{{nav.themes}}</a>
+      <a href="#perguntas">{{nav.faq}}</a>
+      <a href="{{$news}}">{{nav.news}}</a>
+    </nav>
+    <div class="top-actions">
+{{$langMenu}}
+      <a class="btn btn-primary btn-sm" href="#baixar">{{common.download}}</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>{{hero.eyebrow}}</span>
+    <h1>{{hero.title}}</h1>
+    <p class="lead">{{hero.lead}}</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#baixar" data-os-label>{{common.download}}</a>
+      <a class="btn btn-ghost" href="#como-funciona">{{hero.how}}</a>
+    </div>
+    <div class="micro"><span>{{hero.noAccount}}</span><span>{{hero.noSubscription}}</span><span>{{hero.noAds}}</span><span>{{hero.openSource}}</span></div>
+
+    <div class="desk">
+      <div class="phone" role="img" aria-label="{{hero.phoneAlt}}">
+        <div class="screen">
+          <img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" class="on">
+          <img src="/assets/img/03-stream-deck.webp" alt="" width="1280" height="576" loading="lazy">
+          <img src="/assets/img/06-desempenho-jogo.webp" alt="" width="1280" height="576" loading="lazy">
+          <img src="/assets/img/04-midia.webp" alt="" width="1280" height="576" loading="lazy">
+          <img src="/assets/img/02-clima.webp" alt="" width="1280" height="576" loading="lazy">
+        </div>
+      </div>
+      <div class="desk-shadow"></div>
+      <div class="screen-tabs" aria-label="{{hero.screensLabel}}">
+        <button type="button" aria-pressed="true">{{screen.home}}</button>
+        <button type="button" aria-pressed="false">{{screen.shortcuts}}</button>
+        <button type="button" aria-pressed="false">{{screen.performance}}</button>
+        <button type="button" aria-pressed="false">{{screen.media}}</button>
+        <button type="button" aria-pressed="false">{{screen.weather}}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>7</b><span>{{stats.screens}}</span></div>
+    <div class="stat"><b>28</b><span>{{stats.themes}}</span></div>
+    <div class="stat"><b>21</b><span>{{stats.languages}}</span></div>
+    <div class="stat"><b>{{stats.priceValue}}</b><span>{{stats.price}}</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap center reveal">
+    <p class="kicker">{{why.kicker}}</p>
+    <h2>{{why.title}}</h2>
+    <p class="section-lead">{{why.lead}}</p>
+  </div>
+  <div class="wrap compare reveal">
+    <div>
+      <h3>{{why.deckTitle}}</h3>
+      <p>{{why.deckText}}</p>
+    </div>
+    <div>
+      <h3>{{why.monitorTitle}}</h3>
+      <p>{{why.monitorText}}</p>
+    </div>
+    <div class="win">
+      <h3>{{why.nuvraTitle}}</h3>
+      <p>{{why.nuvraText}}</p>
+    </div>
+  </div>
+</section>
+
+<section id="recursos" style="padding-top:0">
+  <div class="wrap">
+
+    <article class="feature reveal">
+      <div>
+        <span class="tag">{{screen.home}}</span>
+        <h3>{{home.title}}</h3>
+        <p>{{home.text}}</p>
+        <ul><li>{{home.li1}}</li><li>{{home.li2}}</li><li>{{home.li3}}</li></ul>
+      </div>
+      <div class="shot"><img src="/assets/img/01-inicio.webp" alt="{{home.alt}}" width="1280" height="576" loading="lazy"></div>
+    </article>
+
+    <article class="feature reveal">
+      <div>
+        <span class="tag">{{screen.shortcuts}}</span>
+        <h3>{{deck.title}}</h3>
+        <p>{{deck.text}}</p>
+        <ul><li>{{deck.li1}}</li><li>{{deck.li2}}</li><li>{{deck.li3}}</li></ul>
+      </div>
+      <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="{{deck.alt}}" width="1280" height="576" loading="lazy"></div>
+    </article>
+
+    <article class="feature reveal">
+      <div>
+        <span class="tag">{{screen.performance}}</span>
+        <h3>{{perf.title}}</h3>
+        <p>{{perf.text}}</p>
+        <ul><li>{{perf.li1}}</li><li>{{perf.li2}}</li><li>{{perf.li3}}</li></ul>
+      </div>
+      <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="{{perf.alt}}" width="1280" height="576" loading="lazy"></div>
+    </article>
+
+    <article class="feature reveal">
+      <div>
+        <span class="tag">{{screen.media}}</span>
+        <h3>{{media.title}}</h3>
+        <p>{{media.text}}</p>
+        <ul><li>{{media.li1}}</li><li>{{media.li2}}</li><li>{{media.li3}}</li></ul>
+      </div>
+      <div class="shot"><img src="/assets/img/04-midia.webp" alt="{{media.alt}}" width="1280" height="576" loading="lazy"></div>
+    </article>
+
+    <article class="feature reveal">
+      <div>
+        <span class="tag">{{screen.weather}}</span>
+        <h3>{{weather.title}}</h3>
+        <p>{{weather.text}}</p>
+      </div>
+      <div class="shot"><img src="/assets/img/02-clima.webp" alt="{{weather.alt}}" width="1280" height="576" loading="lazy"></div>
+    </article>
+
+    <div class="mini-grid reveal">
+      <div class="mini">
+        <img src="/assets/img/05-pomodoro.webp" alt="{{focus.alt}}" width="1280" height="576" loading="lazy">
+        <div><h3>{{focus.title}}</h3><p>{{focus.text}}</p></div>
+      </div>
+      <div class="mini">
+        <img src="/assets/img/07-agenda-noticias.webp" alt="{{agenda.alt}}" width="1280" height="576" loading="lazy">
+        <div><h3>{{agenda.title}}</h3><p>{{agenda.text}}</p></div>
+      </div>
+      <div class="mini">
+        <img src="/assets/img/08-standby.webp" alt="{{standby.alt}}" width="1280" height="576" loading="lazy">
+        <div><h3>StandBy</h3><p>{{standby.text}}</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="como-funciona" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">{{how.kicker}}</p>
+    <h2>{{how.title}}</h2>
+    <p class="section-lead">{{how.lead}}</p>
+  </div>
+  <div class="wrap steps reveal">
+    <div class="step"><h3>{{how.s1Title}}</h3><p>{{how.s1Text}}</p></div>
+    <div class="step"><h3>{{how.s2Title}}</h3><p>{{how.s2Text}}</p></div>
+    <div class="step"><h3>{{how.s3Title}}</h3><p>{{how.s3Text}}</p></div>
+  </div>
+</section>
+
+<section id="temas" class="themes">
+  <div class="wrap center reveal">
+    <p class="kicker">{{themes.kicker}}</p>
+    <h2>{{themes.title}}</h2>
+    <p class="section-lead">{{themes.lead}}</p>
+  </div>
+  <div class="wrap theme-grid reveal">
+    <div class="demo" aria-label="{{themes.previewLabel}}">
+      <div class="demo-screen">
+        <div>
+          <div class="demo-clock">12<i>:</i>51</div>
+          <div class="demo-date">{{themes.demoDate}}</div>
+        </div>
+        <div class="demo-cards">
+          <div class="demo-card"><span class="ic">☁</span><div><small>{{themes.demoCity}}</small><span>{{themes.demoWeather}}</span><em>{{themes.demoMinMax}}</em></div></div>
+          <div class="demo-card"><span class="ic">▦</span><div><small>{{themes.demoNext}}</small><span>{{themes.demoMeeting}}</span><em>{{themes.demoTime}}</em></div></div>
+          <div class="demo-card"><span class="ic">♪</span><div><small>{{themes.demoPlaying}}</small><span>{{themes.demoSong}}</span><em>{{themes.demoArtist}}</em></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="theme-list" role="group" aria-label="{{themes.pickLabel}}"{{$themeNames}}></div>
+      <label class="switch"><input type="checkbox" id="vibrant"> {{themes.vibrant}}</label>
+      <p class="theme-note">{{themes.note}}</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap center reveal">
+    <p class="kicker">Studio</p>
+    <h2>{{studio.title}}</h2>
+    <p class="section-lead">{{studio.lead}}</p>
+    <div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="{{studio.alt}}" width="1600" height="1000" loading="lazy"></div>
+    <div class="pills"><span>{{studio.p1}}</span><span>{{studio.p2}}</span><span>{{studio.p3}}</span><span>{{studio.p4}}</span></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap duo">
+    <div class="panel reveal">
+      <p class="kicker">{{free.kicker}}</p>
+      <h2>{{free.title}}</h2>
+      <p>{{free.text}}</p>
+      <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.7.11 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+        {{free.github}}
+      </a>
+    </div>
+    <div class="panel reveal">
+      <p class="kicker">{{privacy.kicker}}</p>
+      <h2>{{privacy.title}}</h2>
+      <p>{{privacy.text}}</p>
+      <ul class="checks">
+        <li>{{privacy.li1}}</li>
+        <li>{{privacy.li2}}</li>
+        <li>{{privacy.li3}}</li>
+        <li>{{privacy.li4}}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="baixar" class="download">
+  <div class="wrap reveal">
+    <p class="kicker">{{dl.kicker}}</p>
+    <h2 style="margin-inline:auto">{{dl.title}}</h2>
+    <p class="section-lead" style="margin-inline:auto">{{dl.lead}}</p>
+    <div class="os-tabs" role="tablist" aria-label="{{dl.osLabel}}">
+      <button type="button" role="tab" data-os="win" data-cmd="irm https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.ps1 | iex">Windows</button>
+      <button type="button" role="tab" data-os="mac" data-cmd="curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.sh | bash">{{dl.macLinux}}</button>
+    </div>
+    <div class="cmd"><code>irm https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.ps1 | iex</code><button type="button">{{js.copy}}</button></div>
+    <div class="dl-buttons">
+      <a class="btn btn-primary" href="https://github.com/GermanoRoberto/phonedesk/releases/latest" rel="noopener" data-os-label>{{common.download}}</a>
+      <a class="btn btn-ghost" href="{{dl.guideUrl}}" rel="noopener">{{dl.guide}}</a>
+    </div>
+    <p class="dl-hint">{{dl.hint}}</p>
+    <div class="compat">
+      <div><b>{{dl.win}}</b><span>{{dl.winText}}</span></div>
+      <div><b>{{dl.mac}}</b><span>{{dl.macText}}</span></div>
+      <div><b>Linux</b><span>{{dl.linuxText}}</span></div>
+      <div><b>{{dl.android}}</b><span>{{dl.androidText}}</span></div>
+      <div><b>{{dl.ios}}</b><span>{{dl.iosText}}</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="perguntas" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">{{faq.kicker}}</p>
+    <h2>{{faq.title}}</h2>
+  </div>
+  <div class="wrap faq reveal">
+    <details><summary>{{faq.q1}}</summary><p>{{faq.a1}}</p></details>
+    <details><summary>{{faq.q2}}</summary><p>{{faq.a2}}</p></details>
+    <details><summary>{{faq.q3}}</summary><p>{{faq.a3}}</p></details>
+    <details><summary>{{faq.q4}}</summary><p>{{faq.a4}}</p></details>
+    <details><summary>{{faq.q5}}</summary><p>{{faq.a5}}</p></details>
+    <details><summary>{{faq.q6}}</summary><p>{{faq.a6}}</p></details>
+    <details><summary>{{faq.q7}}</summary><p>{{faq.a7}}</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap reveal">
+    <h2>{{final.title}}</h2>
+    <div class="cta" style="justify-content:center;margin-top:30px">
+      <a class="btn btn-primary" href="#baixar" data-os-label>{{common.download}}</a>
+      <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">{{final.github}}</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>{{footer.text}}</span>
+    <nav aria-label="Links">
+      <a href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">GitHub</a>
+      <a href="{{$news}}">{{nav.news}}</a>
+      <a href="https://github.com/GermanoRoberto/phonedesk/blob/main/SECURITY.md" rel="noopener">{{footer.security}}</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
