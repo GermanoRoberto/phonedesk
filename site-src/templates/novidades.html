@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{$htmlLang}}"{{$dir}}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{news.title}}</title>
+  <meta name="description" content="{{news.description}}">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+{{$alternates}}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{news.title}}">
+  <meta property="og:description" content="{{news.description}}">
+  <meta property="og:locale" content="{{$ogLocale}}">
+  <meta property="og:image" content="/assets/og.jpg">
+  <link rel="stylesheet" href="/assets/style.css">
+{{$langScript}}</head>
+<body{{$bodyData}}>
+<a class="skip" href="#conteudo">{{common.skip}}</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{$home}}"><img src="/assets/icon.svg" alt="" width="30" height="30">Nuvra Dock</a>
+    <nav class="nav" aria-label="{{nav.label}}">
+      <a href="{{$home}}#recursos">{{nav.features}}</a>
+      <a href="{{$home}}#como-funciona">{{nav.how}}</a>
+      <a href="{{$home}}#temas">{{nav.themes}}</a>
+      <a href="{{$news}}">{{nav.news}}</a>
+    </nav>
+    <div class="top-actions">
+{{$langMenu}}
+      <a class="btn btn-primary btn-sm" href="{{$home}}#baixar">{{common.download}}</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="news">
+  <div class="wrap">
+    <p class="kicker">{{nav.news}}</p>
+    <h1>{{news.h1}}</h1>
+    <p class="section-lead">{{news.lead}}</p>
+    <div class="cta" style="margin-top:28px"><a class="btn btn-primary" href="{{$home}}#baixar">{{common.download}}</a></div>
+
+    {{$releases}}
+    <p class="rel-tech"><a href="https://github.com/GermanoRoberto/phonedesk/blob/main/CHANGELOG.md" rel="noopener">{{news.tech}}</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>{{footer.text}}</span>
+    <nav aria-label="Links">
+      <a href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">GitHub</a>
+      <a href="{{$news}}">{{nav.news}}</a>
+      <a href="https://github.com/GermanoRoberto/phonedesk/blob/main/SECURITY.md" rel="noopener">{{footer.security}}</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,6 +1,8 @@
 // Nuvra Dock: interações do site. Nada é enviado para fora da página.
 (() => {
-  const lang = document.documentElement.lang.startsWith('pt') ? 'pt' : 'en';
+  const htmlLang = document.documentElement.lang || 'en';
+  const lang = htmlLang.startsWith('pt') ? 'pt' : 'en'; // nomes dos temas: português ou inglês (como no app)
+  const say = document.body.dataset; // textos do idioma da página (gerados por site-src/build.mjs)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Celular da abertura: troca de telas ---------- */
@@ -95,10 +97,11 @@
     const d = new Date();
     const hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
     clockEl.innerHTML = `${hh}<i>:</i>${mm}`;
-    const loc = lang === 'pt' ? 'pt-BR' : 'en-US';
+    const loc = htmlLang === 'en' ? 'en-US' : htmlLang;
     const wd = d.toLocaleDateString(loc, { weekday: 'long' });
-    const rest = d.toLocaleDateString(loc, lang === 'pt' ? { day: 'numeric', month: 'long' } : { month: 'long', day: 'numeric' });
-    dateEl.innerHTML = `<b>${wd.charAt(0).toUpperCase() + wd.slice(1)}</b>, ${rest}`;
+    const rest = d.toLocaleDateString(loc, { day: 'numeric', month: 'long' });
+    const sep = /^(ja|zh|ko)/.test(loc) ? ' ' : /^ar/.test(loc) ? '، ' : ', ';
+    dateEl.innerHTML = `<b>${wd.charAt(0).toUpperCase() + wd.slice(1)}</b>${sep}${rest}`;
   }
   tick(); setInterval(tick, 10000);
 
@@ -114,16 +117,16 @@
   }
   osTabs.forEach(b => b.addEventListener('click', () => pickOs(b.dataset.os)));
   pickOs(os === 'linux' ? 'mac' : os);
-  const osName = { pt: { win: 'Windows', mac: 'macOS', linux: 'Linux' }, en: { win: 'Windows', mac: 'macOS', linux: 'Linux' } }[lang][os];
+  const osName = { win: 'Windows', mac: 'macOS', linux: 'Linux' }[os];
   const mobile = /Android|iPhone|iPad|Mobile/i.test(ua);
   if (!mobile) document.querySelectorAll('[data-os-label]').forEach(el => {
-    el.textContent = (lang === 'pt' ? 'Baixar grátis para ' : 'Free download for ') + osName;
+    el.textContent = (say.downloadFor || 'Free download for {os}').replace('{os}', osName);
   });
   const copy = document.querySelector('.cmd button');
   copy && copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(cmd.textContent); copy.textContent = lang === 'pt' ? 'Copiado!' : 'Copied!'; }
-    catch { copy.textContent = lang === 'pt' ? 'Selecione e copie' : 'Select and copy'; }
-    setTimeout(() => { copy.textContent = lang === 'pt' ? 'Copiar' : 'Copy'; }, 1800);
+    try { await navigator.clipboard.writeText(cmd.textContent); copy.textContent = say.copied; }
+    catch { copy.textContent = say.copyFail; }
+    setTimeout(() => { copy.textContent = say.copy; }, 1800);
   });
 
   /* ---------- Entrada suave ao rolar ---------- */
