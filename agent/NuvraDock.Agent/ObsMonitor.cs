@@ -153,10 +153,15 @@ public sealed partial class ObsMonitor(ConfigStore config, ILogger<ObsMonitor> l
     /// <summary>The OBS widget's buttons: record, pause, stream, scene, mic.</summary>
     public async Task<string?> ActAsync(string action, string? scene)
     {
-        if (!config.Get().Widgets(enabledPagesOnly: true).Any(w => (w.Type == "obs" || w.Type.StartsWith("obs-")) && w.Bool("control") == true))
+        if (!ControlAllowed(config.Get()))
             return "controlling OBS is turned off in the widget's settings";
         return await DoAsync(action, scene);
     }
+
+    /// <summary>An OBS widget with Control on, or OBS chosen in the Studio as the panel's Stream Deck screen.</summary>
+    public static bool ControlAllowed(AgentConfig cfg) =>
+        cfg.Display.DeckScreen == "obs"
+        || cfg.Widgets(enabledPagesOnly: true).Any(w => (w.Type == "obs" || w.Type.StartsWith("obs-")) && w.Bool("control") == true);
 
     /// <summary>
     /// An OBS key the user put on the Stream Deck in the Studio (builtin:obs): that key is the consent, so it does not

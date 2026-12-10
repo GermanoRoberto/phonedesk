@@ -97,7 +97,19 @@ public static class Lan
         || path.StartsWithSegments("/api/shortcuts/icon") || path == "/api/wallpaper"
         || path == "/api/games/now" || path == "/api/games/now/cover"
         || path.StartsWithSegments("/api/calendar") || path.StartsWithSegments("/api/feeds")
-        || path == "/api/open-settings" || path == "/api/pair/claim" || path == "/api/wake/macs" || IsWebhook(path);
+        || path == "/api/open-settings" || path == "/api/pair/claim" || path == "/api/wake/macs" || IsWebhook(path)
+        || IsAppScreen(path);
+
+    /// <summary>
+    /// The Spotify, OBS and Discord screens (Media turns into Spotify; the Stream Deck screen may be OBS or Discord):
+    /// their state and only their own buttons. Chat, screen share and the other widget APIs stay local-only.
+    /// </summary>
+    public static bool IsAppScreen(PathString path) =>
+        path == "/api/controls/spotify/state" || path.StartsWithSegments("/api/controls/spotify/action")
+        || path == "/api/obs" || path == "/api/obs/record" || path == "/api/obs/stream" || path == "/api/obs/pause"
+        || path == "/api/obs/mic" || path == "/api/obs/scene"
+        || path == "/api/discord" || path == "/api/discord/img" || path == "/api/discord/mute"
+        || path == "/api/discord/deafen" || path == "/api/discord/leave";
 
     /// <summary>
     /// The one Wi-Fi path that needs no key: a phone pairing without USB trades a one-time code for it (see
