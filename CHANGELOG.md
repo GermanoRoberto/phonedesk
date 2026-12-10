@@ -6,6 +6,30 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ## [Não lançado]
 
+### Novidades
+- **Mídia vira a tela do Spotify:** quando o Spotify toca no PC, a tela Mídia ganha o visual dele (capa, controles e barra em verde). Não precisa conectar a conta, porque o Windows informa qual app está tocando. Com a conta conectada no Studio, aparece também a fila "A seguir", e tocar numa faixa faz ela tocar. Dá para desligar em Studio › Apps e jogos › Telas do painel.
+- **Tela Atalhos pode virar OBS ou Discord:** em Studio › Apps e jogos › Telas do painel você escolhe o que a tela Atalhos mostra.
+  - **OBS:** Gravar, Transmitir, Pausar e Microfone, acesos conforme o estado e com o tempo de gravação ou de live, além das cenas em botões.
+  - **Discord:** quem está no canal (quem fala acende; quanto menos gente, maior o avatar), o servidor no topo, Mudo, Ensurdecer e Sair do canal.
+  - **App fechado:** os atalhos voltam com um aviso, e um botão no topo alterna entre o app e os atalhos.
+- **Apps e jogos no Studio:** o Nuvra encontra OBS, Steam, Spotify, Discord e Plex no PC e põe teclas prontas no Stream Deck. Os textos dizem o que funciona sem conectar e o que a conexão acrescenta. Criar o app do Discord é grátis; cada pessoa cria o seu porque o Discord só libera esse controle para o dono do app e os testadores dele.
+- **Conectar sem cabo com código de 6 dígitos:** no Android 11 ou mais novo, use Depuração por Wi-Fi › Parear com código. O Nuvra acha o celular e a porta na rede sozinho.
+- **Otimizar celular para painel:** desativa, de forma reversível, uma lista curta de apps de fábrica de propaganda, telemetria ou sem uso num painel. Nada é apagado, e Desfazer tudo liga os apps de volta.
+- **Painel do celular em 21 idiomas**, seguindo o idioma escolhido no Studio.
+- **Studio reorganizado:** a barra lateral agora tem Páginas, Atalhos, Temas, Celular, Tela, Apps e jogos e Geral, para achar cada ajuste mais rápido.
+
+### Correções
+- **StandBy com o PC desligado ligado por padrão:** antes ele vinha desligado, e o celular ficava esperando sem entrar no StandBy. Quem já tinha a configuração antiga passa a ter a opção ligada uma vez; se desligar depois, ela fica desligada.
+- **Wi-Fi não reconectava depois de reiniciar o PC** quando o celular tinha mudado de IP. Agora o agente procura o celular na rede (mDNS) e lembra qualquer celular pareado por Wi-Fi.
+- **Iniciar com o Windows:** o atalho de inicialização é criado já na primeira execução, e não só pelo instalador.
+- **O 8 no relógio Contorno** não mostra mais as linhas internas.
+- **Clima marcava "Pancadas de chuva" com sol:** a condição atual vinha da previsão da hora seguinte. Agora só mostra chuva quando está chovendo de fato.
+- **Painel avisa quando o PC cai:** em vez de "PC conectado" com ponto vermelho, aparece "PC desconectado".
+- **Nome antigo:** a bandeja, as mensagens e o Studio mostram só "Nuvra Dock".
+
+### Design
+- **Movimento:** as trocas de tela, de estado e os toques seguem os tempos e as curvas do DESIGN.md, e respeitam a opção de reduzir movimento do sistema.
+
 ### Segurança
 - **Studio exige a chave do Studio:** o `127.0.0.1:8765` aceitava qualquer programa local que não mandasse `Origin`/`Sec-Fetch-*`, inclusive de outra conta do computador, que podia rodar comandos como você (`/api/shortcuts/test`) ou ler o token LAN (`/api/pair`). Agora toda requisição precisa da chave em `studio.key` (cookie `HttpOnly; SameSite=Strict` ou header `X-NuvraDock-Studio`). O ícone do Nuvra Dock abre o Studio autenticado por um código de uso único; digitando o endereço, a página pede a chave. No Linux e no Windows, conexões de outra conta do SO são recusadas mesmo com a chave.
 - **Cabeçalhos do celular sem token na porta 8770:** um `GET /` sem token vindo da LAN podia marcar o celular como conectado, criar telefones falsos e trocar a versão do app (escondendo atualizações). Agora só requisições autenticadas mudam esse estado, e a lista de telefones tem limite de 64.
