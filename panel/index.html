@@ -2083,6 +2083,19 @@
     .rd-sp-i b { display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rd-sp-i small { display: block; font-size: 12px; color: var(--pd-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rd-sp-i > div { min-width: 0; }
+    .rd-sp-cta { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding: 16px; text-align: left; color: var(--pd-text); min-height: 0; }
+    .rd-sp-cta b { font-size: 16px; font-weight: 700; line-height: 1.2; }
+    .rd-sp-cta small { font-size: 12.5px; line-height: 1.35; color: var(--pd-muted); }
+    .rd-sp-logo { width: 38px; height: 38px; color: #1db954; }
+    .rd-sp-logo svg { width: 100%; height: 100%; }
+    .rd-sp-go { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: #1db954; }
+    /* com a coluna da direita (fila ou convite), o volume desce para a linha de baixo dos botões e o título fica numa linha */
+    @media (orientation: landscape) and (min-width: 761px) {
+      .rd-sp.sp-side .rd-mr { gap: 10px; }
+      .rd-sp.sp-side .rd-mt { -webkit-line-clamp: 1; }
+      .rd-sp.sp-side .rd-ctrl { flex-wrap: wrap; row-gap: 10px; }
+      .rd-sp.sp-side .rd-vol { margin-left: 0; flex-basis: 100%; }
+    }
     @media (orientation: portrait), (max-width: 760px) { .rd-sp-side { display: none !important; } }
 
     /* ---------- Mídia ---------- */
@@ -2529,6 +2542,13 @@
         <div class="rd-sp-side" id="spSide" style="display: none;">
           <div class="rd-lbl">A seguir</div>
           <div class="rd-sp-q" id="spQueue"></div>
+          <!-- sem conta conectada: convite para ver a fila (toque abre o Studio no PC) -->
+          <button type="button" class="rd-card rd-sp-cta tactile" id="spCta" onclick="openSpotifySetup()" style="display: none;">
+            <span class="rd-sp-logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.62.62 0 0 1-.86.2c-2.35-1.43-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.22c3.81-.87 7.08-.5 9.72 1.12.3.18.39.57.21.86zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.37.22.48.7.25 1.07zm.1-2.84C14.7 8.92 9.37 8.75 6.29 9.68a.94.94 0 1 1-.54-1.8c3.53-1.07 9.4-.86 13.1 1.34a.94.94 0 0 1-.96 1.61z"/></svg></span>
+            <b>Veja o que vem a seguir</b>
+            <small>Conecte sua conta do Spotify no Studio do PC para ver e escolher as próximas músicas.</small>
+            <span class="rd-sp-go">Toque para abrir o Studio</span>
+          </button>
         </div>
       </div>
       <!-- nada tocando -->
@@ -4466,7 +4486,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       const on = isSpotify && !(d && d.spotifyScreen === false);
       const page = document.getElementById('pageMedia');
       if (page) page.classList.toggle('rd-sp', on);
-      if (!on) { if (spOn) { spOn = false; document.getElementById('spSide').style.display = 'none'; } return; }
+      if (!on) { if (spOn) { spOn = false; document.getElementById('spSide').style.display = 'none'; if (page) page.classList.remove('sp-side'); } return; }
       spOn = true;
       const now = Date.now();
       if (activeIds[cur] !== 'media' || now - spAt < spWait) return;
@@ -4478,8 +4498,16 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       const box = document.getElementById('spQueue');
       const q = st && st.connected && Array.isArray(st.queue) ? st.queue.filter(Boolean).slice(0, 4) : [];
       spWait = st && st.connected ? 8000 : 60000;   // sem conta conectada: pergunta raramente
-      if (!spOn || !q.length) { side.style.display = 'none'; return; }
-      side.style.display = '';
+      // sem conta (resposta do agente com connected:false): em vez da fila, convite para conectar
+      const cta = !!(spOn && st && st.connected === false);
+      const page = document.getElementById('pageMedia');
+      const showSide = cta || (spOn && q.length > 0);
+      if (page) page.classList.toggle('sp-side', showSide);
+      document.getElementById('spCta').style.display = cta ? '' : 'none';
+      side.querySelector('.rd-lbl').style.display = cta ? 'none' : '';
+      box.style.display = cta ? 'none' : '';
+      side.style.display = showSide ? '' : 'none';
+      if (!showSide || cta) return;
       const sig = JSON.stringify(q);
       if (box.dataset.sig === sig) return;
       box.dataset.sig = sig;
@@ -4505,6 +4533,15 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         };
         box.appendChild(b);
       }
+    }
+
+    async function openSpotifySetup() {
+      haptic();
+      try {
+        const r = await fetch('/api/open-settings', { method: 'POST' });
+        if (r.ok) { showToast(T('Abrindo o Studio no PC: Apps e jogos › Spotify')); return; }
+      } catch (_) {}
+      showToast(T('No PC, abra o Studio em Apps e jogos › Spotify'));
     }
 
     // Tocando x parado: troca a tela de Mídia e o cartão "Tocando no PC" do Início

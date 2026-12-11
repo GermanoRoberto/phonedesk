@@ -4,6 +4,16 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
+## [Não lançado]
+
+### Melhorias
+- **Tela do Spotify sem conta conectada:** a coluna da direita mostra um convite "Veja o que vem a seguir"; um toque abre o Studio no PC para conectar a conta. Antes a tela ficava igual ao player padrão, só com o verde.
+
+### Correções
+- **Spotify com a fila:** o volume ficava por cima da coluna "A seguir". Agora ele desce para baixo dos botões quando a coluna aparece.
+
+---
+
 ## [1.2.0] — 2026-12-11
 
 ### Novidades
