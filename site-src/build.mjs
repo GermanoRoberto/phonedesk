@@ -90,16 +90,14 @@ function render(l, page) {
 }
 
 function renderReleases(l, T) {
-  const fmt = new Intl.DateTimeFormat(l.htmlLang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const li = items => items.map(x => `<li>${x}</li>`).join('');
-  return releases.map((r, i) => {
+  // Só as 3 versões mais recentes; o histórico completo fica no link do CHANGELOG.
+  return releases.slice(0, 3).map((r, i) => {
     const t = dict[l.code].releases[r.version];
     const name = r.name ? ` <span class="rel-name">· ${r.name}</span>` : '';
     const badge = i === 0 ? `<span class="rel-badge">${T('news.current')}</span>` : '';
-    let date = fmt.format(new Date(r.date + 'T12:00:00Z'));
-    if (l.code === 'pt') date = date.replace(/^1 /, '1º ');
     return `    <article class="rel" id="v${r.version}">
-      <header class="rel-head"><h2>${T('news.version').replace('{v}', r.version)}${name}</h2>${badge}<time datetime="${r.date}">${date}</time></header>
+      <header class="rel-head"><h2>${T('news.version').replace('{v}', r.version)}${name}</h2>${badge}</header>
       <div class="rel-cols">
         <div><h3>${T('news.added')}</h3><ul class="checks">${li(t.new)}</ul></div>
         <div><h3>${T('news.fixed')}</h3><ul class="checks rel-fix">${li(t.fixed)}</ul></div>
