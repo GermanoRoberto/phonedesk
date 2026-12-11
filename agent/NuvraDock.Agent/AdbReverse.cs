@@ -199,7 +199,10 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
             try { await _round.WaitAsync(ct); }
             catch (OperationCanceledException) { return; }
             try { if (!_stopping) await Ensure(rounds.Token); }
-            catch (OperationCanceledException) { return; }
+            // only a stop ends the loop: an adb call that timed out (also an OperationCanceledException) is one failed
+            // round, and returning here left the agent running with no phone reconnecting until it was restarted
+            catch (OperationCanceledException) when (ct.IsCancellationRequested || _stopping) { return; }
+            catch (OperationCanceledException ex) { Report($"adb timed out: {ex.Message}"); }
             catch (Exception ex) { Report($"adb error: {ex.Message}"); }
             finally { _round.Release(); }
             await Task.Delay(TimeSpan.FromSeconds(4), ct);
@@ -910,7 +913,68 @@ public sealed class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEn
             }
         }
         else _awakeSet.Clear();
+        await ReopenClosedPanelsAsync(adb, devices, unreachable, ct);
         Report($"phone connected: {Devices}");
+    }
+
+    // Panel watchdog: the panel is opened once per connection, so when Android ends the app later on (memory, battery
+    // saving, a crash after days on screen) while the phone stays connected, nothing brought it back. Once a minute each
+    // phone is asked whether the app still runs; a phone where it no longer does gets the panel opened again, at most
+    // ReopenLimit times an hour (an app that keeps dying, or that the user keeps closing, is then left alone).
+    private readonly Dictionary<string, long> _panelCheckedAt = [];
+    private readonly Dictionary<string, List<long>> _panelReopenedAt = [];
+    internal const long PanelCheckMs = 60_000, ReopenWindowMs = 3_600_000;
+    internal const int ReopenLimit = 3;
+
+    private async Task ReopenClosedPanelsAsync(string adb, string[] devices, HashSet<string> unreachable, CancellationToken ct)
+    {
+        foreach (var gone in _panelCheckedAt.Keys.Except(devices).ToList()) { _panelCheckedAt.Remove(gone); _panelReopenedAt.Remove(gone); }
+        var display = cfg.Get().Display;
+        if (!display.OpenOnConnect || display.FollowComputerLock) return;
+        var now = Environment.TickCount64;
+        foreach (var d in devices)
+        {
+            if (unreachable.Contains(d) || _missingApp.Contains(d) || ActivityFor(d) != PhoneDeskActivity) continue;
+            // the panel has just been opened on this connection: the first check waits a full minute
+            if (!_panelCheckedAt.TryGetValue(d, out var at)) { _panelCheckedAt[d] = now; continue; }
+            if (now - at < PanelCheckMs) continue;
+            _panelCheckedAt[d] = now;
+            bool? running;
+            try { running = AppRunning(await AdbResult(adb, $"-s {d} shell pidof {PhoneDeskActivity.Split('/')[0]}", ct)); }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+            catch (Exception ex) when (ex is IOException or TimeoutException or OperationCanceledException or System.ComponentModel.Win32Exception) { continue; }
+            if (running != false) continue; // running, or a phone that cannot say: leave it as it is
+            var recent = _panelReopenedAt.TryGetValue(d, out var list) ? list : _panelReopenedAt[d] = [];
+            recent.RemoveAll(t => now - t > ReopenWindowMs);
+            if (recent.Count >= ReopenLimit)
+            {
+                if (recent.Count == ReopenLimit) { recent.Add(now); log.LogWarning("{Device}: the panel keeps closing on the phone; not reopening it for the next hour", d); }
+                continue;
+            }
+            recent.Add(now);
+            try
+            {
+                await Adb(adb, $"-s {d} shell input keyevent KEYCODE_WAKEUP", ct, anyExit: true);
+                await StartPanelAsync(adb, d, ct, anyExit: IsWireless(d));
+                log.LogInformation("{Device}: the panel had closed on the phone; opened it again", d);
+            }
+            catch (Exception ex) when (ex is IOException or TimeoutException)
+            {
+                log.LogWarning("{Device}: the panel had closed on the phone and could not be opened again ({Message})", d, ex.Message);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Reads "pidof &lt;package&gt;": a process id means the app runs; exit code 1 with no output means it does not. Anything
+    /// else (no pidof on an old Android, an error) is unknown: null.
+    /// </summary>
+    internal static bool? AppRunning(ToolProcess.Result r)
+    {
+        var output = (r.Output ?? "").Trim();
+        if (r.ExitCode == 0 && output.Length > 0 && output.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(p => p.All(char.IsAsciiDigit))) return true;
+        if (r.ExitCode == 1 && output.Length == 0 && string.IsNullOrWhiteSpace(r.Error)) return false;
+        return null;
     }
 
     /// <summary>
