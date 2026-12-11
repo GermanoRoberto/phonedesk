@@ -92,7 +92,8 @@ function render(l, page) {
 function renderReleases(l, T) {
   const fmt = new Intl.DateTimeFormat(l.htmlLang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const li = items => items.map(x => `<li>${x}</li>`).join('');
-  return releases.map((r, i) => {
+  // Só as 3 versões mais recentes; o histórico completo fica no link do CHANGELOG.
+  return releases.slice(0, 3).map((r, i) => {
     const t = dict[l.code].releases[r.version];
     const name = r.name ? ` <span class="rel-name">· ${r.name}</span>` : '';
     const badge = i === 0 ? `<span class="rel-badge">${T('news.current')}</span>` : '';
