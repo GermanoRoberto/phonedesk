@@ -2005,6 +2005,54 @@
       .rd-app-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
+    /* ---------- Steam no lugar dos atalhos ---------- */
+    .rd-st { gap: 8px; }
+    .rd-st-row { flex: 1; min-height: 0; display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; padding: 2px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .rd-st-row::-webkit-scrollbar { display: none; }
+    .rd-st-g { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; width: calc(var(--stH, 180px) * 2 / 3); min-height: 0; background: none; border: 0; padding: 0; color: var(--pd-text); text-align: left; }
+    .rd-st-cv { position: relative; width: 100%; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; border: 1px solid var(--pd-card-border); background: linear-gradient(160deg, var(--c1, #334155), var(--c2, #0f172a)); display: flex; align-items: flex-end; padding: 10px; font-weight: 800; font-size: 13px; line-height: 1.15; overflow-wrap: anywhere; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.5); box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+    .rd-st-cv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .rd-st-cv.is-wide img { object-fit: cover; object-position: center; }
+    /* ícone do programa (jogos fora da Steam sem capa): pequeno, no alto, sobre o degradê com o nome embaixo */
+    .rd-st-cv.is-icon img { inset: 18% 25% auto; width: 50%; height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.4)); }
+    .rd-st-src { position: absolute; top: 7px; left: 7px; z-index: 1; font-size: 10px; font-weight: 700; background: rgba(0,0,0,0.6); color: #fff; border-radius: 6px; padding: 2px 6px; text-shadow: none; }
+    .rd-st.is-playing .rd-st-src { display: none; }
+    .rd-st-g p { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 3px 0 0; }
+    .rd-st-g small { font-size: 11.5px; color: var(--pd-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-st-g.on .rd-st-cv { border-color: var(--pd-accent); box-shadow: 0 0 0 2px var(--pd-accent); }
+    .rd-st-tag { position: absolute; top: 7px; left: 7px; z-index: 1; font-size: 10px; font-weight: 700; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 2px 6px; text-shadow: none; }
+    .rd-st-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 1; height: 5px; border-radius: 3px; background: rgba(0,0,0,0.55); overflow: hidden; }
+    .rd-st-bar i { display: block; height: 100%; background: var(--pd-accent); border-radius: 3px; }
+    .rd-st-play { position: absolute; top: 7px; right: 7px; z-index: 1; width: 26px; height: 26px; border-radius: 50%; background: var(--pd-accent); display: grid; place-items: center; }
+    .rd-st-play svg { width: 12px; height: 12px; fill: #000; }
+    .rd-st-hero[hidden] { display: none; }
+    .rd-st-hero { position: relative; overflow: hidden; flex: 1.4; min-height: 0; display: flex; align-items: center; gap: 18px; padding: 14px 16px; border-color: color-mix(in srgb, var(--pd-accent) 45%, transparent); }
+    .rd-st-hcv { position: relative; flex: none; height: 100%; max-height: 190px; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; background: var(--rd-s2); display: grid; place-items: center; color: var(--pd-accent); box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+    .rd-st-hcv.is-icon img { object-fit: contain; padding: 14px; }
+    .rd-st-hcv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rd-st-hcv svg { width: 34px; height: 34px; }
+    .rd-st-ht { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+    .rd-st-ht b { font-size: clamp(20px, 3.4vw, 30px); font-weight: 700; letter-spacing: -0.4px; color: var(--pd-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-st-ht > span:last-child { font-size: 13px; color: var(--pd-muted); }
+    .rd-st-stats { position: relative; flex: none; display: grid; grid-template-columns: repeat(2, minmax(96px, 1fr)); gap: 10px; }
+    .rd-st-s { border-radius: 12px; background: var(--rd-s2); border: 1px solid var(--pd-card-border); padding: 8px 12px; }
+    .rd-st-s small { display: block; font-size: 11px; font-weight: 600; color: var(--pd-muted); }
+    .rd-st-s b { font-size: 20px; font-weight: 800; color: var(--pd-text); font-variant-numeric: tabular-nums; }
+    .rd-st.is-playing .rd-st-row { flex: 0 0 auto; }
+    .rd-st.is-playing .rd-st-g { flex-direction: row; align-items: center; gap: 9px; width: 210px; border: 1px solid var(--pd-card-border); border-radius: 12px; padding: 6px 10px 6px 6px; }
+    .rd-st.is-playing .rd-st-cv { width: 30px; height: 44px; flex: none; border-radius: 6px; padding: 0; font-size: 0; aspect-ratio: auto; box-shadow: none; }
+    .rd-st.is-playing .rd-st-cv .rd-st-tag, .rd-st.is-playing .rd-st-cv .rd-st-play, .rd-st.is-playing .rd-st-cv .rd-st-bar { display: none; }
+    .rd-st-t { min-width: 0; display: flex; flex-direction: column; }
+    .rd-st-empty { color: var(--pd-muted); font-size: 14px; }
+    @media (orientation: portrait), (max-width: 640px) {
+      .rd-st-hero { flex-wrap: wrap; }
+      .rd-st-stats { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      /* em pé: as capas em grade de 3 colunas, rolando para baixo */
+      .rd-st-row { flex-wrap: wrap; align-content: flex-start; overflow-x: hidden; overflow-y: auto; }
+      .rd-st:not(.is-playing) .rd-st-g { width: calc((100% - 24px) / 3); }
+      .rd-st.is-playing .rd-st-g { width: 100%; }
+    }
+
     /* ---------- Mídia vira Spotify ---------- */
     .rd-sp #mediaApp { background: #1db954; color: #000; border-color: transparent; }
     .rd-sp .rd-pl { background: #1db954; color: #000; }
@@ -2395,6 +2443,26 @@
           <button type="button" class="rd-card rd-ab tactile" id="dcLeave" data-k="rec" onclick="appAct('discord', 'leave')"><span class="rd-ab-ic"><svg viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" y1="2" x2="2" y2="22"/></svg></span><b>Sair do canal</b><small></small></button>
         </div>
       </div>
+      <!-- Jogos no lugar dos atalhos: os jogos instalados no PC e, com um jogo aberto, "Jogando agora" -->
+      <div class="rd-app rd-st" id="deckSteam" style="display: none;">
+        <div class="rd-card rd-st-hero" id="stHero" hidden>
+          <div class="rd-ng-bg" id="stHeroBg"></div>
+          <div class="rd-st-hcv" id="stHeroCover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.97 8.6A2.5 2.5 0 0 0 6 19.5l2.5-2.5h7l2.5 2.5a2.5 2.5 0 0 0 4.27-2.31l-.97-8.6A4 4 0 0 0 17.32 5z"/></svg></div>
+          <div class="rd-st-ht">
+            <span class="rd-ng-lbl"><i></i>Jogando agora</span>
+            <b id="stHeroName">--</b>
+            <span id="stHeroSub"></span>
+          </div>
+          <div class="rd-st-stats">
+            <div class="rd-st-s"><small>GPU</small><b id="stGpu">--</b></div>
+            <div class="rd-st-s"><small>CPU</small><b id="stCpu">--</b></div>
+            <div class="rd-st-s"><small>Temp. GPU</small><b id="stTemp">--</b></div>
+            <div class="rd-st-s"><small>Ping</small><b id="stPing">--</b></div>
+          </div>
+        </div>
+        <div class="rd-lbl" id="stLbl">Seus jogos</div>
+        <div class="rd-st-row" id="stRow"></div>
+      </div>
     </div>
 
     <!-- TELA 3: MÍDIA -->
@@ -2774,7 +2842,8 @@
     // Touch swipe suave sem brigar com slider de volume ou listas roláveis
     let touchStartX = 0, touchStartY = 0, touchLock = false;
     window.addEventListener('touchstart', (e) => {
-      touchLock = !!e.target.closest('#volSlider');
+      const stRow = e.target.closest && e.target.closest('#stRow');
+      touchLock = !!e.target.closest('#volSlider') || !!(stRow && stRow.scrollWidth > stRow.clientWidth + 4);
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
@@ -3385,16 +3454,16 @@
       renderMediaQuick();
     }
 
-    // ---- Tela Atalhos vira OBS ou Discord (Studio › Apps e jogos › Telas do painel: display.deckScreen) ----
+    // ---- Tela Atalhos vira OBS, Discord ou Jogos (Studio › Apps e jogos › Telas do painel: display.deckScreen) ----
     // App fechado ou desconectado: os atalhos voltam, com um aviso no título. O botão no topo alterna app ↔ atalhos.
     let deckSubText = '';
-    let appView = 'deck';        // o que está na tela agora: deck, obs ou discord
+    let appView = 'deck';        // o que está na tela agora: deck, obs, discord ou games
     let appShowKeys = false;     // o usuário tocou em "Atalhos" para ver as teclas por um momento
     let appPollAt = 0;
-    const APP_NAMES = { obs: 'OBS', discord: 'Discord' };
+    const APP_NAMES = { obs: 'OBS', discord: 'Discord', games: 'Jogos' };
     function deckScreenPref() {
       const v = currentCfg && currentCfg.display && currentCfg.display.deckScreen;
-      return v === 'obs' || v === 'discord' ? v : 'deck';
+      return v === 'obs' || v === 'discord' || v === 'games' ? v : 'deck';
     }
     function setAppView(view, kind, note) {
       appView = view;
@@ -3404,6 +3473,8 @@
       if (grid) grid.style.display = view === 'deck' ? '' : 'none';
       if (obs) obs.style.display = view === 'obs' ? '' : 'none';
       if (dc) dc.style.display = view === 'discord' ? '' : 'none';
+      const st = document.getElementById('deckSteam');
+      if (st) st.style.display = view === 'games' ? '' : 'none';
       const title = document.getElementById('deckTitle');
       if (title) title.textContent = view === 'deck' ? 'Atalhos' : APP_NAMES[view];
       const sub = document.getElementById('deckSub');
@@ -3433,7 +3504,10 @@
       const onDeck = activeIds[cur] === 'deck';
       const now = Date.now();
       if (document.hidden || (!onDeck && now - appPollAt < 15000)) return;
+      // a lista de jogos muda devagar: com a tela aberta, a cada 5 s (um toque zera a espera)
+      if (kind === 'games' && appPollAt && now - appPollAt < 5000) return;
       appPollAt = now;
+      if (kind === 'games') { await pollSteamScreen(); return; }
       let d = null;
       try { const r = await fetch('/api/' + kind); d = r.ok ? await r.json() : null; } catch (_) {}
       if (deckScreenPref() !== kind) return;
@@ -3542,6 +3616,194 @@
         row.appendChild(av); row.appendChild(nm);
         box.appendChild(row);
       }
+    }
+    // ---- Jogos: os jogos instalados no PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net, Xbox), sem conta;
+    // o jogo aberto vem de /api/games/now ----
+    const GAME_SOURCES = { steam: 'Steam', epic: 'Epic', gog: 'GOG', ubisoft: 'Ubisoft', ea: 'EA', riot: 'Riot', battlenet: 'Battle.net', xbox: 'Xbox' };
+    let stNow = null, stGames = [], stSig = '', stHeroKey = null;
+    async function pollSteamScreen() {
+      let lib = null, now = null;
+      try {
+        const [a, b] = await Promise.all([fetch('/api/games/library'), fetch('/api/games/now')]);
+        lib = a.ok ? await a.json() : null;
+        now = b.ok ? await b.json() : null;
+      } catch (_) {}
+      if (deckScreenPref() !== 'games') return;
+      if (!lib || !lib.found) {
+        appShowKeys = false;
+        setAppView('deck', 'deck', lib ? T('Nenhum jogo encontrado neste PC · mostrando os atalhos') : T('Sem conexão com o computador'));
+        return;
+      }
+      if (appShowKeys) { setAppView('deck', 'games'); return; }
+      setAppView('games', 'games');
+      renderSteam(lib, now && now.playing ? now : null);
+    }
+    // capa de reserva: degradê com a cor tirada do nome, enquanto a capa da Steam não chega (ou se não houver)
+    function stColors(name) {
+      let h = 0;
+      for (const ch of String(name || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      const a = h % 360;
+      return [`hsl(${a} 55% 48%)`, `hsl(${(a + 40) % 360} 60% 18%)`];
+    }
+    function stAgo(sec) {
+      if (!sec) return T('nunca jogado');
+      const d = Math.floor((Date.now() / 1000 - sec) / 86400);
+      if (d < 1) return T('hoje');
+      if (d < 2) return T('ontem');
+      if (d < 7) return T('há {n} dias', { n: d });
+      if (d < 30) { const w = Math.floor(d / 7); return T(w === 1 ? 'há 1 semana' : 'há {n} semanas', { n: w }); }
+      if (d < 365) { const m = Math.floor(d / 30); return T(m === 1 ? 'há 1 mês' : 'há {n} meses', { n: m }); }
+      const y = Math.floor(d / 365);
+      return T(y === 1 ? 'há 1 ano' : 'há {n} anos', { n: y });
+    }
+    function stState(g) {
+      if (g.state === 'updating') return g.progress != null ? T('Atualizando · {p}%', { p: Math.round(g.progress * 100) }) : T('Atualizando');
+      if (g.state === 'paused') return T('Atualização pausada');
+      if (g.state === 'update') return T('Precisa atualizar');
+      return '';
+    }
+    function stCover(box, id, cls) {
+      authImageUrl('/api/games/cover?id=' + encodeURIComponent(id)).then((u) => {
+        if (!u || !box.isConnected) return;
+        const img = new Image();
+        img.alt = '';
+        if (cls) img.className = cls;
+        img.onload = () => { if (box.isConnected) box.appendChild(img); };
+        img.src = u;
+      }).catch(() => {});
+    }
+    function renderSteam(lib, now) {
+      const root = document.getElementById('deckSteam');
+      const playing = !!now;
+      root.classList.toggle('is-playing', playing);
+      // o jogo aberto não se repete na lista de baixo (Steam: mesmo app id; Epic/Xbox: mesmo nome)
+      const games = (lib.games || []).filter((g) => !(playing && (now.key === g.id.replace(':', '-') || (now.name && now.name === g.name))));
+      const canLaunch = !!(currentCfg && currentCfg.display && currentCfg.display.gamesLaunch);
+      const sub = document.getElementById('deckSub');
+      if (sub) sub.textContent = playing ? T('Jogando no PC')
+        : T((lib.games || []).length === 1 ? '{n} jogo instalado' : '{n} jogos instalados', { n: (lib.games || []).length }) + (canLaunch ? ' · ' + T('toque para jogar no PC') : '');
+      // "Jogando agora": capa grande, tempo de jogo e os números da telemetria (Steam, Epic ou Xbox)
+      const hero = document.getElementById('stHero');
+      hero.hidden = !playing;
+      if (playing) {
+        document.getElementById('stHeroName').textContent = now.name || (now.source === 'steam' ? 'Jogo da Steam' : 'Jogo');
+        stNow = now;
+        stHeroTick();
+        if (now.key !== stHeroKey) {
+          stHeroKey = now.key;
+          const cv = document.getElementById('stHeroCover');
+          const bg = document.getElementById('stHeroBg');
+          cv.querySelectorAll('img').forEach((i) => i.remove());
+          cv.querySelector('svg').style.display = '';
+          cv.classList.toggle('is-icon', now.source === 'epic' || (now.source === 'xbox' && now.coverShape === 'square'));
+          bg.style.backgroundImage = '';
+          const want = now.key;
+          if (now.cover) authImageUrl('/api/games/now/cover?k=' + encodeURIComponent(now.key)).then((u) => {
+            if (!u || stHeroKey !== want) return;
+            const img = new Image();
+            img.alt = '';
+            img.onload = () => { if (stHeroKey !== want) return; cv.querySelector('svg').style.display = 'none'; cv.appendChild(img); bg.style.backgroundImage = `url("${u}")`; };
+            img.src = u;
+          }).catch(() => {});
+        }
+      } else { stNow = null; stHeroKey = null; }
+      const lbl = document.getElementById('stLbl');
+      lbl.textContent = playing ? 'Continuar jogando' : 'Seus jogos';
+      const row = document.getElementById('stRow');
+      const list = playing ? games.slice(0, 6) : games;
+      lbl.style.display = list.length || !playing ? '' : 'none';
+      const sig = JSON.stringify([playing, canLaunch, list.map((g) => [g.id, g.lastPlayed, g.state, g.progress != null ? Math.round(g.progress * 100) : null])]);
+      if (sig !== stSig) {
+        stSig = sig;
+        row.textContent = '';
+        if (!list.length && !playing) {
+          const e = document.createElement('div');
+          e.className = 'rd-st-empty';
+          e.textContent = 'Nenhum jogo encontrado neste PC.';
+          row.appendChild(e);
+        }
+        list.forEach((g, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'rd-st-g tactile';
+          b.onclick = () => launchSteam(g);
+          const cv = document.createElement('div');
+          cv.className = 'rd-st-cv';
+          const [c1, c2] = stColors(g.name);
+          cv.style.setProperty('--c1', c1);
+          cv.style.setProperty('--c2', c2);
+          if (g.coverShape === 'icon') cv.classList.add('is-icon');
+          if (g.coverShape === 'wide') cv.classList.add('is-wide');
+          cv.appendChild(document.createTextNode(g.name || ''));
+          if (g.source !== 'steam') {
+            const src = document.createElement('span');
+            src.className = 'rd-st-src';
+            src.textContent = GAME_SOURCES[g.source] || g.source;
+            cv.appendChild(src);
+          }
+          const st = stState(g);
+          if (st) {
+            const tag = document.createElement('span');
+            tag.className = 'rd-st-tag';
+            tag.textContent = g.state === 'updating' ? T('Atualizando') : st;
+            cv.appendChild(tag);
+          }
+          if (g.state === 'updating' && g.progress != null) {
+            const bar = document.createElement('div');
+            bar.className = 'rd-st-bar';
+            const f = document.createElement('i');
+            f.style.width = Math.round(g.progress * 100) + '%';
+            bar.appendChild(f);
+            cv.appendChild(bar);
+          } else if (canLaunch && i === 0 && !playing && g.state === 'ready') {
+            const pl = document.createElement('span');
+            pl.className = 'rd-st-play';
+            pl.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+            cv.appendChild(pl);
+          }
+          if (g.cover) stCover(cv, g.id);
+          const t = document.createElement('div');
+          t.className = 'rd-st-t';
+          const p = document.createElement('p');
+          p.textContent = g.name || '';
+          const sm = document.createElement('small');
+          sm.textContent = st || (g.source === 'steam' ? stAgo(g.lastPlayed) : (GAME_SOURCES[g.source] || ''));
+          t.appendChild(p); t.appendChild(sm);
+          b.appendChild(cv); b.appendChild(t);
+          row.appendChild(b);
+        });
+      }
+      stFit();
+    }
+    // a capa ocupa a altura que sobra na tela (celular deitado ou em pé)
+    function stFit() {
+      const row = document.getElementById('stRow');
+      if (!row || document.getElementById('deckSteam').classList.contains('is-playing')) return;
+      const h = Math.max(96, Math.min(230, row.clientHeight - 50));
+      row.style.setProperty('--stH', h + 'px');
+    }
+    window.addEventListener('resize', stFit);
+    function stHeroTick() {
+      const el = document.getElementById('stHeroSub');
+      if (!el || !stNow) return;
+      const min = stNow.since ? Math.max(0, Math.floor((Date.now() - stNow.since) / 60000)) : 0;
+      const t = min < 1 ? T('agora') : min < 60 ? T('há {n} min', { n: min }) : T('há {h} h {m} min', { h: Math.floor(min / 60), m: String(min % 60).padStart(2, '0') });
+      el.textContent = t + ' · ' + (NG_SOURCES[stNow.source] || 'PC');
+    }
+    setInterval(stHeroTick, 30000);
+    async function launchSteam(g) {
+      haptic();
+      if (!(currentCfg && currentCfg.display && currentCfg.display.gamesLaunch)) { showToast(T('Para abrir jogos pelo celular, ligue a opção no Studio do PC')); return; }
+      if (g.state !== 'ready') { showToast(T('{name} está atualizando na Steam', { name: g.name })); return; }
+      showToast(T('Abrindo {name} no PC…', { name: g.name }));
+      try {
+        const r = await fetch('/api/games/launch?id=' + encodeURIComponent(g.id), { method: 'POST' });
+        if (!r.ok) {
+          const j = await r.json().catch(() => ({}));
+          showToast(j.code === 'off' ? T('Para abrir jogos pelo celular, ligue a opção no Studio do PC') : j.code === 'notinstalled' ? T('Esse jogo não está mais instalado') : T('O PC não conseguiu abrir o jogo'));
+        }
+      } catch (_) { showToast('Sem conexão com o computador'); }
+      appPollAt = 0;
     }
     async function appAct(kind, action, scene) {
       haptic();
@@ -4696,6 +4958,11 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         }
 
         document.getElementById('gPing').textContent = ms !== null ? `${ms} ms` : '--';
+        // os mesmos números no "Jogando agora" da tela Steam
+        document.getElementById('stGpu').textContent = gpu.util !== null && gpu.util !== undefined ? `${Math.round(gpu.util)}%` : '--';
+        document.getElementById('stCpu').textContent = cpuPct !== null ? `${cpuPct}%` : '--';
+        document.getElementById('stTemp').textContent = gpu.temp !== null && gpu.temp !== undefined ? `${Math.round(gpu.temp)}°C` : '--';
+        document.getElementById('stPing').textContent = ms !== null ? `${ms} ms` : '--';
         document.getElementById('gPingBar').style.width = ms !== null ? `${Math.min(100, ms)}%` : '0%';
         setHigh('cardGPing', ms !== null && ms >= 100);
         document.getElementById('gPingAvg').textContent = ping.avgMs !== undefined ? T('Média {ms} ms', { ms: Math.round(ping.avgMs) }) : '--';

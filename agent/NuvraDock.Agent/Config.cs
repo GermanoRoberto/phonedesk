@@ -248,9 +248,15 @@ public sealed class DisplayConfig
     /// <summary>false ("14:05", default), true ("2:05 PM") or "auto" (follow the phone).</summary>
     [JsonConverter(typeof(Hour12JsonConverter))]
     public string Hour12 { get; set; } = "false";
-    /// <summary>What the panel's Stream Deck screen shows: deck (the keys, default), obs or discord. Choosing obs or discord is
-    /// the user's consent for the panel to control that app (record, stream, mute…), like an OBS key or a Discord key is.</summary>
+    /// <summary>What the panel's Stream Deck screen shows: deck (the keys, default), obs, discord or steam. Choosing obs or discord is
+    /// the user's consent for the panel to control that app (record, stream, mute…), like an OBS key or a Discord key is.
+    /// games shows the games installed on the computer (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net, Xbox) and the game
+    /// being played; starting a game needs <see cref="GamesLaunch"/> too.</summary>
     public string DeckScreen { get; set; } = "deck";
+    /// <summary>With the Games screen chosen, tapping a game starts it on the computer. Off by default.</summary>
+    public bool GamesLaunch { get; set; }
+    /// <summary>Games outside Steam get their cover from the Steam store, looked up by the game's name. On by default.</summary>
+    public bool GamesCoverSearch { get; set; } = true;
     /// <summary>The Media screen turns into the Spotify screen while Spotify plays on the computer (no account needed).</summary>
     public bool SpotifyScreen { get; set; } = true;
     /// <summary>Return to the first page after this many idle seconds; 0 = never.</summary>
@@ -1054,7 +1060,7 @@ public sealed partial class ConfigStore(string path)
         c.Display.PageBar = c.Display.PageBar is "dots" or "auto" or "bar" or "hidden" ? c.Display.PageBar : "dots";
         c.Display.PageBarSide = c.Display.PageBarSide is "bottom" or "left" or "right" ? c.Display.PageBarSide : "bottom";
         c.Display.IdleReturnSec = Math.Clamp(c.Display.IdleReturnSec, 0, 3600);
-        if (c.Display.DeckScreen is not ("deck" or "obs" or "discord")) c.Display.DeckScreen = "deck";
+        if (c.Display.DeckScreen is not ("deck" or "obs" or "discord" or "games")) c.Display.DeckScreen = "deck";
         c.Display.IdleDimMin = Math.Clamp(c.Display.IdleDimMin, 0, 1440);
         c.Display.Wallpaper ??= new();
         c.Display.Wallpaper.Dim = Math.Clamp(c.Display.Wallpaper.Dim, 0, 90);

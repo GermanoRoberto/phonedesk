@@ -180,15 +180,28 @@ public sealed class SteamLibrary(ConfigStore config, ILogger<SteamLibrary> log)
     /// <summary>How many manifests were parsed (tests: an unchanged file is not read again).</summary>
     internal int ManifestReads { get; private set; }
 
-    public bool Wanted() => config.Get().Widgets(enabledPagesOnly: true).Any(w => w.Type == "steam-library");
+    public bool Wanted()
+    {
+        var cfg = config.Get();
+        return PanelScreen(cfg) || cfg.Widgets(enabledPagesOnly: true).Any(w => w.Type == "steam-library");
+    }
+
+    /// <summary>The panel's Stream Deck screen shows the Games screen (Studio › Apps e jogos › Telas do painel).</summary>
+    internal static bool PanelScreen(AgentConfig cfg) => cfg.Display?.DeckScreen == "games";
 
     /// <summary>
-    /// Starting games is opt-in per widget: <paramref name="widget"/> ("pageId/widgetId", or "pageId/stackId:cardId" for a
-    /// Smart Stack card) must be a Steam library widget on an enabled page this phone shows, with "Let the phone start
-    /// games" on. Another widget's option does not count.
+    /// Starting games is opt-in. From the panel's Games screen (no <paramref name="widget"/>): that screen must be the one
+    /// chosen and "Open games from the phone" on (<see cref="DisplayConfig.GamesLaunch"/>, off by default). From a widget:
+    /// <paramref name="widget"/> ("pageId/widgetId", or "pageId/stackId:cardId" for a Smart Stack card) must be a Steam
+    /// library widget on an enabled page this phone shows, with "Let the phone start games" on. Another widget's option
+    /// does not count.
     /// </summary>
-    public bool LaunchAllowed(string? deviceId, string? widget) =>
-        PanelWidgets.Find(config.Get(), deviceId, widget, "steam-library")?.Bool("allowLaunch") == true;
+    public bool LaunchAllowed(string? deviceId, string? widget)
+    {
+        var cfg = config.Get();
+        if (string.IsNullOrEmpty(widget)) return PanelScreen(cfg) && cfg.Display.GamesLaunch;
+        return PanelWidgets.Find(cfg, deviceId, widget, "steam-library")?.Bool("allowLaunch") == true;
+    }
 
     /// <summary>The library for the phone: installed games and the one being played.</summary>
     public SteamLibraryView View()
@@ -247,6 +260,7 @@ public sealed class SteamLibrary(ConfigStore config, ILogger<SteamLibrary> log)
     public sealed record LaunchError(string Code, string Error);
 
     private static readonly LaunchError Off = new("off", "Turn on \"Let the phone start games\" in this Steam library widget's settings");
+    private static readonly LaunchError OffScreen = new("off", "Turn on \"Open games from the phone\" in the Studio (Apps and games)");
 
     /// <summary>
     /// Starts an installed game through Steam for the asking <paramref name="widget"/> (see <see cref="LaunchAllowed"/>);
@@ -254,13 +268,14 @@ public sealed class SteamLibrary(ConfigStore config, ILogger<SteamLibrary> log)
     /// </summary>
     public LaunchError? Launch(string? deviceId, string? widget, string? id)
     {
-        if (!LaunchAllowed(deviceId, widget)) return Off;
+        var off = string.IsNullOrEmpty(widget) ? OffScreen : Off;
+        if (!LaunchAllowed(deviceId, widget)) return off;
         if (!IsAppId(id)) return new("notinstalled", "That game is not installed");
         if (Root() is null) return new("nosteam", "Steam was not found on this computer");
         // the installed list read right now (unchanged files come from the cache), not a list the phone saw a while ago
         if (Rescan(LaunchWaitMs, force: true) is not { } games) return new("failed", "The Steam library is still being read");
         // the option can be turned off while this waited for the files (a slow drive): decide with the settings of now
-        if (!LaunchAllowed(deviceId, widget)) return Off;
+        if (!LaunchAllowed(deviceId, widget)) return off;
         var game = games.FirstOrDefault(g => g.Id == id);
         if (game is null) return new("notinstalled", "That game is not installed");
         // the URL is built from the manifest's own number, so no text from the request reaches the URL handler
