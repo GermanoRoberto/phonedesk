@@ -1204,9 +1204,13 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
             <option value="deck">Os atalhos (padrão)</option>
             <option value="obs">OBS: gravar, transmitir, microfone e cenas</option>
             <option value="discord">Discord: canal de voz, mudo e ensurdecer</option>
+            <option value="games">Jogos: os jogos instalados no PC e o que está sendo jogado</option>
           </select>
           <small class="hint">Com OBS ou Discord, essa tela vira a do app e o celular pode controlá-lo. Se o app estiver fechado, os atalhos voltam a aparecer. O OBS e o Discord precisam estar conectados abaixo.</small>
+          <small class="hint">Com Jogos, a tela mostra os jogos instalados neste PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net e Xbox) e, com um jogo aberto, o tempo de jogo, GPU, CPU e ping. Não precisa conectar conta.</small>
         </div>
+        <label class="check"><input type="checkbox" data-bind="display.gamesLaunch"> <span>Abrir jogos pelo celular: tocar num jogo da tela Jogos abre o jogo neste PC</span></label>
+        <label class="check"><input type="checkbox" data-bind="display.gamesCoverSearch"> <span>Buscar na loja da Steam a capa dos jogos de outros launchers (só o nome do jogo é enviado; a capa fica guardada neste PC)</span></label>
         <label class="check"><input type="checkbox" data-bind="display.spotifyScreen"> <span>Mídia vira a tela do Spotify quando ele toca no PC (sem conectar a conta; conectada, mostra também a fila)</span></label>
       </div>
       <div class="card"><div id="appsHost"></div></div>
@@ -4567,7 +4571,7 @@ function fillDefaults() {
   cfg.pages = fitPages(cfg.pages); cfg.shortcuts ??= []; cfg.rules ??= []; cfg.display ??= {}; cfg.display.wallpaper ??= { dim: 45, blur: 0 }; cfg.night = { enabled: true, start: '00:30', end: '07:30', brightness: 0.02, ...cfg.night }; cfg.weather ??= {}; cfg.weather.unit ??= 'celsius'; cfg.weather.model ??= ''; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.lan ??= { enabled: false, port: 8766 }; cfg.updates ??= { auto: false, repo: 'GermanoRoberto/phonedesk' }; cfg.claude ??= { phoneApprovals: true, timeoutSec: 90, onlyWhenAway: false, shareSessionTitles: false, shareConversation: false, watchWsl: false }; cfg.opencode ??= { phoneApprovals: false, timeoutSec: 90, onlyWhenAway: false, alwaysCountdownSec: 10, watchWsl: false, shareSessionTitles: false, sessions: false };
   cfg.codexBar ??= { providers: ['claude', 'codex', 'antigravity'], rotate: true, pageSize: 2, rotateInterval: 8 };
   for (const [k, v] of Object.entries({ language: 'auto', hour12: false, idleReturnSec: 90, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30, keepAwake: true, openOnConnect: true,
-    showSeconds: true, vibrate: true, finishToast: true, finishSound: false, finishSoundVolume: 70, volumeKeys: true, volumeKeysMode: 'pages', deckScreen: 'deck', spotifyScreen: true, artTint: true, nightWhenUnreachable: true, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', theme: 'standby-oled', accent: '#2dd4bf', vibrant: false, liteMode: 'auto' })) cfg.display[k] ??= v;
+    showSeconds: true, vibrate: true, finishToast: true, finishSound: false, finishSoundVolume: 70, volumeKeys: true, volumeKeysMode: 'pages', deckScreen: 'deck', gamesLaunch: false, gamesCoverSearch: true, spotifyScreen: true, artTint: true, nightWhenUnreachable: true, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', theme: 'standby-oled', accent: '#2dd4bf', vibrant: false, liteMode: 'auto' })) cfg.display[k] ??= v;
   const legacyTheme = { default: 'standby-oled', amoled: 'standby-oled', midnight: 'cobalt-desk', graphite: 'carbon-pro', warm: 'amber-night' };
   if (legacyTheme[cfg.display.theme]) cfg.display.theme = legacyTheme[cfg.display.theme];
   cfg.display.savedThemes ??= [];

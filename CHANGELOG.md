@@ -12,6 +12,10 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
   - **OBS:** Gravar, Transmitir, Pausar e Microfone, acesos conforme o estado e com o tempo de gravação ou de live, além das cenas em botões.
   - **Discord:** quem está no canal (quem fala acende; quanto menos gente, maior o avatar), o servidor no topo, Mudo, Ensurdecer e Sair do canal.
   - **App fechado:** os atalhos voltam com um aviso, e um botão no topo alterna entre o app e os atalhos.
+- **Tela Jogos:** a tela Atalhos também pode virar Jogos, com os jogos instalados no PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net e Xbox). Não precisa conectar conta.
+  - **Capas:** as da Steam vêm do próprio PC. Para os outros launchers, o Nuvra procura a capa pelo nome do jogo na loja da Steam e guarda no PC; sem capa, aparece o ícone do jogo. Dá para desligar a busca no Studio.
+  - **Jogando agora:** com um jogo aberto, a tela mostra a capa grande, o tempo de jogo e GPU, CPU, temperatura e ping, e os outros jogos ficam numa faixa embaixo.
+  - **Abrir jogos pelo celular:** fica desligado por padrão. Ligado em Studio › Apps e jogos, tocar num jogo abre ele no PC pelo launcher dele.
 - **Apps e jogos no Studio:** o Nuvra encontra OBS, Steam, Spotify, Discord e Plex no PC e põe teclas prontas no Stream Deck. Os textos dizem o que funciona sem conectar e o que a conexão acrescenta. Criar o app do Discord é grátis; cada pessoa cria o seu porque o Discord só libera esse controle para o dono do app e os testadores dele.
 - **Conectar sem cabo com código de 6 dígitos:** no Android 11 ou mais novo, use Depuração por Wi-Fi › Parear com código. O Nuvra acha o celular e a porta na rede sozinho.
 - **Otimizar celular para painel:** desativa, de forma reversível, uma lista curta de apps de fábrica de propaganda, telemetria ou sem uso num painel. Nada é apagado, e Desfazer tudo liga os apps de volta.

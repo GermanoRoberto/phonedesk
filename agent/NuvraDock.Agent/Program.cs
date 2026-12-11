@@ -126,6 +126,7 @@ AddMonitor<DiscordMonitor>(builder.Services);
 AddMonitor<SteamMonitor>(builder.Services);
 builder.Services.AddSingleton<SteamLibrary>();
 builder.Services.AddSingleton<GameNow>();
+builder.Services.AddSingleton<GameLibrary>();
 builder.Services.AddSingleton<WeatherService>();
 builder.Services.AddSingleton(sp => new LyricsService(sp.GetRequiredService<ConfigStore>(), sp.GetRequiredService<ILogger<LyricsService>>()));
 AddMonitor<BatteryMonitor>(builder.Services);
@@ -1364,6 +1365,19 @@ app.MapGet("/api/games/now/cover", (GameNow games, HttpResponse res) =>
     res.Headers.CacheControl = "private, max-age=300";
     return Results.File(cover.Bytes, cover.Type);
 });
+// The panel's Games screen: every game installed on this computer (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net, Xbox),
+// its picture, and starting one (only with "Open games from the phone" on). Read only while that screen is chosen.
+app.MapGet("/api/games/library", (GameLibrary games) => Results.Json(games.View()));
+app.MapGet("/api/games/cover", (string? id, GameLibrary games, HttpResponse res) =>
+{
+    if (games.Cover(id) is not { } cover) return Results.NotFound();
+    res.Headers.CacheControl = "private, max-age=3600";
+    return Results.File(cover.Bytes, cover.Type);
+});
+app.MapPost("/api/games/launch", (string? id, HttpRequest req, GameLibrary games) =>
+    games.Launch(req.Headers["X-PhoneBox-Device"].ToString(), id) is { } refused
+        ? Results.BadRequest(new { error = refused.Error, code = refused.Code })
+        : Results.Ok(new { ok = true }));
 // The installed games (id and name) for the widget's favorites picker in settings. Not in Lan.cs: the computer only.
 app.MapGet("/api/steam/games", (SteamLibrary library) => Results.Json(library.Installed()));
 // A cover from Steam's appcache/librarycache, for an installed app id only (SteamLibrary.FindCover checks the path).

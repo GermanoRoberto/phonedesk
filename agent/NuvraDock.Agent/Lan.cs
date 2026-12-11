@@ -101,15 +101,17 @@ public static class Lan
         || IsAppScreen(path);
 
     /// <summary>
-    /// The Spotify, OBS and Discord screens (Media turns into Spotify; the Stream Deck screen may be OBS or Discord):
-    /// their state and only their own buttons. Chat, screen share and the other widget APIs stay local-only.
+    /// The Spotify, OBS, Discord and Games screens (Media turns into Spotify; the Stream Deck screen may be OBS, Discord or
+    /// Games): their state and only their own buttons. Chat, screen share, Steam friends and the other widget APIs stay
+    /// local-only. A game starts only with "Open games from the phone" on (<see cref="GameLibrary.Launch"/>).
     /// </summary>
     public static bool IsAppScreen(PathString path) =>
         path == "/api/controls/spotify/state" || path.StartsWithSegments("/api/controls/spotify/action")
         || path == "/api/obs" || path == "/api/obs/record" || path == "/api/obs/stream" || path == "/api/obs/pause"
         || path == "/api/obs/mic" || path == "/api/obs/scene"
         || path == "/api/discord" || path == "/api/discord/img" || path == "/api/discord/mute"
-        || path == "/api/discord/deafen" || path == "/api/discord/leave";
+        || path == "/api/discord/deafen" || path == "/api/discord/leave"
+        || path == "/api/games/library" || path == "/api/games/cover" || path == "/api/games/launch";
 
     /// <summary>
     /// The one Wi-Fi path that needs no key: a phone pairing without USB trades a one-time code for it (see
