@@ -74,7 +74,7 @@
  "agenda.title": "Agenda y noticias",
  "agenda.text": "Tus citas en una línea de tiempo y los titulares de tus fuentes.",
  "standby.alt": "Pantalla StandBy oscura con reloj",
- "standby.text": "Por la noche, o con el PC apagado si activas la opción en el Studio, se convierte en un reloj oscuro y discreto.",
+ "standby.text": "De noche, o cuando el PC está apagado, se convierte en un reloj oscuro y discreto.",
  "how.kicker": "Cómo funciona",
  "how.title": "De cero a panel <strong>en tres pasos.</strong>",
  "how.lead": "Sin registros y sin configurar servidores. En el móvil, solo hay que activar la depuración USB una vez.",
@@ -145,7 +145,7 @@
  "faq.q3": "¿Tiene que estar siempre con el cable?",
  "faq.a3": "No. Después de la primera conexión puedes usarlo por el wifi de casa o por Tailscale. Con el cable, además, el móvil se va cargando.",
  "faq.q4": "¿Y cuando el ordenador está apagado?",
- "faq.a4": "Si activas la opción en el Studio (General › “Mostrar el StandBy puro cuando el ordenador esté apagado o no accesible”), el móvil pasa al StandBy: un reloj oscuro, con brillo bajo, pensado para la noche y para pantallas OLED.",
+ "faq.a4": "El teléfono entra en StandBy solo: un reloj oscuro, con brillo bajo, pensado para la noche y las pantallas OLED. Se puede desactivar en el Studio (General).",
  "faq.q5": "¿Funciona con iPhone o iPad?",
  "faq.a5": "Todavía no, pero está en desarrollo: estamos preparando una forma de usar iPhones y iPads antiguos como panel, directamente desde el navegador. Por ahora la app del móvil es solo para Android. El ordenador puede ser Windows, macOS o Linux.",
  "faq.q6": "¿De verdad es gratis? ¿Dónde está el truco?",
@@ -170,6 +170,23 @@
  "js.copyFail": "Selecciona y copia",
  "js.downloadFor": "Descargar gratis para {os}",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Pantalla Juegos: los juegos instalados en el PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net y Xbox) con portada, y lo que estás jugando con GPU, CPU y ping.",
+    "La pantalla Multimedia se convierte en la de Spotify cuando suena en el PC, sin conectar la cuenta.",
+    "La pantalla Atajos puede convertirse en la de OBS (grabar, transmitir, escenas) o la de Discord (canal de voz, silencio).",
+    "Conectar sin cable con un código de 6 dígitos (Android 11 o superior).",
+    "Optimizar el teléfono para el panel: desactiva apps de fábrica con publicidad, de forma reversible.",
+    "Panel del teléfono en 21 idiomas y Studio reorganizado."
+   ],
+   "fixed": [
+    "El StandBy con el PC apagado ahora viene activado.",
+    "El Wi-Fi se reconecta tras reiniciar el PC, aunque el teléfono cambie de IP, y Nuvra arranca con Windows desde la primera vez.",
+    "Nuvra ya no se cierra solo tras días encendido, y el panel se vuelve a abrir si Android cierra la app.",
+    "El clima ya no marca lluvia con sol, y el 8 del reloj Contorno quedó limpio.",
+    "Seguridad: el Studio pide su clave y el token de la app está protegido. Actualiza el agente y la app juntos."
+   ]
+  },
   "1.1.0": {
    "new": [
     "La pantalla Juego muestra el juego abierto en el PC: portada, nombre, tienda y cuánto tiempo llevas jugando. Funciona con Steam, Epic Games y Xbox / Game Pass, sin cuenta y sin internet.",

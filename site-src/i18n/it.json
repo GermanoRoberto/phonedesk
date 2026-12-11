@@ -74,7 +74,7 @@
  "agenda.title": "Agenda e notizie",
  "agenda.text": "I tuoi impegni su una linea del tempo e i titoli dei tuoi feed.",
  "standby.alt": "Schermata StandBy scura con orologio",
- "standby.text": "Di notte, o a PC spento se attivi l’opzione nello Studio, diventa un orologio scuro e discreto.",
+ "standby.text": "Di notte, o quando il PC è spento, diventa un orologio scuro e discreto.",
  "how.kicker": "Come funziona",
  "how.title": "Da zero al pannello <strong>in tre passi.</strong>",
  "how.lead": "Nessuna registrazione e nessun server da configurare. Sul telefono basta attivare il debug USB una volta.",
@@ -145,7 +145,7 @@
  "faq.q3": "Deve restare collegato al cavo?",
  "faq.a3": "No. Dopo il primo collegamento puoi usarlo con il Wi-Fi di casa o con Tailscale. Con il cavo, in più, il telefono resta in carica.",
  "faq.q4": "E quando il computer è spento?",
- "faq.a4": "Se attivi l’opzione nello Studio (Generale › “Mostra lo StandBy puro quando il computer è spento o non raggiungibile”), il telefono passa allo StandBy: un orologio scuro, a bassa luminosità, pensato per la notte e per gli schermi OLED.",
+ "faq.a4": "Il telefono entra da solo in StandBy: un orologio scuro, a bassa luminosità, pensato per la notte e gli schermi OLED. Si può disattivare nello Studio (Generale).",
  "faq.q5": "Funziona con iPhone o iPad?",
  "faq.a5": "Non ancora, ma è in sviluppo: stiamo preparando un modo per usare iPhone e iPad datati come pannello, direttamente dal browser. Per ora l’app per il telefono è solo per Android. Il computer può essere Windows, macOS o Linux.",
  "faq.q6": "È davvero gratis? Dov’è il trucco?",
@@ -170,6 +170,23 @@
  "js.copyFail": "Seleziona e copia",
  "js.downloadFor": "Scarica gratis per {os}",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Schermata Giochi: i giochi installati sul PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net e Xbox) con copertina, e la partita in corso con GPU, CPU e ping.",
+    "La schermata Media diventa quella di Spotify quando suona sul PC, senza collegare l'account.",
+    "La schermata Scorciatoie può diventare quella di OBS (registra, trasmetti, scene) o di Discord (canale vocale, muto).",
+    "Connessione senza cavo con un codice di 6 cifre (Android 11 o successivo).",
+    "Ottimizza il telefono per il pannello: disattiva le app pubblicitarie di fabbrica, in modo reversibile.",
+    "Pannello del telefono in 21 lingue e Studio riorganizzato."
+   ],
+   "fixed": [
+    "Lo StandBy con il PC spento ora è attivo di default.",
+    "Il Wi-Fi si riconnette dopo il riavvio del PC, anche se il telefono ha cambiato IP, e Nuvra parte con Windows fin dalla prima volta.",
+    "Nuvra non si chiude più da solo dopo giorni, e il pannello si riapre se Android chiude l'app.",
+    "Il meteo non segna più pioggia col sole, e l'8 dell'orologio Contorno è pulito.",
+    "Sicurezza: lo Studio chiede la sua chiave e il token dell'app è protetto. Aggiorna agente e app insieme."
+   ]
+  },
   "1.1.0": {
    "new": [
     "La schermata Gioco mostra il gioco aperto sul PC: copertina, nome, store e da quanto tempo stai giocando. Funziona con Steam, Epic Games e Xbox / Game Pass, senza account e senza Internet.",

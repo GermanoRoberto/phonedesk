@@ -74,7 +74,7 @@
  "agenda.title": "Agenda et actualités",
  "agenda.text": "Vos rendez-vous sur une frise chronologique et les titres de vos flux.",
  "standby.alt": "Écran StandBy sombre avec horloge",
- "standby.text": "La nuit, ou PC éteint si vous activez l’option dans le Studio, il devient une horloge sombre et discrète.",
+ "standby.text": "La nuit, ou quand le PC est éteint, il devient une horloge sombre et discrète.",
  "how.kicker": "Comment ça marche",
  "how.title": "De zéro à l’écran de bureau <strong>en trois étapes.</strong>",
  "how.lead": "Sans inscription et sans serveur à configurer. Sur le téléphone, il suffit d’activer le débogage USB une fois.",
@@ -145,7 +145,7 @@
  "faq.q3": "Faut-il rester branché ?",
  "faq.a3": "Non. Après la première connexion, vous pouvez passer par le Wi-Fi de la maison ou par Tailscale. Sur câble, le téléphone reste en charge.",
  "faq.q4": "Et quand l’ordinateur est éteint ?",
- "faq.a4": "Si vous activez l’option dans le Studio (Général › « Afficher le StandBy pur quand l’ordinateur est éteint ou injoignable »), le téléphone passe en StandBy : une horloge sombre, à faible luminosité, pensée pour la nuit et pour les écrans OLED.",
+ "faq.a4": "Le téléphone passe seul en StandBy : une horloge sombre et tamisée, pensée pour la nuit et les écrans OLED. Désactivable dans le Studio (Général).",
  "faq.q5": "Ça marche avec un iPhone ou un iPad ?",
  "faq.a5": "Pas encore, mais c’est en développement : nous préparons un moyen d’utiliser d’anciens iPhone et iPad comme écran de bureau, directement depuis le navigateur. Pour l’instant, l’appli du téléphone est réservée à Android. L’ordinateur peut être sous Windows, macOS ou Linux.",
  "faq.q6": "C’est vraiment gratuit ? Où est le piège ?",
@@ -170,6 +170,23 @@
  "js.copyFail": "Sélectionnez et copiez",
  "js.downloadFor": "Télécharger gratuitement pour {os}",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Écran Jeux : les jeux installés sur le PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net et Xbox) avec jaquette, et le jeu en cours avec GPU, CPU et ping.",
+    "L'écran Médias devient l'écran Spotify quand il joue sur le PC, sans connecter de compte.",
+    "L'écran Raccourcis peut devenir l'écran OBS (enregistrer, diffuser, scènes) ou Discord (salon vocal, muet).",
+    "Connexion sans câble avec un code à 6 chiffres (Android 11 ou plus récent).",
+    "Optimiser le téléphone pour le panneau : désactive les applis publicitaires d'usine, de façon réversible.",
+    "Panneau du téléphone en 21 langues et Studio réorganisé."
+   ],
+   "fixed": [
+    "Le StandBy avec le PC éteint est maintenant activé par défaut.",
+    "Le Wi-Fi se reconnecte après un redémarrage du PC, même si le téléphone a changé d'IP, et Nuvra démarre avec Windows dès la première fois.",
+    "Nuvra ne se ferme plus tout seul après des jours, et le panneau se rouvre si Android ferme l'appli.",
+    "La météo n'affiche plus de pluie sous le soleil, et le 8 de l'horloge Contour est propre.",
+    "Sécurité : le Studio demande sa clé et le jeton de l'appli est protégé. Mettez à jour l'agent et l'appli ensemble."
+   ]
+  },
   "1.1.0": {
    "new": [
     "L’écran Jeu affiche le jeu ouvert sur le PC : jaquette, nom, boutique et depuis combien de temps vous jouez. Fonctionne avec Steam, Epic Games et Xbox / Game Pass, sans compte et sans Internet.",

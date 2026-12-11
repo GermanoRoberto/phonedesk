@@ -74,7 +74,7 @@
  "agenda.title": "Agenda e notícias",
  "agenda.text": "Seus compromissos numa linha do tempo e as manchetes dos seus feeds.",
  "standby.alt": "Tela StandBy escura com relógio",
- "standby.text": "À noite, ou com o PC desligado se você ligar a opção no Studio, vira um relógio escuro e discreto.",
+ "standby.text": "À noite, ou quando o PC está desligado, vira um relógio escuro e discreto.",
  "how.kicker": "Como funciona",
  "how.title": "Do zero ao painel <strong>em três passos.</strong>",
  "how.lead": "Sem cadastro e sem configurar servidor. No celular, só ligar a depuração USB uma vez.",
@@ -146,7 +146,7 @@
  "faq.q3": "Precisa ficar no cabo?",
  "faq.a3": "Não. Depois da primeira conexão, você pode usar pelo Wi-Fi da sua casa ou pelo Tailscale. No cabo, o celular ainda fica carregando.",
  "faq.q4": "E quando o computador está desligado?",
- "faq.a4": "Se você ligar a opção no Studio (Geral › “Mostrar o StandBy Puro quando o computador estiver desligado”), o celular entra no StandBy: um relógio escuro, com brilho baixo, próprio para a noite e para telas OLED.",
+ "faq.a4": "O celular entra no StandBy sozinho: um relógio escuro, com brilho baixo, próprio para a noite e para telas OLED. Dá para desligar no Studio (Geral).",
  "faq.q5": "Funciona com iPhone ou iPad?",
  "faq.a5": "Ainda não, mas está em desenvolvimento: estamos preparando uma forma de usar iPhones e iPads antigos como painel, direto pelo navegador. Por enquanto o app do celular é só para Android. O computador pode ser Windows, macOS ou Linux.",
  "faq.q6": "É grátis mesmo? Qual é o truque?",
@@ -171,6 +171,23 @@
  "js.copyFail": "Selecione e copie",
  "js.downloadFor": "Baixar grátis para {os}",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Tela Jogos: os jogos instalados no PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net e Xbox) com capa, e o que você está jogando com GPU, CPU e ping.",
+    "A tela Mídia vira a tela do Spotify quando ele toca no PC, sem precisar conectar a conta.",
+    "A tela Atalhos pode virar a tela do OBS (gravar, transmitir, cenas) ou do Discord (canal de voz, mudo).",
+    "Conectar sem cabo com um código de 6 dígitos (Android 11 ou mais novo).",
+    "Otimizar celular para painel: desliga apps de fábrica de propaganda, de forma reversível.",
+    "Painel do celular em 21 idiomas e Studio reorganizado."
+   ],
+   "fixed": [
+    "O StandBy com o PC desligado agora vem ligado.",
+    "O Wi-Fi reconecta depois de reiniciar o PC, mesmo se o celular mudou de IP, e o Nuvra inicia com o Windows desde a primeira vez.",
+    "O Nuvra não fecha mais sozinho depois de dias ligado, e o painel reabre se o Android fechar o app.",
+    "O clima não marca mais chuva com sol, e o 8 do relógio Contorno ficou limpo.",
+    "Segurança: o Studio pede a chave e o token do app fica protegido. Atualize o agente e o app juntos."
+   ]
+  },
   "1.1.0": {
    "new": [
     "Tela Jogo mostra o jogo aberto no PC: capa, nome, loja e há quanto tempo você está jogando. Funciona com Steam, Epic Games e Xbox / Game Pass, sem conta e sem internet.",

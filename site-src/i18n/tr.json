@@ -74,7 +74,7 @@
  "agenda.title": "Takvim ve haberler",
  "agenda.text": "Etkinlikleriniz bir zaman çizelgesinde, akışlarınızdaki manşetler yanında.",
  "standby.alt": "Saatli karanlık StandBy ekranı",
- "standby.text": "Geceleri, ya da Studio'da seçeneği açarsanız PC kapalıyken, karanlık ve sade bir saate dönüşür.",
+ "standby.text": "Geceleri ya da PC kapalıyken karanlık, sade bir saate dönüşür.",
  "how.kicker": "Nasıl çalışır",
  "how.title": "Sıfırdan panele <strong>üç adımda.</strong>",
  "how.lead": "Kayıt yok, sunucu kurmak yok. Telefonda yalnızca bir kez USB hata ayıklamayı açmanız yeterli.",
@@ -145,7 +145,7 @@
  "faq.q3": "Hep kabloda mı kalması gerekiyor?",
  "faq.a3": "Hayır. İlk bağlantıdan sonra evdeki Wi-Fi'ınız ya da Tailscale ile kullanabilirsiniz. Kablodayken telefon bir yandan şarj da olur.",
  "faq.q4": "Peki bilgisayar kapalıyken?",
- "faq.a4": "Studio'da seçeneği açarsanız (Genel › “Bilgisayar kapalıyken veya ulaşılamadığında Saf StandBy'ı göster”), telefon StandBy'a geçer: gece için ve OLED ekranlar için tasarlanmış, düşük parlaklıkta karanlık bir saat.",
+ "faq.a4": "Telefon kendiliğinden StandBy'a geçer: gece ve OLED ekranlar için karanlık, kısık bir saat. Studio'dan (Genel) kapatılabilir.",
  "faq.q5": "iPhone veya iPad ile çalışıyor mu?",
  "faq.a5": "Henüz değil, ama geliştiriliyor: eski iPhone ve iPad'leri doğrudan tarayıcıdan panel olarak kullanmanın bir yolunu hazırlıyoruz. Şimdilik telefon uygulaması yalnızca Android için. Bilgisayar Windows, macOS veya Linux olabilir.",
  "faq.q6": "Gerçekten ücretsiz mi? İşin püf noktası ne?",
@@ -170,6 +170,23 @@
  "js.copyFail": "Seçip kopyalayın",
  "js.downloadFor": "{os} için ücretsiz indir",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Oyunlar ekranı: PC'de yüklü oyunlar (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net ve Xbox) kapaklarıyla, ve oynadığınız oyun GPU, CPU ve ping ile.",
+    "Medya ekranı, Spotify PC'de çaldığında hesap bağlamadan Spotify ekranına dönüşür.",
+    "Kısayollar ekranı OBS (kayıt, yayın, sahneler) veya Discord (ses kanalı, sessiz) ekranına dönüşebilir.",
+    "6 haneli kodla kablosuz bağlanma (Android 11 veya üstü).",
+    "Telefonu panel için optimize et: fabrika reklam uygulamalarını geri alınabilir şekilde kapatır.",
+    "21 dilde telefon paneli ve yeniden düzenlenmiş Studio."
+   ],
+   "fixed": [
+    "PC kapalıyken StandBy artık varsayılan olarak açık.",
+    "Wi-Fi, telefonun IP'si değişse bile PC yeniden başladıktan sonra tekrar bağlanır ve Nuvra ilk seferden itibaren Windows ile başlar.",
+    "Nuvra günler sonra artık kendiliğinden kapanmıyor ve Android uygulamayı kapatırsa panel yeniden açılıyor.",
+    "Hava durumu güneşte artık yağmur göstermiyor ve Kontur saatindeki 8 temiz.",
+    "Güvenlik: Studio anahtarını istiyor ve uygulama belirteci korunuyor. Ajanı ve uygulamayı birlikte güncelleyin."
+   ]
+  },
   "1.1.0": {
    "new": [
     "Oyun ekranı PC'de açık olan oyunu gösterir: kapak, ad, mağaza ve ne kadar süredir oynadığınız. Steam, Epic Games ve Xbox / Game Pass ile hesapsız ve internetsiz çalışır.",
