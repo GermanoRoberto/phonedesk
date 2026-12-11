@@ -27,6 +27,11 @@ if (!firstInstance)
     return;
 }
 
+// An exception nobody caught ends the process: leave the reason in agent.log first, or a crash after days of running
+// shows up only as an agent that is gone.
+AppDomain.CurrentDomain.UnhandledException += (_, e) => CrashLog.Write("unhandled exception, the agent stops", e.ExceptionObject);
+TaskScheduler.UnobservedTaskException += (_, e) => { CrashLog.Write("unobserved task exception (ignored)", e.Exception); e.SetObserved(); };
+
 if (!args.Contains("--config")) AppPaths.EnsureConfig();
 // absolute from here on: a bare file name ("--config profile.json") has no folder, and the files kept next to the
 // config (the Spotify login, backups) need one
@@ -71,6 +76,9 @@ builder.WebHost.ConfigureKestrel(k =>
     // Wi-Fi / Tailscale: HTTPS with a pinned self-signed certificate, token required (see Lan.cs).
     if (lanCert is not null) k.Listen(IPAddress.Any, lanCfg.Port, l => l.UseHttps(lanCert));
 });
+// A monitor that fails (a disk gone mid-read, a network adapter that vanished) stops only itself and is logged, instead
+// of the default StopHost, which closed the whole agent without a word after days of running.
+builder.Services.Configure<HostOptions>(o => o.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore);
 builder.Logging.ClearProviders();
 builder.Logging.AddFilter("Microsoft", LogLevel.Warning);
 builder.Logging.AddProvider(new FileLoggerProvider());

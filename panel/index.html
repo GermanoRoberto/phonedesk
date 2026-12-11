@@ -1935,6 +1935,23 @@
     html[data-glass="1"] .rd-home[data-layout="glass-card"] .rd-gl, html[data-glass="1"] .rd-home[data-layout="minimal-corner"] .rd-gl { background: transparent; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
     html[data-glass="1"] .pager { background: rgba(255, 255, 255, 0.14) !important; border-color: rgba(255, 255, 255, 0.3) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
     html.rd-lite[data-glass="1"] .rd-gl, html.rd-lite[data-glass="1"] .rd-card, html.rd-lite[data-glass="1"] .rd-key { background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)), var(--pd-card-bg); }
+    /* Papel de parede com tema escuro: a foto pode ter partes claras (um rosto, o céu) atrás do texto branco. Os cartões
+       ganham um vidro fumê que segura o contraste, e o que fica fora de cartão (relógio, data, conexão) uma sombra. */
+    html[data-wall="1"][data-light="0"] .rd-home .rd-gl,
+    html[data-wall="1"][data-light="0"] .rd-home .rd-alert,
+    html[data-wall="1"][data-light="0"] .rd-home[data-layout="glass-card"] .rd-home-wrap::before { background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)), rgba(8, 10, 16, 0.6) !important; border-color: rgba(255, 255, 255, 0.2) !important; backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+    html.rd-lite[data-wall="1"][data-light="0"] .rd-home .rd-gl,
+    html.rd-lite[data-wall="1"][data-light="0"] .rd-home .rd-alert { background: rgba(8, 10, 16, 0.72) !important; }
+    /* layouts sem cartão (canto minimalista) e o painel de vidro: o texto fica direto sobre a foto, então ganha sombra */
+    html[data-wall="1"][data-light="0"] .rd-home[data-layout="minimal-corner"] .rd-gl { background: transparent !important; border-color: transparent !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    html[data-wall="1"][data-light="0"] .rd-home[data-layout="glass-card"] .rd-gl { background: transparent !important; border-color: transparent !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    html[data-wall="1"][data-light="0"] .rd-home .rd-k,
+    html[data-wall="1"][data-light="0"] .rd-home .rd-s,
+    html[data-wall="1"][data-light="0"] .rd-home .rd-date,
+    html[data-wall="1"][data-light="0"] .rd-home #wCity { color: color-mix(in srgb, var(--pd-muted) 55%, #ffffff); } /* a cor do tema, mais clara (WebView antigo ignora e fica como antes) */
+    html[data-wall="1"][data-light="0"] .rd-home .rd-clockcol,
+    html[data-wall="1"][data-light="0"] .rd-home .rd-bar-home,
+    html[data-wall="1"][data-light="0"] .rd-home[data-layout="minimal-corner"] .rd-gl { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 14px rgba(0, 0, 0, 0.45)); }
 
     /* ---------- Atalhos ---------- */
     .rd-deck { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; min-height: 0; align-content: stretch; }
@@ -3759,6 +3776,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       r.classList.toggle('rd-lite', liteModeOn(d));
       r.style.setProperty('--rd-ck-w', String((THEME_IDENTITY[mapped] && THEME_IDENTITY[mapped].w) || 300));
       r.dataset.light = light ? '1' : '0';
+      r.dataset.wall = wallpaperRev ? '1' : '0';
       r.style.setProperty('--pd-bg', bg);
       r.style.setProperty('--pd-bg-solid', pal.bgStart || (light ? '#f1f5f9' : '#000000'));
       r.style.setProperty('--pd-text', pal.text || (light ? '#0f172a' : '#ffffff'));

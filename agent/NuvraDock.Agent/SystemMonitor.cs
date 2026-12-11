@@ -55,7 +55,14 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
         while (!ct.IsCancellationRequested)
         {
             await Task.Delay(1000, ct);
+            // One bad reading (a drive that went away between the check and the read, a network adapter that vanished)
+            // skips this second; it must not end the loop, or the PC meters would freeze for good.
+            try { Sample(); }
+            catch (Exception ex) when (ex is not OperationCanceledException) { log.LogDebug("system sample: {Msg}", ex.Message); }
+        }
 
+        void Sample()
+        {
             var (idle1, total1) = CpuTimes();
             var total = total1 - total0;
             double? cpu = total > 0 ? Math.Clamp(100.0 * (total - (idle1 - idle0)) / total, 0, 100) : null;
@@ -67,7 +74,11 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
             var (down, up) = NetworkRates(net0, net1, secs);
             (net0, t0) = (net1, t1);
 
-            if (tick++ % 15 == 0) _disks = ReadDisks();
+            if (tick++ % 15 == 0)
+            {
+                try { _disks = ReadDisks(); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { log.LogDebug("disks: {Msg}", ex.Message); } // keeps the last list
+            }
 
             var (memUsed, memTotal) = Memory();
             const double Gb = 1024d * 1024 * 1024;
@@ -396,12 +407,15 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
     private static Dictionary<string, (long Rx, long Tx)> NetBytes(IReadOnlyList<string> chosen)
     {
         var counters = new Dictionary<string, (long Rx, long Tx)>();
-        foreach (var ni in NetworkInterface.GetAllNetworkInterfaces())
+        NetworkInterface[] all;
+        try { all = NetworkInterface.GetAllNetworkInterfaces(); }
+        catch (NetworkInformationException) { return counters; } // adapters changing (sleep, Wi-Fi reconnect): no rate this second
+        foreach (var ni in all)
         {
-            if (ni.OperationalStatus != OperationalStatus.Up) continue;
-            if (!Counted(ni.Name, ni.Description, ni.NetworkInterfaceType, chosen)) continue;
             try
             {
+                if (ni.OperationalStatus != OperationalStatus.Up) continue;
+                if (!Counted(ni.Name, ni.Description, ni.NetworkInterfaceType, chosen)) continue;
                 var s = ni.GetIPStatistics();
                 counters[ni.Id] = (s.BytesReceived, s.BytesSent);
             }
