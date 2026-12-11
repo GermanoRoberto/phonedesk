@@ -74,7 +74,7 @@
  "agenda.title": "Kalender und News",
  "agenda.text": "Deine Termine auf einer Zeitleiste und die Schlagzeilen deiner Feeds.",
  "standby.alt": "Dunkler StandBy-Bildschirm mit Uhr",
- "standby.text": "Nachts, oder bei ausgeschaltetem PC, wenn du die Option im Studio aktivierst, wird es zur dunklen, dezenten Uhr.",
+ "standby.text": "Nachts oder wenn der PC aus ist, wird es zu einer dunklen, dezenten Uhr.",
  "how.kicker": "So funktioniert’s",
  "how.title": "Vom Nichts zum Panel <strong>in drei Schritten.</strong>",
  "how.lead": "Keine Registrierung, kein Server zum Einrichten. Auf dem Handy nur einmal das USB-Debugging einschalten.",
@@ -145,7 +145,7 @@
  "faq.q3": "Muss es am Kabel bleiben?",
  "faq.a3": "Nein. Nach der ersten Verbindung kannst du es über dein WLAN zu Hause oder über Tailscale nutzen. Am Kabel wird das Handy nebenbei geladen.",
  "faq.q4": "Und wenn der Computer aus ist?",
- "faq.a4": "Wenn du im Studio die Option aktivierst (Allgemein › „Reines StandBy zeigen, wenn der Computer aus oder nicht erreichbar ist“), wechselt das Handy in den StandBy: eine dunkle, gedimmte Uhr, gemacht für die Nacht und für OLED-Displays.",
+ "faq.a4": "Das Handy wechselt von selbst in den StandBy: eine dunkle, gedimmte Uhr für die Nacht und OLED-Bildschirme. Abschaltbar im Studio (Allgemein).",
  "faq.q5": "Funktioniert es mit iPhone oder iPad?",
  "faq.a5": "Noch nicht, aber es ist in Entwicklung: Wir arbeiten an einer Möglichkeit, ältere iPhones und iPads direkt über den Browser als Panel zu nutzen. Bis dahin gibt es die Handy-App nur für Android. Der Computer kann Windows, macOS oder Linux haben.",
  "faq.q6": "Ist das wirklich kostenlos? Wo ist der Haken?",
@@ -170,6 +170,23 @@
  "js.copyFail": "Markieren und kopieren",
  "js.downloadFor": "Kostenlos für {os} herunterladen",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Spiele-Bildschirm: die auf dem PC installierten Spiele (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net und Xbox) mit Cover und das laufende Spiel mit GPU, CPU und Ping.",
+    "Der Medien-Bildschirm wird zum Spotify-Bildschirm, wenn Spotify am PC läuft, ohne Konto.",
+    "Der Tasten-Bildschirm kann zum OBS-Bildschirm (aufnehmen, streamen, Szenen) oder Discord-Bildschirm (Sprachkanal, stumm) werden.",
+    "Ohne Kabel verbinden mit einem 6-stelligen Code (Android 11 oder neuer).",
+    "Handy für das Panel optimieren: schaltet Werbe-Apps ab Werk ab, rückgängig machbar.",
+    "Handy-Panel in 21 Sprachen und neu geordnetes Studio."
+   ],
+   "fixed": [
+    "StandBy bei ausgeschaltetem PC ist jetzt standardmäßig an.",
+    "WLAN verbindet sich nach einem PC-Neustart wieder, auch wenn das Handy eine neue IP hat, und Nuvra startet ab dem ersten Mal mit Windows.",
+    "Nuvra schließt sich nach Tagen nicht mehr von selbst, und das Panel öffnet sich wieder, wenn Android die App schließt.",
+    "Das Wetter zeigt bei Sonne keinen Regen mehr, und die 8 der Umriss-Uhr ist sauber.",
+    "Sicherheit: Das Studio verlangt seinen Schlüssel und das App-Token ist geschützt. Agent und App zusammen aktualisieren."
+   ]
+  },
   "1.1.0": {
    "new": [
     "Der Spiel-Bildschirm zeigt das Spiel, das gerade am PC läuft: Cover, Name, Store und wie lange du schon spielst. Funktioniert mit Steam, Epic Games und Xbox / Game Pass, ohne Konto und ohne Internet.",

@@ -74,7 +74,7 @@
  "agenda.title": "Lịch và tin tức",
  "agenda.text": "Lịch hẹn của bạn trên dòng thời gian và tiêu đề tin từ các nguồn bạn theo dõi.",
  "standby.alt": "Màn hình StandBy tối với đồng hồ",
- "standby.text": "Vào ban đêm, hoặc khi PC tắt nếu bạn bật tùy chọn trong Studio, nó trở thành một chiếc đồng hồ tối màu, kín đáo.",
+ "standby.text": "Vào ban đêm, hoặc khi PC tắt, nó trở thành chiếc đồng hồ tối và kín đáo.",
  "how.kicker": "Cách hoạt động",
  "how.title": "Từ con số không đến bảng điều khiển <strong>trong ba bước.</strong>",
  "how.lead": "Không đăng ký, không cấu hình máy chủ. Trên điện thoại, chỉ cần bật gỡ lỗi USB một lần.",
@@ -145,7 +145,7 @@
  "faq.q3": "Có phải cắm cáp suốt không?",
  "faq.a3": "Không. Sau lần kết nối đầu tiên, bạn có thể dùng qua Wi-Fi ở nhà hoặc Tailscale. Khi cắm cáp, điện thoại còn được sạc luôn.",
  "faq.q4": "Còn khi máy tính tắt thì sao?",
- "faq.a4": "Nếu bạn bật tùy chọn trong Studio (Chung › “Hiện StandBy Thuần khi máy tính tắt hoặc không kết nối được”), điện thoại sẽ chuyển sang StandBy: một chiếc đồng hồ tối, độ sáng thấp, dành cho ban đêm và màn hình OLED.",
+ "faq.a4": "Điện thoại tự vào StandBy: đồng hồ tối, độ sáng thấp, dành cho ban đêm và màn hình OLED. Có thể tắt trong Studio (Chung).",
  "faq.q5": "Có dùng được với iPhone hoặc iPad không?",
  "faq.a5": "Chưa, nhưng đang được phát triển: chúng tôi đang chuẩn bị cách dùng iPhone và iPad đời cũ làm bảng điều khiển, ngay trên trình duyệt. Hiện ứng dụng điện thoại chỉ dành cho Android. Máy tính có thể chạy Windows, macOS hoặc Linux.",
  "faq.q6": "Miễn phí thật à? Có vấn đề gì không?",
@@ -170,6 +170,23 @@
  "js.copyFail": "Hãy chọn rồi sao chép",
  "js.downloadFor": "Tải miễn phí cho {os}",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Màn hình Game: các game đã cài trên PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net và Xbox) kèm ảnh bìa, và game đang chơi kèm GPU, CPU và ping.",
+    "Màn hình Media chuyển thành màn hình Spotify khi Spotify phát trên PC, không cần kết nối tài khoản.",
+    "Màn hình Phím tắt có thể thành màn hình OBS (ghi, phát trực tiếp, cảnh) hoặc Discord (kênh thoại, tắt tiếng).",
+    "Kết nối không dây bằng mã 6 chữ số (Android 11 trở lên).",
+    "Tối ưu điện thoại cho bảng điều khiển: tắt ứng dụng quảng cáo cài sẵn, có thể hoàn tác.",
+    "Bảng điều khiển điện thoại bằng 21 ngôn ngữ và Studio được sắp xếp lại."
+   ],
+   "fixed": [
+    "StandBy khi tắt PC nay được bật sẵn.",
+    "Wi-Fi kết nối lại sau khi khởi động lại PC, kể cả khi điện thoại đổi IP, và Nuvra khởi động cùng Windows ngay từ lần đầu.",
+    "Nuvra không còn tự đóng sau nhiều ngày, và bảng điều khiển mở lại nếu Android đóng ứng dụng.",
+    "Thời tiết không còn báo mưa khi trời nắng, và số 8 trên đồng hồ Viền đã gọn.",
+    "Bảo mật: Studio yêu cầu khóa và token ứng dụng được bảo vệ. Hãy cập nhật agent và ứng dụng cùng lúc."
+   ]
+  },
   "1.1.0": {
    "new": [
     "Màn hình Trò chơi hiển thị game đang mở trên PC: ảnh bìa, tên, cửa hàng và bạn đã chơi được bao lâu. Hoạt động với Steam, Epic Games và Xbox / Game Pass, không cần tài khoản và không cần internet.",

@@ -4,7 +4,7 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
-## [Não lançado]
+## [1.2.0] — 2026-12-11
 
 ### Novidades
 - **Mídia vira a tela do Spotify:** quando o Spotify toca no PC, a tela Mídia ganha o visual dele (capa, controles e barra em verde). Não precisa conectar a conta, porque o Windows informa qual app está tocando. Com a conta conectada no Studio, aparece também a fila "A seguir", e tocar numa faixa faz ela tocar. Dá para desligar em Studio › Apps e jogos › Telas do painel.
@@ -30,6 +30,8 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 - **Clima marcava "Pancadas de chuva" com sol:** a condição atual vinha da previsão da hora seguinte. Agora só mostra chuva quando está chovendo de fato.
 - **Painel avisa quando o PC cai:** em vez de "PC conectado" com ponto vermelho, aparece "PC desconectado".
 - **Nome antigo:** a bandeja, as mensagens e o Studio mostram só "Nuvra Dock".
+- **Nuvra fechando sozinho depois de dias ligado:** um erro num serviço não derruba mais o agente, o log é rotacionado, a conexão ADB continua tentando, e o painel reabre se o Android fechar o app (no máximo 3 vezes por hora).
+- **Contraste com papel de parede:** os temas escuros ficam legíveis em cima de papéis de parede claros.
 
 ### Design
 - **Movimento:** as trocas de tela, de estado e os toques seguem os tempos e as curvas do DESIGN.md, e respeitam a opção de reduzir movimento do sistema.

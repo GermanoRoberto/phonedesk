@@ -74,7 +74,7 @@
  "agenda.title": "Agenda en nieuws",
  "agenda.text": "Je afspraken op een tijdlijn en de koppen uit je feeds.",
  "standby.alt": "Donker StandBy-scherm met klok",
- "standby.text": "'s Nachts, of met de pc uit als je de optie in de Studio aanzet, wordt het een donkere, rustige klok.",
+ "standby.text": "'s Nachts, of als de pc uit staat, wordt het een donkere, rustige klok.",
  "how.kicker": "Zo werkt het",
  "how.title": "Van niets naar paneel <strong>in drie stappen.</strong>",
  "how.lead": "Geen registratie en geen server om in te stellen. Op de telefoon zet je één keer USB-foutopsporing aan.",
@@ -145,7 +145,7 @@
  "faq.q3": "Moet hij aan de kabel blijven?",
  "faq.a3": "Nee. Na de eerste verbinding kun je hem via je wifi thuis of via Tailscale gebruiken. Aan de kabel blijft de telefoon ook nog opgeladen.",
  "faq.q4": "En als de computer uit staat?",
- "faq.a4": "Als je in de Studio de optie aanzet (Algemeen › ‘Puur StandBy tonen als de computer uit of onbereikbaar is’), gaat de telefoon naar StandBy: een donkere, gedimde klok, gemaakt voor de nacht en voor OLED-schermen.",
+ "faq.a4": "De telefoon gaat vanzelf naar StandBy: een donkere, gedimde klok voor de nacht en OLED-schermen. Uit te zetten in de Studio (Algemeen).",
  "faq.q5": "Werkt het met een iPhone of iPad?",
  "faq.a5": "Nog niet, maar het is in ontwikkeling: we werken aan een manier om oudere iPhones en iPads als paneel te gebruiken, gewoon via de browser. Voorlopig is de telefoonapp alleen voor Android. De computer kan Windows, macOS of Linux zijn.",
  "faq.q6": "Is het echt gratis? Wat is het addertje?",
@@ -170,6 +170,23 @@
  "js.copyFail": "Selecteer en kopieer",
  "js.downloadFor": "Gratis downloaden voor {os}",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Games-scherm: de games op de pc (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net en Xbox) met cover, en wat je speelt met GPU, CPU en ping.",
+    "Het Media-scherm wordt het Spotify-scherm als Spotify op de pc speelt, zonder account.",
+    "Het Snelkoppelingen-scherm kan het OBS-scherm (opnemen, streamen, scènes) of het Discord-scherm (spraakkanaal, dempen) worden.",
+    "Zonder kabel verbinden met een 6-cijferige code (Android 11 of nieuwer).",
+    "Telefoon optimaliseren voor het paneel: zet fabrieksapps met reclame uit, omkeerbaar.",
+    "Telefoonpaneel in 21 talen en een opnieuw ingedeelde Studio."
+   ],
+   "fixed": [
+    "StandBy met de pc uit staat nu standaard aan.",
+    "Wifi verbindt opnieuw na een herstart van de pc, ook als de telefoon een ander IP kreeg, en Nuvra start vanaf de eerste keer met Windows.",
+    "Nuvra sluit niet meer vanzelf na dagen, en het paneel gaat weer open als Android de app sluit.",
+    "Het weer toont geen regen meer bij zon, en de 8 van de Contour-klok is schoon.",
+    "Beveiliging: de Studio vraagt om zijn sleutel en het app-token is beschermd. Werk agent en app samen bij."
+   ]
+  },
   "1.1.0": {
    "new": [
     "Het Game-scherm toont de game die op de pc openstaat: hoes, naam, winkel en hoe lang je al speelt. Werkt met Steam, Epic Games en Xbox / Game Pass, zonder account en zonder internet.",

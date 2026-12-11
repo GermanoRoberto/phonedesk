@@ -74,7 +74,7 @@
  "agenda.title": "Kalender dan berita",
  "agenda.text": "Acara Anda di linimasa dan judul berita dari feed Anda.",
  "standby.alt": "Layar StandBy gelap dengan jam",
- "standby.text": "Di malam hari, atau saat PC mati jika opsinya diaktifkan di Studio, ia berubah menjadi jam gelap yang tenang.",
+ "standby.text": "Di malam hari, atau saat PC mati, berubah menjadi jam gelap yang tenang.",
  "how.kicker": "Cara kerja",
  "how.title": "Dari nol menjadi panel <strong>dalam tiga langkah.</strong>",
  "how.lead": "Tanpa daftar dan tanpa mengatur server. Di ponsel, cukup aktifkan debugging USB sekali saja.",
@@ -145,7 +145,7 @@
  "faq.q3": "Apakah harus selalu tercolok kabel?",
  "faq.a3": "Tidak. Setelah koneksi pertama, Anda bisa memakainya lewat Wi-Fi rumah atau Tailscale. Kalau tercolok kabel, ponsel sekalian terisi daya.",
  "faq.q4": "Bagaimana kalau komputernya mati?",
- "faq.a4": "Jika Anda mengaktifkan opsinya di Studio (Umum › “Tampilkan StandBy Murni saat komputer mati atau tidak terjangkau”), ponsel beralih ke StandBy: jam gelap dengan kecerahan rendah, dibuat untuk malam hari dan layar OLED.",
+ "faq.a4": "Ponsel masuk ke StandBy sendiri: jam gelap dengan kecerahan rendah, cocok untuk malam dan layar OLED. Bisa dimatikan di Studio (Umum).",
  "faq.q5": "Apakah bisa dipakai di iPhone atau iPad?",
  "faq.a5": "Belum, tapi sedang dikembangkan: kami sedang menyiapkan cara memakai iPhone dan iPad lama sebagai panel, langsung lewat browser. Untuk saat ini aplikasi ponselnya hanya untuk Android. Komputernya bisa Windows, macOS, atau Linux.",
  "faq.q6": "Benar-benar gratis? Apa jebakannya?",
@@ -170,6 +170,23 @@
  "js.copyFail": "Pilih lalu salin",
  "js.downloadFor": "Unduh gratis untuk {os}",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Layar Game: game yang terpasang di PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net, dan Xbox) dengan sampul, serta game yang sedang dimainkan dengan GPU, CPU, dan ping.",
+    "Layar Media berubah menjadi layar Spotify saat Spotify diputar di PC, tanpa menghubungkan akun.",
+    "Layar Pintasan bisa menjadi layar OBS (rekam, siaran, adegan) atau Discord (saluran suara, bisu).",
+    "Sambungkan tanpa kabel dengan kode 6 digit (Android 11 atau lebih baru).",
+    "Optimalkan ponsel untuk panel: mematikan aplikasi iklan bawaan pabrik, bisa dikembalikan.",
+    "Panel ponsel dalam 21 bahasa dan Studio yang ditata ulang."
+   ],
+   "fixed": [
+    "StandBy saat PC mati kini aktif secara bawaan.",
+    "Wi-Fi tersambung lagi setelah PC dinyalakan ulang, meski IP ponsel berubah, dan Nuvra berjalan bersama Windows sejak pertama kali.",
+    "Nuvra tidak lagi tertutup sendiri setelah berhari-hari, dan panel terbuka lagi jika Android menutup aplikasi.",
+    "Cuaca tidak lagi menampilkan hujan saat cerah, dan angka 8 di jam Garis Tepi sudah bersih.",
+    "Keamanan: Studio meminta kuncinya dan token aplikasi terlindungi. Perbarui agen dan aplikasi bersamaan."
+   ]
+  },
   "1.1.0": {
    "new": [
     "Layar Game menampilkan game yang sedang terbuka di PC: sampul, nama, toko, dan sudah berapa lama Anda bermain. Bekerja dengan Steam, Epic Games, dan Xbox / Game Pass, tanpa akun dan tanpa internet.",

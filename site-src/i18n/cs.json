@@ -74,7 +74,7 @@
  "agenda.title": "Kalendář a zprávy",
  "agenda.text": "Vaše události na časové ose a titulky z vašich kanálů.",
  "standby.alt": "Tmavá obrazovka StandBy s hodinami",
- "standby.text": "V noci, nebo při vypnutém počítači, pokud si tu možnost zapnete ve Studiu, se z něj stanou tmavé, nenápadné hodiny.",
+ "standby.text": "V noci nebo když je PC vypnutý, se z něj stanou tmavé, nenápadné hodiny.",
  "how.kicker": "Jak to funguje",
  "how.title": "Od nuly k panelu <strong>ve třech krocích.</strong>",
  "how.lead": "Bez registrace a bez nastavování serveru. V telefonu stačí jednou zapnout ladění USB.",
@@ -145,7 +145,7 @@
  "faq.q3": "Musí být pořád na kabelu?",
  "faq.a3": "Ne. Po prvním připojení ho můžete používat přes domácí Wi-Fi nebo Tailscale. Na kabelu se telefon navíc nabíjí.",
  "faq.q4": "A když je počítač vypnutý?",
- "faq.a4": "Pokud ve Studiu zapnete možnost (Obecné › „Zobrazit Čistý StandBy, když je počítač vypnutý nebo nedostupný“), přejde telefon do režimu StandBy: tmavé hodiny se sníženým jasem, určené na noc a pro displeje OLED.",
+ "faq.a4": "Telefon sám přejde do StandBy: tmavé ztlumené hodiny pro noc a OLED displeje. Vypnout jde ve Studiu (Obecné).",
  "faq.q5": "Funguje to s iPhonem nebo iPadem?",
  "faq.a5": "Zatím ne, ale je to ve vývoji: připravujeme způsob, jak používat starší iPhony a iPady jako panel přímo z prohlížeče. Zatím je aplikace pro telefon jen pro Android. Počítač může mít Windows, macOS nebo Linux.",
  "faq.q6": "Je to opravdu zdarma? Kde je háček?",
@@ -170,6 +170,23 @@
  "js.copyFail": "Označte a zkopírujte",
  "js.downloadFor": "Stáhnout zdarma pro {os}",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Obrazovka Hry: hry nainstalované na PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net a Xbox) s obaly a právě hraná hra s GPU, CPU a pingem.",
+    "Obrazovka Média se změní na obrazovku Spotify, když hraje na PC, bez připojení účtu.",
+    "Obrazovka Zkratky se může změnit na obrazovku OBS (nahrávání, vysílání, scény) nebo Discordu (hlasový kanál, ztlumení).",
+    "Připojení bez kabelu šestimístným kódem (Android 11 nebo novější).",
+    "Optimalizace telefonu pro panel: vypne tovární aplikace s reklamou, vratně.",
+    "Panel telefonu v 21 jazycích a přeuspořádané Studio."
+   ],
+   "fixed": [
+    "StandBy při vypnutém PC je nyní ve výchozím stavu zapnutý.",
+    "Wi-Fi se po restartu PC znovu připojí, i když telefon změnil IP, a Nuvra se spouští s Windows už od prvního spuštění.",
+    "Nuvra se už po dnech sama nezavírá a panel se znovu otevře, když Android aplikaci zavře.",
+    "Počasí už neukazuje déšť za slunce a osmička v hodinách Obrys je čistá.",
+    "Zabezpečení: Studio vyžaduje svůj klíč a token aplikace je chráněný. Aktualizujte agenta i aplikaci zároveň."
+   ]
+  },
   "1.1.0": {
    "new": [
     "Obrazovka Hra ukazuje hru spuštěnou na počítači: obal, název, obchod a jak dlouho už hrajete. Funguje se Steamem, Epic Games a Xbox / Game Pass, bez účtu a bez internetu.",

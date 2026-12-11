@@ -74,7 +74,7 @@
  "agenda.title": "Calendar and news",
  "agenda.text": "Your events on a timeline and headlines from your feeds.",
  "standby.alt": "Dark StandBy screen with clock",
- "standby.text": "At night, or when the PC is off if you turn the option on in the Studio, it becomes a dark, quiet clock.",
+ "standby.text": "At night, or when the PC is off, it becomes a dark, quiet clock.",
  "how.kicker": "How it works",
  "how.title": "From zero to panel <strong>in three steps.</strong>",
  "how.lead": "No sign-up and no server to configure. On the phone, just turn on USB debugging once.",
@@ -145,7 +145,7 @@
  "faq.q3": "Does it need to stay plugged in?",
  "faq.a3": "No. After the first connection you can use your home Wi-Fi or Tailscale. On the cable, the phone stays charged too.",
  "faq.q4": "What happens when the computer is off?",
- "faq.a4": "If you turn the option on in the Studio (General › “Show StandBy when the computer is off or unreachable”), the phone switches to StandBy: a dark, dimmed clock made for nighttime and OLED screens.",
+ "faq.a4": "The phone switches to StandBy on its own: a dark, dimmed clock made for nighttime and OLED screens. You can turn it off in the Studio (General).",
  "faq.q5": "Does it work with iPhone or iPad?",
  "faq.a5": "Not yet, but it's in development: we're working on a way to use older iPhones and iPads as a panel, right from the browser. For now the phone app is Android only. The computer can run Windows, macOS or Linux.",
  "faq.q6": "Is it really free? What is the catch?",
@@ -170,6 +170,23 @@
  "js.copyFail": "Select and copy",
  "js.downloadFor": "Free download for {os}",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "Games screen: the games installed on the PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net and Xbox) with covers, plus what you're playing with GPU, CPU and ping.",
+    "The Media screen turns into the Spotify screen when it plays on the PC, no account needed.",
+    "The Shortcuts screen can become the OBS screen (record, stream, scenes) or the Discord screen (voice channel, mute).",
+    "Connect without a cable using a 6-digit code (Android 11 or newer).",
+    "Optimize phone for the panel: turns off factory ad apps, reversibly.",
+    "Phone panel in 21 languages and a reorganized Studio."
+   ],
+   "fixed": [
+    "StandBy with the PC off is now on by default.",
+    "Wi-Fi reconnects after restarting the PC, even if the phone changed IP, and Nuvra starts with Windows from the first run.",
+    "Nuvra no longer closes by itself after days running, and the panel reopens if Android closes the app.",
+    "Weather no longer shows rain in sunshine, and the 8 in the Outline clock is clean.",
+    "Security: the Studio asks for its key and the app token is protected. Update the agent and the app together."
+   ]
+  },
   "1.1.0": {
    "new": [
     "Game screen shows the game running on your PC: cover, name, store and how long you have been playing. Works with Steam, Epic Games and Xbox / Game Pass, no account and no internet needed.",

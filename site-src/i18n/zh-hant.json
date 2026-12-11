@@ -74,7 +74,7 @@
  "agenda.title": "行程和新聞",
  "agenda.text": "你的行程排成時間線，訂閱源的新聞標題也一併顯示。",
  "standby.alt": "顯示時鐘的深色 StandBy 畫面",
- "standby.text": "到了晚上，或在 Studio 中開啟選項後電腦關機時，它會變成一塊低調的深色時鐘。",
+ "standby.text": "夜裡或電腦關機時，它會變成昏暗低調的時鐘。",
  "how.kicker": "使用方法",
  "how.title": "從零到面板，<strong>只需三步。</strong>",
  "how.lead": "無需註冊，無需配置伺服器。手機上只要開啟一次 USB 除錯。",
@@ -145,7 +145,7 @@
  "faq.q3": "必須一直插著傳輸線嗎？",
  "faq.a3": "不用。第一次連線後，就可以透過家裡的 Wi-Fi 或 Tailscale 使用。插著傳輸線時，手機還能順便充電。",
  "faq.q4": "電腦關機時會怎樣？",
- "faq.a4": "如果你在 Studio 中開啟該選項（一般 ›「電腦關閉或無法連線時顯示純淨 StandBy」），手機會進入 StandBy：一塊低亮度的深色時鐘，專為夜間和 OLED 螢幕設計。",
+ "faq.a4": "手機會自動進入 StandBy：適合夜間和 OLED 螢幕的昏暗低亮度時鐘。可在 Studio（一般）中關閉。",
  "faq.q5": "支援 iPhone 或 iPad 嗎？",
  "faq.a5": "暫時不支援，但正在開發中：我們正在準備一種方式，讓舊款 iPhone 和 iPad 直接透過瀏覽器當作面板使用。目前手機 App僅支援 Android。電腦可以是 Windows、macOS 或 Linux。",
  "faq.q6": "真的免費嗎？有什麼陷阱？",
@@ -170,6 +170,23 @@
  "js.copyFail": "請選中後複製",
  "js.downloadFor": "免費下載 {os} 版",
  "releases": {
+  "1.2.0": {
+   "new": [
+    "遊戲畫面：顯示電腦上安裝的遊戲（Steam、Epic、GOG、Ubisoft、EA、Riot、Battle.net 和 Xbox）及封面，以及正在玩的遊戲和 GPU、CPU、延遲。",
+    "電腦上播放 Spotify 時，媒體畫面會變成 Spotify 畫面，不需連結帳號。",
+    "快捷鍵畫面可以變成 OBS 畫面（錄影、直播、場景）或 Discord 畫面（語音頻道、靜音）。",
+    "用 6 位數代碼無線連線（Android 11 以上）。",
+    "為面板最佳化手機：可復原地關閉原廠廣告 App。",
+    "手機面板支援 21 種語言，Studio 重新整理。"
+   ],
+   "fixed": [
+    "電腦關機時的 StandBy 現在預設開啟。",
+    "電腦重新開機後，即使手機 IP 改變，Wi-Fi 也會重新連線；Nuvra 從第一次起就隨 Windows 啟動。",
+    "Nuvra 執行數天後不再自行關閉；Android 關閉 App 時面板會重新開啟。",
+    "天氣不再在晴天顯示下雨，輪廓時鐘裡的 8 也乾淨了。",
+    "安全性：Studio 需要金鑰，App 權杖受到保護。請同時更新代理程式和 App。"
+   ]
+  },
   "1.1.0": {
    "new": [
     "遊戲畫面會顯示電腦上正在執行的遊戲：封面、名稱、商店，以及你已經玩了多久。支援 Steam、Epic Games 和 Xbox / Game Pass，無需帳號，也無需聯網。",
