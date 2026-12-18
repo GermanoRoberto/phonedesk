@@ -333,3 +333,29 @@ footer a:hover { color: var(--text); }
 .rel-tech { margin-top: 40px; color: var(--muted); }
 .rel-tech a { color: var(--accent); }
 @media (max-width: 760px) { .rel-cols { grid-template-columns: 1fr; } .rel-head time { margin-inline-start: 0; width: 100%; } }
+
+/* Abas de apps (estilo aba de navegador): Nuvra Dock | Tiggo Notch */
+.apps { display: flex; align-items: flex-end; align-self: stretch; gap: 2px; margin-inline-end: -8px; }
+.app-tab {
+  position: relative; display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 18px 0 12px; margin-bottom: -1px;
+  text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; color: var(--muted);
+  border: 1px solid transparent; border-bottom: 0; border-radius: 14px 14px 0 0; transition: background .2s ease, color .2s ease;
+}
+.app-tab img { width: 22px; height: 22px; border-radius: 6px; }
+.app-tab:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.app-tab[aria-current="page"] { color: var(--text); background: var(--bg); border-color: var(--line); z-index: 1; }
+.app-tab[aria-current="page"]::after { content: ""; position: absolute; left: 16px; right: 16px; top: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
+@media (max-width: 560px) { .app-tab { padding: 0 10px; } .app-tab span { font-size: 14px; } .top .wrap { gap: 12px; } .top-actions .btn-sm { display: none; } }
+
+/* Página do Tiggo Notch: cores do app (preto + laranja) */
+.tiggo {
+  --bg: #050506; --bg-2: #0d0d10; --card: #111215; --line: rgba(255, 255, 255, .08);
+  --text: #f3f3f5; --muted: #9a9ca4; --accent: #ffa94d; --accent-2: #ff8a3d; --accent-ink: #1a1003; color-scheme: dark;
+}
+.tiggo .hero { background: radial-gradient(70% 80% at 85% 10%, rgba(255, 169, 77, .16), transparent 60%), radial-gradient(60% 70% at 0% 0%, rgba(120, 80, 170, .18), transparent 60%); }
+.tiggo .shot, .tiggo .studio-shot { background: #000; border-color: rgba(255, 169, 77, .18); }
+.tiggo .stats { background: #0a0a0c; }
+.tiggo .final { background: radial-gradient(50% 80% at 50% 100%, rgba(255, 169, 77, .14), transparent 70%); }
+.top { background: color-mix(in srgb, var(--bg-2) 94%, transparent); }
+.app-tab:not([aria-current="page"]) { background: color-mix(in srgb, var(--text) 4%, transparent); border-color: color-mix(in srgb, var(--text) 5%, transparent); }
+.app-tiggo:not([aria-current="page"]):hover { color: #ffa94d; background: rgba(255, 169, 77, .10); }
