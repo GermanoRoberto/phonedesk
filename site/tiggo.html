@@ -41,7 +41,7 @@
 
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Novo · versão 1.2</span>
+    <span class="eyebrow"><span class="dot"></span>Novo · versão 1.2.1</span>
     <h1>Tiggo Notch: um gatinho no topo do seu PC</h1>
     <p class="lead">Parado, é só um relógio discreto. Pare o mouse em cima e ele abre com a sua música, o clima, a agenda, os avisos e os pedidos dos seus agentes de IA. Grátis, de código aberto e sem conta.</p>
     <div class="cta">
@@ -198,7 +198,7 @@
   <div class="wrap mini-grid reveal">
     <div class="mini" style="padding:28px"><h3>Discreto de verdade</h3><p>Parado, mostra só a hora. Abre quando o mouse para em cima, e passar direto não abre. Com uma janela maximizada, encolhe. Em jogo de tela cheia, some e guarda os avisos para depois.</p></div>
     <div class="mini" style="padding:28px"><h3>Foco e água</h3><p>Um timer de foco que você vê de relance e um lembrete discreto de beber água, com a meta do dia. Marque cada copo com um clique.</p></div>
-    <div class="mini" style="padding:28px"><h3>Atualiza sozinho</h3><p>A partir da 1.2, o Tiggo Notch procura, instala e reabre sozinho quando sai versão nova. Dá para desligar em Ajustes.</p></div>
+    <div class="mini" style="padding:28px"><h3>Atualiza sozinho</h3><p>A partir da 1.2, o Tiggo Notch procura, instala e reabre sozinho quando sai versão nova, e só instala versões assinadas pelo projeto. Dá para desligar em Ajustes.</p></div>
   </div>
 </section>
 
@@ -227,10 +227,10 @@
   <div class="wrap center reveal">
     <p class="kicker">Windows + Mac</p>
     <h2>Os dois computadores, um notch só</h2>
-    <p class="section-lead" style="margin-inline:auto">Na mesma rede, um Tiggo Notch encontra o outro. Digite o PIN e pronto: pedidos dos agentes, avisos, área de transferência e arquivos passam de um lado para o outro pela sua rede local, sem nuvem. Use só em rede de confiança, como a da sua casa.</p>
+    <p class="section-lead" style="margin-inline:auto">Ligue "Conectar com outro computador" em Ajustes nos dois. Em um, clique em "Mostrar código" e digite no outro. O código vale uma vez, por 10 minutos. Pronto: pedidos dos agentes, avisos, área de transferência e arquivos passam de um lado para o outro pela sua rede local, criptografados e sem nuvem. A opção vem desligada.</p>
   </div>
   <div class="wrap reveal">
-    <div class="studio-shot" style="max-width:640px;margin:52px auto 0"><img src="/assets/img/tiggo-ajustes.webp" alt="Ajustes com o outro computador conectado e a escolha do gato" width="1280" height="872" loading="lazy"></div>
+    <div class="studio-shot" style="max-width:640px;margin:52px auto 0"><img src="/assets/img/tiggo-ajustes.webp" alt="Ajustes com o código para conectar outro computador" width="1280" height="872" loading="lazy"></div>
   </div>
 </section>
 
@@ -243,7 +243,7 @@
   <div class="wrap steps reveal">
     <div class="step"><h3>Instale</h3><p>Um comando no PowerShell ou o instalador. O Tiggo Notch aparece no topo da tela, inicia junto com o sistema e se atualiza sozinho.</p></div>
     <div class="step"><h3>Deixe do seu jeito</h3><p>Escolha a cidade do clima, conecte a agenda, escolha o gato e quais cartões aparecem na tela inicial.</p></div>
-    <div class="step"><h3>Ligue os agentes</h3><p>Na aba Agentes, escolha Claude Code, Antigravity, Gemini CLI ou Codex e clique em "Copiar hook". Se usar dois computadores, pareie com o PIN.</p></div>
+    <div class="step"><h3>Ligue os agentes</h3><p>Na aba Agentes, escolha Claude Code, Antigravity, Gemini CLI ou Codex e clique em "Copiar hook". Se usar dois computadores, ligue "Conectar com outro computador" em Ajustes nos dois e digite em um o código que aparece no outro.</p></div>
   </div>
 </section>
 
@@ -253,8 +253,16 @@
     <h2>O que mudou <strong>em cada versão.</strong></h2>
   </div>
   <div class="wrap reveal" style="max-width:900px">
+    <article class="rel" id="v1.2.1">
+      <header class="rel-head"><h2>Versão 1.2.1</h2><span class="rel-badge">Versão atual</span></header>
+      <div class="rel-cols">
+        <div><h3>Melhorado</h3><ul class="checks"><li>Conexão entre computadores criptografada, com um código que vale uma vez no lugar do PIN. Vem desligada</li><li>Atualizações assinadas: o Tiggo só instala versões assinadas pelo projeto</li><li>IA mostra "Pensando..." e, se der erro, diz o motivo e deixa na tela até você fechar</li><li>Com o Google sobrecarregado, a IA tenta de novo sozinha</li></ul></div>
+        <div><h3>Corrigido</h3><ul class="checks rel-fix"><li>Chaves de API copiadas não entram mais no histórico da área de transferência</li><li>Comandos longos dos agentes aparecem inteiros</li><li>O conversor não grava mais por cima de um arquivo com o mesmo nome</li></ul></div>
+      </div>
+      <p style="margin:18px 0 0;color:var(--muted)">A versão 1.2.1 é para Windows 10 e 11. Se você já conectava dois computadores, atualize os dois e conecte de novo: Ajustes &gt; Conectar com outro computador &gt; Mostrar código.</p>
+    </article>
     <article class="rel" id="v1.2.0">
-      <header class="rel-head"><h2>Versão 1.2</h2><span class="rel-badge">Versão atual</span></header>
+      <header class="rel-head"><h2>Versão 1.2</h2></header>
       <div class="rel-cols">
         <div><h3>Novo</h3><ul class="checks"><li>Gato com plaquinha para lembretes e compromissos</li><li>Caixa de comandos com conta rápida, timer e lembretes</li><li>Clima, agenda e lembretes na aba Meu dia</li><li>Prateleira de arquivos e print da tela</li><li>Pergunta à IA com a sua própria chave (opcional)</li><li>Saudação ao ligar, com o seu nome se quiser (Ajustes &gt; Sistema &gt; Seu nome no oi)</li><li>Três gatos novos: branco, tricolor e escaminha</li><li>Atualização automática</li></ul></div>
         <div><h3>Melhorado</h3><ul class="checks rel-fix"><li>Visual novo: parado, mostra só a hora e abre quando o mouse para em cima</li><li>Encolhe com janela maximizada e some em jogo de tela cheia</li><li>Cor da capa em todas as telas e nos avisos</li><li>Animações do seu jeito: seguem o sistema ou ficam sempre ligadas</li><li>Avisos discretos: esconda o conteúdo, escolha o tempo na tela ou silencie</li></ul></div>
@@ -312,8 +320,8 @@
     <details><summary>A IA é paga?</summary><p>O Tiggo Notch é grátis. Para perguntar à IA, você usa a sua própria chave do Claude, da OpenAI ou do Gemini, e esse serviço pode cobrar pelo uso. A assinatura do Claude ou do ChatGPT não serve como chave: a API é cobrada à parte. A chave fica criptografada no seu computador.</p></details>
     <details><summary>Dá para usar a IA de graça?</summary><p>Sim, com o Gemini, do Google. Crie uma chave grátis no <a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a>, abra os Ajustes do Tiggo, escolha Gemini na parte da IA e cole a chave. O plano grátis tem limite de uso, e nele o Google pode usar as suas perguntas para melhorar os produtos dele. Por isso, evite mandar dados pessoais ou de trabalho.</p></details>
     <details><summary>Quais agentes de IA funcionam?</summary><p>Claude Code, Antigravity, Gemini CLI e Codex. Na aba Agentes você escolhe o agente, clica em "Copiar hook" e cola no arquivo de configuração indicado. Dá para testar com o botão Testar antes de usar de verdade.</p></details>
-    <details><summary>Meus dados saem do computador?</summary><p>O Tiggo não tem conta, anúncio nem coleta de uso. Alguns recursos usam a internet: o clima envia a cidade escolhida, a agenda abre o seu link, a IA envia o que você perguntar ao serviço que você escolheu, e a atualização consulta o GitHub. Se você conectar dois computadores, avisos, pedidos dos agentes e arquivos passam direto pela sua rede local, sem nuvem. Faça isso só em uma rede de confiança, como a da sua casa.</p></details>
-    <details><summary>Como atualizo?</summary><p>Se você já usa uma versão anterior, instale a 1.2 por cima uma última vez. Daqui em diante o Tiggo Notch procura, instala e reabre sozinho. A versão portátil só avisa quando há versão nova. Dá para desligar em Ajustes.</p></details>
+    <details><summary>Meus dados saem do computador?</summary><p>O Tiggo não tem conta, anúncio nem coleta de uso. Alguns recursos usam a internet: o clima envia a cidade escolhida, a agenda abre o seu link, a IA envia o que você perguntar ao serviço que você escolheu, e a atualização consulta o GitHub. Se você conectar dois computadores, avisos, pedidos dos agentes, arquivos e o texto copiado que você mandar passam direto pela sua rede local, criptografados e sem nuvem.</p></details>
+    <details><summary>Como atualizo?</summary><p>Se você já usa uma versão anterior, instale a versão mais nova por cima uma última vez. Daqui em diante o Tiggo Notch procura, instala e reabre sozinho, e só instala versões assinadas pelo projeto. A versão portátil só avisa quando há versão nova. Dá para desligar em Ajustes.</p></details>
     <details><summary>O gato não se mexe. Por quê?</summary><p>O Tiggo segue o seu sistema. Se os efeitos de animação do Windows estiverem desligados, ele fica parado. Para ver o gato se mexer mesmo assim, escolha "Sempre ligadas" em Ajustes, em Animações.</p></details>
     <details><summary>E o Mac?</summary><p>A versão 1.2 sai primeiro para Windows. O Mac está em teste, e o instalador entra na página de downloads assim que passar pelos testes, para você não receber uma versão com problema.</p></details>
     <details><summary>É grátis mesmo?</summary><p>Sim. É código aberto com licença MIT: sem assinatura, sem anúncio e sem coleta de dados. Se gostar, deixe uma estrela no GitHub e conte para um amigo.</p></details>
