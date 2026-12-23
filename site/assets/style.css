@@ -361,3 +361,13 @@ footer a:hover { color: var(--text); }
 .app-tiggo:not([aria-current="page"]):hover { color: #ffa94d; background: rgba(255, 169, 77, .10); }
 .color-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 44px; max-width: 1000px; }
 @media (max-width: 700px) { .color-pairs { grid-template-columns: 1fr; } }
+/* Gatos do Tiggo */
+.cat-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; margin-top: 44px; }
+.cat-tile { position: relative; margin: 0; background: #000; border: 1px solid var(--line); border-radius: 22px; padding: 14px 10px 16px; text-align: center; }
+.cat-tile img { width: 100%; max-width: 140px; margin: 0 auto; }
+.cat-tile figcaption { margin-top: 6px; font-weight: 600; font-size: 15px; color: var(--muted); }
+.cat-tile.is-new { border-color: var(--accent); box-shadow: 0 18px 50px -24px var(--accent); }
+.cat-tile.is-new figcaption { color: var(--text); }
+.cat-new { position: absolute; top: 10px; inset-inline-start: 10px; font-size: 12px; font-weight: 700; color: var(--accent-ink); background: var(--accent); padding: 2px 9px; border-radius: 999px; }
+@media (max-width: 900px) { .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
