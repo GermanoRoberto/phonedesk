@@ -371,3 +371,10 @@ footer a:hover { color: var(--text); }
 .cat-new { position: absolute; top: 10px; inset-inline-start: 10px; font-size: 12px; font-weight: 700; color: var(--accent-ink); background: var(--accent); padding: 2px 9px; border-radius: 999px; }
 @media (max-width: 900px) { .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ai-free { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--accent); border-radius: 18px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.ai-free strong { display: block; margin-bottom: 8px; }
+.ai-free ol { margin: 0 0 10px; padding-inline-start: 20px; display: grid; gap: 4px; }
+.ai-free p { margin: 0; color: var(--muted); font-size: 15px; }
+.ai-free b { color: var(--text); }
+.ai-free a { color: var(--accent); }
+.ai-free ol li { padding-left: 0; } .ai-free ol li::before { content: none; display: none; }
