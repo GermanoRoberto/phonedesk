@@ -25,6 +25,9 @@ public sealed record PcSnapshot(double? Cpu, double? CpuTemp, string CpuName, do
     GpuInfo? Gpu, double NetDownBps, double NetUpBps, IReadOnlyList<DiskInfo> Disks, long UptimeSec,
     IReadOnlyList<GpuInfo>? Gpus = null, double? CpuPower = null);
 
+/// <summary>Where the CPU temperature stands: ok, not-running, no-server, password, no-sensor or unsupported (not Windows).</summary>
+public sealed record CpuTempStatus(string State, double? Temp);
+
 /// <summary>Samples CPU, RAM, network, disk and GPU metrics once a second.</summary>
 public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStore? config = null) : BackgroundService
 {
@@ -270,16 +273,8 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
             var delay = TimeSpan.FromSeconds(2);
             try
             {
-                using var doc = JsonDocument.Parse(await _http.GetStringAsync("http://127.0.0.1:8085/data.json", ct));
+                await ReadLhmAsync(ct);
                 failures = 0;
-                _cpuTemp = FindCpuTemp(doc.RootElement);
-                _cpuPower = FindCpuPower(doc.RootElement);
-                try { _lhmGpus = Gpus.ParseLhm(doc.RootElement); }
-                catch (Exception ex)
-                {
-                    log.LogDebug("lhm gpu: {Msg}", ex.Message);
-                    _lhmGpus = null;
-                }
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
             catch
@@ -290,6 +285,46 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
             await Task.Delay(delay, ct);
         }
 #endif
+    }
+
+    private async Task ReadLhmAsync(CancellationToken ct)
+    {
+        using var doc = JsonDocument.Parse(await _http.GetStringAsync("http://127.0.0.1:8085/data.json", ct));
+        _cpuTemp = FindCpuTemp(doc.RootElement);
+        _cpuPower = FindCpuPower(doc.RootElement);
+        try { _lhmGpus = Gpus.ParseLhm(doc.RootElement); }
+        catch (Exception ex)
+        {
+            log.LogDebug("lhm gpu: {Msg}", ex.Message);
+            _lhmGpus = null;
+        }
+    }
+
+    /// <summary>
+    /// Studio › Geral › Temperatura do processador: asks LibreHardwareMonitor now, instead of waiting for the loop's
+    /// 30 s retry, and says what is missing. A good answer reaches the panel at once.
+    /// </summary>
+    public async Task<CpuTempStatus> CheckCpuTempAsync(CancellationToken ct)
+    {
+        if (!OperatingSystem.IsWindows()) return new("unsupported", _cpuTemp);
+        var answered = false;
+        var password = false;
+        try { await ReadLhmAsync(ct); answered = true; }
+        catch (HttpRequestException ex) { password = ex.StatusCode == System.Net.HttpStatusCode.Unauthorized; }
+        catch (Exception ex) when (!ct.IsCancellationRequested) { log.LogDebug("lhm check: {Msg}", ex.Message); }
+        return CpuTempState(answered, password, answered ? _cpuTemp : null, answered || password || LhmRunning());
+    }
+
+    internal static CpuTempStatus CpuTempState(bool answered, bool password, double? temp, bool running) =>
+        answered ? new(temp is null ? "no-sensor" : "ok", temp)
+        : new(password ? "password" : running ? "no-server" : "not-running", null);
+
+    private static bool LhmRunning()
+    {
+        var found = false;
+        foreach (var p in Process.GetProcesses())
+            using (p) found |= p.ProcessName.StartsWith("LibreHardwareMonitor", StringComparison.OrdinalIgnoreCase);
+        return found;
     }
 
     /// <summary>

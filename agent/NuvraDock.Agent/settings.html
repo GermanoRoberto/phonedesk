@@ -1253,6 +1253,21 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
         <p class="hint pd-legacy" style="margin:8px 0 0" data-i18n="s.weather.openMeteoHint">The phone asks Open-Meteo for this location only while a page has a widget that uses the weather (weather, forecast, sun &amp; moon, a clock with its weather line, Custom HTML).</p>
       </div>
 
+      <div class="card" id="cpuTempCard" hidden>
+        <h3>Temperatura do processador</h3>
+        <p class="hint" style="margin:0 0 10px">O Windows não informa essa temperatura. O Nuvra a lê do LibreHardwareMonitor, um programa gratuito que precisa ficar aberto neste PC.</p>
+        <p id="cpuTempState" role="status" style="margin:0;font-weight:600">Verificando…</p>
+        <div id="cpuTempSteps" hidden>
+          <ol class="hint" style="margin:10px 0 12px;padding-left:20px;line-height:1.7">
+            <li>Baixe o LibreHardwareMonitor e extraia o arquivo .zip.</li>
+            <li>Abra o programa, permita o acesso de administrador e aceite instalar o driver PawnIO.</li>
+            <li>No menu Options › Remote Web Server, marque Run.</li>
+            <li>Ainda em Options, marque Run On Windows Startup, Start Minimized e Minimize To Tray para ele abrir sozinho com o Windows.</li>
+          </ol>
+          <a class="btn" style="text-decoration:none;color:inherit" href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">Abrir a página de download</a>
+        </div>
+      </div>
+
       <div class="card">
         <h3 data-i18n="s.ping.title">Ping</h3>
         <div class="field"><label data-i18n="s.ping.label">Host pinged every 5 seconds for the ping metric and the "ping high" rule (empty = off)</label>
@@ -4870,6 +4885,33 @@ async function wifiPairWithCode(target) {
 }
 $('wpGo').onclick = () => wifiPairWithCode();
 
+// Temperatura do processador: diz o que falta no LibreHardwareMonitor e atualiza sozinho enquanto a página Geral está aberta
+const CPU_TEMP_MSG = {
+  'ok': 'Funcionando: {t} °C no painel',
+  'not-running': 'O LibreHardwareMonitor não está aberto.',
+  'no-server': 'O LibreHardwareMonitor está aberto, mas o servidor web está desligado. Faça o passo 3.',
+  'password': 'O servidor web do LibreHardwareMonitor está com senha. Desligue em Options › Remote Web Server › Authentication.',
+  'no-sensor': 'O LibreHardwareMonitor respondeu sem a temperatura do processador. Feche, abra de novo e aceite instalar o driver PawnIO (passo 2).',
+};
+let cpuTempTimer = 0;
+async function checkCpuTemp() {
+  clearTimeout(cpuTempTimer);
+  if (!$('general').classList.contains('on')) return;
+  try {
+    const r = await fetch('/api/cpu-temp');
+    const j = r.ok ? await r.json() : null;
+    if (j) {
+      const ok = j.state === 'ok';
+      $('cpuTempCard').hidden = !CPU_TEMP_MSG[j.state];
+      $('cpuTempState').textContent = nvF(CPU_TEMP_MSG[j.state] || '', { t: Math.round(j.temp) });
+      $('cpuTempState').style.color = ok ? 'var(--ok)' : 'var(--warn)';
+      $('cpuTempSteps').hidden = ok;
+    }
+  } catch (_) { /* agente fora do ar: tenta de novo */ }
+  clearTimeout(cpuTempTimer);
+  cpuTempTimer = setTimeout(checkCpuTemp, 4000);
+}
+
 // Otimizar celular para painel: lista o que existe no celular, desativa só o que a pessoa marcar, desfaz tudo
 const OPT_GROUPS = [['ads', 'Propaganda e telemetria'], ['junk', 'Sem uso num painel'], ['ask', 'Você decide (desmarcados)']];
 const OPT_MSG = { 'no-adb': 'O ADB não foi encontrado neste computador.', 'no-phone': 'Conecte o celular (cabo ou Wi-Fi) e tente de novo.' };
@@ -5123,6 +5165,7 @@ function route() {
   if ($('pdSectionTitle') && activeNav) $('pdSectionTitle').textContent = activeNav.textContent.trim();
   if (id === 'webhooks') loadPushed();
   if (id === 'apps') openIntegrations();
+  if (id === 'general') checkCpuTemp();
   if (id === 'themes' && typeof ensureThemePreview === 'function') ensureThemePreview();
   requestAnimationFrame(() => window.scrollTo(0, 0));
   fitLeads();
