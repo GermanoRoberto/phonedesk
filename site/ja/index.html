@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="nuvra">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,9 +37,12 @@
   <meta property="og:image" content="/assets/og.jpg">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/style.css?v=79cd5b35">
+  <link rel="stylesheet" href="/assets/style.css?v=50dbd9f6">
+  <link rel="stylesheet" href="/assets/motion.css?v=ff264649">
   <script src="/assets/lang.js?v=1483acb6"></script>
-  <script src="/assets/site.js?v=395cd289" defer></script>
+  <script src="/assets/transition.js?v=5aa0224e"></script>
+  <script src="/assets/site.js?v=f4c5f15c" defer></script>
+  <script src="/assets/motion.js?v=a3b26553" defer></script>
 </head>
 <body data-copy="コピー" data-copied="コピーしました！" data-copy-fail="選択してコピーしてください" data-download-for="{os} 版を無料ダウンロード">
 <a class="skip" href="#conteudo">本文へスキップ</a>
@@ -92,9 +95,9 @@
 
 <main id="conteudo">
 
-<section class="hero">
+<section class="hero nuvra-hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Nuvra 1.0 登場 · Windows・macOS・Linux 向けに無料</span>
+    <span class="eyebrow"><span class="dot"></span>Nuvra 1.3 登場 · Windows・macOS・Linux 向けに無料</span>
     <h1>引き出しのあのスマホ、<strong>デスクで活躍させよう。</strong></h1>
     <p class="lead">Nuvra Dock は、どんな Android でもキーボードの横に置くパネルに変えます。時計、天気、ワンタップのショートカット、音楽、PC のパフォーマンス、予定表。ケーブルをつなげば、数分で使い始められます。</p>
     <div class="cta">
@@ -160,54 +163,69 @@
 <section id="recursos" style="padding-top:0">
   <div class="wrap">
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">ホーム</span>
-        <h3>大事なことがひと目でわかる。</h3>
-        <p>時刻、今の天気、次の予定、PC で流れている曲をひとつの画面に。雨が降るか確かめるためにタブを開く必要はもうありません。</p>
-        <ul><li>11 種類の時計スタイルと 4 種類のレイアウト</li><li>必要なときだけ天気の警報</li><li>次の会議までのカウントダウン</li></ul>
+    <div class="story">
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/03-stream-deck.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/06-desempenho-jogo.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/04-midia.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/02-clima.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+        <div class="rail"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="shot"><img src="/assets/img/01-inicio.webp" alt="時計、天気、次の予定、音楽を表示したホーム画面" width="1280" height="576" loading="lazy"></div>
-    </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">ショートカット</span>
-        <h3>ショートカットデッキは、もうポケットの中に。</h3>
-        <p>大きくてカラフルなキーで、PC のアプリ、サイト、フォルダー、キーボードショートカット、マクロを起動。タップひとつで完了です。</p>
-        <ul><li>アプリのアイコンは自動で表示</li><li>複数の操作を続けて実行するマクロ</li><li>設定も並べ替えもすべて Studio で</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="カラフルなキーが並ぶショートカット画面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">ホーム</span>
+          <h3>大事なことがひと目でわかる。</h3>
+          <p>時刻、今の天気、次の予定、PC で流れている曲をひとつの画面に。雨が降るか確かめるためにタブを開く必要はもうありません。</p>
+          <ul><li>11 種類の時計スタイルと 4 種類のレイアウト</li><li>必要なときだけ天気の警報</li><li>次の会議までのカウントダウン</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/01-inicio.webp" alt="時計、天気、次の予定、音楽を表示したホーム画面" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">パフォーマンス</span>
-        <h3>ゲームを離れずに、PC の頑張りをチェック。</h3>
-        <p>CPU、メモリー、グラフィックボード、ディスク、ネットワーク、ping をリアルタイムのミニグラフで表示。Windows ではゲームモードがプレイ中のタイトルを認識し、プレイ時間を計ります。</p>
-        <ul><li>Steam、Epic Games、Xbox のゲームを検出（Windows）</li><li>GPU の使用率と VRAM。温度は NVIDIA のボードか、LibreHardwareMonitor を起動している場合に表示</li><li>ping とネットワークをリアルタイムで</li><li>Windows のプロセッサ温度（<a href="#temperatura-cpu">LibreHardwareMonitor</a> を使用）</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU、CPU、ping を表示したゲームモードのパフォーマンス画面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">ショートカット</span>
+          <h3>ショートカットデッキは、もうポケットの中に。</h3>
+          <p>大きくてカラフルなキーで、PC のアプリ、サイト、フォルダー、キーボードショートカット、マクロを起動。タップひとつで完了です。</p>
+          <ul><li>アプリのアイコンは自動で表示</li><li>複数の操作を続けて実行するマクロ</li><li>設定も並べ替えもすべて Studio で</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="カラフルなキーが並ぶショートカット画面" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">メディア</span>
-        <h3>Alt+Tab なしで曲送り。</h3>
-        <p>アルバムアート、再生バー、操作ボタン、PC の音量がすぐ手元に。いつものプレーヤーでそのまま使えます。</p>
-        <ul><li>再生、一時停止、前へ、次へ</li><li>システムの音量</li><li>アルバムアートに合わせて変わる背景</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/04-midia.webp" alt="アルバムアートと操作ボタンを表示したメディア画面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">パフォーマンス</span>
+          <h3>ゲームを離れずに、PC の頑張りをチェック。</h3>
+          <p>CPU、メモリー、グラフィックボード、ディスク、ネットワーク、ping をリアルタイムのミニグラフで表示。Windows ではゲームモードがプレイ中のタイトルを認識し、プレイ時間を計ります。</p>
+          <ul><li>Steam、Epic Games、Xbox のゲームを検出（Windows）</li><li>GPU の使用率と VRAM。温度は NVIDIA のボードか、LibreHardwareMonitor を起動している場合に表示</li><li>ping とネットワークをリアルタイムで</li><li>Windows のプロセッサ温度（<a href="#temperatura-cpu">LibreHardwareMonitor</a> を使用）</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU、CPU、ping を表示したゲームモードのパフォーマンス画面" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">天気</span>
-        <h3>画面の空が、外の空と一緒に変わる。</h3>
-        <p>この先 10 時間と 7 日間の予報、体感温度、湿度、風、UV 指数。昼も夜も、晴れでも雨でも、背景が空模様に合わせて変わります。</p>
-      </div>
-      <div class="shot"><img src="/assets/img/02-clima.webp" alt="1 時間ごとと週間の予報を表示した天気画面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">メディア</span>
+          <h3>Alt+Tab なしで曲送り。</h3>
+          <p>アルバムアート、再生バー、操作ボタン、PC の音量がすぐ手元に。いつものプレーヤーでそのまま使えます。</p>
+          <ul><li>再生、一時停止、前へ、次へ</li><li>システムの音量</li><li>アルバムアートに合わせて変わる背景</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/04-midia.webp" alt="アルバムアートと操作ボタンを表示したメディア画面" width="1280" height="576" loading="lazy"></div>
+      </article>
+
+      <article class="feature reveal">
+        <div>
+          <span class="tag">天気</span>
+          <h3>画面の空が、外の空と一緒に変わる。</h3>
+          <p>この先 10 時間と 7 日間の予報、体感温度、湿度、風、UV 指数。昼も夜も、晴れでも雨でも、背景が空模様に合わせて変わります。</p>
+        </div>
+        <div class="shot"><img src="/assets/img/02-clima.webp" alt="1 時間ごとと週間の予報を表示した天気画面" width="1280" height="576" loading="lazy"></div>
+      </article>
+    </div>
 
     <div class="mini-grid reveal">
       <div class="mini">
@@ -224,6 +242,33 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="apps" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">開いているアプリに合わせて</p>
+    <h2>画面が、<strong>いま使っているものに変わる。</strong></h2>
+    <p class="section-lead">ショートカット画面に何を出すかは Studio で選べます。ゲーム、OBS、Discord のどれか。アプリを閉じるとキーが戻ります。Spotify はメディア画面に自動で現れます。</p>
+  </div>
+  <div class="wrap live-apps reveal">
+      <div class="live-list">
+        <button type="button" aria-pressed="true"><b>ゲーム</b><span>Windows PC に入っているゲームをカバー付きで表示。Steam、Epic、GOG、Ubisoft、EA、Riot、Battle.net、Xbox に対応し、アカウント連携は不要。プレイ中は GPU、CPU、温度、Ping も見えます。</span></button>
+        <button type="button" aria-pressed="false"><b>OBS</b><span>録画、配信、一時停止、マイクのミュートがワンタッチ。録画と配信の時間が画面に出て、シーンはボタンになります。</span></button>
+        <button type="button" aria-pressed="false"><b>Discord</b><span>ボイスチャンネルにいる人が見え、話している人が光ります。ウィンドウを切り替えずに、ミュート、スピーカーミュート、退出。接続は Studio で一度だけ。</span></button>
+        <button type="button" aria-pressed="false"><b>Spotify</b><span>PC で再生すると、アカウント連携なしで画面が Spotify の見た目に。連携すると、次に流れる曲も並びます。</span></button>
+      </div>
+      <div class="live-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/10-jogos.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/11-jogando.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/12-obs.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/13-discord.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/14-spotify.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -273,7 +318,7 @@
     <p class="kicker">Studio</p>
     <h2>設定はすべて PC から、<strong>ライブプレビュー付き。</strong></h2>
     <p class="section-lead">Studio は PC のブラウザーで、あなたの言語で開きます。変更している間、すぐ横にスマホの画面が表示されます。小さな画面で文字を打つ必要はありません。</p>
-    <div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="スマホのプレビュー付きで PC のブラウザーに表示された Studio" width="1600" height="1000" loading="lazy"></div>
+    <div class="lift" data-p=".75"><div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="スマホのプレビュー付きで PC のブラウザーに表示された Studio" width="1600" height="1000" loading="lazy"></div></div>
     <div class="pills"><span>21 言語</span><span>システムに合わせてライト／ダーク</span><span>PC もスマホも自動アップデート</span><span>音量ボタンで画面を切り替え</span></div>
   </div>
 </section>
@@ -352,6 +397,10 @@
       <a class="btn btn-primary" href="#baixar" data-os-label>無料ダウンロード</a>
       <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">GitHub で見る</a>
     </div>
+  </div>
+  <div class="drawer" data-p=".62" aria-hidden="true">
+    <div class="phone"><div class="screen"><img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy" class="on"></div></div>
+    <div class="front"></div>
   </div>
 </section>
 

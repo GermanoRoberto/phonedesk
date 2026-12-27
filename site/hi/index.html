@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" class="nuvra">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,9 +37,12 @@
   <meta property="og:image" content="/assets/og.jpg">
   <meta property="og:locale" content="hi_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/style.css?v=79cd5b35">
+  <link rel="stylesheet" href="/assets/style.css?v=50dbd9f6">
+  <link rel="stylesheet" href="/assets/motion.css?v=ff264649">
   <script src="/assets/lang.js?v=1483acb6"></script>
-  <script src="/assets/site.js?v=395cd289" defer></script>
+  <script src="/assets/transition.js?v=5aa0224e"></script>
+  <script src="/assets/site.js?v=f4c5f15c" defer></script>
+  <script src="/assets/motion.js?v=a3b26553" defer></script>
 </head>
 <body data-copy="कॉपी करें" data-copied="कॉपी हो गया!" data-copy-fail="चुनकर कॉपी करें" data-download-for="{os} के लिए मुफ़्त डाउनलोड करें">
 <a class="skip" href="#conteudo">सामग्री पर जाएँ</a>
@@ -92,9 +95,9 @@
 
 <main id="conteudo">
 
-<section class="hero">
+<section class="hero nuvra-hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Nuvra 1.0 आ गया · Windows, macOS और Linux के लिए मुफ़्त</span>
+    <span class="eyebrow"><span class="dot"></span>Nuvra 1.3 आ गया · Windows, macOS और Linux के लिए मुफ़्त</span>
     <h1>दराज़ में पड़ा वह फ़ोन <strong>आपकी डेस्क पर ज़्यादा काम आएगा।</strong></h1>
     <p class="lead">Nuvra Dock किसी भी Android फ़ोन को कीबोर्ड के बगल में रखा पैनल बना देता है: घड़ी, मौसम, एक टैप वाले शॉर्टकट, संगीत, PC का प्रदर्शन और कैलेंडर। केबल लगाइए और कुछ ही मिनटों में सब चालू।</p>
     <div class="cta">
@@ -160,54 +163,69 @@
 <section id="recursos" style="padding-top:0">
   <div class="wrap">
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">होम</span>
-        <h3>ज़रूरी सब कुछ, एक नज़र में।</h3>
-        <p>समय, अभी का मौसम, आपकी अगली मीटिंग और PC पर क्या बज रहा है, सब एक ही स्क्रीन पर। बारिश होगी या नहीं, यह जानने के लिए अब नया टैब खोलने की ज़रूरत नहीं।</p>
-        <ul><li>घड़ी की 11 शैलियाँ और 4 लेआउट</li><li>ज़रूरत पड़ने पर मौसम की चेतावनी</li><li>अगली मीटिंग तक उलटी गिनती</li></ul>
+    <div class="story">
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/03-stream-deck.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/06-desempenho-jogo.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/04-midia.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/02-clima.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+        <div class="rail"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="shot"><img src="/assets/img/01-inicio.webp" alt="घड़ी, मौसम, अगले कार्यक्रम और संगीत वाली होम स्क्रीन" width="1280" height="576" loading="lazy"></div>
-    </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">शॉर्टकट</span>
-        <h3>एक शॉर्टकट डेक, जो पहले से आपकी जेब में है।</h3>
-        <p>बड़े, रंगीन बटन जो कंप्यूटर पर प्रोग्राम, वेबसाइट, फ़ोल्डर, कीबोर्ड शॉर्टकट और मैक्रो खोलते हैं। एक टैप और काम हो गया।</p>
-        <ul><li>प्रोग्राम का आइकन अपने आप आ जाता है</li><li>एक के बाद एक कई काम करने वाले मैक्रो</li><li>सब कुछ Studio में सेट करें और सजाएँ</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="रंगीन बटनों वाली शॉर्टकट स्क्रीन" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">होम</span>
+          <h3>ज़रूरी सब कुछ, एक नज़र में।</h3>
+          <p>समय, अभी का मौसम, आपकी अगली मीटिंग और PC पर क्या बज रहा है, सब एक ही स्क्रीन पर। बारिश होगी या नहीं, यह जानने के लिए अब नया टैब खोलने की ज़रूरत नहीं।</p>
+          <ul><li>घड़ी की 11 शैलियाँ और 4 लेआउट</li><li>ज़रूरत पड़ने पर मौसम की चेतावनी</li><li>अगली मीटिंग तक उलटी गिनती</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/01-inicio.webp" alt="घड़ी, मौसम, अगले कार्यक्रम और संगीत वाली होम स्क्रीन" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">प्रदर्शन</span>
-        <h3>गेम छोड़े बिना देखिए कि PC कैसे टिका हुआ है।</h3>
-        <p>CPU, मेमोरी, ग्राफ़िक्स कार्ड, डिस्क, नेटवर्क और पिंग, लाइव मिनी ग्राफ़ के साथ। Windows पर गेम मोड पहचान लेता है कि क्या चल रहा है और खेलने का समय गिनता है।</p>
-        <ul><li>Steam, Epic Games और Xbox के गेम पहचानता है (Windows)</li><li>GPU का उपयोग और VRAM; NVIDIA कार्ड या चालू LibreHardwareMonitor के साथ तापमान</li><li>रियल टाइम में पिंग और नेटवर्क</li><li>Windows पर प्रोसेसर का तापमान, <a href="#temperatura-cpu">LibreHardwareMonitor</a> के साथ</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU, CPU और पिंग के साथ गेम मोड में प्रदर्शन स्क्रीन" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">शॉर्टकट</span>
+          <h3>एक शॉर्टकट डेक, जो पहले से आपकी जेब में है।</h3>
+          <p>बड़े, रंगीन बटन जो कंप्यूटर पर प्रोग्राम, वेबसाइट, फ़ोल्डर, कीबोर्ड शॉर्टकट और मैक्रो खोलते हैं। एक टैप और काम हो गया।</p>
+          <ul><li>प्रोग्राम का आइकन अपने आप आ जाता है</li><li>एक के बाद एक कई काम करने वाले मैक्रो</li><li>सब कुछ Studio में सेट करें और सजाएँ</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="रंगीन बटनों वाली शॉर्टकट स्क्रीन" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">मीडिया</span>
-        <h3>Alt+Tab किए बिना गाना बदलें।</h3>
-        <p>एल्बम कवर, प्रोग्रेस बार, कंट्रोल और PC की आवाज़, सब उँगली की पहुँच में। उसी प्लेयर के साथ काम करता है जो आप पहले से इस्तेमाल करते हैं।</p>
-        <ul><li>चलाएँ, रोकें, पिछला और अगला</li><li>सिस्टम वॉल्यूम</li><li>कवर के रंग से मेल खाता बैकग्राउंड</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/04-midia.webp" alt="एल्बम कवर और कंट्रोल वाली मीडिया स्क्रीन" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">प्रदर्शन</span>
+          <h3>गेम छोड़े बिना देखिए कि PC कैसे टिका हुआ है।</h3>
+          <p>CPU, मेमोरी, ग्राफ़िक्स कार्ड, डिस्क, नेटवर्क और पिंग, लाइव मिनी ग्राफ़ के साथ। Windows पर गेम मोड पहचान लेता है कि क्या चल रहा है और खेलने का समय गिनता है।</p>
+          <ul><li>Steam, Epic Games और Xbox के गेम पहचानता है (Windows)</li><li>GPU का उपयोग और VRAM; NVIDIA कार्ड या चालू LibreHardwareMonitor के साथ तापमान</li><li>रियल टाइम में पिंग और नेटवर्क</li><li>Windows पर प्रोसेसर का तापमान, <a href="#temperatura-cpu">LibreHardwareMonitor</a> के साथ</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU, CPU और पिंग के साथ गेम मोड में प्रदर्शन स्क्रीन" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">मौसम</span>
-        <h3>स्क्रीन का आसमान बाहर के आसमान के साथ बदलता है।</h3>
-        <p>अगले 10 घंटे और अगले 7 दिनों का पूर्वानुमान, महसूस होने वाला तापमान, नमी, हवा और UV इंडेक्स। दिन हो या रात, धूप हो या बारिश, बैकग्राउंड साथ बदलता है।</p>
-      </div>
-      <div class="shot"><img src="/assets/img/02-clima.webp" alt="घंटेवार और साप्ताहिक पूर्वानुमान वाली मौसम स्क्रीन" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">मीडिया</span>
+          <h3>Alt+Tab किए बिना गाना बदलें।</h3>
+          <p>एल्बम कवर, प्रोग्रेस बार, कंट्रोल और PC की आवाज़, सब उँगली की पहुँच में। उसी प्लेयर के साथ काम करता है जो आप पहले से इस्तेमाल करते हैं।</p>
+          <ul><li>चलाएँ, रोकें, पिछला और अगला</li><li>सिस्टम वॉल्यूम</li><li>कवर के रंग से मेल खाता बैकग्राउंड</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/04-midia.webp" alt="एल्बम कवर और कंट्रोल वाली मीडिया स्क्रीन" width="1280" height="576" loading="lazy"></div>
+      </article>
+
+      <article class="feature reveal">
+        <div>
+          <span class="tag">मौसम</span>
+          <h3>स्क्रीन का आसमान बाहर के आसमान के साथ बदलता है।</h3>
+          <p>अगले 10 घंटे और अगले 7 दिनों का पूर्वानुमान, महसूस होने वाला तापमान, नमी, हवा और UV इंडेक्स। दिन हो या रात, धूप हो या बारिश, बैकग्राउंड साथ बदलता है।</p>
+        </div>
+        <div class="shot"><img src="/assets/img/02-clima.webp" alt="घंटेवार और साप्ताहिक पूर्वानुमान वाली मौसम स्क्रीन" width="1280" height="576" loading="lazy"></div>
+      </article>
+    </div>
 
     <div class="mini-grid reveal">
       <div class="mini">
@@ -224,6 +242,33 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="apps" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">जो खुला है, उसी के साथ</p>
+    <h2>स्क्रीन वही बन जाती है, <strong>जो आप इस्तेमाल कर रहे हैं।</strong></h2>
+    <p class="section-lead">Studio में आप चुनते हैं कि शॉर्टकट स्क्रीन क्या दिखाए: गेम, OBS या Discord। ऐप बंद होते ही बटन लौट आते हैं। Spotify मीडिया स्क्रीन पर अपने आप आ जाता है।</p>
+  </div>
+  <div class="wrap live-apps reveal">
+      <div class="live-list">
+        <button type="button" aria-pressed="true"><b>गेम</b><span>Windows PC पर इंस्टॉल गेम, कवर के साथ: Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net और Xbox, बिना अकाउंट जोड़े। खेलते समय GPU, CPU, तापमान और पिंग।</span></button>
+        <button type="button" aria-pressed="false"><b>OBS</b><span>एक टच में रिकॉर्ड, स्ट्रीम, पॉज़ और माइक म्यूट करें। रिकॉर्डिंग और लाइव का समय स्क्रीन पर रहता है, और सीन बटन बन जाते हैं।</span></button>
+        <button type="button" aria-pressed="false"><b>Discord</b><span>वॉइस चैनल में कौन है, और जो बोल रहा है वह चमकता है। विंडो बदले बिना म्यूट, डेफ़न और चैनल छोड़ना। Studio में एक ही बार जोड़ना होता है।</span></button>
+        <button type="button" aria-pressed="false"><b>Spotify</b><span>PC पर बजते ही स्क्रीन Spotify जैसी हो जाती है, बिना अकाउंट जोड़े। अकाउंट जोड़ने पर आगे आने वाले गानों की कतार भी दिखती है।</span></button>
+      </div>
+      <div class="live-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/10-jogos.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/11-jogando.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/12-obs.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/13-discord.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/14-spotify.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -273,7 +318,7 @@
     <p class="kicker">Studio</p>
     <h2>सब कुछ PC से सेट होता है, <strong>लाइव प्रीव्यू के साथ।</strong></h2>
     <p class="section-lead">Studio कंप्यूटर के ब्राउज़र में आपकी भाषा में खुलता है और बदलाव करते समय बगल में फ़ोन दिखाता है। छोटी स्क्रीन पर टाइप करने का झंझट नहीं।</p>
-    <div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="कंप्यूटर के ब्राउज़र में Studio, फ़ोन के प्रीव्यू के साथ" width="1600" height="1000" loading="lazy"></div>
+    <div class="lift" data-p=".75"><div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="कंप्यूटर के ब्राउज़र में Studio, फ़ोन के प्रीव्यू के साथ" width="1600" height="1000" loading="lazy"></div></div>
     <div class="pills"><span>21 भाषाएँ</span><span>आपके सिस्टम की तरह लाइट या डार्क</span><span>PC और फ़ोन पर अपने आप अपडेट</span><span>वॉल्यूम बटन से स्क्रीन बदलें</span></div>
   </div>
 </section>
@@ -352,6 +397,10 @@
       <a class="btn btn-primary" href="#baixar" data-os-label>मुफ़्त डाउनलोड करें</a>
       <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">GitHub पर देखें</a>
     </div>
+  </div>
+  <div class="drawer" data-p=".62" aria-hidden="true">
+    <div class="phone"><div class="screen"><img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy" class="on"></div></div>
+    <div class="front"></div>
   </div>
 </section>
 

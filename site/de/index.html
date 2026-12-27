@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="nuvra">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,9 +37,12 @@
   <meta property="og:image" content="/assets/og.jpg">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/style.css?v=79cd5b35">
+  <link rel="stylesheet" href="/assets/style.css?v=50dbd9f6">
+  <link rel="stylesheet" href="/assets/motion.css?v=ff264649">
   <script src="/assets/lang.js?v=1483acb6"></script>
-  <script src="/assets/site.js?v=395cd289" defer></script>
+  <script src="/assets/transition.js?v=5aa0224e"></script>
+  <script src="/assets/site.js?v=f4c5f15c" defer></script>
+  <script src="/assets/motion.js?v=a3b26553" defer></script>
 </head>
 <body data-copy="Kopieren" data-copied="Kopiert!" data-copy-fail="Markieren und kopieren" data-download-for="Kostenlos für {os} herunterladen">
 <a class="skip" href="#conteudo">Zum Inhalt springen</a>
@@ -92,9 +95,9 @@
 
 <main id="conteudo">
 
-<section class="hero">
+<section class="hero nuvra-hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Nuvra 1.0 ist da · kostenlos für Windows, macOS und Linux</span>
+    <span class="eyebrow"><span class="dot"></span>Nuvra 1.3 ist da · kostenlos für Windows, macOS und Linux</span>
     <h1>Das Handy in der Schublade <strong>gehört auf deinen Schreibtisch.</strong></h1>
     <p class="lead">Nuvra Dock macht aus jedem Android-Gerät ein Panel neben deiner Tastatur: Uhr, Wetter, Verknüpfungen mit einem Tipp, Musik, PC-Leistung und Kalender. Kabel anstecken, und in wenigen Minuten läuft alles.</p>
     <div class="cta">
@@ -160,54 +163,69 @@
 <section id="recursos" style="padding-top:0">
   <div class="wrap">
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Start</span>
-        <h3>Alles Wichtige auf einen Blick.</h3>
-        <p>Uhrzeit, aktuelles Wetter, dein nächster Termin und was gerade am PC läuft, auf einem Bildschirm. Nie wieder einen Tab öffnen, nur um zu sehen, ob es regnet.</p>
-        <ul><li>11 Uhrenstile und 4 Layouts</li><li>Wetterwarnungen, wenn es darauf ankommt</li><li>Countdown bis zum nächsten Meeting</li></ul>
+    <div class="story">
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/03-stream-deck.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/06-desempenho-jogo.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/04-midia.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/02-clima.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+        <div class="rail"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="shot"><img src="/assets/img/01-inicio.webp" alt="Startbildschirm mit Uhr, Wetter, nächstem Termin und Musik" width="1280" height="576" loading="lazy"></div>
-    </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Verknüpfungen</span>
-        <h3>Ein Shortcut-Deck, das du schon in der Tasche hast.</h3>
-        <p>Große, bunte Tasten, die Programme, Websites, Ordner, Tastenkürzel und Makros auf dem Computer starten. Einmal tippen, fertig.</p>
-        <ul><li>Das Programmsymbol erscheint automatisch</li><li>Makros mit mehreren Aktionen hintereinander</li><li>Alles im Studio einrichten und ordnen</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="Verknüpfungsbildschirm mit bunten Tasten" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Start</span>
+          <h3>Alles Wichtige auf einen Blick.</h3>
+          <p>Uhrzeit, aktuelles Wetter, dein nächster Termin und was gerade am PC läuft, auf einem Bildschirm. Nie wieder einen Tab öffnen, nur um zu sehen, ob es regnet.</p>
+          <ul><li>11 Uhrenstile und 4 Layouts</li><li>Wetterwarnungen, wenn es darauf ankommt</li><li>Countdown bis zum nächsten Meeting</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/01-inicio.webp" alt="Startbildschirm mit Uhr, Wetter, nächstem Termin und Musik" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Leistung</span>
-        <h3>Sieh zu, wie dein PC durchhält, ohne das Spiel zu verlassen.</h3>
-        <p>CPU, Arbeitsspeicher, Grafikkarte, Festplatte, Netzwerk und Ping mit Live-Minigrafiken. Unter Windows erkennt der Spielmodus, was gerade läuft, und misst die Spielzeit.</p>
-        <ul><li>Erkennt Spiele von Steam, Epic Games und Xbox (Windows)</li><li>GPU-Auslastung und VRAM; Temperatur mit NVIDIA-Karte oder geöffnetem LibreHardwareMonitor</li><li>Ping und Netzwerk in Echtzeit</li><li>Prozessortemperatur unter Windows, mit <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Leistungsbildschirm im Spielmodus mit GPU, CPU und Ping" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Verknüpfungen</span>
+          <h3>Ein Shortcut-Deck, das du schon in der Tasche hast.</h3>
+          <p>Große, bunte Tasten, die Programme, Websites, Ordner, Tastenkürzel und Makros auf dem Computer starten. Einmal tippen, fertig.</p>
+          <ul><li>Das Programmsymbol erscheint automatisch</li><li>Makros mit mehreren Aktionen hintereinander</li><li>Alles im Studio einrichten und ordnen</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="Verknüpfungsbildschirm mit bunten Tasten" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Medien</span>
-        <h3>Nächster Song ohne Alt+Tab.</h3>
-        <p>Albumcover, Fortschrittsbalken, Steuerung und PC-Lautstärke direkt unter dem Finger. Funktioniert mit dem Player, den du sowieso nutzt.</p>
-        <ul><li>Wiedergabe, Pause, zurück und weiter</li><li>Systemlautstärke</li><li>Hintergrund passend zum Cover</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/04-midia.webp" alt="Medienbildschirm mit Albumcover und Steuerung" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Leistung</span>
+          <h3>Sieh zu, wie dein PC durchhält, ohne das Spiel zu verlassen.</h3>
+          <p>CPU, Arbeitsspeicher, Grafikkarte, Festplatte, Netzwerk und Ping mit Live-Minigrafiken. Unter Windows erkennt der Spielmodus, was gerade läuft, und misst die Spielzeit.</p>
+          <ul><li>Erkennt Spiele von Steam, Epic Games und Xbox (Windows)</li><li>GPU-Auslastung und VRAM; Temperatur mit NVIDIA-Karte oder geöffnetem LibreHardwareMonitor</li><li>Ping und Netzwerk in Echtzeit</li><li>Prozessortemperatur unter Windows, mit <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Leistungsbildschirm im Spielmodus mit GPU, CPU und Ping" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Wetter</span>
-        <h3>Der Himmel auf dem Display ändert sich mit dem draußen.</h3>
-        <p>Vorhersage für die nächsten 10 Stunden und 7 Tage, gefühlte Temperatur, Luftfeuchtigkeit, Wind und UV-Index. Tag oder Nacht, Sonne oder Regen: Der Hintergrund passt sich an.</p>
-      </div>
-      <div class="shot"><img src="/assets/img/02-clima.webp" alt="Wetterbildschirm mit stündlicher und wöchentlicher Vorhersage" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Medien</span>
+          <h3>Nächster Song ohne Alt+Tab.</h3>
+          <p>Albumcover, Fortschrittsbalken, Steuerung und PC-Lautstärke direkt unter dem Finger. Funktioniert mit dem Player, den du sowieso nutzt.</p>
+          <ul><li>Wiedergabe, Pause, zurück und weiter</li><li>Systemlautstärke</li><li>Hintergrund passend zum Cover</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/04-midia.webp" alt="Medienbildschirm mit Albumcover und Steuerung" width="1280" height="576" loading="lazy"></div>
+      </article>
+
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Wetter</span>
+          <h3>Der Himmel auf dem Display ändert sich mit dem draußen.</h3>
+          <p>Vorhersage für die nächsten 10 Stunden und 7 Tage, gefühlte Temperatur, Luftfeuchtigkeit, Wind und UV-Index. Tag oder Nacht, Sonne oder Regen: Der Hintergrund passt sich an.</p>
+        </div>
+        <div class="shot"><img src="/assets/img/02-clima.webp" alt="Wetterbildschirm mit stündlicher und wöchentlicher Vorhersage" width="1280" height="576" loading="lazy"></div>
+      </article>
+    </div>
 
     <div class="mini-grid reveal">
       <div class="mini">
@@ -224,6 +242,33 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="apps" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">Passend zu dem, was gerade läuft</p>
+    <h2>Der Bildschirm wird zu dem, <strong>was du gerade nutzt.</strong></h2>
+    <p class="section-lead">Im Studio wählst du, was der Bildschirm Verknüpfungen zeigt: Spiele, OBS oder Discord. Ist die App geschlossen, kommen die Tasten zurück. Spotify erscheint von selbst auf dem Bildschirm Medien.</p>
+  </div>
+  <div class="wrap live-apps reveal">
+      <div class="live-list">
+        <button type="button" aria-pressed="true"><b>Spiele</b><span>Die auf deinem Windows-PC installierten Spiele mit Cover: Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net und Xbox, ohne Konto. Beim Spielen siehst du GPU, CPU, Temperatur und Ping.</span></button>
+        <button type="button" aria-pressed="false"><b>OBS</b><span>Aufnehmen, streamen, pausieren und Mikrofon stummschalten mit einem Tipp. Aufnahme- und Livezeit bleiben im Blick, und deine Szenen werden zu Tasten.</span></button>
+        <button type="button" aria-pressed="false"><b>Discord</b><span>Wer im Sprachkanal ist, und wer spricht, leuchtet auf. Stummschalten, Ton aus und Kanal verlassen, ohne das Fenster zu wechseln. Verbunden wird einmal im Studio.</span></button>
+        <button type="button" aria-pressed="false"><b>Spotify</b><span>Läuft Spotify am PC, übernimmt der Bildschirm seinen Look, ohne Konto. Mit verbundenem Konto siehst du auch die Warteschlange.</span></button>
+      </div>
+      <div class="live-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/10-jogos.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/11-jogando.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/12-obs.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/13-discord.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/14-spotify.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -273,7 +318,7 @@
     <p class="kicker">Studio</p>
     <h2>Alles am PC einstellen, <strong>mit Live-Vorschau.</strong></h2>
     <p class="section-lead">Das Studio öffnet sich im Browser deines Computers, in deiner Sprache, und zeigt das Handy direkt neben deinen Änderungen. Kein Tippen auf dem kleinen Display.</p>
-    <div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="Studio im Browser des Computers mit Vorschau des Handys" width="1600" height="1000" loading="lazy"></div>
+    <div class="lift" data-p=".75"><div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="Studio im Browser des Computers mit Vorschau des Handys" width="1600" height="1000" loading="lazy"></div></div>
     <div class="pills"><span>21 Sprachen</span><span>Hell oder dunkel, wie dein System</span><span>Aktualisiert sich selbst, PC und Handy</span><span>Lautstärketasten wechseln den Bildschirm</span></div>
   </div>
 </section>
@@ -352,6 +397,10 @@
       <a class="btn btn-primary" href="#baixar" data-os-label>Kostenlos herunterladen</a>
       <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">Auf GitHub ansehen</a>
     </div>
+  </div>
+  <div class="drawer" data-p=".62" aria-hidden="true">
+    <div class="phone"><div class="screen"><img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy" class="on"></div></div>
+    <div class="front"></div>
   </div>
 </section>
 
