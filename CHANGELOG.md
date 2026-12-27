@@ -7,10 +7,12 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 ## [Não lançado]
 
 ### Melhorias
+- **Céu de verdade na tela Clima:** o sol, a lua (com a fase real) e as nuvens aparecem atrás dos cartões conforme o tempo. A chuva cai em três distâncias, com respingos nos cartões; a tempestade tem clarões suaves, com 15 a 40 segundos entre eles, e a neve tem flocos. No modo leve há menos gotas e nenhum clarão.
 - **Temperatura do processador mais fácil de ativar (Windows):** Studio › Geral › Temperatura do processador diz o que falta no LibreHardwareMonitor e mostra o passo a passo. Sem ele, o card CPU avisa onde ativar, em vez de só esconder o número. O modo Jogo também passa a mostrar a temperatura do processador.
 - **Tela do Spotify sem conta conectada:** a coluna da direita mostra um convite "Veja o que vem a seguir"; um toque abre o Studio no PC para conectar a conta. Antes a tela ficava igual ao player padrão, só com o verde.
 
 ### Correções
+- **Clima:** com poucas nuvens de dia, o céu fica azul em vez de cinza. Neve aparece como "Neve"; antes a tela dizia "Céu limpo".
 - **Spotify com a fila:** o volume ficava por cima da coluna "A seguir". Agora ele desce para baixo dos botões quando a coluna aparece.
 
 ---
