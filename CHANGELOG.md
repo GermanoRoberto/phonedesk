@@ -4,7 +4,7 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
-## [Não lançado]
+## [1.3.0] — 2026-12-26
 
 ### Melhorias
 - **Céu de verdade na tela Clima:** o sol, a lua (com a fase real) e as nuvens aparecem atrás dos cartões conforme o tempo. A chuva cai em três distâncias, com respingos nos cartões; a tempestade tem clarões suaves, com 15 a 40 segundos entre eles, e a neve tem flocos. No modo leve há menos gotas e nenhum clarão.

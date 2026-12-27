@@ -170,6 +170,18 @@
  "js.copyFail": "Seleziona e copia",
  "js.downloadFor": "Scarica gratis per {os}",
  "releases": {
+  "1.3.0": {
+   "new": [
+    "Un cielo vero nella schermata Meteo: sole, luna con la fase reale, nuvole, pioggia, temporale e neve appaiono dietro le schede.",
+    "Prestazioni passa da solo da Lavoro a Gioco quando sul PC si apre un gioco di Steam, Epic o Xbox, e torna indietro quando si chiude.",
+    "Temperatura del processore su Windows: lo Studio mostra i passaggi per attivarla, e ora appare anche in modalità Gioco."
+   ],
+   "fixed": [
+    "Lo sfondo della schermata Media ora segue il colore della copertina dell'album.",
+    "Con poche nuvole il cielo del meteo è azzurro, e la neve appare come neve.",
+    "Nella schermata di Spotify il volume non copre più la coda, e senza account collegato appare un invito a vedere cosa viene dopo."
+   ]
+  },
   "1.2.0": {
    "new": [
     "Schermata Giochi: i giochi installati sul PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net e Xbox) con copertina, e la partita in corso con GPU, CPU e ping.",

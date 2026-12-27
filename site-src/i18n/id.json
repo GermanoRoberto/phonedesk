@@ -170,6 +170,18 @@
  "js.copyFail": "Pilih lalu salin",
  "js.downloadFor": "Unduh gratis untuk {os}",
  "releases": {
+  "1.3.0": {
+   "new": [
+    "Langit sungguhan di layar Cuaca: matahari, bulan dengan fase sebenarnya, awan, hujan, badai, dan salju muncul di belakang kartu.",
+    "Kinerja beralih sendiri dari Kerja ke Game saat game Steam, Epic, atau Xbox dibuka di PC, dan kembali saat game ditutup.",
+    "Suhu prosesor di Windows: Studio menampilkan langkah untuk mengaktifkannya, dan kini suhu juga muncul di mode Game."
+   ],
+   "fixed": [
+    "Latar layar Media kini mengikuti warna sampul album.",
+    "Saat sedikit berawan, langit cuaca berwarna biru, dan salju ditampilkan sebagai salju.",
+    "Di layar Spotify, volume tidak lagi menutupi antrean, dan tanpa akun terhubung muncul ajakan untuk melihat lagu berikutnya."
+   ]
+  },
   "1.2.0": {
    "new": [
     "Layar Game: game yang terpasang di PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net, dan Xbox) dengan sampul, serta game yang sedang dimainkan dengan GPU, CPU, dan ping.",

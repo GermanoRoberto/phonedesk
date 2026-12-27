@@ -171,6 +171,18 @@
  "js.copyFail": "Selecione e copie",
  "js.downloadFor": "Baixar grátis para {os}",
  "releases": {
+  "1.3.0": {
+   "new": [
+    "Céu de verdade na tela Clima: sol, lua com a fase real, nuvens, chuva, tempestade e neve aparecem atrás dos cartões.",
+    "Desempenho muda sozinho de Trabalho para Jogo quando um jogo da Steam, da Epic ou do Xbox abre no PC, e volta quando ele fecha.",
+    "Temperatura do processador no Windows: o Studio mostra o passo a passo para ativar, e ela aparece também no modo Jogo."
+   ],
+   "fixed": [
+    "O fundo da tela Mídia agora acompanha a cor da capa do álbum.",
+    "Com poucas nuvens o céu do clima fica azul, e neve aparece como neve.",
+    "Na tela do Spotify, o volume não fica mais por cima da fila, e sem conta conectada aparece um convite para ver o que vem a seguir."
+   ]
+  },
   "1.2.0": {
    "new": [
     "Tela Jogos: os jogos instalados no PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net e Xbox) com capa, e o que você está jogando com GPU, CPU e ping.",

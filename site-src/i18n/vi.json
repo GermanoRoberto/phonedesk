@@ -170,6 +170,18 @@
  "js.copyFail": "Hãy chọn rồi sao chép",
  "js.downloadFor": "Tải miễn phí cho {os}",
  "releases": {
+  "1.3.0": {
+   "new": [
+    "Bầu trời thật trên màn hình Thời tiết: mặt trời, mặt trăng đúng pha thực tế, mây, mưa, giông và tuyết xuất hiện phía sau các thẻ.",
+    "Hiệu năng tự chuyển từ Công việc sang Trò chơi khi một game của Steam, Epic hoặc Xbox mở trên PC, và chuyển lại khi game đóng.",
+    "Nhiệt độ bộ xử lý trên Windows: Studio hướng dẫn từng bước để bật, và nay nhiệt độ cũng hiện trong chế độ Trò chơi."
+   ],
+   "fixed": [
+    "Nền màn hình Đa phương tiện nay theo màu của bìa album.",
+    "Khi ít mây, bầu trời thời tiết có màu xanh, và tuyết được hiển thị đúng là tuyết.",
+    "Trên màn hình Spotify, âm lượng không còn che hàng đợi, và khi chưa kết nối tài khoản sẽ có lời mời xem bài tiếp theo."
+   ]
+  },
   "1.2.0": {
    "new": [
     "Màn hình Game: các game đã cài trên PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net và Xbox) kèm ảnh bìa, và game đang chơi kèm GPU, CPU và ping.",
