@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instalador e desinstalador oficial do Nuvra Dock para macOS (Apple Silicon / Intel / Hackintosh) e Linux (x64 / ARM64)
+# Instalador e desinstalador oficial do Nuvra Dock para macOS (Apple Silicon / Intel) e Linux (x64 / ARM64)
 # Instalar:    curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/install.sh | bash
 # Desinstalar: bash install.sh --uninstall [--purge]
 set -euo pipefail
