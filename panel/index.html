@@ -2086,7 +2086,7 @@
     .rd-sp .rd-pl { background: #1db954; color: #000; }
     .rd-sp .rd-prog-fill { background: #1db954; }
     .rd-sp .rd-art-fb { color: #1db954; }
-    .rd-sp:not(.has-art) .rd-ambient { --amb: rgba(29, 185, 84, 0.7); opacity: 0.4; }
+    .rd-sp:not(.has-art) .rd-ambient { background: radial-gradient(50% 75% at 22% 55%, rgba(29, 185, 84, 0.7), transparent 72%); opacity: 0.4; }
     .rd-sp-side { width: clamp(170px, 26vw, 260px); flex: none; align-self: stretch; display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 6px 0; }
     .rd-sp-q { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
     .rd-sp-i { display: flex; align-items: center; gap: 10px; padding: 8px; min-width: 0; color: var(--pd-text); text-align: left; }
@@ -2110,8 +2110,11 @@
     @media (orientation: portrait), (max-width: 760px) { .rd-sp-side { display: none !important; } }
 
     /* ---------- Mídia ---------- */
-    .rd-media .rd-ambient { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity var(--m-state) var(--m-ease); background: radial-gradient(50% 75% at 22% 55%, var(--amb, var(--pd-accent-soft)), transparent 72%); pointer-events: none; }
-    .rd-media.has-art .rd-ambient { opacity: 0.55; }
+    /* fundo na cor da capa: --amb-dark e --amb-light ("r, g, b") vêm de mediaArtLoaded, já com o brilho ajustado para o texto continuar legível */
+    .rd-media .rd-ambient { --amb: var(--amb-dark, 0, 0, 0); position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity var(--m-state) var(--m-ease); background: linear-gradient(120deg, rgba(var(--amb), 0.62), rgba(var(--amb), 0.4) 55%, rgba(var(--amb), 0.24)); pointer-events: none; }
+    html[data-light="1"] .rd-media .rd-ambient { --amb: var(--amb-light, 255, 255, 255); }
+    .rd-media.has-art .rd-ambient { opacity: 1; }
+    #pageMedia.has-art #mediaArtist, #pageMedia.has-art #mediaPos, #pageMedia.has-art #mediaDur, #pageMedia.has-art .rd-dev, #pageMedia.has-art .rd-vol, #pageMedia.has-art .rd-mute:not(.muted), #pageMedia.has-art .rd-conn, #pageMedia.has-art:not(.rd-sp) #mediaApp { color: color-mix(in srgb, var(--pd-text) 60%, var(--pd-muted)); }
     .rd-media-play { flex: 1; display: flex; gap: 26px; align-items: center; min-height: 0; position: relative; z-index: 1; }
     .rd-art { width: clamp(170px, 62vh, 250px); aspect-ratio: 1; border-radius: 20px; flex: none; overflow: hidden; position: relative; background: var(--pd-card-bg); border: 1px solid var(--pd-card-border); box-shadow: 0 26px 50px -22px rgba(0, 0, 0, 0.7); }
     .rd-art img { width: 100%; height: 100%; object-fit: cover; display: none; }
@@ -2623,8 +2626,8 @@
         <div class="rd-t"><b id="hwModeTitle">Desempenho</b><span id="hwSub"></span><span class="hw-live-dot" id="hwLiveDot" style="display: none;"></span></div>
         <div class="rd-r">
           <div class="rd-seg" role="tablist" aria-label="Modo de Telemetria">
-            <button type="button" onclick="applyTeleMode('workstation'); haptic();" class="rd-segb tactile on" id="btnModeWork" role="tab" aria-selected="true">Trabalho</button>
-            <button type="button" onclick="applyTeleMode('gamer'); haptic(); fetchNowGame();" class="rd-segb tactile" id="btnModeGamer" role="tab" aria-selected="false">Jogo</button>
+            <button type="button" onclick="pickTeleMode('workstation'); haptic();" class="rd-segb tactile on" id="btnModeWork" role="tab" aria-selected="true">Trabalho</button>
+            <button type="button" onclick="pickTeleMode('gamer'); haptic(); fetchNowGame();" class="rd-segb tactile" id="btnModeGamer" role="tab" aria-selected="false">Jogo</button>
           </div>
           <span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk wall-clock">--:--</span>
         </div>
@@ -4488,7 +4491,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         if (lastArtId !== m.artId) {
           lastArtId = m.artId;
           const want = m.artId;
-          const noArt = () => { img.style.display = 'none'; fb.style.display = 'flex'; };
+          const noArt = () => { if (lastArtId !== want) return; img.style.display = 'none'; fb.style.display = 'flex'; mediaArtLoaded(null); };
           img.onerror = noArt;
           img.onload = () => { img.style.display = 'block'; fb.style.display = 'none'; mediaArtLoaded(img); };
           fetch(`/api/art?id=${encodeURIComponent(want)}`)
@@ -4618,7 +4621,33 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         if (last) last.textContent = lastPlayed && lastPlayed.title ? T('Último: {title}', { title: lastPlayed.title + (lastPlayed.app ? ' · ' + lastPlayed.app : '') }) : T('Nada tocando no PC agora');
       }
     }
-    // capa carregada: miniatura no Início e brilho de fundo com a cor média da capa
+    // Cor mais marcante da capa. A média misturava cores opostas em cinza; aqui cores parecidas se juntam em grupos
+    // e ganha o grupo que soma mais área e saturação. Capa em preto e branco cai no cinza que ocupa mais espaço.
+    function coverColor(px) {
+      const groups = {};
+      for (let i = 0; i < px.length; i += 4) {
+        const r = px[i], g = px[i + 1], b = px[i + 2];
+        const w = 0.02 + (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
+        const k = (r >> 5) + ',' + (g >> 5) + ',' + (b >> 5);
+        const e = groups[k] || (groups[k] = [0, 0, 0, 0]);
+        e[0] += r * w; e[1] += g * w; e[2] += b * w; e[3] += w;
+      }
+      const top = Object.values(groups).sort((a, b) => b[3] - a[3])[0];
+      return [top[0] / top[3], top[1] / top[3], top[2] / top[3]];
+    }
+    function colorLum(c) {
+      const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+    // aproxima a cor do preto (tema escuro) ou do branco (tema claro) até o brilho passar no limite
+    function limitLum(c, target, ok) {
+      for (let t = 0; t < 1; t += 0.05) {
+        const m = c.map((v) => Math.round(v + (target - v) * t));
+        if (ok(colorLum(m))) return m;
+      }
+      return [target, target, target];
+    }
+    // capa carregada: miniatura no Início e fundo da tela na cor da capa
     function mediaArtLoaded(img) {
       const page = document.getElementById('pageMedia');
       const ga = document.getElementById('glMediaArt');
@@ -4630,15 +4659,13 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       if (ga) { ga.src = img.src; ga.style.display = 'block'; }
       try {
         const c = document.createElement('canvas');
-        c.width = c.height = 8;
+        c.width = c.height = 32;
         const x = c.getContext('2d');
-        x.drawImage(img, 0, 0, 8, 8);
-        const px = x.getImageData(0, 0, 8, 8).data;
-        let r = 0, g = 0, b = 0;
-        for (let i = 0; i < px.length; i += 4) { r += px[i]; g += px[i + 1]; b += px[i + 2]; }
-        const n = px.length / 4;
+        x.drawImage(img, 0, 0, 32, 32);
+        const color = coverColor(x.getImageData(0, 0, 32, 32).data);
         if (page) {
-          page.style.setProperty('--amb', `rgba(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)},0.9)`);
+          page.style.setProperty('--amb-dark', limitLum(color, 0, (l) => l <= 0.2).join(', '));
+          page.style.setProperty('--amb-light', limitLum(color, 255, (l) => l >= 0.35).join(', '));
           page.classList.add('has-art');
         }
       } catch (_) { if (page) page.classList.remove('has-art'); }
@@ -4754,7 +4781,6 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     let teleMode = localStorage.getItem('pd_tele_mode') || 'workstation';
     function applyTeleMode(mode) {
       teleMode = mode === 'gamer' ? 'gamer' : 'workstation';
-      localStorage.setItem('pd_tele_mode', teleMode);
       const isWork = teleMode === 'workstation';
       document.getElementById('viewWorkstation').style.display = isWork ? 'grid' : 'none';
       document.getElementById('viewGamer').style.display = isWork ? 'none' : 'grid';
@@ -4766,8 +4792,45 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     }
     applyTeleMode(teleMode);
 
+    // Modo Jogo automático (display.gameModeAuto, ligado por padrão): com um jogo aberto no PC, Trabalho vira Jogo,
+    // e volta quando o jogo fecha. A troca automática não muda a escolha salva (pd_tele_mode).
+    const GM_CLOSE_MS = 15000;   // sem jogo por esse tempo = fechou (um jogo que reinicia não faz a tela piscar)
+    let gmAuto = false;          // o modo Jogo na tela foi ligado por nós, não pelo toque
+    let gmGame = null, gmSeenAt = 0;   // último jogo visto aberto: { key, since }
+    let gmSkip = null;           // jogo em que a pessoa tocou em Trabalho: fica como ela quis até ele fechar
+    try { gmSkip = JSON.parse(localStorage.getItem('pd_tele_skip') || 'null'); } catch (_) {}
+    function setGmSkip(g) {
+      gmSkip = g;
+      try { if (g) localStorage.setItem('pd_tele_skip', JSON.stringify(g)); else localStorage.removeItem('pd_tele_skip'); } catch (_) {}
+    }
+    function pickTeleMode(mode) {
+      gmAuto = false;
+      applyTeleMode(mode);
+      try { localStorage.setItem('pd_tele_mode', teleMode); } catch (_) {}
+      setGmSkip(teleMode === 'workstation' ? gmGame : null);
+    }
+    function autoGameMode(g) {
+      const d = currentCfg && currentCfg.display;
+      const enabled = !(d && d.gameModeAuto === false);
+      const now = Date.now();
+      if (g && g.playing) {
+        // o mesmo jogo reaberto em seguida ganha outro "since", mas ainda é a mesma partida
+        const restarted = gmGame && gmGame.key === g.key && now - gmSeenAt < GM_CLOSE_MS;
+        if (gmSkip && gmSkip.key === g.key && gmSkip.since !== g.since && restarted) setGmSkip({ key: g.key, since: g.since });
+        gmGame = { key: g.key, since: g.since };
+        gmSeenAt = now;
+        const skipped = gmSkip && gmSkip.key === g.key && gmSkip.since === g.since;
+        if (enabled && !skipped && teleMode === 'workstation') { gmAuto = true; applyTeleMode('gamer'); }
+      } else if (now - gmSeenAt >= GM_CLOSE_MS) {
+        gmGame = null;
+        if (gmSkip) setGmSkip(null);
+        if (gmAuto) { gmAuto = false; applyTeleMode('workstation'); }
+      }
+      if (gmAuto && !enabled) { gmAuto = false; applyTeleMode('workstation'); }
+    }
+
     // Jogando agora (tela Jogo): o agente diz qual jogo da Steam, da Epic ou do Xbox está rodando no PC.
-    // Só pergunta com a tela Desempenho à vista, no modo Jogo e com o celular aceso.
+    // Só pergunta com a tela Desempenho à vista e com o celular aceso.
     const NG_SOURCES = { steam: 'Steam', epic: 'Epic Games', xbox: 'Xbox' };
     let ngKey = null, ngSince = 0, ngBusy = false;
     function ngElapsed() {
@@ -4815,11 +4878,11 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     }
     async function fetchNowGame() {
       if (ngBusy || (document.hidden && !IS_PREVIEW)) return;
-      if (teleMode !== 'gamer' || activeIds[cur] !== 'hardware') return;
+      if (activeIds[cur] !== 'hardware') return;
       ngBusy = true;
       try {
         const r = await fetch('/api/games/now');
-        if (r.ok) ngShow(await r.json());
+        if (r.ok) { const g = await r.json(); autoGameMode(g); ngShow(g); }
       } catch (_) {
       } finally { ngBusy = false; }
     }
