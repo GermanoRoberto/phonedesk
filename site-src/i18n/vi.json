@@ -57,6 +57,7 @@
  "perf.li1": "Nhận diện game từ Steam, Epic Games và Xbox (Windows)",
  "perf.li2": "Mức dùng và VRAM của GPU; nhiệt độ với card NVIDIA hoặc khi mở LibreHardwareMonitor",
  "perf.li3": "Ping và mạng theo thời gian thực",
+ "perf.li4": "Nhiệt độ bộ xử lý trên Windows, với <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
  "perf.alt": "Màn hình hiệu năng ở chế độ game với GPU, CPU và ping",
  "media.title": "Chuyển bài mà không cần Alt+Tab.",
  "media.text": "Ảnh bìa album, thanh tiến trình, nút điều khiển và âm lượng PC ngay dưới ngón tay. Dùng được với trình phát bạn đang dùng.",
@@ -152,6 +153,13 @@
  "faq.a6": "Không có vấn đề gì cả. Đây là dự án mã nguồn mở theo giấy phép MIT: không thuê bao, không quảng cáo và không thu thập dữ liệu. Nếu bạn thích, cách giúp tốt nhất là gắn sao trên GitHub và giới thiệu cho bạn bè.",
  "faq.q7": "Vì sao Windows hiện cảnh báo khi cài đặt?",
  "faq.a7": "Chứng chỉ ký mã phải trả phí, còn dự án thì miễn phí. Mã nguồn công khai trên GitHub và mỗi phiên bản đều công bố mã kiểm tra (SHA-256) của các tệp, để bạn xác nhận mình đã tải đúng bản gốc.",
+ "faq.q8": "Làm sao để xem nhiệt độ bộ xử lý?",
+ "faq.a8": "Windows không cung cấp nhiệt độ này. Nuvra đọc nó từ LibreHardwareMonitor, một chương trình miễn phí cần luôn mở trên PC của bạn.",
+ "faq.a8s1": "Tải <a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> và giải nén tệp .zip.",
+ "faq.a8s2": "Mở chương trình, cho phép quyền quản trị viên và đồng ý cài trình điều khiển PawnIO.",
+ "faq.a8s3": "Trong menu Options › Remote Web Server, đánh dấu Run.",
+ "faq.a8s4": "Cũng trong Options, đánh dấu Run On Windows Startup, Start Minimized và Minimize To Tray để chương trình tự mở cùng Windows.",
+ "faq.a8end": "Studio cho biết tính năng có hoạt động hay không trong Chung › Nhiệt độ bộ xử lý.",
  "final.title": "Lấy chiếc điện thoại đó ra khỏi ngăn kéo. <strong>Nó còn việc để làm.</strong>",
  "final.github": "Xem trên GitHub",
  "footer.text": "Nuvra Dock · mã nguồn mở, giấy phép MIT. Ban đầu dựa trên dự án <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a>.",
@@ -174,7 +182,7 @@
    "new": [
     "Bầu trời thật trên màn hình Thời tiết: mặt trời, mặt trăng đúng pha thực tế, mây, mưa, giông và tuyết xuất hiện phía sau các thẻ.",
     "Hiệu năng tự chuyển từ Công việc sang Trò chơi khi một game của Steam, Epic hoặc Xbox mở trên PC, và chuyển lại khi game đóng.",
-    "Nhiệt độ bộ xử lý trên Windows: Studio hướng dẫn từng bước để bật, và nay nhiệt độ cũng hiện trong chế độ Trò chơi."
+    "Nhiệt độ bộ xử lý trên Windows (<a href=\"/vi/#temperatura-cpu\">LibreHardwareMonitor</a>): Studio hướng dẫn từng bước để bật, và nay nhiệt độ cũng hiện trong chế độ Trò chơi."
    ],
    "fixed": [
     "Nền màn hình Đa phương tiện nay theo màu của bìa album.",

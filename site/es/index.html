@@ -185,7 +185,7 @@
         <span class="tag">Rendimiento</span>
         <h3>Mira cómo aguanta tu PC sin salir del juego.</h3>
         <p>CPU, memoria, tarjeta gráfica, disco, red y ping con minigráficos en directo. En Windows, el modo Juego reconoce lo que estás jugando y cuenta el tiempo de partida.</p>
-        <ul><li>Detecta juegos de Steam, Epic Games y Xbox (Windows)</li><li>Uso y VRAM de la GPU; temperatura con una tarjeta NVIDIA o con LibreHardwareMonitor abierto</li><li>Ping y red en tiempo real</li></ul>
+        <ul><li>Detecta juegos de Steam, Epic Games y Xbox (Windows)</li><li>Uso y VRAM de la GPU; temperatura con una tarjeta NVIDIA o con LibreHardwareMonitor abierto</li><li>Ping y red en tiempo real</li><li>Temperatura del procesador en Windows, con <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Pantalla de rendimiento en modo juego con GPU, CPU y ping" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>¿Funciona con iPhone o iPad?</summary><p>Todavía no, pero está en desarrollo: estamos preparando una forma de usar iPhones y iPads antiguos como panel, directamente desde el navegador. Por ahora la app del móvil es solo para Android. El ordenador puede ser Windows, macOS o Linux.</p></details>
     <details><summary>¿De verdad es gratis? ¿Dónde está el truco?</summary><p>No hay truco. Es un proyecto de código abierto con licencia MIT: sin suscripción, sin anuncios y sin recogida de datos. Si te gusta, la mejor forma de ayudar es darle una estrella en GitHub y contárselo a un amigo.</p></details>
     <details><summary>¿Por qué Windows muestra un aviso al instalar?</summary><p>Los certificados de firma de código son de pago, y el proyecto es gratuito. El código está abierto en GitHub y cada versión publica el código de verificación (SHA-256) de los archivos, para que compruebes que descargaste el original.</p></details>
+    <details id="temperatura-cpu"><summary>¿Cómo veo la temperatura del procesador?</summary><p>Windows no informa de esta temperatura. Nuvra la lee de LibreHardwareMonitor, un programa gratuito que debe permanecer abierto en tu PC.</p><ol><li>Descarga <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> y extrae el archivo .zip.</li><li>Abre el programa, permite el acceso de administrador y acepta instalar el controlador PawnIO.</li><li>En el menú Options › Remote Web Server, marca Run.</li><li>También en Options, marca Run On Windows Startup, Start Minimized y Minimize To Tray para que se abra solo con Windows.</li></ol><p>El Studio muestra si está funcionando en General › Temperatura del procesador.</p></details>
   </div>
 </section>
 

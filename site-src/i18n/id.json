@@ -57,6 +57,7 @@
  "perf.li1": "Mendeteksi game dari Steam, Epic Games, dan Xbox (Windows)",
  "perf.li2": "Pemakaian dan VRAM GPU; suhu dengan kartu NVIDIA atau saat LibreHardwareMonitor terbuka",
  "perf.li3": "Ping dan jaringan secara real-time",
+ "perf.li4": "Suhu prosesor di Windows, dengan <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
  "perf.alt": "Layar kinerja dalam mode game dengan GPU, CPU, dan ping",
  "media.title": "Ganti lagu tanpa Alt+Tab.",
  "media.text": "Sampul album, bilah progres, kontrol, dan volume PC dalam jangkauan jari. Bekerja dengan pemutar yang sudah Anda pakai.",
@@ -152,6 +153,13 @@
  "faq.a6": "Tidak ada jebakan. Ini proyek open source dengan lisensi MIT: tanpa langganan, tanpa iklan, dan tanpa pengumpulan data. Kalau Anda suka, cara terbaik untuk membantu adalah memberi bintang di GitHub dan menceritakannya ke teman.",
  "faq.q7": "Kenapa Windows menampilkan peringatan saat instalasi?",
  "faq.a7": "Sertifikat penandatanganan kode itu berbayar, sedangkan proyek ini gratis. Kodenya terbuka di GitHub dan setiap versi menerbitkan kode verifikasi (SHA-256) dari file-filenya, supaya Anda bisa memastikan bahwa yang Anda unduh adalah aslinya.",
+ "faq.q8": "Bagaimana cara melihat suhu prosesor?",
+ "faq.a8": "Windows tidak memberikan suhu ini. Nuvra membacanya dari LibreHardwareMonitor, program gratis yang harus tetap terbuka di PC Anda.",
+ "faq.a8s1": "Unduh <a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> dan ekstrak berkas .zip.",
+ "faq.a8s2": "Buka programnya, izinkan akses administrator, dan setujui pemasangan driver PawnIO.",
+ "faq.a8s3": "Di menu Options › Remote Web Server, centang Run.",
+ "faq.a8s4": "Masih di Options, centang Run On Windows Startup, Start Minimized dan Minimize To Tray agar terbuka sendiri bersama Windows.",
+ "faq.a8end": "Studio menunjukkan apakah sudah berfungsi di Umum › Suhu prosesor.",
  "final.title": "Keluarkan ponsel itu dari laci. <strong>Ada pekerjaan untuknya.</strong>",
  "final.github": "Lihat di GitHub",
  "footer.text": "Nuvra Dock · open source, lisensi MIT. Awalnya berbasis proyek <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a>.",
@@ -174,7 +182,7 @@
    "new": [
     "Langit sungguhan di layar Cuaca: matahari, bulan dengan fase sebenarnya, awan, hujan, badai, dan salju muncul di belakang kartu.",
     "Kinerja beralih sendiri dari Kerja ke Game saat game Steam, Epic, atau Xbox dibuka di PC, dan kembali saat game ditutup.",
-    "Suhu prosesor di Windows: Studio menampilkan langkah untuk mengaktifkannya, dan kini suhu juga muncul di mode Game."
+    "Suhu prosesor di Windows (<a href=\"/id/#temperatura-cpu\">LibreHardwareMonitor</a>): Studio menampilkan langkah untuk mengaktifkannya, dan kini suhu juga muncul di mode Game."
    ],
    "fixed": [
     "Latar layar Media kini mengikuti warna sampul album.",

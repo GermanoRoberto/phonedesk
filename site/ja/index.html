@@ -185,7 +185,7 @@
         <span class="tag">パフォーマンス</span>
         <h3>ゲームを離れずに、PC の頑張りをチェック。</h3>
         <p>CPU、メモリー、グラフィックボード、ディスク、ネットワーク、ping をリアルタイムのミニグラフで表示。Windows ではゲームモードがプレイ中のタイトルを認識し、プレイ時間を計ります。</p>
-        <ul><li>Steam、Epic Games、Xbox のゲームを検出（Windows）</li><li>GPU の使用率と VRAM。温度は NVIDIA のボードか、LibreHardwareMonitor を起動している場合に表示</li><li>ping とネットワークをリアルタイムで</li></ul>
+        <ul><li>Steam、Epic Games、Xbox のゲームを検出（Windows）</li><li>GPU の使用率と VRAM。温度は NVIDIA のボードか、LibreHardwareMonitor を起動している場合に表示</li><li>ping とネットワークをリアルタイムで</li><li>Windows のプロセッサ温度（<a href="#temperatura-cpu">LibreHardwareMonitor</a> を使用）</li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU、CPU、ping を表示したゲームモードのパフォーマンス画面" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>iPhone や iPad でも使えますか？</summary><p>まだですが、開発中です。古い iPhone や iPad をブラウザーから直接パネルとして使える方法を準備しています。現時点でスマホ用アプリは Android のみです。PC は Windows、macOS、Linux のいずれでも使えます。</p></details>
     <details><summary>本当に無料？何か裏があるのでは？</summary><p>裏はありません。MIT ライセンスのオープンソースプロジェクトで、サブスクも広告もデータ収集もありません。気に入ったら、GitHub でスターを付けて友だちに紹介してもらえるのがいちばんの応援です。</p></details>
     <details><summary>インストール時に Windows が警告を出すのはなぜ？</summary><p>コード署名の証明書は有料ですが、このプロジェクトは無料だからです。コードは GitHub で公開されており、各バージョンでファイルの検証用コード（SHA-256）を公開しているので、ダウンロードしたものが本物か確認できます。</p></details>
+    <details id="temperatura-cpu"><summary>プロセッサの温度を見るには？</summary><p>Windows はこの温度を提供しません。Nuvra は、お使いの PC で開いたままにしておく無料プログラム LibreHardwareMonitor から読み取ります。</p><ol><li><a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> をダウンロードし、.zip ファイルを展開します。</li><li>プログラムを開き、管理者アクセスを許可して、PawnIO ドライバーのインストールに同意します。</li><li>メニューの Options › Remote Web Server で Run にチェックを入れます。</li><li>同じ Options で Run On Windows Startup, Start Minimized と Minimize To Tray にもチェックを入れると、Windows と一緒に自動で開きます。</li></ol><p>動作しているかどうかは、Studio の「一般 › プロセッサの温度」で確認できます。</p></details>
   </div>
 </section>
 

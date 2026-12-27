@@ -185,7 +185,7 @@
         <span class="tag">ประสิทธิภาพ</span>
         <h3>ดูว่า PC ยังไหวแค่ไหน โดยไม่ต้องออกจากเกม</h3>
         <p>CPU หน่วยความจำ การ์ดจอ ดิสก์ เครือข่าย และ ping พร้อมกราฟขนาดเล็กแบบสด บน Windows โหมดเกมจะรู้ว่าคุณเล่นอะไรอยู่และจับเวลาการเล่นให้</p>
-        <ul><li>ตรวจจับเกมจาก Steam, Epic Games และ Xbox (Windows)</li><li>การใช้งานและ VRAM ของ GPU; อุณหภูมิเมื่อใช้การ์ด NVIDIA หรือเปิด LibreHardwareMonitor ไว้</li><li>Ping และเครือข่ายแบบเรียลไทม์</li></ul>
+        <ul><li>ตรวจจับเกมจาก Steam, Epic Games และ Xbox (Windows)</li><li>การใช้งานและ VRAM ของ GPU; อุณหภูมิเมื่อใช้การ์ด NVIDIA หรือเปิด LibreHardwareMonitor ไว้</li><li>Ping และเครือข่ายแบบเรียลไทม์</li><li>อุณหภูมิโปรเซสเซอร์บน Windows เมื่อใช้ <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="หน้าจอประสิทธิภาพในโหมดเกมพร้อม GPU, CPU และ ping" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>ใช้กับ iPhone หรือ iPad ได้ไหม?</summary><p>ยังไม่ได้ แต่กำลังพัฒนาอยู่: เรากำลังเตรียมวิธีใช้ iPhone และ iPad รุ่นเก่าเป็นแผงข้อมูลผ่านเบราว์เซอร์โดยตรง ตอนนี้แอปสำหรับมือถือรองรับเฉพาะ Android ส่วนคอมพิวเตอร์ใช้ Windows, macOS หรือ Linux ก็ได้</p></details>
     <details><summary>ฟรีจริงเหรอ? มีอะไรแอบแฝงไหม?</summary><p>ไม่มีอะไรแอบแฝง นี่เป็นโปรเจกต์โอเพนซอร์สภายใต้สัญญาอนุญาต MIT: ไม่มีค่าสมาชิก ไม่มีโฆษณา และไม่เก็บข้อมูล ถ้าคุณชอบ วิธีช่วยที่ดีที่สุดคือกดดาวให้บน GitHub และบอกต่อเพื่อน ๆ</p></details>
     <details><summary>ทำไม Windows ถึงแสดงคำเตือนตอนติดตั้ง?</summary><p>ใบรับรองสำหรับเซ็นโค้ดต้องเสียเงิน แต่โปรเจกต์นี้ฟรี โค้ดเปิดเผยอยู่บน GitHub และทุกเวอร์ชันจะเผยแพร่รหัสตรวจสอบ (SHA-256) ของไฟล์ เพื่อให้คุณยืนยันได้ว่าดาวน์โหลดไฟล์ต้นฉบับมาจริง</p></details>
+    <details id="temperatura-cpu"><summary>ดูอุณหภูมิโปรเซสเซอร์ได้อย่างไร?</summary><p>Windows ไม่แจ้งอุณหภูมินี้ Nuvra อ่านค่าจาก LibreHardwareMonitor ซึ่งเป็นโปรแกรมฟรีที่ต้องเปิดไว้บนพีซีของคุณ</p><ol><li>ดาวน์โหลด <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> แล้วแตกไฟล์ .zip</li><li>เปิดโปรแกรม อนุญาตสิทธิ์ผู้ดูแลระบบ และยอมรับการติดตั้งไดรเวอร์ PawnIO</li><li>ในเมนู Options › Remote Web Server ให้เลือก Run</li><li>ใน Options เช่นกัน ให้เลือก Run On Windows Startup, Start Minimized และ Minimize To Tray เพื่อให้เปิดเองพร้อม Windows</li></ol><p>Studio แสดงว่าใช้งานได้หรือไม่ที่ ทั่วไป › อุณหภูมิโปรเซสเซอร์</p></details>
   </div>
 </section>
 

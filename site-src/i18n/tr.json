@@ -57,6 +57,7 @@
  "perf.li1": "Steam, Epic Games ve Xbox oyunlarını tanır (Windows)",
  "perf.li2": "GPU kullanımı ve VRAM; NVIDIA kartla ya da LibreHardwareMonitor açıkken sıcaklık",
  "perf.li3": "Gerçek zamanlı ping ve ağ",
+ "perf.li4": "Windows'ta işlemci sıcaklığı, <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a> ile",
  "perf.alt": "GPU, CPU ve ping ile oyun modundaki performans ekranı",
  "media.title": "Alt+Tab yapmadan şarkı değiştirin.",
  "media.text": "Albüm kapağı, ilerleme çubuğu, kontroller ve PC'nin ses düzeyi parmağınızın ucunda. Zaten kullandığınız oynatıcıyla çalışır.",
@@ -152,6 +153,13 @@
  "faq.a6": "Hiçbir püf noktası yok. MIT lisanslı açık kaynak bir proje: abonelik yok, reklam yok, veri toplama yok. Beğendiyseniz en iyi yardım, GitHub'da bir yıldız vermek ve bir arkadaşınıza anlatmak.",
  "faq.q7": "Windows kurulumda neden uyarı gösteriyor?",
  "faq.a7": "Kod imzalama sertifikaları ücretli, proje ise ücretsiz. Kod GitHub'da açık ve her sürüm, dosyaların doğrulama kodlarını (SHA-256) yayımlar; böylece orijinali indirdiğinizi kontrol edebilirsiniz.",
+ "faq.q8": "İşlemci sıcaklığını nasıl görürüm?",
+ "faq.a8": "Windows bu sıcaklığı bildirmez. Nuvra onu bilgisayarınızda açık kalması gereken ücretsiz LibreHardwareMonitor programından okur.",
+ "faq.a8s1": "<a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> programını indirin ve .zip dosyasını çıkarın.",
+ "faq.a8s2": "Programı açın, yönetici erişimine izin verin ve PawnIO sürücüsünün kurulmasını kabul edin.",
+ "faq.a8s3": "Options › Remote Web Server menüsünde Run seçeneğini işaretleyin.",
+ "faq.a8s4": "Yine Options içinde Run On Windows Startup, Start Minimized ve Minimize To Tray seçeneklerini işaretleyin; böylece Windows ile kendiliğinden açılır.",
+ "faq.a8end": "Studio, çalışıp çalışmadığını Genel › İşlemci sıcaklığı bölümünde gösterir.",
  "final.title": "O telefonu çekmeceden çıkarın. <strong>Yapacak işi var.</strong>",
  "final.github": "GitHub'da gör",
  "footer.text": "Nuvra Dock · açık kaynak, MIT lisansı. Başlangıçta <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a> projesine dayanır.",
@@ -174,7 +182,7 @@
    "new": [
     "Hava ekranında gerçek bir gökyüzü: güneş, gerçek evresiyle ay, bulutlar, yağmur, fırtına ve kar kartların arkasında görünür.",
     "Performans, PC'de bir Steam, Epic veya Xbox oyunu açıldığında kendiliğinden İş modundan Oyun moduna geçer ve oyun kapanınca geri döner.",
-    "Windows'ta işlemci sıcaklığı: Studio etkinleştirme adımlarını gösterir ve sıcaklık artık Oyun modunda da görünür."
+    "Windows'ta işlemci sıcaklığı (<a href=\"/tr/#temperatura-cpu\">LibreHardwareMonitor</a>): Studio etkinleştirme adımlarını gösterir ve sıcaklık artık Oyun modunda da görünür."
    ],
    "fixed": [
     "Medya ekranının arka planı artık albüm kapağının rengine uyuyor.",

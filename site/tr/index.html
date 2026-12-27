@@ -185,7 +185,7 @@
         <span class="tag">Performans</span>
         <h3>Oyundan çıkmadan PC'nin nasıl dayandığını görün.</h3>
         <p>İşlemci, bellek, ekran kartı, disk, ağ ve ping; canlı mini grafiklerle. Windows'ta Oyun modu neyin çalıştığını tanır ve oyun süresini sayar.</p>
-        <ul><li>Steam, Epic Games ve Xbox oyunlarını tanır (Windows)</li><li>GPU kullanımı ve VRAM; NVIDIA kartla ya da LibreHardwareMonitor açıkken sıcaklık</li><li>Gerçek zamanlı ping ve ağ</li></ul>
+        <ul><li>Steam, Epic Games ve Xbox oyunlarını tanır (Windows)</li><li>GPU kullanımı ve VRAM; NVIDIA kartla ya da LibreHardwareMonitor açıkken sıcaklık</li><li>Gerçek zamanlı ping ve ağ</li><li>Windows'ta işlemci sıcaklığı, <a href="#temperatura-cpu">LibreHardwareMonitor</a> ile</li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU, CPU ve ping ile oyun modundaki performans ekranı" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>iPhone veya iPad ile çalışıyor mu?</summary><p>Henüz değil, ama geliştiriliyor: eski iPhone ve iPad'leri doğrudan tarayıcıdan panel olarak kullanmanın bir yolunu hazırlıyoruz. Şimdilik telefon uygulaması yalnızca Android için. Bilgisayar Windows, macOS veya Linux olabilir.</p></details>
     <details><summary>Gerçekten ücretsiz mi? İşin püf noktası ne?</summary><p>Hiçbir püf noktası yok. MIT lisanslı açık kaynak bir proje: abonelik yok, reklam yok, veri toplama yok. Beğendiyseniz en iyi yardım, GitHub'da bir yıldız vermek ve bir arkadaşınıza anlatmak.</p></details>
     <details><summary>Windows kurulumda neden uyarı gösteriyor?</summary><p>Kod imzalama sertifikaları ücretli, proje ise ücretsiz. Kod GitHub'da açık ve her sürüm, dosyaların doğrulama kodlarını (SHA-256) yayımlar; böylece orijinali indirdiğinizi kontrol edebilirsiniz.</p></details>
+    <details id="temperatura-cpu"><summary>İşlemci sıcaklığını nasıl görürüm?</summary><p>Windows bu sıcaklığı bildirmez. Nuvra onu bilgisayarınızda açık kalması gereken ücretsiz LibreHardwareMonitor programından okur.</p><ol><li><a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> programını indirin ve .zip dosyasını çıkarın.</li><li>Programı açın, yönetici erişimine izin verin ve PawnIO sürücüsünün kurulmasını kabul edin.</li><li>Options › Remote Web Server menüsünde Run seçeneğini işaretleyin.</li><li>Yine Options içinde Run On Windows Startup, Start Minimized ve Minimize To Tray seçeneklerini işaretleyin; böylece Windows ile kendiliğinden açılır.</li></ol><p>Studio, çalışıp çalışmadığını Genel › İşlemci sıcaklığı bölümünde gösterir.</p></details>
   </div>
 </section>
 

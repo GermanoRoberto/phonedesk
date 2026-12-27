@@ -57,6 +57,7 @@
  "perf.li1": "Herkent games van Steam, Epic Games en Xbox (Windows)",
  "perf.li2": "GPU-gebruik en VRAM; temperatuur met een NVIDIA-kaart of met LibreHardwareMonitor open",
  "perf.li3": "Ping en netwerk in realtime",
+ "perf.li4": "Processortemperatuur in Windows, met <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
  "perf.alt": "Prestatiescherm in gamemodus met GPU, CPU en ping",
  "media.title": "Volgend nummer zonder Alt+Tab.",
  "media.text": "Albumhoes, voortgangsbalk, bediening en het pc-volume binnen handbereik. Werkt met de speler die je al gebruikt.",
@@ -152,6 +153,13 @@
  "faq.a6": "Er is geen addertje. Het is een open-sourceproject met een MIT-licentie: geen abonnement, geen advertenties en geen gegevensverzameling. Vind je het leuk, dan help je het meest met een ster op GitHub en door het aan een vriend te vertellen.",
  "faq.q7": "Waarom toont Windows een waarschuwing bij de installatie?",
  "faq.a7": "Certificaten voor codeondertekening kosten geld, en het project is gratis. De code staat open op GitHub en elke versie publiceert de controlecodes (SHA-256) van de bestanden, zodat je kunt nagaan dat je het origineel hebt gedownload.",
+ "faq.q8": "Hoe zie ik de processortemperatuur?",
+ "faq.a8": "Windows geeft deze temperatuur niet door. Nuvra leest haar uit LibreHardwareMonitor, een gratis programma dat op je pc open moet blijven.",
+ "faq.a8s1": "Download <a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> en pak het .zip-bestand uit.",
+ "faq.a8s2": "Open het programma, sta beheerderstoegang toe en accepteer de installatie van het PawnIO-stuurprogramma.",
+ "faq.a8s3": "Vink in het menu Options › Remote Web Server Run aan.",
+ "faq.a8s4": "Vink ook in Options Run On Windows Startup, Start Minimized en Minimize To Tray aan, zodat het vanzelf met Windows opent.",
+ "faq.a8end": "De Studio laat onder Algemeen › Processortemperatuur zien of het werkt.",
  "final.title": "Haal die telefoon uit de la. <strong>Er is werk aan de winkel.</strong>",
  "final.github": "Bekijk op GitHub",
  "footer.text": "Nuvra Dock · open source, MIT-licentie. Oorspronkelijk gebaseerd op het project <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a>.",
@@ -174,7 +182,7 @@
    "new": [
     "Een echte lucht op het weerscherm: zon, maan met de werkelijke fase, wolken, regen, onweer en sneeuw verschijnen achter de kaarten.",
     "Prestaties schakelt vanzelf van Werk naar Game als er op de pc een game van Steam, Epic of Xbox opent, en weer terug als die sluit.",
-    "Processortemperatuur in Windows: de Studio toont de stappen om die in te schakelen, en je ziet die nu ook in de Game-modus."
+    "Processortemperatuur in Windows (<a href=\"/nl/#temperatura-cpu\">LibreHardwareMonitor</a>): de Studio toont de stappen om die in te schakelen, en je ziet die nu ook in de Game-modus."
    ],
    "fixed": [
     "De achtergrond van het Media-scherm volgt nu de kleur van de albumhoes.",

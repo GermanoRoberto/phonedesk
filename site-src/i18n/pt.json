@@ -55,8 +55,9 @@
  "perf.title": "Veja o PC aguentando o tranco, sem sair do jogo.",
  "perf.text": "CPU, memória, placa de vídeo, disco, rede e ping com mini-gráficos ao vivo. No Windows, o modo Jogo reconhece o que está rodando e conta o tempo de partida.",
  "perf.li1": "Detecta jogos da Steam, Epic Games e Xbox (Windows)",
- "perf.li2": "Uso e VRAM da GPU; temperatura com placa NVIDIA ou o LibreHardwareMonitor aberto",
+ "perf.li2": "Uso e VRAM da GPU, com temperatura em placas NVIDIA ou pelo LibreHardwareMonitor",
  "perf.li3": "Ping e rede em tempo real",
+ "perf.li4": "Temperatura do processador no Windows, com o <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
  "perf.alt": "Tela de desempenho no modo jogo com GPU, CPU e ping",
  "media.title": "Pule a faixa sem dar Alt+Tab.",
  "media.text": "Capa do álbum, barra de progresso, controles e o volume do PC ao alcance do dedo. Funciona com o player que você já usa.",
@@ -153,6 +154,13 @@
  "faq.a6": "Não tem truque. É um projeto de código aberto com licença MIT: sem assinatura, sem anúncio e sem coleta de dados. Se gostar, a melhor forma de ajudar é deixar uma estrela no GitHub e contar para um amigo.",
  "faq.q7": "Por que o Windows mostra um aviso ao instalar?",
  "faq.a7": "Certificados de assinatura de código são pagos, e o projeto é gratuito. O código está aberto no GitHub e cada versão publica o código de verificação (SHA-256) dos arquivos, para você conferir que baixou o original.",
+ "faq.q8": "Como ver a temperatura do processador?",
+ "faq.a8": "O Windows não informa essa temperatura. No Windows, o Nuvra a lê do LibreHardwareMonitor, um programa gratuito que precisa ficar aberto no PC.",
+ "faq.a8s1": "Baixe o <a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> e extraia o .zip.",
+ "faq.a8s2": "Abra, permita como administrador e aceite instalar o driver PawnIO.",
+ "faq.a8s3": "Em Options › Remote Web Server, marque Run.",
+ "faq.a8s4": "Em Options, marque Run On Windows Startup, Start Minimized e Minimize To Tray.",
+ "faq.a8end": "O Studio mostra se está funcionando em Geral › Temperatura do processador.",
  "final.title": "Tira aquele celular da gaveta. <strong>Ele tem trabalho a fazer.</strong>",
  "final.github": "Ver no GitHub",
  "footer.text": "Nuvra Dock · código aberto, licença MIT. Baseado inicialmente no projeto <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a>.",
@@ -175,7 +183,7 @@
    "new": [
     "Céu de verdade na tela Clima: sol, lua com a fase real, nuvens, chuva, tempestade e neve aparecem atrás dos cartões.",
     "Desempenho muda sozinho de Trabalho para Jogo quando um jogo da Steam, da Epic ou do Xbox abre no PC, e volta quando ele fecha.",
-    "Temperatura do processador no Windows: o Studio mostra o passo a passo para ativar, e ela aparece também no modo Jogo."
+    "Temperatura do processador no Windows, com o <a href=\"/#temperatura-cpu\">LibreHardwareMonitor</a>: o Studio mostra o passo a passo para ativar, e ela aparece também no modo Jogo."
    ],
    "fixed": [
     "O fundo da tela Mídia agora acompanha a cor da capa do álbum.",

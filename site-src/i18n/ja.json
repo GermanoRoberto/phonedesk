@@ -57,6 +57,7 @@
  "perf.li1": "Steam、Epic Games、Xbox のゲームを検出（Windows）",
  "perf.li2": "GPU の使用率と VRAM。温度は NVIDIA のボードか、LibreHardwareMonitor を起動している場合に表示",
  "perf.li3": "ping とネットワークをリアルタイムで",
+ "perf.li4": "Windows のプロセッサ温度（<a href=\"#temperatura-cpu\">LibreHardwareMonitor</a> を使用）",
  "perf.alt": "GPU、CPU、ping を表示したゲームモードのパフォーマンス画面",
  "media.title": "Alt+Tab なしで曲送り。",
  "media.text": "アルバムアート、再生バー、操作ボタン、PC の音量がすぐ手元に。いつものプレーヤーでそのまま使えます。",
@@ -152,6 +153,13 @@
  "faq.a6": "裏はありません。MIT ライセンスのオープンソースプロジェクトで、サブスクも広告もデータ収集もありません。気に入ったら、GitHub でスターを付けて友だちに紹介してもらえるのがいちばんの応援です。",
  "faq.q7": "インストール時に Windows が警告を出すのはなぜ？",
  "faq.a7": "コード署名の証明書は有料ですが、このプロジェクトは無料だからです。コードは GitHub で公開されており、各バージョンでファイルの検証用コード（SHA-256）を公開しているので、ダウンロードしたものが本物か確認できます。",
+ "faq.q8": "プロセッサの温度を見るには？",
+ "faq.a8": "Windows はこの温度を提供しません。Nuvra は、お使いの PC で開いたままにしておく無料プログラム LibreHardwareMonitor から読み取ります。",
+ "faq.a8s1": "<a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> をダウンロードし、.zip ファイルを展開します。",
+ "faq.a8s2": "プログラムを開き、管理者アクセスを許可して、PawnIO ドライバーのインストールに同意します。",
+ "faq.a8s3": "メニューの Options › Remote Web Server で Run にチェックを入れます。",
+ "faq.a8s4": "同じ Options で Run On Windows Startup, Start Minimized と Minimize To Tray にもチェックを入れると、Windows と一緒に自動で開きます。",
+ "faq.a8end": "動作しているかどうかは、Studio の「一般 › プロセッサの温度」で確認できます。",
  "final.title": "あのスマホを引き出しから出そう。<strong>やるべき仕事があります。</strong>",
  "final.github": "GitHub で見る",
  "footer.text": "Nuvra Dock · オープンソース、MIT ライセンス。<a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a> プロジェクトをもとに開発を始めました。",
@@ -174,7 +182,7 @@
    "new": [
     "天気画面に本物のような空。太陽、実際の満ち欠けの月、雲、雨、嵐、雪がカードの後ろに表示されます。",
     "PCでSteam、Epic、Xboxのゲームを起動すると、パフォーマンスが作業からゲームに自動で切り替わり、終了すると元に戻ります。",
-    "Windowsのプロセッサ温度。有効にする手順をStudioが案内し、ゲームモードにも表示されるようになりました。"
+    "Windowsのプロセッサ温度（<a href=\"/ja/#temperatura-cpu\">LibreHardwareMonitor</a>）。有効にする手順をStudioが案内し、ゲームモードにも表示されるようになりました。"
    ],
    "fixed": [
     "メディア画面の背景が、アルバムカバーの色に合うようになりました。",

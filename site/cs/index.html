@@ -185,7 +185,7 @@
         <span class="tag">Výkon</span>
         <h3>Sledujte, jak počítač zvládá zátěž, aniž byste opustili hru.</h3>
         <p>Procesor, paměť, grafická karta, disk, síť a ping s živými minigrafy. Ve Windows herní režim rozpozná, co právě hrajete, a měří délku hraní.</p>
-        <ul><li>Rozpozná hry ze Steamu, Epic Games a Xboxu (Windows)</li><li>Vytížení a VRAM grafiky; teplota s kartou NVIDIA nebo se spuštěným LibreHardwareMonitorem</li><li>Ping a síť v reálném čase</li></ul>
+        <ul><li>Rozpozná hry ze Steamu, Epic Games a Xboxu (Windows)</li><li>Vytížení a VRAM grafiky; teplota s kartou NVIDIA nebo se spuštěným LibreHardwareMonitorem</li><li>Ping a síť v reálném čase</li><li>Teplota procesoru ve Windows, s programem <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Obrazovka výkonu v herním režimu s GPU, CPU a pingem" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>Funguje to s iPhonem nebo iPadem?</summary><p>Zatím ne, ale je to ve vývoji: připravujeme způsob, jak používat starší iPhony a iPady jako panel přímo z prohlížeče. Zatím je aplikace pro telefon jen pro Android. Počítač může mít Windows, macOS nebo Linux.</p></details>
     <details><summary>Je to opravdu zdarma? Kde je háček?</summary><p>Žádný háček tu není. Je to projekt s otevřeným kódem pod licencí MIT: bez předplatného, bez reklam a bez sběru dat. Pokud se vám líbí, nejvíc pomůžete hvězdičkou na GitHubu a doporučením kamarádovi.</p></details>
     <details><summary>Proč Windows při instalaci zobrazuje varování?</summary><p>Certifikáty pro podepisování kódu jsou placené a projekt je zdarma. Kód je otevřený na GitHubu a každá verze zveřejňuje kontrolní součty (SHA-256) souborů, abyste si mohli ověřit, že jste stáhli originál.</p></details>
+    <details id="temperatura-cpu"><summary>Jak zobrazím teplotu procesoru?</summary><p>Windows tuto teplotu neposkytuje. Nuvra ji čte z LibreHardwareMonitor, bezplatného programu, který musí na vašem PC zůstat otevřený.</p><ol><li>Stáhněte <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> a rozbalte soubor .zip.</li><li>Otevřete program, povolte přístup správce a potvrďte instalaci ovladače PawnIO.</li><li>V nabídce Options › Remote Web Server zaškrtněte Run.</li><li>Také v Options zaškrtněte Run On Windows Startup, Start Minimized a Minimize To Tray, aby se spouštěl sám s Windows.</li></ol><p>Zda vše funguje, ukáže Studio v části Obecné › Teplota procesoru.</p></details>
   </div>
 </section>
 

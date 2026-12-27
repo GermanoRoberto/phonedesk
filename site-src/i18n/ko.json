@@ -57,6 +57,7 @@
  "perf.li1": "Steam, Epic Games, Xbox 게임 감지(Windows)",
  "perf.li2": "GPU 사용률과 VRAM, NVIDIA 그래픽 카드나 LibreHardwareMonitor 실행 시 온도",
  "perf.li3": "실시간 핑과 네트워크",
+ "perf.li4": "Windows의 프로세서 온도(<a href=\"#temperatura-cpu\">LibreHardwareMonitor</a> 사용)",
  "perf.alt": "GPU, CPU, 핑이 표시된 게임 모드 성능 화면",
  "media.title": "Alt+Tab 없이 다음 곡으로.",
  "media.text": "앨범 커버, 진행 바, 재생 버튼, PC 볼륨이 손끝에. 지금 쓰는 플레이어 그대로 작동합니다.",
@@ -152,6 +153,13 @@
  "faq.a6": "숨은 조건은 없습니다. MIT 라이선스의 오픈 소스 프로젝트로, 구독도 광고도 데이터 수집도 없습니다. 마음에 드신다면 GitHub에 별을 눌러 주시고 친구에게 알려 주시는 게 가장 큰 도움이 됩니다.",
  "faq.q7": "설치할 때 Windows가 왜 경고를 띄우나요?",
  "faq.a7": "코드 서명 인증서는 유료인데, 이 프로젝트는 무료이기 때문입니다. 코드는 GitHub에 공개되어 있고, 버전마다 파일의 검증 코드(SHA-256)를 공개하므로 내려받은 파일이 원본인지 확인할 수 있습니다.",
+ "faq.q8": "프로세서 온도는 어떻게 보나요?",
+ "faq.a8": "Windows는 이 온도를 알려 주지 않습니다. Nuvra는 사용 중인 PC에서 계속 열려 있어야 하는 무료 프로그램 LibreHardwareMonitor에서 온도를 읽습니다.",
+ "faq.a8s1": "<a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a>를 다운로드하고 .zip 파일의 압축을 풉니다.",
+ "faq.a8s2": "프로그램을 열고 관리자 권한을 허용한 뒤 PawnIO 드라이버 설치에 동의합니다.",
+ "faq.a8s3": "Options › Remote Web Server 메뉴에서 Run을 선택합니다.",
+ "faq.a8s4": "같은 Options에서 Run On Windows Startup, Start Minimized와 Minimize To Tray도 선택하면 Windows와 함께 자동으로 열립니다.",
+ "faq.a8end": "제대로 작동하는지는 Studio의 일반 › 프로세서 온도에서 확인할 수 있습니다.",
  "final.title": "그 휴대폰을 서랍에서 꺼내세요. <strong>할 일이 있습니다.</strong>",
  "final.github": "GitHub에서 보기",
  "footer.text": "Nuvra Dock · 오픈 소스, MIT 라이선스. 처음에는 <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a> 프로젝트를 바탕으로 만들었습니다.",
@@ -174,7 +182,7 @@
    "new": [
     "날씨 화면에 실제 같은 하늘이 나타납니다. 해, 실제 위상의 달, 구름, 비, 폭풍, 눈이 카드 뒤에 표시됩니다.",
     "PC에서 Steam, Epic, Xbox 게임이 열리면 성능 화면이 작업에서 게임으로 자동 전환되고, 게임을 닫으면 돌아옵니다.",
-    "Windows의 프로세서 온도. Studio가 켜는 방법을 단계별로 안내하며, 이제 게임 모드에도 표시됩니다."
+    "Windows의 프로세서 온도(<a href=\"/ko/#temperatura-cpu\">LibreHardwareMonitor</a>). Studio가 켜는 방법을 단계별로 안내하며, 이제 게임 모드에도 표시됩니다."
    ],
    "fixed": [
     "미디어 화면의 배경이 이제 앨범 커버 색을 따라갑니다.",

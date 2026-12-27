@@ -185,7 +185,7 @@
         <span class="tag">Kinerja</span>
         <h3>Lihat PC Anda tetap kuat, tanpa keluar dari game.</h3>
         <p>CPU, memori, kartu grafis, disk, jaringan, dan ping dengan grafik mini secara langsung. Di Windows, mode Game mengenali apa yang sedang dimainkan dan menghitung lama permainan.</p>
-        <ul><li>Mendeteksi game dari Steam, Epic Games, dan Xbox (Windows)</li><li>Pemakaian dan VRAM GPU; suhu dengan kartu NVIDIA atau saat LibreHardwareMonitor terbuka</li><li>Ping dan jaringan secara real-time</li></ul>
+        <ul><li>Mendeteksi game dari Steam, Epic Games, dan Xbox (Windows)</li><li>Pemakaian dan VRAM GPU; suhu dengan kartu NVIDIA atau saat LibreHardwareMonitor terbuka</li><li>Ping dan jaringan secara real-time</li><li>Suhu prosesor di Windows, dengan <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Layar kinerja dalam mode game dengan GPU, CPU, dan ping" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>Apakah bisa dipakai di iPhone atau iPad?</summary><p>Belum, tapi sedang dikembangkan: kami sedang menyiapkan cara memakai iPhone dan iPad lama sebagai panel, langsung lewat browser. Untuk saat ini aplikasi ponselnya hanya untuk Android. Komputernya bisa Windows, macOS, atau Linux.</p></details>
     <details><summary>Benar-benar gratis? Apa jebakannya?</summary><p>Tidak ada jebakan. Ini proyek open source dengan lisensi MIT: tanpa langganan, tanpa iklan, dan tanpa pengumpulan data. Kalau Anda suka, cara terbaik untuk membantu adalah memberi bintang di GitHub dan menceritakannya ke teman.</p></details>
     <details><summary>Kenapa Windows menampilkan peringatan saat instalasi?</summary><p>Sertifikat penandatanganan kode itu berbayar, sedangkan proyek ini gratis. Kodenya terbuka di GitHub dan setiap versi menerbitkan kode verifikasi (SHA-256) dari file-filenya, supaya Anda bisa memastikan bahwa yang Anda unduh adalah aslinya.</p></details>
+    <details id="temperatura-cpu"><summary>Bagaimana cara melihat suhu prosesor?</summary><p>Windows tidak memberikan suhu ini. Nuvra membacanya dari LibreHardwareMonitor, program gratis yang harus tetap terbuka di PC Anda.</p><ol><li>Unduh <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> dan ekstrak berkas .zip.</li><li>Buka programnya, izinkan akses administrator, dan setujui pemasangan driver PawnIO.</li><li>Di menu Options › Remote Web Server, centang Run.</li><li>Masih di Options, centang Run On Windows Startup, Start Minimized dan Minimize To Tray agar terbuka sendiri bersama Windows.</li></ol><p>Studio menunjukkan apakah sudah berfungsi di Umum › Suhu prosesor.</p></details>
   </div>
 </section>
 

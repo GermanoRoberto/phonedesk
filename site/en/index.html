@@ -185,7 +185,7 @@
         <span class="tag">Performance</span>
         <h3>Watch your PC keep up, without leaving the game.</h3>
         <p>CPU, memory, graphics card, disk, network and ping with live mini charts. On Windows, Game mode recognizes what you are playing and how long you have been at it.</p>
-        <ul><li>Detects Steam, Epic Games and Xbox games (Windows)</li><li>GPU usage and VRAM; temperature with an NVIDIA card or LibreHardwareMonitor running</li><li>Live ping and network</li></ul>
+        <ul><li>Detects Steam, Epic Games and Xbox games (Windows)</li><li>GPU usage and VRAM; temperature with an NVIDIA card or LibreHardwareMonitor running</li><li>Live ping and network</li><li>Processor temperature on Windows, with <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Performance screen in game mode with GPU, CPU and ping" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>Does it work with iPhone or iPad?</summary><p>Not yet, but it's in development: we're working on a way to use older iPhones and iPads as a panel, right from the browser. For now the phone app is Android only. The computer can run Windows, macOS or Linux.</p></details>
     <details><summary>Is it really free? What is the catch?</summary><p>There is no catch. It is an open source project under the MIT license: no subscription, no ads and no data collection. If you like it, the best way to help is to star it on GitHub and tell a friend.</p></details>
     <details><summary>Why does Windows show a warning during install?</summary><p>Code signing certificates cost money, and the project is free. The code is open on GitHub and every release publishes SHA-256 checksums, so you can confirm you downloaded the original.</p></details>
+    <details id="temperatura-cpu"><summary>How do I see the processor temperature?</summary><p>Windows does not report this temperature. Nuvra reads it from LibreHardwareMonitor, a free program that has to stay open on your PC.</p><ol><li>Download <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> and extract the .zip file.</li><li>Open the program, allow administrator access and accept installing the PawnIO driver.</li><li>In the menu Options › Remote Web Server, tick Run.</li><li>Still in Options, tick Run On Windows Startup, Start Minimized and Minimize To Tray so it opens by itself with Windows.</li></ol><p>The Studio shows whether it is working under General › Processor temperature.</p></details>
   </div>
 </section>
 

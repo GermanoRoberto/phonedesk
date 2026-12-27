@@ -57,6 +57,7 @@
  "perf.li1": "Detects Steam, Epic Games and Xbox games (Windows)",
  "perf.li2": "GPU usage and VRAM; temperature with an NVIDIA card or LibreHardwareMonitor running",
  "perf.li3": "Live ping and network",
+ "perf.li4": "Processor temperature on Windows, with <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
  "perf.alt": "Performance screen in game mode with GPU, CPU and ping",
  "media.title": "Skip the track without Alt+Tab.",
  "media.text": "Album art, progress bar, controls and the PC volume within reach. Works with the player you already use.",
@@ -152,6 +153,13 @@
  "faq.a6": "There is no catch. It is an open source project under the MIT license: no subscription, no ads and no data collection. If you like it, the best way to help is to star it on GitHub and tell a friend.",
  "faq.q7": "Why does Windows show a warning during install?",
  "faq.a7": "Code signing certificates cost money, and the project is free. The code is open on GitHub and every release publishes SHA-256 checksums, so you can confirm you downloaded the original.",
+ "faq.q8": "How do I see the processor temperature?",
+ "faq.a8": "Windows does not report this temperature. Nuvra reads it from LibreHardwareMonitor, a free program that has to stay open on your PC.",
+ "faq.a8s1": "Download <a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> and extract the .zip file.",
+ "faq.a8s2": "Open the program, allow administrator access and accept installing the PawnIO driver.",
+ "faq.a8s3": "In the menu Options › Remote Web Server, tick Run.",
+ "faq.a8s4": "Still in Options, tick Run On Windows Startup, Start Minimized and Minimize To Tray so it opens by itself with Windows.",
+ "faq.a8end": "The Studio shows whether it is working under General › Processor temperature.",
  "final.title": "Take that phone out of the drawer. <strong>It has work to do.</strong>",
  "final.github": "View on GitHub",
  "footer.text": "Nuvra Dock · open source, MIT license. Originally based on the <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a> project.",
@@ -174,7 +182,7 @@
    "new": [
     "A real sky on the Weather screen: sun, moon with its actual phase, clouds, rain, storms and snow appear behind the cards.",
     "Performance switches from Work to Game by itself when a Steam, Epic or Xbox game opens on the PC, and switches back when it closes.",
-    "Processor temperature on Windows: the Studio shows the steps to turn it on, and it now appears in Game mode too."
+    "Processor temperature on Windows (<a href=\"/en/#temperatura-cpu\">LibreHardwareMonitor</a>): the Studio shows the steps to turn it on, and it now appears in Game mode too."
    ],
    "fixed": [
     "The Media screen background now follows the color of the album cover.",

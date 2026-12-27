@@ -129,6 +129,17 @@
     setTimeout(() => { copy.textContent = say.copy; }, 1800);
   });
 
+  /* ---------- Link direto para uma pergunta: já abre a resposta ---------- */
+  const openAnswer = hash => {
+    const el = hash.length > 1 && document.getElementById(hash.slice(1));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  };
+  openAnswer(location.hash);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname) openAnswer(a.hash);
+  });
+
   /* ---------- Entrada suave ao rolar ---------- */
   const els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {

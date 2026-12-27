@@ -57,6 +57,7 @@
  "perf.li1": "يتعرّف على ألعاب Steam وEpic Games وXbox (على Windows)",
  "perf.li2": "استخدام بطاقة الرسوميات وذاكرتها VRAM، والحرارة مع بطاقة NVIDIA أو مع تشغيل LibreHardwareMonitor",
  "perf.li3": "زمن الاستجابة والشبكة لحظة بلحظة",
+ "perf.li4": "درجة حرارة المعالج على Windows مع <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
  "perf.alt": "شاشة الأداء في وضع اللعب مع GPU وCPU وping",
  "media.title": "غيّر المقطع دون Alt+Tab.",
  "media.text": "غلاف الألبوم وشريط التقدم وأزرار التحكم ومستوى صوت الحاسوب في متناول إصبعك. يعمل مع المشغّل الذي تستخدمه بالفعل.",
@@ -152,6 +153,13 @@
  "faq.a6": "لا توجد خدعة. إنه مشروع مفتوح المصدر بترخيص MIT: بلا اشتراك وبلا إعلانات وبلا جمع للبيانات. إذا أعجبك، فأفضل طريقة للمساعدة هي منحه نجمة على GitHub وإخبار صديق عنه.",
  "faq.q7": "لماذا يعرض Windows تحذيرًا أثناء التثبيت؟",
  "faq.a7": "شهادات توقيع الشيفرة مدفوعة، والمشروع مجاني. الشيفرة مفتوحة على GitHub، وكل إصدار ينشر رموز التحقق (SHA-256) للملفات، لتتأكد من أنك نزّلت النسخة الأصلية.",
+ "faq.q8": "كيف أرى درجة حرارة المعالج؟",
+ "faq.a8": "لا يوفر Windows درجة الحرارة هذه. يقرؤها Nuvra من LibreHardwareMonitor، وهو برنامج مجاني يجب أن يبقى مفتوحًا على الكمبيوتر.",
+ "faq.a8s1": "نزّل <a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> وفك ضغط ملف ‎.zip.",
+ "faq.a8s2": "افتح البرنامج واسمح بوصول المسؤول ووافق على تثبيت برنامج التشغيل PawnIO.",
+ "faq.a8s3": "في القائمة Options › Remote Web Server، حدّد Run.",
+ "faq.a8s4": "في Options أيضًا، حدّد Run On Windows Startup, Start Minimized وMinimize To Tray ليفتح تلقائيًا مع Windows.",
+ "faq.a8end": "يعرض Studio ما إذا كانت تعمل في عام › درجة حرارة المعالج.",
  "final.title": "أخرِج ذلك الهاتف من الدرج. <strong>لديه عمل ينتظره.</strong>",
  "final.github": "شاهده على GitHub",
  "footer.text": "Nuvra Dock · مفتوح المصدر بترخيص MIT. مبني في الأصل على مشروع <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a>.",
@@ -174,7 +182,7 @@
    "new": [
     "سماء حقيقية في شاشة الطقس: تظهر الشمس والقمر بطوره الفعلي والغيوم والمطر والعواصف والثلج خلف البطاقات.",
     "ينتقل الأداء تلقائيًا من وضع العمل إلى وضع اللعبة عند فتح لعبة من Steam أو Epic أو Xbox على الكمبيوتر، ويعود عند إغلاقها.",
-    "حرارة المعالج على Windows: يعرض Studio خطوات تفعيلها، وأصبحت تظهر أيضًا في وضع اللعبة."
+    "حرارة المعالج على Windows (<a href=\"/ar/#temperatura-cpu\">LibreHardwareMonitor</a>): يعرض Studio خطوات تفعيلها، وأصبحت تظهر أيضًا في وضع اللعبة."
    ],
    "fixed": [
     "أصبحت خلفية شاشة الوسائط تتبع لون غلاف الألبوم.",

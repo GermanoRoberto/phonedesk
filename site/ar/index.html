@@ -185,7 +185,7 @@
         <span class="tag">الأداء</span>
         <h3>راقب صمود حاسوبك دون أن تغادر اللعبة.</h3>
         <p>المعالج والذاكرة وبطاقة الرسوميات والقرص والشبكة وزمن الاستجابة (ping) مع رسوم بيانية صغيرة مباشرة. على Windows، يتعرّف وضع اللعبة على ما تلعبه ويحسب مدة الجلسة.</p>
-        <ul><li>يتعرّف على ألعاب Steam وEpic Games وXbox (على Windows)</li><li>استخدام بطاقة الرسوميات وذاكرتها VRAM، والحرارة مع بطاقة NVIDIA أو مع تشغيل LibreHardwareMonitor</li><li>زمن الاستجابة والشبكة لحظة بلحظة</li></ul>
+        <ul><li>يتعرّف على ألعاب Steam وEpic Games وXbox (على Windows)</li><li>استخدام بطاقة الرسوميات وذاكرتها VRAM، والحرارة مع بطاقة NVIDIA أو مع تشغيل LibreHardwareMonitor</li><li>زمن الاستجابة والشبكة لحظة بلحظة</li><li>درجة حرارة المعالج على Windows مع <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="شاشة الأداء في وضع اللعب مع GPU وCPU وping" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>هل يعمل مع iPhone أو iPad؟</summary><p>ليس بعد، لكنه قيد التطوير: نعمل على طريقة لاستخدام أجهزة iPhone وiPad القديمة كلوحة مباشرة من المتصفح. حاليًا تطبيق الهاتف متاح لنظام Android فقط. أما الحاسوب فيمكن أن يعمل بنظام Windows أو macOS أو Linux.</p></details>
     <details><summary>هل هو مجاني حقًا؟ ما الخدعة؟</summary><p>لا توجد خدعة. إنه مشروع مفتوح المصدر بترخيص MIT: بلا اشتراك وبلا إعلانات وبلا جمع للبيانات. إذا أعجبك، فأفضل طريقة للمساعدة هي منحه نجمة على GitHub وإخبار صديق عنه.</p></details>
     <details><summary>لماذا يعرض Windows تحذيرًا أثناء التثبيت؟</summary><p>شهادات توقيع الشيفرة مدفوعة، والمشروع مجاني. الشيفرة مفتوحة على GitHub، وكل إصدار ينشر رموز التحقق (SHA-256) للملفات، لتتأكد من أنك نزّلت النسخة الأصلية.</p></details>
+    <details id="temperatura-cpu"><summary>كيف أرى درجة حرارة المعالج؟</summary><p>لا يوفر Windows درجة الحرارة هذه. يقرؤها Nuvra من LibreHardwareMonitor، وهو برنامج مجاني يجب أن يبقى مفتوحًا على الكمبيوتر.</p><ol><li>نزّل <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> وفك ضغط ملف ‎.zip.</li><li>افتح البرنامج واسمح بوصول المسؤول ووافق على تثبيت برنامج التشغيل PawnIO.</li><li>في القائمة Options › Remote Web Server، حدّد Run.</li><li>في Options أيضًا، حدّد Run On Windows Startup, Start Minimized وMinimize To Tray ليفتح تلقائيًا مع Windows.</li></ol><p>يعرض Studio ما إذا كانت تعمل في عام › درجة حرارة المعالج.</p></details>
   </div>
 </section>
 

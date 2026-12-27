@@ -185,7 +185,7 @@
         <span class="tag">Hiệu năng</span>
         <h3>Xem PC gánh nổi đến đâu mà không cần thoát game.</h3>
         <p>CPU, bộ nhớ, card đồ họa, ổ đĩa, mạng và ping với biểu đồ mini theo thời gian thực. Trên Windows, chế độ Game nhận ra trò bạn đang chơi và đếm thời gian chơi.</p>
-        <ul><li>Nhận diện game từ Steam, Epic Games và Xbox (Windows)</li><li>Mức dùng và VRAM của GPU; nhiệt độ với card NVIDIA hoặc khi mở LibreHardwareMonitor</li><li>Ping và mạng theo thời gian thực</li></ul>
+        <ul><li>Nhận diện game từ Steam, Epic Games và Xbox (Windows)</li><li>Mức dùng và VRAM của GPU; nhiệt độ với card NVIDIA hoặc khi mở LibreHardwareMonitor</li><li>Ping và mạng theo thời gian thực</li><li>Nhiệt độ bộ xử lý trên Windows, với <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Màn hình hiệu năng ở chế độ game với GPU, CPU và ping" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>Có dùng được với iPhone hoặc iPad không?</summary><p>Chưa, nhưng đang được phát triển: chúng tôi đang chuẩn bị cách dùng iPhone và iPad đời cũ làm bảng điều khiển, ngay trên trình duyệt. Hiện ứng dụng điện thoại chỉ dành cho Android. Máy tính có thể chạy Windows, macOS hoặc Linux.</p></details>
     <details><summary>Miễn phí thật à? Có vấn đề gì không?</summary><p>Không có vấn đề gì cả. Đây là dự án mã nguồn mở theo giấy phép MIT: không thuê bao, không quảng cáo và không thu thập dữ liệu. Nếu bạn thích, cách giúp tốt nhất là gắn sao trên GitHub và giới thiệu cho bạn bè.</p></details>
     <details><summary>Vì sao Windows hiện cảnh báo khi cài đặt?</summary><p>Chứng chỉ ký mã phải trả phí, còn dự án thì miễn phí. Mã nguồn công khai trên GitHub và mỗi phiên bản đều công bố mã kiểm tra (SHA-256) của các tệp, để bạn xác nhận mình đã tải đúng bản gốc.</p></details>
+    <details id="temperatura-cpu"><summary>Làm sao để xem nhiệt độ bộ xử lý?</summary><p>Windows không cung cấp nhiệt độ này. Nuvra đọc nó từ LibreHardwareMonitor, một chương trình miễn phí cần luôn mở trên PC của bạn.</p><ol><li>Tải <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> và giải nén tệp .zip.</li><li>Mở chương trình, cho phép quyền quản trị viên và đồng ý cài trình điều khiển PawnIO.</li><li>Trong menu Options › Remote Web Server, đánh dấu Run.</li><li>Cũng trong Options, đánh dấu Run On Windows Startup, Start Minimized và Minimize To Tray để chương trình tự mở cùng Windows.</li></ol><p>Studio cho biết tính năng có hoạt động hay không trong Chung › Nhiệt độ bộ xử lý.</p></details>
   </div>
 </section>
 

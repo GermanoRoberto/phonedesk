@@ -185,7 +185,7 @@
         <span class="tag">성능</span>
         <h3>게임을 끄지 않고도 PC 상태를 확인하세요.</h3>
         <p>CPU, 메모리, 그래픽 카드, 디스크, 네트워크, 핑을 실시간 미니 그래프로 보여 줍니다. Windows에서는 게임 모드가 실행 중인 게임을 알아보고 플레이 시간을 잽니다.</p>
-        <ul><li>Steam, Epic Games, Xbox 게임 감지(Windows)</li><li>GPU 사용률과 VRAM, NVIDIA 그래픽 카드나 LibreHardwareMonitor 실행 시 온도</li><li>실시간 핑과 네트워크</li></ul>
+        <ul><li>Steam, Epic Games, Xbox 게임 감지(Windows)</li><li>GPU 사용률과 VRAM, NVIDIA 그래픽 카드나 LibreHardwareMonitor 실행 시 온도</li><li>실시간 핑과 네트워크</li><li>Windows의 프로세서 온도(<a href="#temperatura-cpu">LibreHardwareMonitor</a> 사용)</li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU, CPU, 핑이 표시된 게임 모드 성능 화면" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>iPhone이나 iPad에서도 되나요?</summary><p>아직은 아니지만 개발 중입니다. 구형 iPhone과 iPad를 브라우저에서 바로 패널로 쓰는 방법을 준비하고 있습니다. 지금은 휴대폰 앱이 Android 전용입니다. 컴퓨터는 Windows, macOS, Linux 모두 가능합니다.</p></details>
     <details><summary>정말 무료인가요? 숨은 조건은요?</summary><p>숨은 조건은 없습니다. MIT 라이선스의 오픈 소스 프로젝트로, 구독도 광고도 데이터 수집도 없습니다. 마음에 드신다면 GitHub에 별을 눌러 주시고 친구에게 알려 주시는 게 가장 큰 도움이 됩니다.</p></details>
     <details><summary>설치할 때 Windows가 왜 경고를 띄우나요?</summary><p>코드 서명 인증서는 유료인데, 이 프로젝트는 무료이기 때문입니다. 코드는 GitHub에 공개되어 있고, 버전마다 파일의 검증 코드(SHA-256)를 공개하므로 내려받은 파일이 원본인지 확인할 수 있습니다.</p></details>
+    <details id="temperatura-cpu"><summary>프로세서 온도는 어떻게 보나요?</summary><p>Windows는 이 온도를 알려 주지 않습니다. Nuvra는 사용 중인 PC에서 계속 열려 있어야 하는 무료 프로그램 LibreHardwareMonitor에서 온도를 읽습니다.</p><ol><li><a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a>를 다운로드하고 .zip 파일의 압축을 풉니다.</li><li>프로그램을 열고 관리자 권한을 허용한 뒤 PawnIO 드라이버 설치에 동의합니다.</li><li>Options › Remote Web Server 메뉴에서 Run을 선택합니다.</li><li>같은 Options에서 Run On Windows Startup, Start Minimized와 Minimize To Tray도 선택하면 Windows와 함께 자동으로 열립니다.</li></ol><p>제대로 작동하는지는 Studio의 일반 › 프로세서 온도에서 확인할 수 있습니다.</p></details>
   </div>
 </section>
 
