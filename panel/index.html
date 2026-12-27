@@ -2624,6 +2624,7 @@
           <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>CPU</span><span class="rd-temp" id="cpuTemp" style="display: none;">--°C</span><span class="hw-tag" style="display: none;">USO</span></div>
           <div class="rd-tc-v" id="cpuVal">--%</div>
           <div class="rd-tc-sub" id="cpuModel">--</div>
+          <div class="rd-tc-sub" id="cpuTempHint" style="display: none;">Temperatura: ative no Studio</div>
           <div class="hw-bar-track" style="display: none;"><div class="hw-bar-fill" id="cpuBar"></div></div>
           <svg class="rd-spark" id="cpuSpark" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
           <span id="cpuHost" style="display: none;">--</span>
@@ -2676,7 +2677,7 @@
           <div class="rd-tc-ft rd-tc-ft-abs"><span>VRAM</span><b id="gpuVram">--</b></div>
         </div>
         <div class="rd-card rd-tc" id="cardGCpu">
-          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>CPU</span><span class="rd-chip rd-chip-ac">Ao vivo</span></div>
+          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>CPU</span><span class="rd-temp" id="gCpuTemp" style="display: none;">--°C</span><span class="rd-chip rd-chip-ac" id="gCpuLive">Ao vivo</span></div>
           <div class="rd-tc-v" id="gCpuVal">--%</div>
           <div class="rd-mbar"><div class="hw-bar-fill" id="gCpuBar"></div></div>
           <div class="rd-tc-ft"><span id="gCpuName">--</span><b id="gRam">--</b></div>
@@ -4952,12 +4953,17 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         applyToggles(d.toggles);
         const hwSub = document.getElementById('hwSub');
         if (hwSub) hwSub.textContent = [d.host, pc.uptimeSec ? T('ativo há {t}', { t: fmtUptime(pc.uptimeSec) }) : ''].filter(Boolean).join(' · ');
-        const cpuT = document.getElementById('cpuTemp');
-        if (cpuT) {
-          const t = pc.cpuTemp;
-          cpuT.style.display = t !== null && t !== undefined ? '' : 'none';
-          if (t !== null && t !== undefined) { cpuT.textContent = `${Math.round(t)}°C`; cpuT.classList.toggle('hot', t >= 85); }
+        const cpuT = pc.cpuTemp;
+        const hasCpuT = cpuT !== null && cpuT !== undefined;
+        for (const id of ['cpuTemp', 'gCpuTemp']) {
+          const el = document.getElementById(id);
+          el.style.display = hasCpuT ? '' : 'none';
+          if (hasCpuT) { el.textContent = `${Math.round(cpuT)}°C`; el.classList.toggle('hot', cpuT >= 85); }
         }
+        // no modo Jogo a temperatura ocupa o lugar do "Ao vivo"
+        document.getElementById('gCpuLive').style.display = hasCpuT ? 'none' : '';
+        // no Windows ela depende do LibreHardwareMonitor: diz onde ativar em vez de só sumir
+        document.getElementById('cpuTempHint').style.display = !hasCpuT && d.os === 'windows' ? '' : 'none';
         pushSpark('cpu', cpuPct);
         const netStatusEl = document.getElementById('netStatus');
         const ms = ping.ms !== undefined && ping.ms !== null ? Math.round(ping.ms) : null;

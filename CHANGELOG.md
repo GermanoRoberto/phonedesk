@@ -7,6 +7,7 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 ## [Não lançado]
 
 ### Melhorias
+- **Temperatura do processador mais fácil de ativar (Windows):** Studio › Geral › Temperatura do processador diz o que falta no LibreHardwareMonitor e mostra o passo a passo. Sem ele, o card CPU avisa onde ativar, em vez de só esconder o número. O modo Jogo também passa a mostrar a temperatura do processador.
 - **Tela do Spotify sem conta conectada:** a coluna da direita mostra um convite "Veja o que vem a seguir"; um toque abre o Studio no PC para conectar a conta. Antes a tela ficava igual ao player padrão, só com o verde.
 
 ### Correções

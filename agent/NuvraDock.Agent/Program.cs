@@ -1101,6 +1101,8 @@ app.MapPost("/api/phone/open", async (AdbReverse adb) => { await adb.OpenPanelAs
 // Studio › Apps e jogos: which integrations are installed, running and connected (local port only).
 app.MapGet("/api/integrations", async (ConfigStore cfg, ObsMonitor obs, SteamLibrary steam) =>
     Results.Json(await Integrations.SnapshotAsync(cfg.Get(), obs, steam)));
+// Studio › Geral › Temperatura do processador: what is missing to read it (local port only).
+app.MapGet("/api/cpu-temp", async (SystemMonitor monitor, CancellationToken ct) => Results.Json(await monitor.CheckCpuTempAsync(ct)));
 // Pair a phone over Wi-Fi with the 6-digit Wireless debugging code (Studio, local port only: not in Lan.AllowedOverLan).
 app.MapPost("/api/wifi-pair", async (WifiPairRequest body, ConfigStore cfg, AdbReverse adb, CancellationToken ct) =>
     Results.Json(await WifiPairing.PairAsync(cfg, adb, body.Code, body.Target, ct)));
