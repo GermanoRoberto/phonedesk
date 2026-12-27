@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{$htmlLang}}"{{$dir}}>
+<html lang="{{$htmlLang}}"{{$dir}} class="nuvra">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,9 @@
   <meta property="og:locale" content="{{$ogLocale}}">
   <meta property="og:image" content="/assets/og.jpg">
   <link rel="stylesheet" href="/assets/style.css">
-{{$langScript}}</head>
+  <link rel="stylesheet" href="/assets/motion.css">
+{{$langScript}}  <script src="/assets/transition.js"></script>
+</head>
 <body{{$bodyData}}>
 <a class="skip" href="#conteudo">{{common.skip}}</a>
 

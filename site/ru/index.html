@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="nuvra">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,9 +37,12 @@
   <meta property="og:image" content="/assets/og.jpg">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/style.css?v=79cd5b35">
+  <link rel="stylesheet" href="/assets/style.css?v=50dbd9f6">
+  <link rel="stylesheet" href="/assets/motion.css?v=ff264649">
   <script src="/assets/lang.js?v=1483acb6"></script>
-  <script src="/assets/site.js?v=395cd289" defer></script>
+  <script src="/assets/transition.js?v=5aa0224e"></script>
+  <script src="/assets/site.js?v=f4c5f15c" defer></script>
+  <script src="/assets/motion.js?v=a3b26553" defer></script>
 </head>
 <body data-copy="Копировать" data-copied="Скопировано!" data-copy-fail="Выделите и скопируйте" data-download-for="Скачать бесплатно для {os}">
 <a class="skip" href="#conteudo">Перейти к содержимому</a>
@@ -92,9 +95,9 @@
 
 <main id="conteudo">
 
-<section class="hero">
+<section class="hero nuvra-hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Вышла Nuvra 1.0 · бесплатно для Windows, macOS и Linux</span>
+    <span class="eyebrow"><span class="dot"></span>Вышла Nuvra 1.3 · бесплатно для Windows, macOS и Linux</span>
     <h1>Телефону из ящика стола <strong>самое место на столе.</strong></h1>
     <p class="lead">Nuvra Dock превращает любой Android в панель рядом с клавиатурой: часы, погода, ярлыки в одно касание, музыка, производительность ПК и календарь. Подключите кабель, и через несколько минут всё заработает.</p>
     <div class="cta">
@@ -160,54 +163,69 @@
 <section id="recursos" style="padding-top:0">
   <div class="wrap">
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Главная</span>
-        <h3>Всё важное с одного взгляда.</h3>
-        <p>Время, текущая погода, ближайшая встреча и то, что играет на ПК, на одном экране. Больше не нужно открывать вкладку, чтобы узнать, будет ли дождь.</p>
-        <ul><li>11 стилей часов и 4 макета</li><li>Предупреждения о погоде, когда это важно</li><li>Обратный отсчёт до следующей встречи</li></ul>
+    <div class="story">
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/03-stream-deck.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/06-desempenho-jogo.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/04-midia.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/02-clima.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+        <div class="rail"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="shot"><img src="/assets/img/01-inicio.webp" alt="Главный экран с часами, погодой, ближайшим событием и музыкой" width="1280" height="576" loading="lazy"></div>
-    </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Ярлыки</span>
-        <h3>Панель ярлыков, которая уже лежит у вас в кармане.</h3>
-        <p>Большие цветные кнопки, которые открывают программы, сайты, папки, сочетания клавиш и макросы на компьютере. Одно касание, и готово.</p>
-        <ul><li>Значок программы появляется сам</li><li>Макросы из нескольких действий подряд</li><li>Всё настраивается и упорядочивается в Studio</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="Экран ярлыков с цветными кнопками" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Главная</span>
+          <h3>Всё важное с одного взгляда.</h3>
+          <p>Время, текущая погода, ближайшая встреча и то, что играет на ПК, на одном экране. Больше не нужно открывать вкладку, чтобы узнать, будет ли дождь.</p>
+          <ul><li>11 стилей часов и 4 макета</li><li>Предупреждения о погоде, когда это важно</li><li>Обратный отсчёт до следующей встречи</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/01-inicio.webp" alt="Главный экран с часами, погодой, ближайшим событием и музыкой" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Производительность</span>
-        <h3>Смотрите, как держится ПК, не выходя из игры.</h3>
-        <p>Процессор, память, видеокарта, диск, сеть и пинг с живыми мини-графиками. В Windows игровой режим узнаёт, во что вы играете, и считает время партии.</p>
-        <ul><li>Распознаёт игры из Steam, Epic Games и Xbox (Windows)</li><li>Загрузка и VRAM видеокарты; температура с картой NVIDIA или при запущенном LibreHardwareMonitor</li><li>Пинг и сеть в реальном времени</li><li>Температура процессора в Windows, с программой <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Экран производительности в игровом режиме с GPU, CPU и пингом" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Ярлыки</span>
+          <h3>Панель ярлыков, которая уже лежит у вас в кармане.</h3>
+          <p>Большие цветные кнопки, которые открывают программы, сайты, папки, сочетания клавиш и макросы на компьютере. Одно касание, и готово.</p>
+          <ul><li>Значок программы появляется сам</li><li>Макросы из нескольких действий подряд</li><li>Всё настраивается и упорядочивается в Studio</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="Экран ярлыков с цветными кнопками" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Медиа</span>
-        <h3>Переключайте трек без Alt+Tab.</h3>
-        <p>Обложка альбома, полоса прогресса, управление и громкость ПК под пальцем. Работает с плеером, которым вы уже пользуетесь.</p>
-        <ul><li>Воспроизведение, пауза, назад и вперёд</li><li>Громкость системы</li><li>Фон в тон обложке</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/04-midia.webp" alt="Экран медиа с обложкой альбома и кнопками управления" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Производительность</span>
+          <h3>Смотрите, как держится ПК, не выходя из игры.</h3>
+          <p>Процессор, память, видеокарта, диск, сеть и пинг с живыми мини-графиками. В Windows игровой режим узнаёт, во что вы играете, и считает время партии.</p>
+          <ul><li>Распознаёт игры из Steam, Epic Games и Xbox (Windows)</li><li>Загрузка и VRAM видеокарты; температура с картой NVIDIA или при запущенном LibreHardwareMonitor</li><li>Пинг и сеть в реальном времени</li><li>Температура процессора в Windows, с программой <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Экран производительности в игровом режиме с GPU, CPU и пингом" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Погода</span>
-        <h3>Небо на экране меняется вместе с небом за окном.</h3>
-        <p>Прогноз на ближайшие 10 часов и 7 дней, ощущаемая температура, влажность, ветер и УФ-индекс. Днём и ночью, в солнце и в дождь фон меняется вместе с погодой.</p>
-      </div>
-      <div class="shot"><img src="/assets/img/02-clima.webp" alt="Экран погоды с почасовым и недельным прогнозом" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Медиа</span>
+          <h3>Переключайте трек без Alt+Tab.</h3>
+          <p>Обложка альбома, полоса прогресса, управление и громкость ПК под пальцем. Работает с плеером, которым вы уже пользуетесь.</p>
+          <ul><li>Воспроизведение, пауза, назад и вперёд</li><li>Громкость системы</li><li>Фон в тон обложке</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/04-midia.webp" alt="Экран медиа с обложкой альбома и кнопками управления" width="1280" height="576" loading="lazy"></div>
+      </article>
+
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Погода</span>
+          <h3>Небо на экране меняется вместе с небом за окном.</h3>
+          <p>Прогноз на ближайшие 10 часов и 7 дней, ощущаемая температура, влажность, ветер и УФ-индекс. Днём и ночью, в солнце и в дождь фон меняется вместе с погодой.</p>
+        </div>
+        <div class="shot"><img src="/assets/img/02-clima.webp" alt="Экран погоды с почасовым и недельным прогнозом" width="1280" height="576" loading="lazy"></div>
+      </article>
+    </div>
 
     <div class="mini-grid reveal">
       <div class="mini">
@@ -224,6 +242,33 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="apps" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">Вместе с тем, что открыто</p>
+    <h2>Экран становится тем, <strong>чем вы пользуетесь.</strong></h2>
+    <p class="section-lead">В Studio вы выбираете, что показывает экран «Ярлыки»: Игры, OBS или Discord. Закрыли приложение, и клавиши вернулись. Spotify сам появляется на экране «Медиа».</p>
+  </div>
+  <div class="wrap live-apps reveal">
+      <div class="live-list">
+        <button type="button" aria-pressed="true"><b>Игры</b><span>Игры, установленные на ПК с Windows, с обложками: Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net и Xbox, без подключения аккаунта. Во время игры GPU, CPU, температура и пинг.</span></button>
+        <button type="button" aria-pressed="false"><b>OBS</b><span>Запись, трансляция, пауза и микрофон одним касанием. Время записи и эфира остаётся на экране, а сцены становятся кнопками.</span></button>
+        <button type="button" aria-pressed="false"><b>Discord</b><span>Видно, кто в голосовом канале, а говорящий подсвечивается. Выключить микрофон или звук и выйти из канала, не меняя окно. Подключается один раз, в Studio.</span></button>
+        <button type="button" aria-pressed="false"><b>Spotify</b><span>Когда он играет на ПК, экран принимает вид Spotify, без подключения аккаунта. С подключённым аккаунтом видна и очередь следующих треков.</span></button>
+      </div>
+      <div class="live-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/10-jogos.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/11-jogando.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/12-obs.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/13-discord.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/14-spotify.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -273,7 +318,7 @@
     <p class="kicker">Studio</p>
     <h2>Всё настраивается с ПК, <strong>с живым предпросмотром.</strong></h2>
     <p class="section-lead">Studio открывается в браузере компьютера, на вашем языке, и показывает телефон рядом, пока вы вносите изменения. Не нужно ничего набирать на маленьком экране.</p>
-    <div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="Studio в браузере компьютера с предпросмотром телефона" width="1600" height="1000" loading="lazy"></div>
+    <div class="lift" data-p=".75"><div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="Studio в браузере компьютера с предпросмотром телефона" width="1600" height="1000" loading="lazy"></div></div>
     <div class="pills"><span>21 язык</span><span>Светлая или тёмная, как ваша система</span><span>Обновляется сам, на ПК и телефоне</span><span>Кнопки громкости переключают экраны</span></div>
   </div>
 </section>
@@ -352,6 +397,10 @@
       <a class="btn btn-primary" href="#baixar" data-os-label>Скачать бесплатно</a>
       <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">Открыть на GitHub</a>
     </div>
+  </div>
+  <div class="drawer" data-p=".62" aria-hidden="true">
+    <div class="phone"><div class="screen"><img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy" class="on"></div></div>
+    <div class="front"></div>
   </div>
 </section>
 

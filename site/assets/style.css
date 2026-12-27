@@ -381,3 +381,11 @@ footer a:hover { color: var(--text); }
 .ai-free b { color: var(--text); }
 .ai-free a { color: var(--accent); }
 .ai-free ol li { padding-left: 0; } .ai-free ol li::before { content: none; display: none; }
+
+/* Troca de página: suave em todo o site, e em círculo a partir da aba entre Nuvra Dock e Tiggo Notch (transition.js) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html.iris::view-transition-old(root) { animation: none; }
+  html.iris::view-transition-new(root) { animation: iris .85s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes iris { from { clip-path: circle(0 at var(--tx) var(--ty)); } to { clip-path: circle(150% at var(--tx) var(--ty)); } }

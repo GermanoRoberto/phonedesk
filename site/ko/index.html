@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="nuvra">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,9 +37,12 @@
   <meta property="og:image" content="/assets/og.jpg">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/style.css?v=79cd5b35">
+  <link rel="stylesheet" href="/assets/style.css?v=50dbd9f6">
+  <link rel="stylesheet" href="/assets/motion.css?v=ff264649">
   <script src="/assets/lang.js?v=1483acb6"></script>
-  <script src="/assets/site.js?v=395cd289" defer></script>
+  <script src="/assets/transition.js?v=5aa0224e"></script>
+  <script src="/assets/site.js?v=f4c5f15c" defer></script>
+  <script src="/assets/motion.js?v=a3b26553" defer></script>
 </head>
 <body data-copy="복사" data-copied="복사했습니다!" data-copy-fail="선택해서 복사하세요" data-download-for="{os}용 무료 다운로드">
 <a class="skip" href="#conteudo">본문으로 건너뛰기</a>
@@ -92,9 +95,9 @@
 
 <main id="conteudo">
 
-<section class="hero">
+<section class="hero nuvra-hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Nuvra 1.0 출시 · Windows, macOS, Linux용 무료</span>
+    <span class="eyebrow"><span class="dot"></span>Nuvra 1.3 출시 · Windows, macOS, Linux용 무료</span>
     <h1>서랍 속 그 휴대폰, <strong>책상 위에서 더 쓸모 있습니다.</strong></h1>
     <p class="lead">Nuvra Dock은 어떤 Android 기기든 키보드 옆에 두는 패널로 바꿔 줍니다. 시계, 날씨, 한 번에 누르는 바로 가기, 음악, PC 성능, 일정까지. 케이블만 꽂으면 몇 분 안에 바로 작동합니다.</p>
     <div class="cta">
@@ -160,54 +163,69 @@
 <section id="recursos" style="padding-top:0">
   <div class="wrap">
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">홈</span>
-        <h3>중요한 건 한눈에.</h3>
-        <p>시간, 현재 날씨, 다음 일정, PC에서 재생 중인 음악을 한 화면에. 비가 오는지 확인하려고 탭을 열 필요가 없습니다.</p>
-        <ul><li>시계 스타일 11가지, 레이아웃 4가지</li><li>필요할 때만 날씨 알림</li><li>다음 회의까지 카운트다운</li></ul>
+    <div class="story">
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/03-stream-deck.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/06-desempenho-jogo.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/04-midia.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/02-clima.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+        <div class="rail"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="shot"><img src="/assets/img/01-inicio.webp" alt="시계, 날씨, 다음 일정, 음악이 표시된 홈 화면" width="1280" height="576" loading="lazy"></div>
-    </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">바로 가기</span>
-        <h3>이미 주머니 속에 있는 바로 가기 덱.</h3>
-        <p>크고 화려한 키로 컴퓨터의 프로그램, 웹사이트, 폴더, 단축키, 매크로를 실행합니다. 한 번 누르면 끝.</p>
-        <ul><li>프로그램 아이콘이 알아서 표시</li><li>여러 동작을 연달아 실행하는 매크로</li><li>설정과 정리는 모두 Studio에서</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="화려한 키가 있는 바로 가기 화면" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">홈</span>
+          <h3>중요한 건 한눈에.</h3>
+          <p>시간, 현재 날씨, 다음 일정, PC에서 재생 중인 음악을 한 화면에. 비가 오는지 확인하려고 탭을 열 필요가 없습니다.</p>
+          <ul><li>시계 스타일 11가지, 레이아웃 4가지</li><li>필요할 때만 날씨 알림</li><li>다음 회의까지 카운트다운</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/01-inicio.webp" alt="시계, 날씨, 다음 일정, 음악이 표시된 홈 화면" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">성능</span>
-        <h3>게임을 끄지 않고도 PC 상태를 확인하세요.</h3>
-        <p>CPU, 메모리, 그래픽 카드, 디스크, 네트워크, 핑을 실시간 미니 그래프로 보여 줍니다. Windows에서는 게임 모드가 실행 중인 게임을 알아보고 플레이 시간을 잽니다.</p>
-        <ul><li>Steam, Epic Games, Xbox 게임 감지(Windows)</li><li>GPU 사용률과 VRAM, NVIDIA 그래픽 카드나 LibreHardwareMonitor 실행 시 온도</li><li>실시간 핑과 네트워크</li><li>Windows의 프로세서 온도(<a href="#temperatura-cpu">LibreHardwareMonitor</a> 사용)</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU, CPU, 핑이 표시된 게임 모드 성능 화면" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">바로 가기</span>
+          <h3>이미 주머니 속에 있는 바로 가기 덱.</h3>
+          <p>크고 화려한 키로 컴퓨터의 프로그램, 웹사이트, 폴더, 단축키, 매크로를 실행합니다. 한 번 누르면 끝.</p>
+          <ul><li>프로그램 아이콘이 알아서 표시</li><li>여러 동작을 연달아 실행하는 매크로</li><li>설정과 정리는 모두 Studio에서</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="화려한 키가 있는 바로 가기 화면" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">미디어</span>
-        <h3>Alt+Tab 없이 다음 곡으로.</h3>
-        <p>앨범 커버, 진행 바, 재생 버튼, PC 볼륨이 손끝에. 지금 쓰는 플레이어 그대로 작동합니다.</p>
-        <ul><li>재생, 일시정지, 이전, 다음</li><li>시스템 볼륨</li><li>앨범 커버에 맞춰 바뀌는 배경</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/04-midia.webp" alt="앨범 커버와 재생 버튼이 표시된 미디어 화면" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">성능</span>
+          <h3>게임을 끄지 않고도 PC 상태를 확인하세요.</h3>
+          <p>CPU, 메모리, 그래픽 카드, 디스크, 네트워크, 핑을 실시간 미니 그래프로 보여 줍니다. Windows에서는 게임 모드가 실행 중인 게임을 알아보고 플레이 시간을 잽니다.</p>
+          <ul><li>Steam, Epic Games, Xbox 게임 감지(Windows)</li><li>GPU 사용률과 VRAM, NVIDIA 그래픽 카드나 LibreHardwareMonitor 실행 시 온도</li><li>실시간 핑과 네트워크</li><li>Windows의 프로세서 온도(<a href="#temperatura-cpu">LibreHardwareMonitor</a> 사용)</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU, CPU, 핑이 표시된 게임 모드 성능 화면" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">날씨</span>
-        <h3>화면 속 하늘이 바깥 하늘과 함께 바뀝니다.</h3>
-        <p>앞으로 10시간과 7일간의 예보, 체감 온도, 습도, 바람, 자외선 지수. 낮이든 밤이든, 맑든 비가 오든 배경이 날씨를 따라갑니다.</p>
-      </div>
-      <div class="shot"><img src="/assets/img/02-clima.webp" alt="시간별 예보와 주간 예보가 표시된 날씨 화면" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">미디어</span>
+          <h3>Alt+Tab 없이 다음 곡으로.</h3>
+          <p>앨범 커버, 진행 바, 재생 버튼, PC 볼륨이 손끝에. 지금 쓰는 플레이어 그대로 작동합니다.</p>
+          <ul><li>재생, 일시정지, 이전, 다음</li><li>시스템 볼륨</li><li>앨범 커버에 맞춰 바뀌는 배경</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/04-midia.webp" alt="앨범 커버와 재생 버튼이 표시된 미디어 화면" width="1280" height="576" loading="lazy"></div>
+      </article>
+
+      <article class="feature reveal">
+        <div>
+          <span class="tag">날씨</span>
+          <h3>화면 속 하늘이 바깥 하늘과 함께 바뀝니다.</h3>
+          <p>앞으로 10시간과 7일간의 예보, 체감 온도, 습도, 바람, 자외선 지수. 낮이든 밤이든, 맑든 비가 오든 배경이 날씨를 따라갑니다.</p>
+        </div>
+        <div class="shot"><img src="/assets/img/02-clima.webp" alt="시간별 예보와 주간 예보가 표시된 날씨 화면" width="1280" height="576" loading="lazy"></div>
+      </article>
+    </div>
 
     <div class="mini-grid reveal">
       <div class="mini">
@@ -224,6 +242,33 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="apps" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">열려 있는 앱에 맞춰</p>
+    <h2>화면이 <strong>지금 쓰는 앱으로 바뀝니다.</strong></h2>
+    <p class="section-lead">바로 가기 화면에 무엇을 띄울지 Studio에서 고릅니다. 게임, OBS, Discord 중 하나. 앱을 닫으면 키가 돌아옵니다. Spotify는 미디어 화면에 저절로 나타납니다.</p>
+  </div>
+  <div class="wrap live-apps reveal">
+      <div class="live-list">
+        <button type="button" aria-pressed="true"><b>게임</b><span>Windows PC에 설치된 게임을 커버와 함께 보여줍니다. Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net, Xbox 지원, 계정 연결 불필요. 플레이 중에는 GPU, CPU, 온도, 핑까지.</span></button>
+        <button type="button" aria-pressed="false"><b>OBS</b><span>녹화, 방송, 일시정지, 마이크 음소거를 한 번의 터치로. 녹화 시간과 방송 시간이 화면에 남고, 장면은 버튼이 됩니다.</span></button>
+        <button type="button" aria-pressed="false"><b>Discord</b><span>음성 채널에 누가 있는지 보이고, 말하는 사람에게 불이 들어옵니다. 창을 바꾸지 않고 음소거, 헤드셋 끄기, 나가기. 연결은 Studio에서 한 번만.</span></button>
+        <button type="button" aria-pressed="false"><b>Spotify</b><span>PC에서 재생되면 계정 연결 없이도 화면이 Spotify 모습으로 바뀝니다. 계정을 연결하면 다음 곡 목록도 보입니다.</span></button>
+      </div>
+      <div class="live-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/10-jogos.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/11-jogando.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/12-obs.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/13-discord.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/14-spotify.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -273,7 +318,7 @@
     <p class="kicker">Studio</p>
     <h2>모든 설정은 PC에서, <strong>실시간 미리보기로.</strong></h2>
     <p class="section-lead">Studio는 컴퓨터 브라우저에서 내 언어로 열리고, 설정을 바꾸는 동안 옆에 휴대폰 화면을 보여 줍니다. 작은 화면에서 타이핑할 필요가 없습니다.</p>
-    <div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="휴대폰 미리보기와 함께 컴퓨터 브라우저에 열린 Studio" width="1600" height="1000" loading="lazy"></div>
+    <div class="lift" data-p=".75"><div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="휴대폰 미리보기와 함께 컴퓨터 브라우저에 열린 Studio" width="1600" height="1000" loading="lazy"></div></div>
     <div class="pills"><span>21개 언어</span><span>시스템에 맞춘 라이트 또는 다크</span><span>PC와 휴대폰 모두 자동 업데이트</span><span>볼륨 버튼으로 화면 전환</span></div>
   </div>
 </section>
@@ -352,6 +397,10 @@
       <a class="btn btn-primary" href="#baixar" data-os-label>무료 다운로드</a>
       <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">GitHub에서 보기</a>
     </div>
+  </div>
+  <div class="drawer" data-p=".62" aria-hidden="true">
+    <div class="phone"><div class="screen"><img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy" class="on"></div></div>
+    <div class="front"></div>
   </div>
 </section>
 

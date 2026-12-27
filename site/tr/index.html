@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="nuvra">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,9 +37,12 @@
   <meta property="og:image" content="/assets/og.jpg">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/style.css?v=79cd5b35">
+  <link rel="stylesheet" href="/assets/style.css?v=50dbd9f6">
+  <link rel="stylesheet" href="/assets/motion.css?v=ff264649">
   <script src="/assets/lang.js?v=1483acb6"></script>
-  <script src="/assets/site.js?v=395cd289" defer></script>
+  <script src="/assets/transition.js?v=5aa0224e"></script>
+  <script src="/assets/site.js?v=f4c5f15c" defer></script>
+  <script src="/assets/motion.js?v=a3b26553" defer></script>
 </head>
 <body data-copy="Kopyala" data-copied="Kopyalandı!" data-copy-fail="Seçip kopyalayın" data-download-for="{os} için ücretsiz indir">
 <a class="skip" href="#conteudo">İçeriğe geç</a>
@@ -92,9 +95,9 @@
 
 <main id="conteudo">
 
-<section class="hero">
+<section class="hero nuvra-hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Nuvra 1.0 çıktı · Windows, macOS ve Linux için ücretsiz</span>
+    <span class="eyebrow"><span class="dot"></span>Nuvra 1.3 çıktı · Windows, macOS ve Linux için ücretsiz</span>
     <h1>Çekmecedeki o telefon <strong>masanızda daha çok işe yarar.</strong></h1>
     <p class="lead">Nuvra Dock, herhangi bir Android'i klavyenizin yanında duran bir panele dönüştürür: saat, hava durumu, tek dokunuşla kısayollar, müzik, PC performansı ve takvim. Kabloyu takın, birkaç dakika içinde çalışır.</p>
     <div class="cta">
@@ -160,54 +163,69 @@
 <section id="recursos" style="padding-top:0">
   <div class="wrap">
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Ana ekran</span>
-        <h3>Önemli olan her şey tek bakışta.</h3>
-        <p>Saat, anlık hava durumu, sıradaki etkinliğiniz ve PC'de çalan müzik tek ekranda. Yağmur yağacak mı diye sekme açmaya son.</p>
-        <ul><li>11 saat stili ve 4 düzen</li><li>Gerektiğinde hava durumu uyarısı</li><li>Sıradaki toplantıya geri sayım</li></ul>
+    <div class="story">
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/03-stream-deck.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/06-desempenho-jogo.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/04-midia.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/02-clima.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+        <div class="rail"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="shot"><img src="/assets/img/01-inicio.webp" alt="Saat, hava durumu, sıradaki etkinlik ve müzik gösteren ana ekran" width="1280" height="576" loading="lazy"></div>
-    </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Kısayollar</span>
-        <h3>Zaten cebinizde taşıdığınız bir kısayol paneli.</h3>
-        <p>Bilgisayarınızda programları, siteleri, klasörleri, klavye kısayollarını ve makroları açan büyük, renkli tuşlar. Bir dokunuş yeter.</p>
-        <ul><li>Program simgesi kendiliğinden gelir</li><li>Art arda birden çok işlem yapan makrolar</li><li>Her şeyi Studio'dan kurun ve düzenleyin</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="Renkli tuşlarla kısayol ekranı" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Ana ekran</span>
+          <h3>Önemli olan her şey tek bakışta.</h3>
+          <p>Saat, anlık hava durumu, sıradaki etkinliğiniz ve PC'de çalan müzik tek ekranda. Yağmur yağacak mı diye sekme açmaya son.</p>
+          <ul><li>11 saat stili ve 4 düzen</li><li>Gerektiğinde hava durumu uyarısı</li><li>Sıradaki toplantıya geri sayım</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/01-inicio.webp" alt="Saat, hava durumu, sıradaki etkinlik ve müzik gösteren ana ekran" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Performans</span>
-        <h3>Oyundan çıkmadan PC'nin nasıl dayandığını görün.</h3>
-        <p>İşlemci, bellek, ekran kartı, disk, ağ ve ping; canlı mini grafiklerle. Windows'ta Oyun modu neyin çalıştığını tanır ve oyun süresini sayar.</p>
-        <ul><li>Steam, Epic Games ve Xbox oyunlarını tanır (Windows)</li><li>GPU kullanımı ve VRAM; NVIDIA kartla ya da LibreHardwareMonitor açıkken sıcaklık</li><li>Gerçek zamanlı ping ve ağ</li><li>Windows'ta işlemci sıcaklığı, <a href="#temperatura-cpu">LibreHardwareMonitor</a> ile</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU, CPU ve ping ile oyun modundaki performans ekranı" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Kısayollar</span>
+          <h3>Zaten cebinizde taşıdığınız bir kısayol paneli.</h3>
+          <p>Bilgisayarınızda programları, siteleri, klasörleri, klavye kısayollarını ve makroları açan büyük, renkli tuşlar. Bir dokunuş yeter.</p>
+          <ul><li>Program simgesi kendiliğinden gelir</li><li>Art arda birden çok işlem yapan makrolar</li><li>Her şeyi Studio'dan kurun ve düzenleyin</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="Renkli tuşlarla kısayol ekranı" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Medya</span>
-        <h3>Alt+Tab yapmadan şarkı değiştirin.</h3>
-        <p>Albüm kapağı, ilerleme çubuğu, kontroller ve PC'nin ses düzeyi parmağınızın ucunda. Zaten kullandığınız oynatıcıyla çalışır.</p>
-        <ul><li>Oynat, duraklat, önceki ve sonraki</li><li>Sistem ses düzeyi</li><li>Kapağa uyum sağlayan arka plan</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/04-midia.webp" alt="Albüm kapağı ve kontrollerle medya ekranı" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Performans</span>
+          <h3>Oyundan çıkmadan PC'nin nasıl dayandığını görün.</h3>
+          <p>İşlemci, bellek, ekran kartı, disk, ağ ve ping; canlı mini grafiklerle. Windows'ta Oyun modu neyin çalıştığını tanır ve oyun süresini sayar.</p>
+          <ul><li>Steam, Epic Games ve Xbox oyunlarını tanır (Windows)</li><li>GPU kullanımı ve VRAM; NVIDIA kartla ya da LibreHardwareMonitor açıkken sıcaklık</li><li>Gerçek zamanlı ping ve ağ</li><li>Windows'ta işlemci sıcaklığı, <a href="#temperatura-cpu">LibreHardwareMonitor</a> ile</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU, CPU ve ping ile oyun modundaki performans ekranı" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">Hava</span>
-        <h3>Ekrandaki gökyüzü dışarıdakiyle birlikte değişir.</h3>
-        <p>Önümüzdeki 10 saat ve 7 gün için tahmin, hissedilen sıcaklık, nem, rüzgâr ve UV indeksi. Gündüz ya da gece, güneşte ya da yağmurda arka plan havaya uyar.</p>
-      </div>
-      <div class="shot"><img src="/assets/img/02-clima.webp" alt="Saatlik ve haftalık tahminli hava durumu ekranı" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Medya</span>
+          <h3>Alt+Tab yapmadan şarkı değiştirin.</h3>
+          <p>Albüm kapağı, ilerleme çubuğu, kontroller ve PC'nin ses düzeyi parmağınızın ucunda. Zaten kullandığınız oynatıcıyla çalışır.</p>
+          <ul><li>Oynat, duraklat, önceki ve sonraki</li><li>Sistem ses düzeyi</li><li>Kapağa uyum sağlayan arka plan</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/04-midia.webp" alt="Albüm kapağı ve kontrollerle medya ekranı" width="1280" height="576" loading="lazy"></div>
+      </article>
+
+      <article class="feature reveal">
+        <div>
+          <span class="tag">Hava</span>
+          <h3>Ekrandaki gökyüzü dışarıdakiyle birlikte değişir.</h3>
+          <p>Önümüzdeki 10 saat ve 7 gün için tahmin, hissedilen sıcaklık, nem, rüzgâr ve UV indeksi. Gündüz ya da gece, güneşte ya da yağmurda arka plan havaya uyar.</p>
+        </div>
+        <div class="shot"><img src="/assets/img/02-clima.webp" alt="Saatlik ve haftalık tahminli hava durumu ekranı" width="1280" height="576" loading="lazy"></div>
+      </article>
+    </div>
 
     <div class="mini-grid reveal">
       <div class="mini">
@@ -224,6 +242,33 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="apps" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">Açık olan neyse ona ayak uydurur</p>
+    <h2>Ekran, <strong>kullandığınız şeye dönüşür.</strong></h2>
+    <p class="section-lead">Kısayollar ekranının ne göstereceğini Studio’da seçersiniz: Oyunlar, OBS veya Discord. Uygulama kapanınca tuşlar geri gelir. Spotify, Medya ekranında kendiliğinden belirir.</p>
+  </div>
+  <div class="wrap live-apps reveal">
+      <div class="live-list">
+        <button type="button" aria-pressed="true"><b>Oyunlar</b><span>Windows PC’nizde yüklü oyunlar, kapaklarıyla: Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net ve Xbox, hesap bağlamadan. Oynarken GPU, CPU, sıcaklık ve ping.</span></button>
+        <button type="button" aria-pressed="false"><b>OBS</b><span>Tek dokunuşla kaydedin, yayınlayın, duraklatın ve mikrofonu kapatın. Kayıt ve yayın süresi ekranda kalır, sahneler düğmeye dönüşür.</span></button>
+        <button type="button" aria-pressed="false"><b>Discord</b><span>Ses kanalında kim var, konuşan kim, hepsi görünür. Pencere değiştirmeden mikrofonu veya sesi kapatın, kanaldan çıkın. Studio’da bir kez bağlanır.</span></button>
+        <button type="button" aria-pressed="false"><b>Spotify</b><span>PC’de çaldığında ekran Spotify görünümünü alır, hesap bağlamadan. Hesabı bağlarsanız sıradaki parçalar da görünür.</span></button>
+      </div>
+      <div class="live-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/10-jogos.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/11-jogando.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/12-obs.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/13-discord.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/14-spotify.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -273,7 +318,7 @@
     <p class="kicker">Studio</p>
     <h2>Her şey PC'den, <strong>canlı önizlemeyle ayarlanır.</strong></h2>
     <p class="section-lead">Studio, bilgisayarınızın tarayıcısında kendi dilinizde açılır ve değişiklik yaparken telefonu yanında gösterir. Küçük ekranda yazı yazmaya gerek yok.</p>
-    <div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="Telefon önizlemesiyle bilgisayar tarayıcısında Studio" width="1600" height="1000" loading="lazy"></div>
+    <div class="lift" data-p=".75"><div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="Telefon önizlemesiyle bilgisayar tarayıcısında Studio" width="1600" height="1000" loading="lazy"></div></div>
     <div class="pills"><span>21 dil</span><span>Sisteminiz gibi açık veya koyu</span><span>PC'de ve telefonda kendini günceller</span><span>Ses tuşları ekran değiştirir</span></div>
   </div>
 </section>
@@ -352,6 +397,10 @@
       <a class="btn btn-primary" href="#baixar" data-os-label>Ücretsiz indir</a>
       <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">GitHub'da gör</a>
     </div>
+  </div>
+  <div class="drawer" data-p=".62" aria-hidden="true">
+    <div class="phone"><div class="screen"><img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy" class="on"></div></div>
+    <div class="front"></div>
   </div>
 </section>
 

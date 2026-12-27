@@ -1,26 +1,10 @@
-// Nuvra Dock: interações do site. Nada é enviado para fora da página.
+// Nuvra Dock: interações do site (temas, download, perguntas). As animações ficam em motion.js.
+// Nada é enviado para fora da página.
 (() => {
   const htmlLang = document.documentElement.lang || 'en';
   const lang = htmlLang.startsWith('pt') ? 'pt' : 'en'; // nomes dos temas: português ou inglês (como no app)
   const say = document.body.dataset; // textos do idioma da página (gerados por site-src/build.mjs)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- Celular da abertura: troca de telas ---------- */
-  const imgs = [...document.querySelectorAll('.screen img')];
-  const tabs = [...document.querySelectorAll('.screen-tabs button')];
-  let cur = 0, timer = null;
-  function show(i) {
-    cur = (i + imgs.length) % imgs.length;
-    imgs.forEach((im, k) => im.classList.toggle('on', k === cur));
-    tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === cur)));
-  }
-  function auto() {
-    clearInterval(timer);
-    if (!reduce) timer = setInterval(() => show(cur + 1), 3800);
-  }
-  tabs.forEach((b, k) => b.addEventListener('click', () => { show(k); auto(); }));
-  if (imgs.length) { show(0); auto(); }
-  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : auto());
 
   /* ---------- Temas: mesmas paletas do app ---------- */
   const T = {
@@ -63,13 +47,30 @@
   const list = document.querySelector('.theme-list');
   const vib = document.querySelector('#vibrant');
   let theme = 'standby-oled';
+  let firstPaint = true;
+  // A troca de tema abre em círculo: a tela nova entra por cima da antiga, a partir do botão escolhido.
+  function nextScreen() {
+    const old = demo.querySelector('.demo-screen:last-of-type');
+    demo.querySelectorAll('.demo-screen').forEach(x => { if (x !== old) x.remove(); });
+    old.classList.remove('open');
+    if (firstPaint || reduce) { firstPaint = false; return old; }
+    const nu = old.cloneNode(true);
+    const box = demo.getBoundingClientRect(), from = list.querySelector(`[data-t="${theme}"]`).getBoundingClientRect();
+    nu.style.setProperty('--cx', `${Math.max(0, Math.min(box.width, from.left - box.left))}px`);
+    nu.style.setProperty('--cy', `${Math.max(0, Math.min(box.height, from.top - box.top))}px`);
+    nu.classList.add('open');
+    nu.addEventListener('animationend', () => { old.remove(); nu.classList.remove('open'); }, { once: true });
+    demo.append(nu);
+    return nu;
+  }
   function applyTheme() {
     if (!demo) return;
     const t = T[theme];
     let [, bg1, bg2, text, muted, clock, accent, card, op, border] = t;
     const radius = t[10], weight = t[11];
     if (vib && vib.checked && V[theme]) [bg1, bg2, text, muted, clock, accent, card, op, border] = V[theme];
-    const s = demo.style;
+    demo.closest('.themes').style.setProperty('--glow', accent);
+    const s = nextScreen().style;
     s.setProperty('--t-bg', bg1 === bg2 ? bg1 : `linear-gradient(135deg, ${bg1}, ${bg2})`);
     s.setProperty('--t-text', text); s.setProperty('--t-muted', muted); s.setProperty('--t-clock', clock);
     s.setProperty('--t-accent', accent); s.setProperty('--t-card', rgba(card, Math.max(.04, op / 100)));
@@ -78,30 +79,38 @@
     if (vib) vib.disabled = !V[theme];
     list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === theme)));
   }
+  let touring = true; // passeia pelos temas até a pessoa escolher um
   if (list) {
     for (const [id, t] of Object.entries(T)) {
       const b = document.createElement('button');
       b.type = 'button'; b.dataset.t = id;
       b.innerHTML = `<i style="background:linear-gradient(135deg, ${t[1]} 0 50%, ${t[5]} 50% 100%)"></i>${t[0]}`;
-      b.addEventListener('click', () => { theme = id; applyTheme(); });
+      b.addEventListener('click', () => { touring = false; theme = id; applyTheme(); });
       list.append(b);
     }
-    vib && vib.addEventListener('change', applyTheme);
+    vib && vib.addEventListener('change', () => { touring = false; applyTheme(); });
     applyTheme();
+    const tour = ['cobalt-desk', 'brutalista', 'tokyo-sakura', 'crt-terminal', 'solar-coral', 'matcha-cream', 'cyber-violet', 'standby-oled'];
+    let step = 0, visible = false;
+    if ('IntersectionObserver' in window && !reduce) {
+      new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, { threshold: .6 }).observe(demo);
+      setInterval(() => {
+        if (!visible || !touring || document.hidden) return;
+        theme = tour[step++ % tour.length]; applyTheme();
+      }, 2600);
+    }
   }
   // Relógio de verdade no celular dos temas
-  const clockEl = document.querySelector('.demo-clock');
-  const dateEl = document.querySelector('.demo-date');
   function tick() {
-    if (!clockEl) return;
+    if (!demo) return;
     const d = new Date();
     const hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
-    clockEl.innerHTML = `${hh}<i>:</i>${mm}`;
+    demo.querySelectorAll('.demo-clock').forEach(el => { el.innerHTML = `${hh}<i>:</i>${mm}`; });
     const loc = htmlLang === 'en' ? 'en-US' : htmlLang;
     const wd = d.toLocaleDateString(loc, { weekday: 'long' });
     const rest = d.toLocaleDateString(loc, { day: 'numeric', month: 'long' });
     const sep = /^(ja|zh|ko)/.test(loc) ? ' ' : /^ar/.test(loc) ? '، ' : ', ';
-    dateEl.innerHTML = `<b>${wd.charAt(0).toUpperCase() + wd.slice(1)}</b>${sep}${rest}`;
+    demo.querySelectorAll('.demo-date').forEach(el => { el.innerHTML = `<b>${wd.charAt(0).toUpperCase() + wd.slice(1)}</b>${sep}${rest}`; });
   }
   tick(); setInterval(tick, 10000);
 
@@ -139,11 +148,4 @@
     const a = e.target.closest('a[href*="#"]');
     if (a && a.pathname === location.pathname) openAnswer(a.hash);
   });
-
-  /* ---------- Entrada suave ao rolar ---------- */
-  const els = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-    els.forEach(el => io.observe(el));
-  } else els.forEach(el => el.classList.add('in'));
 })();

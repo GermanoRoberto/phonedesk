@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{$htmlLang}}"{{$dir}}>
+<html lang="{{$htmlLang}}"{{$dir}} class="nuvra">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,10 @@
   <meta property="og:locale" content="{{$ogLocale}}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/style.css">
-{{$langScript}}  <script src="/assets/site.js" defer></script>
+  <link rel="stylesheet" href="/assets/motion.css">
+{{$langScript}}  <script src="/assets/transition.js"></script>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/motion.js" defer></script>
 </head>
 <body{{$bodyData}}>
 <a class="skip" href="#conteudo">{{common.skip}}</a>
@@ -42,7 +45,7 @@
 
 <main id="conteudo">
 
-<section class="hero">
+<section class="hero nuvra-hero">
   <div class="wrap">
     <span class="eyebrow"><span class="dot"></span>{{hero.eyebrow}}</span>
     <h1>{{hero.title}}</h1>
@@ -109,54 +112,69 @@
 <section id="recursos" style="padding-top:0">
   <div class="wrap">
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">{{screen.home}}</span>
-        <h3>{{home.title}}</h3>
-        <p>{{home.text}}</p>
-        <ul><li>{{home.li1}}</li><li>{{home.li2}}</li><li>{{home.li3}}</li></ul>
+    <div class="story">
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/03-stream-deck.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/06-desempenho-jogo.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/04-midia.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/02-clima.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+        <div class="rail"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="shot"><img src="/assets/img/01-inicio.webp" alt="{{home.alt}}" width="1280" height="576" loading="lazy"></div>
-    </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">{{screen.shortcuts}}</span>
-        <h3>{{deck.title}}</h3>
-        <p>{{deck.text}}</p>
-        <ul><li>{{deck.li1}}</li><li>{{deck.li2}}</li><li>{{deck.li3}}</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="{{deck.alt}}" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">{{screen.home}}</span>
+          <h3>{{home.title}}</h3>
+          <p>{{home.text}}</p>
+          <ul><li>{{home.li1}}</li><li>{{home.li2}}</li><li>{{home.li3}}</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/01-inicio.webp" alt="{{home.alt}}" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">{{screen.performance}}</span>
-        <h3>{{perf.title}}</h3>
-        <p>{{perf.text}}</p>
-        <ul><li>{{perf.li1}}</li><li>{{perf.li2}}</li><li>{{perf.li3}}</li><li>{{perf.li4}}</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="{{perf.alt}}" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">{{screen.shortcuts}}</span>
+          <h3>{{deck.title}}</h3>
+          <p>{{deck.text}}</p>
+          <ul><li>{{deck.li1}}</li><li>{{deck.li2}}</li><li>{{deck.li3}}</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="{{deck.alt}}" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">{{screen.media}}</span>
-        <h3>{{media.title}}</h3>
-        <p>{{media.text}}</p>
-        <ul><li>{{media.li1}}</li><li>{{media.li2}}</li><li>{{media.li3}}</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/04-midia.webp" alt="{{media.alt}}" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">{{screen.performance}}</span>
+          <h3>{{perf.title}}</h3>
+          <p>{{perf.text}}</p>
+          <ul><li>{{perf.li1}}</li><li>{{perf.li2}}</li><li>{{perf.li3}}</li><li>{{perf.li4}}</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="{{perf.alt}}" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">{{screen.weather}}</span>
-        <h3>{{weather.title}}</h3>
-        <p>{{weather.text}}</p>
-      </div>
-      <div class="shot"><img src="/assets/img/02-clima.webp" alt="{{weather.alt}}" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">{{screen.media}}</span>
+          <h3>{{media.title}}</h3>
+          <p>{{media.text}}</p>
+          <ul><li>{{media.li1}}</li><li>{{media.li2}}</li><li>{{media.li3}}</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/04-midia.webp" alt="{{media.alt}}" width="1280" height="576" loading="lazy"></div>
+      </article>
+
+      <article class="feature reveal">
+        <div>
+          <span class="tag">{{screen.weather}}</span>
+          <h3>{{weather.title}}</h3>
+          <p>{{weather.text}}</p>
+        </div>
+        <div class="shot"><img src="/assets/img/02-clima.webp" alt="{{weather.alt}}" width="1280" height="576" loading="lazy"></div>
+      </article>
+    </div>
 
     <div class="mini-grid reveal">
       <div class="mini">
@@ -173,6 +191,33 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="apps" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">{{apps.kicker}}</p>
+    <h2>{{apps.title}}</h2>
+    <p class="section-lead">{{apps.lead}}</p>
+  </div>
+  <div class="wrap live-apps reveal">
+      <div class="live-list">
+        <button type="button" aria-pressed="true"><b>{{apps.games}}</b><span>{{apps.gamesText}}</span></button>
+        <button type="button" aria-pressed="false"><b>OBS</b><span>{{apps.obsText}}</span></button>
+        <button type="button" aria-pressed="false"><b>Discord</b><span>{{apps.discordText}}</span></button>
+        <button type="button" aria-pressed="false"><b>Spotify</b><span>{{apps.spotifyText}}</span></button>
+      </div>
+      <div class="live-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/10-jogos.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/11-jogando.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/12-obs.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/13-discord.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/14-spotify.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -222,7 +267,7 @@
     <p class="kicker">Studio</p>
     <h2>{{studio.title}}</h2>
     <p class="section-lead">{{studio.lead}}</p>
-    <div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="{{studio.alt}}" width="1600" height="1000" loading="lazy"></div>
+    <div class="lift" data-p=".75"><div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="{{studio.alt}}" width="1600" height="1000" loading="lazy"></div></div>
     <div class="pills"><span>{{studio.p1}}</span><span>{{studio.p2}}</span><span>{{studio.p3}}</span><span>{{studio.p4}}</span></div>
   </div>
 </section>
@@ -301,6 +346,10 @@
       <a class="btn btn-primary" href="#baixar" data-os-label>{{common.download}}</a>
       <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">{{final.github}}</a>
     </div>
+  </div>
+  <div class="drawer" data-p=".62" aria-hidden="true">
+    <div class="phone"><div class="screen"><img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy" class="on"></div></div>
+    <div class="front"></div>
   </div>
 </section>
 

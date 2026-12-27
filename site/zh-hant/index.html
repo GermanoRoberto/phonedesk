@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="nuvra">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,9 +37,12 @@
   <meta property="og:image" content="/assets/og.jpg">
   <meta property="og:locale" content="zh_TW">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/style.css?v=79cd5b35">
+  <link rel="stylesheet" href="/assets/style.css?v=50dbd9f6">
+  <link rel="stylesheet" href="/assets/motion.css?v=ff264649">
   <script src="/assets/lang.js?v=1483acb6"></script>
-  <script src="/assets/site.js?v=395cd289" defer></script>
+  <script src="/assets/transition.js?v=5aa0224e"></script>
+  <script src="/assets/site.js?v=f4c5f15c" defer></script>
+  <script src="/assets/motion.js?v=a3b26553" defer></script>
 </head>
 <body data-copy="複製" data-copied="已複製！" data-copy-fail="請選中後複製" data-download-for="免費下載 {os} 版">
 <a class="skip" href="#conteudo">跳至主要內容</a>
@@ -92,9 +95,9 @@
 
 <main id="conteudo">
 
-<section class="hero">
+<section class="hero nuvra-hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Nuvra 1.0 正式推出 · Windows、macOS、Linux 免費使用</span>
+    <span class="eyebrow"><span class="dot"></span>Nuvra 1.3 正式推出 · Windows、macOS、Linux 免費使用</span>
     <h1>抽屜裡那臺舊手機，<strong>放在桌上更有用。</strong></h1>
     <p class="lead">Nuvra Dock 能把任何 Android 裝置變成放在鍵盤旁的面板：時鐘、天氣、一鍵捷徑、音樂、電腦效能和行程。插上傳輸線，幾分鐘就能用起來。</p>
     <div class="cta">
@@ -160,54 +163,69 @@
 <section id="recursos" style="padding-top:0">
   <div class="wrap">
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">主畫面</span>
-        <h3>重要資訊，一眼看全。</h3>
-        <p>時間、當前天氣、下一個行程，以及電腦上正在播放的音樂，都在同一個畫面上。不用再為了看會不會下雨而開啟新標籤頁。</p>
-        <ul><li>11 種時鐘樣式和 4 種版面</li><li>需要時才提醒天氣預警</li><li>下一場會議倒計時</li></ul>
+    <div class="story">
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/03-stream-deck.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/06-desempenho-jogo.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/04-midia.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/02-clima.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+        <div class="rail"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="shot"><img src="/assets/img/01-inicio.webp" alt="顯示時鐘、天氣、下一個行程和音樂的主畫面" width="1280" height="576" loading="lazy"></div>
-    </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">捷徑</span>
-        <h3>一塊早已裝在口袋裡的捷徑面板。</h3>
-        <p>又大又醒目的彩色按鍵，可以在電腦上開啟程式、網站、資料夾、鍵盤快速鍵和巨集。輕點一下就搞定。</p>
-        <ul><li>程式圖示自動顯示</li><li>一次執行多個操作的巨集</li><li>所有設定和排列都在 Studio 中完成</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="帶彩色按鍵的捷徑畫面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">主畫面</span>
+          <h3>重要資訊，一眼看全。</h3>
+          <p>時間、當前天氣、下一個行程，以及電腦上正在播放的音樂，都在同一個畫面上。不用再為了看會不會下雨而開啟新標籤頁。</p>
+          <ul><li>11 種時鐘樣式和 4 種版面</li><li>需要時才提醒天氣預警</li><li>下一場會議倒計時</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/01-inicio.webp" alt="顯示時鐘、天氣、下一個行程和音樂的主畫面" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">效能</span>
-        <h3>不用退出遊戲，也能看到電腦扛不扛得住。</h3>
-        <p>CPU、記憶體、顯示卡、硬碟、網路和延遲，配上即時迷你圖表。在 Windows 上，遊戲模式會識別正在執行的遊戲並記錄遊戲時間。</p>
-        <ul><li>識別 Steam、Epic Games 和 Xbox 遊戲（Windows）</li><li>顯示卡佔用率和VRAM；使用 NVIDIA 顯示卡或開啟 LibreHardwareMonitor 時可顯示溫度</li><li>即時延遲和網路狀態</li><li>Windows 上的處理器溫度（使用 <a href="#temperatura-cpu">LibreHardwareMonitor</a>）</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="遊戲模式下顯示 GPU、CPU 和延遲的效能畫面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">捷徑</span>
+          <h3>一塊早已裝在口袋裡的捷徑面板。</h3>
+          <p>又大又醒目的彩色按鍵，可以在電腦上開啟程式、網站、資料夾、鍵盤快速鍵和巨集。輕點一下就搞定。</p>
+          <ul><li>程式圖示自動顯示</li><li>一次執行多個操作的巨集</li><li>所有設定和排列都在 Studio 中完成</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="帶彩色按鍵的捷徑畫面" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">媒體</span>
-        <h3>切歌不用 Alt+Tab。</h3>
-        <p>專輯封面、進度條、播放控制和電腦音量，觸手可及。直接配合你現在用的播放器。</p>
-        <ul><li>播放、暫停、上一首、下一首</li><li>系統音量</li><li>隨專輯封面變化的背景</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/04-midia.webp" alt="顯示專輯封面和播放控制的媒體畫面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">效能</span>
+          <h3>不用退出遊戲，也能看到電腦扛不扛得住。</h3>
+          <p>CPU、記憶體、顯示卡、硬碟、網路和延遲，配上即時迷你圖表。在 Windows 上，遊戲模式會識別正在執行的遊戲並記錄遊戲時間。</p>
+          <ul><li>識別 Steam、Epic Games 和 Xbox 遊戲（Windows）</li><li>顯示卡佔用率和VRAM；使用 NVIDIA 顯示卡或開啟 LibreHardwareMonitor 時可顯示溫度</li><li>即時延遲和網路狀態</li><li>Windows 上的處理器溫度（使用 <a href="#temperatura-cpu">LibreHardwareMonitor</a>）</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="遊戲模式下顯示 GPU、CPU 和延遲的效能畫面" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">天氣</span>
-        <h3>螢幕上的天空，和窗外同步變化。</h3>
-        <p>未來 10 小時和 7 天的預報、體感溫度、溼度、風力和紫外線指數。白天黑夜、晴天雨天，背景都會隨之變化。</p>
-      </div>
-      <div class="shot"><img src="/assets/img/02-clima.webp" alt="顯示逐小時和一週預報的天氣畫面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">媒體</span>
+          <h3>切歌不用 Alt+Tab。</h3>
+          <p>專輯封面、進度條、播放控制和電腦音量，觸手可及。直接配合你現在用的播放器。</p>
+          <ul><li>播放、暫停、上一首、下一首</li><li>系統音量</li><li>隨專輯封面變化的背景</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/04-midia.webp" alt="顯示專輯封面和播放控制的媒體畫面" width="1280" height="576" loading="lazy"></div>
+      </article>
+
+      <article class="feature reveal">
+        <div>
+          <span class="tag">天氣</span>
+          <h3>螢幕上的天空，和窗外同步變化。</h3>
+          <p>未來 10 小時和 7 天的預報、體感溫度、溼度、風力和紫外線指數。白天黑夜、晴天雨天，背景都會隨之變化。</p>
+        </div>
+        <div class="shot"><img src="/assets/img/02-clima.webp" alt="顯示逐小時和一週預報的天氣畫面" width="1280" height="576" loading="lazy"></div>
+      </article>
+    </div>
 
     <div class="mini-grid reveal">
       <div class="mini">
@@ -224,6 +242,33 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="apps" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">跟著你開啟的應用程式走</p>
+    <h2>畫面會變成<strong>你正在用的應用程式。</strong></h2>
+    <p class="section-lead">在 Studio 中選擇「捷徑」畫面顯示什麼：遊戲、OBS 或 Discord。關閉應用程式後，按鍵會回來。Spotify 會自動出現在「媒體」畫面上。</p>
+  </div>
+  <div class="wrap live-apps reveal">
+      <div class="live-list">
+        <button type="button" aria-pressed="true"><b>遊戲</b><span>顯示 Windows 電腦上安裝的遊戲及封面：Steam、Epic、GOG、Ubisoft、EA、Riot、Battle.net 和 Xbox，不需連結帳號。玩遊戲時還有 GPU、CPU、溫度和延遲。</span></button>
+        <button type="button" aria-pressed="false"><b>OBS</b><span>錄影、直播、暫停、麥克風靜音，一觸即可。錄影和直播時間留在畫面上，場景變成按鈕。</span></button>
+        <button type="button" aria-pressed="false"><b>Discord</b><span>誰在語音頻道一目瞭然，正在說話的人會亮起。靜音、關閉聲音、離開頻道，都不用切換視窗。只需在 Studio 中連結一次。</span></button>
+        <button type="button" aria-pressed="false"><b>Spotify</b><span>電腦上播放時，畫面會換上 Spotify 的樣子，不需連結帳號。連結帳號後，還能看到接下來播放的佇列。</span></button>
+      </div>
+      <div class="live-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/10-jogos.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/11-jogando.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/12-obs.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/13-discord.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/14-spotify.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -273,7 +318,7 @@
     <p class="kicker">Studio</p>
     <h2>一切都在電腦上設定，<strong>即時預覽。</strong></h2>
     <p class="section-lead">Studio 在電腦瀏覽器中以你的語言開啟，修改時手機畫面就顯示在旁邊。再也不用在小螢幕上打字。</p>
-    <div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="電腦瀏覽器中的 Studio，旁邊是手機預覽" width="1600" height="1000" loading="lazy"></div>
+    <div class="lift" data-p=".75"><div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="電腦瀏覽器中的 Studio，旁邊是手機預覽" width="1600" height="1000" loading="lazy"></div></div>
     <div class="pills"><span>21 種語言</span><span>淺色或深色，跟隨系統</span><span>電腦和手機自動更新</span><span>音量鍵切換畫面</span></div>
   </div>
 </section>
@@ -352,6 +397,10 @@
       <a class="btn btn-primary" href="#baixar" data-os-label>免費下載</a>
       <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">在 GitHub 上查看</a>
     </div>
+  </div>
+  <div class="drawer" data-p=".62" aria-hidden="true">
+    <div class="phone"><div class="screen"><img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy" class="on"></div></div>
+    <div class="front"></div>
   </div>
 </section>
 

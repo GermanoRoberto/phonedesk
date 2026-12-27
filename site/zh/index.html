@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" class="nuvra">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,9 +37,12 @@
   <meta property="og:image" content="/assets/og.jpg">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/style.css?v=79cd5b35">
+  <link rel="stylesheet" href="/assets/style.css?v=50dbd9f6">
+  <link rel="stylesheet" href="/assets/motion.css?v=ff264649">
   <script src="/assets/lang.js?v=1483acb6"></script>
-  <script src="/assets/site.js?v=395cd289" defer></script>
+  <script src="/assets/transition.js?v=5aa0224e"></script>
+  <script src="/assets/site.js?v=f4c5f15c" defer></script>
+  <script src="/assets/motion.js?v=a3b26553" defer></script>
 </head>
 <body data-copy="复制" data-copied="已复制！" data-copy-fail="请选中后复制" data-download-for="免费下载 {os} 版">
 <a class="skip" href="#conteudo">跳到正文</a>
@@ -92,9 +95,9 @@
 
 <main id="conteudo">
 
-<section class="hero">
+<section class="hero nuvra-hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Nuvra 1.0 正式发布 · Windows、macOS、Linux 免费使用</span>
+    <span class="eyebrow"><span class="dot"></span>Nuvra 1.3 正式发布 · Windows、macOS、Linux 免费使用</span>
     <h1>抽屉里那台旧手机，<strong>放在桌上更有用。</strong></h1>
     <p class="lead">Nuvra Dock 能把任何 Android 设备变成放在键盘旁的面板：时钟、天气、一键快捷方式、音乐、电脑性能和日程。插上数据线，几分钟就能用起来。</p>
     <div class="cta">
@@ -160,54 +163,69 @@
 <section id="recursos" style="padding-top:0">
   <div class="wrap">
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">主页</span>
-        <h3>重要信息，一眼看全。</h3>
-        <p>时间、当前天气、下一个日程，以及电脑上正在播放的音乐，都在同一个界面上。不用再为了看会不会下雨而打开新标签页。</p>
-        <ul><li>11 种时钟样式和 4 种布局</li><li>需要时才提醒天气预警</li><li>下一场会议倒计时</li></ul>
+    <div class="story">
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/03-stream-deck.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/06-desempenho-jogo.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/04-midia.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/02-clima.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+        <div class="rail"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="shot"><img src="/assets/img/01-inicio.webp" alt="显示时钟、天气、下一个日程和音乐的主页" width="1280" height="576" loading="lazy"></div>
-    </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">快捷方式</span>
-        <h3>一块早已装在口袋里的快捷键面板。</h3>
-        <p>又大又醒目的彩色按键，可以在电脑上打开程序、网站、文件夹、键盘快捷键和宏。轻点一下就搞定。</p>
-        <ul><li>程序图标自动显示</li><li>一次执行多个操作的宏</li><li>所有设置和排列都在 Studio 中完成</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="带彩色按键的快捷方式界面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">主页</span>
+          <h3>重要信息，一眼看全。</h3>
+          <p>时间、当前天气、下一个日程，以及电脑上正在播放的音乐，都在同一个界面上。不用再为了看会不会下雨而打开新标签页。</p>
+          <ul><li>11 种时钟样式和 4 种布局</li><li>需要时才提醒天气预警</li><li>下一场会议倒计时</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/01-inicio.webp" alt="显示时钟、天气、下一个日程和音乐的主页" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">性能</span>
-        <h3>不用退出游戏，也能看到电脑扛不扛得住。</h3>
-        <p>CPU、内存、显卡、硬盘、网络和延迟，配上实时迷你图表。在 Windows 上，游戏模式会识别正在运行的游戏并记录游戏时长。</p>
-        <ul><li>识别 Steam、Epic Games 和 Xbox 游戏（Windows）</li><li>显卡占用率和显存；使用 NVIDIA 显卡或开启 LibreHardwareMonitor 时可显示温度</li><li>实时延迟和网络状态</li><li>Windows 上的处理器温度（使用 <a href="#temperatura-cpu">LibreHardwareMonitor</a>）</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="游戏模式下显示 GPU、CPU 和延迟的性能界面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">快捷方式</span>
+          <h3>一块早已装在口袋里的快捷键面板。</h3>
+          <p>又大又醒目的彩色按键，可以在电脑上打开程序、网站、文件夹、键盘快捷键和宏。轻点一下就搞定。</p>
+          <ul><li>程序图标自动显示</li><li>一次执行多个操作的宏</li><li>所有设置和排列都在 Studio 中完成</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/03-stream-deck.webp" alt="带彩色按键的快捷方式界面" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">媒体</span>
-        <h3>切歌不用 Alt+Tab。</h3>
-        <p>专辑封面、进度条、播放控制和电脑音量，触手可及。直接配合你现在用的播放器。</p>
-        <ul><li>播放、暂停、上一首、下一首</li><li>系统音量</li><li>随专辑封面变化的背景</li></ul>
-      </div>
-      <div class="shot"><img src="/assets/img/04-midia.webp" alt="显示专辑封面和播放控制的媒体界面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">性能</span>
+          <h3>不用退出游戏，也能看到电脑扛不扛得住。</h3>
+          <p>CPU、内存、显卡、硬盘、网络和延迟，配上实时迷你图表。在 Windows 上，游戏模式会识别正在运行的游戏并记录游戏时长。</p>
+          <ul><li>识别 Steam、Epic Games 和 Xbox 游戏（Windows）</li><li>显卡占用率和显存；使用 NVIDIA 显卡或开启 LibreHardwareMonitor 时可显示温度</li><li>实时延迟和网络状态</li><li>Windows 上的处理器温度（使用 <a href="#temperatura-cpu">LibreHardwareMonitor</a>）</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="游戏模式下显示 GPU、CPU 和延迟的性能界面" width="1280" height="576" loading="lazy"></div>
+      </article>
 
-    <article class="feature reveal">
-      <div>
-        <span class="tag">天气</span>
-        <h3>屏幕上的天空，和窗外同步变化。</h3>
-        <p>未来 10 小时和 7 天的预报、体感温度、湿度、风力和紫外线指数。白天黑夜、晴天雨天，背景都会随之变化。</p>
-      </div>
-      <div class="shot"><img src="/assets/img/02-clima.webp" alt="显示逐小时和一周预报的天气界面" width="1280" height="576" loading="lazy"></div>
-    </article>
+      <article class="feature reveal">
+        <div>
+          <span class="tag">媒体</span>
+          <h3>切歌不用 Alt+Tab。</h3>
+          <p>专辑封面、进度条、播放控制和电脑音量，触手可及。直接配合你现在用的播放器。</p>
+          <ul><li>播放、暂停、上一首、下一首</li><li>系统音量</li><li>随专辑封面变化的背景</li></ul>
+        </div>
+        <div class="shot"><img src="/assets/img/04-midia.webp" alt="显示专辑封面和播放控制的媒体界面" width="1280" height="576" loading="lazy"></div>
+      </article>
+
+      <article class="feature reveal">
+        <div>
+          <span class="tag">天气</span>
+          <h3>屏幕上的天空，和窗外同步变化。</h3>
+          <p>未来 10 小时和 7 天的预报、体感温度、湿度、风力和紫外线指数。白天黑夜、晴天雨天，背景都会随之变化。</p>
+        </div>
+        <div class="shot"><img src="/assets/img/02-clima.webp" alt="显示逐小时和一周预报的天气界面" width="1280" height="576" loading="lazy"></div>
+      </article>
+    </div>
 
     <div class="mini-grid reveal">
       <div class="mini">
@@ -224,6 +242,33 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="apps" style="padding-top:0">
+  <div class="wrap center reveal">
+    <p class="kicker">跟着你打开的应用走</p>
+    <h2>屏幕会变成<strong>你正在用的应用。</strong></h2>
+    <p class="section-lead">在 Studio 中选择“快捷方式”屏幕显示什么：游戏、OBS 或 Discord。关闭应用后，按键会回来。Spotify 会自动出现在“媒体”屏幕上。</p>
+  </div>
+  <div class="wrap live-apps reveal">
+      <div class="live-list">
+        <button type="button" aria-pressed="true"><b>游戏</b><span>显示 Windows 电脑上安装的游戏及封面：Steam、Epic、GOG、Ubisoft、EA、Riot、Battle.net 和 Xbox，无需连接账号。玩游戏时还有 GPU、CPU、温度和延迟。</span></button>
+        <button type="button" aria-pressed="false"><b>OBS</b><span>录制、直播、暂停、麦克风静音，一触即可。录制和直播时长留在屏幕上，场景变成按钮。</span></button>
+        <button type="button" aria-pressed="false"><b>Discord</b><span>谁在语音频道一目了然，正在说话的人会亮起。静音、关闭声音、离开频道，都不用切换窗口。只需在 Studio 中连接一次。</span></button>
+        <button type="button" aria-pressed="false"><b>Spotify</b><span>电脑上播放时，屏幕会换上 Spotify 的样子，无需连接账号。连接账号后，还能看到接下来播放的队列。</span></button>
+      </div>
+      <div class="live-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <img src="/assets/img/10-jogos.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/11-jogando.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/12-obs.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/13-discord.webp" alt="" width="1280" height="576" loading="lazy">
+            <img src="/assets/img/14-spotify.webp" alt="" width="1280" height="576" loading="lazy">
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -273,7 +318,7 @@
     <p class="kicker">Studio</p>
     <h2>一切都在电脑上设置，<strong>实时预览。</strong></h2>
     <p class="section-lead">Studio 在电脑浏览器中以你的语言打开，修改时手机画面就显示在旁边。再也不用在小屏幕上打字。</p>
-    <div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="电脑浏览器中的 Studio，旁边是手机预览" width="1600" height="1000" loading="lazy"></div>
+    <div class="lift" data-p=".75"><div class="studio-shot"><img src="/assets/img/09-studio.webp" alt="电脑浏览器中的 Studio，旁边是手机预览" width="1600" height="1000" loading="lazy"></div></div>
     <div class="pills"><span>21 种语言</span><span>浅色或深色，跟随系统</span><span>电脑和手机自动更新</span><span>音量键切换界面</span></div>
   </div>
 </section>
@@ -352,6 +397,10 @@
       <a class="btn btn-primary" href="#baixar" data-os-label>免费下载</a>
       <a class="btn btn-ghost" href="https://github.com/GermanoRoberto/phonedesk" rel="noopener">在 GitHub 上查看</a>
     </div>
+  </div>
+  <div class="drawer" data-p=".62" aria-hidden="true">
+    <div class="phone"><div class="screen"><img src="/assets/img/01-inicio.webp" alt="" width="1280" height="576" loading="lazy" class="on"></div></div>
+    <div class="front"></div>
   </div>
 </section>
 

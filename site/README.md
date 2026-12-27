@@ -6,6 +6,9 @@ Página de apresentação do Nuvra Dock, feita em HTML, CSS e JavaScript puros (
 - `<idioma>/index.html` e `<idioma>/novidades.html`: os outros 21 idiomas (`/en/`, `/es/`, `/ar/`, `/zh-hant/` ...). **Não edite à mão**: são geradas.
 - `404.html`: página de erro
 - `assets/`: estilo, script, ícone, imagem de compartilhamento (`og.jpg`) e prints das telas em WebP (`assets/img/`, gerados a partir de `docs/screenshots/`)
+- `assets/motion.css` e `assets/motion.js`: animações das páginas do Nuvra e do Tiggo (aparelho fixo que troca de tela na rolagem, aberturas, textos). Sem biblioteca. Quem pede menos movimento no sistema vê tudo parado
+- `assets/transition.js`: a transição em círculo na troca entre Nuvra e Tiggo. Navegador sem suporte troca de página normalmente
+- Relógio do Tiggo: os prints têm uma hora fixa, e `motion.js` cobre essa parte com a hora, a data e a saudação de quem está visitando. As posições (`.nowt-*` em `motion.css`) são em pixels do print de 1280 de largura: se um print do Tiggo mudar de layout, confira se a hora continua no lugar
 - `vercel.json`: endereços limpos, cache dos arquivos, cabeçalhos de segurança e o comando que evita publicar de novo quando nada mudou nesta pasta
 
 O site não carrega nada de fora (nem fontes, nem analytics), então não precisa de aviso de cookies.
@@ -30,7 +33,7 @@ Depois disso, cada push no `main` que mexer em `site/` publica sozinho. Mudança
 
 ## Atualizar os prints
 
-Quando os prints de `docs/screenshots/` mudarem, gere os WebP de novo (largura 1280, ou 1600 para o Studio) e substitua em `assets/img/`, mantendo os mesmos nomes.
+Quando os prints de `docs/screenshots/` mudarem, gere os WebP de novo (largura 1280, ou 1600 para o Studio) e substitua em `assets/img/`, mantendo os mesmos nomes. Depois de mudar qualquer arquivo de `assets/`, rode `node site-src/build.mjs` para renovar o `?v=` das páginas.
 
 ## Temas na página
 
