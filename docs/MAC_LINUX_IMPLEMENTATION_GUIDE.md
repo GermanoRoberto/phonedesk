@@ -1,6 +1,6 @@
 # Nuvra Dock v1.0.8 — Guia de Arquitetura e Compilação (macOS & Linux)
 
-Este documento descreve a arquitetura cross-platform do **Nuvra Dock** (`NuvraDockAgent`) e como compilar a partir do código-fonte no **macOS** (Apple Silicon, Intel e Hackintosh) e **Linux** (x64 e ARM64).
+Este documento descreve a arquitetura cross-platform do **Nuvra Dock** (`NuvraDockAgent`) e como compilar a partir do código-fonte no **macOS** (Apple Silicon e Intel) e **Linux** (x64 e ARM64).
 
 > Para uso normal, **não é necessário compilar**: basta executar o instalador de 1 comando:
 > ```bash
@@ -46,7 +46,7 @@ cd phonedesk
 # macOS Apple Silicon (M1/M2/M3/M4)
 dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -f net10.0 -r osx-arm64 --self-contained -p:PublishSingleFile=true -c Release -o dist/osx-arm64
 
-# macOS Intel / Hackintosh
+# macOS Intel
 dotnet publish agent/NuvraDock.Agent/NuvraDock.Agent.csproj -f net10.0 -r osx-x64 --self-contained -p:PublishSingleFile=true -c Release -o dist/osx-x64
 
 # Linux x64

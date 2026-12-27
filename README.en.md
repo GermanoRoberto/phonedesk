@@ -88,7 +88,7 @@ curl -fsSL https://raw.githubusercontent.com/GermanoRoberto/phonedesk/main/insta
      ```
      - Allow **Private Networks** if Windows Firewall prompts.
      - If Windows 11 blocks the executable with *"An Application Control policy has blocked this file"*, turn off **Smart App Control** under **Windows Security › App & browser control › Smart App Control settings › Off** *(note: on Windows 11 it cannot be re-enabled without reinstalling Windows; alternatively, build and run from source with the `.NET 10 SDK` via `dotnet run --project agent/NuvraDock.Agent`)*.
-   - **macOS (Apple Silicon, Intel, and Hackintosh):**
+   - **macOS (Apple Silicon and Intel):**
      ```bash
      mkdir -p "$HOME/Library/Application Support/NuvraDock/app"
      tar -xzf NuvraDockAgent-*-osx-*.tar.gz -C "$HOME/Library/Application Support/NuvraDock/app"
