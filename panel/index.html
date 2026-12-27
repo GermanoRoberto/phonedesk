@@ -2615,8 +2615,8 @@
         <div class="rd-t"><b id="hwModeTitle">Desempenho</b><span id="hwSub"></span><span class="hw-live-dot" id="hwLiveDot" style="display: none;"></span></div>
         <div class="rd-r">
           <div class="rd-seg" role="tablist" aria-label="Modo de Telemetria">
-            <button type="button" onclick="applyTeleMode('workstation'); haptic();" class="rd-segb tactile on" id="btnModeWork" role="tab" aria-selected="true">Trabalho</button>
-            <button type="button" onclick="applyTeleMode('gamer'); haptic(); fetchNowGame();" class="rd-segb tactile" id="btnModeGamer" role="tab" aria-selected="false">Jogo</button>
+            <button type="button" onclick="pickTeleMode('workstation'); haptic();" class="rd-segb tactile on" id="btnModeWork" role="tab" aria-selected="true">Trabalho</button>
+            <button type="button" onclick="pickTeleMode('gamer'); haptic(); fetchNowGame();" class="rd-segb tactile" id="btnModeGamer" role="tab" aria-selected="false">Jogo</button>
           </div>
           <span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk wall-clock">--:--</span>
         </div>
@@ -4750,7 +4750,6 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     let teleMode = localStorage.getItem('pd_tele_mode') || 'workstation';
     function applyTeleMode(mode) {
       teleMode = mode === 'gamer' ? 'gamer' : 'workstation';
-      localStorage.setItem('pd_tele_mode', teleMode);
       const isWork = teleMode === 'workstation';
       document.getElementById('viewWorkstation').style.display = isWork ? 'grid' : 'none';
       document.getElementById('viewGamer').style.display = isWork ? 'none' : 'grid';
@@ -4762,8 +4761,45 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     }
     applyTeleMode(teleMode);
 
+    // Modo Jogo automático (display.gameModeAuto, ligado por padrão): com um jogo aberto no PC, Trabalho vira Jogo,
+    // e volta quando o jogo fecha. A troca automática não muda a escolha salva (pd_tele_mode).
+    const GM_CLOSE_MS = 15000;   // sem jogo por esse tempo = fechou (um jogo que reinicia não faz a tela piscar)
+    let gmAuto = false;          // o modo Jogo na tela foi ligado por nós, não pelo toque
+    let gmGame = null, gmSeenAt = 0;   // último jogo visto aberto: { key, since }
+    let gmSkip = null;           // jogo em que a pessoa tocou em Trabalho: fica como ela quis até ele fechar
+    try { gmSkip = JSON.parse(localStorage.getItem('pd_tele_skip') || 'null'); } catch (_) {}
+    function setGmSkip(g) {
+      gmSkip = g;
+      try { if (g) localStorage.setItem('pd_tele_skip', JSON.stringify(g)); else localStorage.removeItem('pd_tele_skip'); } catch (_) {}
+    }
+    function pickTeleMode(mode) {
+      gmAuto = false;
+      applyTeleMode(mode);
+      try { localStorage.setItem('pd_tele_mode', teleMode); } catch (_) {}
+      setGmSkip(teleMode === 'workstation' ? gmGame : null);
+    }
+    function autoGameMode(g) {
+      const d = currentCfg && currentCfg.display;
+      const enabled = !(d && d.gameModeAuto === false);
+      const now = Date.now();
+      if (g && g.playing) {
+        // o mesmo jogo reaberto em seguida ganha outro "since", mas ainda é a mesma partida
+        const restarted = gmGame && gmGame.key === g.key && now - gmSeenAt < GM_CLOSE_MS;
+        if (gmSkip && gmSkip.key === g.key && gmSkip.since !== g.since && restarted) setGmSkip({ key: g.key, since: g.since });
+        gmGame = { key: g.key, since: g.since };
+        gmSeenAt = now;
+        const skipped = gmSkip && gmSkip.key === g.key && gmSkip.since === g.since;
+        if (enabled && !skipped && teleMode === 'workstation') { gmAuto = true; applyTeleMode('gamer'); }
+      } else if (now - gmSeenAt >= GM_CLOSE_MS) {
+        gmGame = null;
+        if (gmSkip) setGmSkip(null);
+        if (gmAuto) { gmAuto = false; applyTeleMode('workstation'); }
+      }
+      if (gmAuto && !enabled) { gmAuto = false; applyTeleMode('workstation'); }
+    }
+
     // Jogando agora (tela Jogo): o agente diz qual jogo da Steam, da Epic ou do Xbox está rodando no PC.
-    // Só pergunta com a tela Desempenho à vista, no modo Jogo e com o celular aceso.
+    // Só pergunta com a tela Desempenho à vista e com o celular aceso.
     const NG_SOURCES = { steam: 'Steam', epic: 'Epic Games', xbox: 'Xbox' };
     let ngKey = null, ngSince = 0, ngBusy = false;
     function ngElapsed() {
@@ -4811,11 +4847,11 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     }
     async function fetchNowGame() {
       if (ngBusy || (document.hidden && !IS_PREVIEW)) return;
-      if (teleMode !== 'gamer' || activeIds[cur] !== 'hardware') return;
+      if (activeIds[cur] !== 'hardware') return;
       ngBusy = true;
       try {
         const r = await fetch('/api/games/now');
-        if (r.ok) ngShow(await r.json());
+        if (r.ok) { const g = await r.json(); autoGameMode(g); ngShow(g); }
       } catch (_) {
       } finally { ngBusy = false; }
     }
