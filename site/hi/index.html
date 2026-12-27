@@ -185,7 +185,7 @@
         <span class="tag">प्रदर्शन</span>
         <h3>गेम छोड़े बिना देखिए कि PC कैसे टिका हुआ है।</h3>
         <p>CPU, मेमोरी, ग्राफ़िक्स कार्ड, डिस्क, नेटवर्क और पिंग, लाइव मिनी ग्राफ़ के साथ। Windows पर गेम मोड पहचान लेता है कि क्या चल रहा है और खेलने का समय गिनता है।</p>
-        <ul><li>Steam, Epic Games और Xbox के गेम पहचानता है (Windows)</li><li>GPU का उपयोग और VRAM; NVIDIA कार्ड या चालू LibreHardwareMonitor के साथ तापमान</li><li>रियल टाइम में पिंग और नेटवर्क</li></ul>
+        <ul><li>Steam, Epic Games और Xbox के गेम पहचानता है (Windows)</li><li>GPU का उपयोग और VRAM; NVIDIA कार्ड या चालू LibreHardwareMonitor के साथ तापमान</li><li>रियल टाइम में पिंग और नेटवर्क</li><li>Windows पर प्रोसेसर का तापमान, <a href="#temperatura-cpu">LibreHardwareMonitor</a> के साथ</li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="GPU, CPU और पिंग के साथ गेम मोड में प्रदर्शन स्क्रीन" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>क्या यह iPhone या iPad के साथ चलता है?</summary><p>अभी नहीं, पर इस पर काम चल रहा है: हम पुराने iPhone और iPad को सीधे ब्राउज़र से पैनल की तरह इस्तेमाल करने का तरीक़ा तैयार कर रहे हैं। फ़िलहाल फ़ोन का ऐप सिर्फ़ Android के लिए है। कंप्यूटर Windows, macOS या Linux हो सकता है।</p></details>
     <details><summary>क्या यह सच में मुफ़्त है? इसमें पेच क्या है?</summary><p>कोई पेच नहीं है। यह MIT लाइसेंस वाला ओपन सोर्स प्रोजेक्ट है: न सब्सक्रिप्शन, न विज्ञापन और न डेटा इकट्ठा करना। अगर पसंद आए, तो मदद का सबसे अच्छा तरीक़ा है GitHub पर स्टार देना और किसी दोस्त को बताना।</p></details>
     <details><summary>इंस्टॉल करते समय Windows चेतावनी क्यों दिखाता है?</summary><p>कोड पर हस्ताक्षर करने के सर्टिफ़िकेट पैसे से मिलते हैं, और यह प्रोजेक्ट मुफ़्त है। कोड GitHub पर खुला है और हर वर्ज़न फ़ाइलों के जाँच कोड (SHA-256) प्रकाशित करता है, ताकि आप पक्का कर सकें कि आपने असली फ़ाइल डाउनलोड की है।</p></details>
+    <details id="temperatura-cpu"><summary>प्रोसेसर का तापमान कैसे देखें?</summary><p>Windows यह तापमान नहीं बताता। Nuvra इसे LibreHardwareMonitor से पढ़ता है, जो एक मुफ़्त प्रोग्राम है और आपके PC पर खुला रहना चाहिए।</p><ol><li><a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> डाउनलोड करें और .zip फ़ाइल निकालें।</li><li>प्रोग्राम खोलें, एडमिनिस्ट्रेटर एक्सेस की अनुमति दें और PawnIO ड्राइवर इंस्टॉल करना स्वीकार करें।</li><li>Options › Remote Web Server मेनू में Run पर टिक करें।</li><li>Options में ही Run On Windows Startup, Start Minimized और Minimize To Tray पर टिक करें, ताकि यह Windows के साथ अपने आप खुले।</li></ol><p>यह काम कर रहा है या नहीं, Studio में सामान्य › प्रोसेसर का तापमान में दिखता है।</p></details>
   </div>
 </section>
 

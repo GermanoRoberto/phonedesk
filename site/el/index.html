@@ -185,7 +185,7 @@
         <span class="tag">Επιδόσεις</span>
         <h3>Δείτε τον υπολογιστή να αντέχει, χωρίς να βγείτε από το παιχνίδι.</h3>
         <p>CPU, μνήμη, κάρτα γραφικών, δίσκος, δίκτυο και ping με ζωντανά μικρογραφήματα. Στα Windows, η λειτουργία Παιχνίδι αναγνωρίζει τι παίζετε και μετράει τη διάρκεια.</p>
-        <ul><li>Αναγνωρίζει παιχνίδια από Steam, Epic Games και Xbox (Windows)</li><li>Χρήση και VRAM της GPU· θερμοκρασία με κάρτα NVIDIA ή με ανοιχτό το LibreHardwareMonitor</li><li>Ping και δίκτυο σε πραγματικό χρόνο</li></ul>
+        <ul><li>Αναγνωρίζει παιχνίδια από Steam, Epic Games και Xbox (Windows)</li><li>Χρήση και VRAM της GPU· θερμοκρασία με κάρτα NVIDIA ή με ανοιχτό το LibreHardwareMonitor</li><li>Ping και δίκτυο σε πραγματικό χρόνο</li><li>Θερμοκρασία επεξεργαστή στα Windows, με το <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Οθόνη επιδόσεων σε λειτουργία παιχνιδιού με GPU, CPU και ping" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>Λειτουργεί με iPhone ή iPad;</summary><p>Όχι ακόμη, αλλά είναι υπό ανάπτυξη: ετοιμάζουμε έναν τρόπο να χρησιμοποιούνται παλαιότερα iPhone και iPad ως πάνελ, απευθείας από το πρόγραμμα περιήγησης. Προς το παρόν η εφαρμογή του κινητού είναι μόνο για Android. Ο υπολογιστής μπορεί να έχει Windows, macOS ή Linux.</p></details>
     <details><summary>Είναι πραγματικά δωρεάν; Πού είναι η παγίδα;</summary><p>Δεν υπάρχει παγίδα. Είναι έργο ανοιχτού κώδικα με άδεια MIT: χωρίς συνδρομή, χωρίς διαφημίσεις και χωρίς συλλογή δεδομένων. Αν σας αρέσει, ο καλύτερος τρόπος να βοηθήσετε είναι να του δώσετε ένα αστέρι στο GitHub και να το πείτε σε έναν φίλο.</p></details>
     <details><summary>Γιατί τα Windows δείχνουν προειδοποίηση κατά την εγκατάσταση;</summary><p>Τα πιστοποιητικά υπογραφής κώδικα πληρώνονται, ενώ το έργο είναι δωρεάν. Ο κώδικας είναι ανοιχτός στο GitHub και κάθε έκδοση δημοσιεύει τους κωδικούς επαλήθευσης (SHA-256) των αρχείων, ώστε να ελέγξετε ότι κατεβάσατε το πρωτότυπο.</p></details>
+    <details id="temperatura-cpu"><summary>Πώς βλέπω τη θερμοκρασία του επεξεργαστή;</summary><p>Τα Windows δεν δίνουν αυτή τη θερμοκρασία. Το Nuvra τη διαβάζει από το LibreHardwareMonitor, ένα δωρεάν πρόγραμμα που πρέπει να μένει ανοιχτό στον υπολογιστή σας.</p><ol><li>Κατεβάστε το <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> και αποσυμπιέστε το αρχείο .zip.</li><li>Ανοίξτε το πρόγραμμα, επιτρέψτε την πρόσβαση διαχειριστή και αποδεχτείτε την εγκατάσταση του προγράμματος οδήγησης PawnIO.</li><li>Στο μενού Options › Remote Web Server, επιλέξτε Run.</li><li>Επίσης στο Options, επιλέξτε Run On Windows Startup, Start Minimized και Minimize To Tray για να ανοίγει μόνο του με τα Windows.</li></ol><p>Το Studio δείχνει αν λειτουργεί, στο Γενικά › Θερμοκρασία επεξεργαστή.</p></details>
   </div>
 </section>
 

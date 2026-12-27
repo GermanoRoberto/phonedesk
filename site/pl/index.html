@@ -185,7 +185,7 @@
         <span class="tag">Wydajność</span>
         <h3>Patrz, jak komputer daje radę, nie wychodząc z gry.</h3>
         <p>Procesor, pamięć, karta graficzna, dysk, sieć i ping z wykresami na żywo. W systemie Windows tryb Gra rozpoznaje, w co grasz, i mierzy czas rozgrywki.</p>
-        <ul><li>Wykrywa gry ze Steam, Epic Games i Xbox (Windows)</li><li>Obciążenie i VRAM karty graficznej; temperatura z kartą NVIDIA lub przy włączonym LibreHardwareMonitor</li><li>Ping i sieć w czasie rzeczywistym</li></ul>
+        <ul><li>Wykrywa gry ze Steam, Epic Games i Xbox (Windows)</li><li>Obciążenie i VRAM karty graficznej; temperatura z kartą NVIDIA lub przy włączonym LibreHardwareMonitor</li><li>Ping i sieć w czasie rzeczywistym</li><li>Temperatura procesora w Windows, z programem <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Ekran wydajności w trybie gry z GPU, CPU i pingiem" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>Czy działa z iPhone’em albo iPadem?</summary><p>Jeszcze nie, ale nad tym pracujemy: przygotowujemy sposób, by starsze iPhone’y i iPady mogły służyć jako panel prosto z przeglądarki. Na razie aplikacja na telefon jest tylko na Androida. Komputer może mieć Windows, macOS lub Linuxa.</p></details>
     <details><summary>Naprawdę za darmo? Gdzie jest haczyk?</summary><p>Nie ma haczyka. To projekt open source na licencji MIT: bez subskrypcji, bez reklam i bez zbierania danych. Jeśli ci się podoba, najlepiej pomożesz, dając gwiazdkę na GitHubie i polecając go znajomym.</p></details>
     <details><summary>Dlaczego Windows pokazuje ostrzeżenie podczas instalacji?</summary><p>Certyfikaty do podpisywania kodu są płatne, a projekt jest darmowy. Kod jest otwarty na GitHubie, a każda wersja publikuje sumy kontrolne (SHA-256) plików, więc możesz sprawdzić, czy pobrany plik to oryginał.</p></details>
+    <details id="temperatura-cpu"><summary>Jak sprawdzić temperaturę procesora?</summary><p>Windows nie podaje tej temperatury. Nuvra odczytuje ją z LibreHardwareMonitor, bezpłatnego programu, który musi być otwarty na Twoim komputerze.</p><ol><li>Pobierz <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> i rozpakuj plik .zip.</li><li>Otwórz program, zezwól na dostęp administratora i zgódź się na instalację sterownika PawnIO.</li><li>W menu Options › Remote Web Server zaznacz Run.</li><li>Również w Options zaznacz Run On Windows Startup, Start Minimized i Minimize To Tray, aby uruchamiał się sam z Windows.</li></ol><p>Studio pokazuje, czy to działa, w sekcji Ogólne › Temperatura procesora.</p></details>
   </div>
 </section>
 

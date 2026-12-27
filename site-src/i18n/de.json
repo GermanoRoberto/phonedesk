@@ -57,6 +57,7 @@
  "perf.li1": "Erkennt Spiele von Steam, Epic Games und Xbox (Windows)",
  "perf.li2": "GPU-Auslastung und VRAM; Temperatur mit NVIDIA-Karte oder geöffnetem LibreHardwareMonitor",
  "perf.li3": "Ping und Netzwerk in Echtzeit",
+ "perf.li4": "Prozessortemperatur unter Windows, mit <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
  "perf.alt": "Leistungsbildschirm im Spielmodus mit GPU, CPU und Ping",
  "media.title": "Nächster Song ohne Alt+Tab.",
  "media.text": "Albumcover, Fortschrittsbalken, Steuerung und PC-Lautstärke direkt unter dem Finger. Funktioniert mit dem Player, den du sowieso nutzt.",
@@ -152,6 +153,13 @@
  "faq.a6": "Es gibt keinen Haken. Es ist ein Open-Source-Projekt unter der MIT-Lizenz: kein Abo, keine Werbung, keine Datensammlung. Wenn es dir gefällt, hilfst du am meisten mit einem Stern auf GitHub und indem du es einem Freund erzählst.",
  "faq.q7": "Warum zeigt Windows bei der Installation eine Warnung?",
  "faq.a7": "Zertifikate für Codesignaturen kosten Geld, und das Projekt ist kostenlos. Der Code liegt offen auf GitHub, und jede Version veröffentlicht die Prüfsummen (SHA-256) der Dateien, damit du sicher sein kannst, dass du das Original heruntergeladen hast.",
+ "faq.q8": "Wie sehe ich die Prozessortemperatur?",
+ "faq.a8": "Windows meldet diese Temperatur nicht. Nuvra liest sie aus LibreHardwareMonitor, einem kostenlosen Programm, das auf deinem PC geöffnet bleiben muss.",
+ "faq.a8s1": "Lade <a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> herunter und entpacke die .zip-Datei.",
+ "faq.a8s2": "Öffne das Programm, erlaube den Administratorzugriff und stimme der Installation des PawnIO-Treibers zu.",
+ "faq.a8s3": "Setze im Menü Options › Remote Web Server das Häkchen bei Run.",
+ "faq.a8s4": "Setze ebenfalls unter Options die Häkchen bei Run On Windows Startup, Start Minimized und Minimize To Tray, damit es mit Windows startet.",
+ "faq.a8end": "Ob es funktioniert, zeigt das Studio unter Allgemein › Prozessortemperatur.",
  "final.title": "Hol das Handy aus der Schublade. <strong>Es gibt was zu tun.</strong>",
  "final.github": "Auf GitHub ansehen",
  "footer.text": "Nuvra Dock · Open Source, MIT-Lizenz. Ursprünglich basierend auf dem Projekt <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a>.",
@@ -174,7 +182,7 @@
    "new": [
     "Ein echter Himmel auf dem Wetter-Bildschirm: Sonne, Mond mit echter Mondphase, Wolken, Regen, Gewitter und Schnee erscheinen hinter den Karten.",
     "Leistung wechselt von selbst von Arbeit zu Spiel, wenn am PC ein Spiel von Steam, Epic oder Xbox startet, und zurück, wenn es geschlossen wird.",
-    "Prozessortemperatur unter Windows: Das Studio zeigt die Schritte zum Aktivieren, und sie erscheint jetzt auch im Spiel-Modus."
+    "Prozessortemperatur unter Windows (<a href=\"/de/#temperatura-cpu\">LibreHardwareMonitor</a>): Das Studio zeigt die Schritte zum Aktivieren, und sie erscheint jetzt auch im Spiel-Modus."
    ],
    "fixed": [
     "Der Hintergrund des Medien-Bildschirms folgt jetzt der Farbe des Album-Covers.",

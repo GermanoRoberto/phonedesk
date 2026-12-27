@@ -185,7 +185,7 @@
         <span class="tag">效能</span>
         <h3>不用退出遊戲，也能看到電腦扛不扛得住。</h3>
         <p>CPU、記憶體、顯示卡、硬碟、網路和延遲，配上即時迷你圖表。在 Windows 上，遊戲模式會識別正在執行的遊戲並記錄遊戲時間。</p>
-        <ul><li>識別 Steam、Epic Games 和 Xbox 遊戲（Windows）</li><li>顯示卡佔用率和VRAM；使用 NVIDIA 顯示卡或開啟 LibreHardwareMonitor 時可顯示溫度</li><li>即時延遲和網路狀態</li></ul>
+        <ul><li>識別 Steam、Epic Games 和 Xbox 遊戲（Windows）</li><li>顯示卡佔用率和VRAM；使用 NVIDIA 顯示卡或開啟 LibreHardwareMonitor 時可顯示溫度</li><li>即時延遲和網路狀態</li><li>Windows 上的處理器溫度（使用 <a href="#temperatura-cpu">LibreHardwareMonitor</a>）</li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="遊戲模式下顯示 GPU、CPU 和延遲的效能畫面" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>支援 iPhone 或 iPad 嗎？</summary><p>暫時不支援，但正在開發中：我們正在準備一種方式，讓舊款 iPhone 和 iPad 直接透過瀏覽器當作面板使用。目前手機 App僅支援 Android。電腦可以是 Windows、macOS 或 Linux。</p></details>
     <details><summary>真的免費嗎？有什麼陷阱？</summary><p>沒有陷阱。這是採用 MIT 授權的開源專案：沒有訂閱，沒有廣告，也不收集資料。如果你喜歡，最好的支援方式是在 GitHub 上按個星，再推薦給朋友。</p></details>
     <details><summary>為什麼安裝時 Windows 會顯示警告？</summary><p>程式碼簽名證書需要付費，而這個專案是免費的。程式碼在 GitHub 上公開，每個版本都會公佈檔案的校驗碼（SHA-256），方便你確認下載的是原版。</p></details>
+    <details id="temperatura-cpu"><summary>如何查看處理器溫度？</summary><p>Windows 不提供此溫度。Nuvra 從 LibreHardwareMonitor 讀取，這是一款需要在您的電腦上保持開啟的免費程式。</p><ol><li>下載 <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> 並解壓縮 .zip 檔案。</li><li>開啟程式，允許系統管理員存取，並同意安裝 PawnIO 驅動程式。</li><li>在選單 Options › Remote Web Server 中勾選 Run。</li><li>同樣在 Options 中勾選 Run On Windows Startup, Start Minimized 和 Minimize To Tray，讓它隨 Windows 自動開啟。</li></ol><p>可在 Studio 的「一般 › 處理器溫度」中查看是否正常運作。</p></details>
   </div>
 </section>
 

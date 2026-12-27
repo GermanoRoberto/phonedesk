@@ -57,6 +57,7 @@
  "perf.li1": "Rileva i giochi di Steam, Epic Games e Xbox (Windows)",
  "perf.li2": "Utilizzo e VRAM della GPU; temperatura con scheda NVIDIA o con LibreHardwareMonitor aperto",
  "perf.li3": "Ping e rete in tempo reale",
+ "perf.li4": "Temperatura del processore su Windows, con <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
  "perf.alt": "Schermata Prestazioni in modalità gioco con GPU, CPU e ping",
  "media.title": "Cambia brano senza Alt+Tab.",
  "media.text": "Copertina dell’album, barra di avanzamento, controlli e volume del PC a portata di dito. Funziona con il lettore che usi già.",
@@ -152,6 +153,13 @@
  "faq.a6": "Non c’è nessun trucco. È un progetto open source con licenza MIT: niente abbonamento, niente pubblicità e nessuna raccolta di dati. Se ti piace, il modo migliore per aiutare è lasciare una stella su GitHub e parlarne a un amico.",
  "faq.q7": "Perché Windows mostra un avviso durante l’installazione?",
  "faq.a7": "I certificati di firma del codice sono a pagamento, e il progetto è gratuito. Il codice è aperto su GitHub e ogni versione pubblica il codice di verifica (SHA-256) dei file, così puoi controllare di aver scaricato l’originale.",
+ "faq.q8": "Come vedo la temperatura del processore?",
+ "faq.a8": "Windows non fornisce questa temperatura. Nuvra la legge da LibreHardwareMonitor, un programma gratuito che deve restare aperto sul tuo PC.",
+ "faq.a8s1": "Scarica <a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> ed estrai il file .zip.",
+ "faq.a8s2": "Apri il programma, consenti l'accesso come amministratore e accetta di installare il driver PawnIO.",
+ "faq.a8s3": "Nel menu Options › Remote Web Server, spunta Run.",
+ "faq.a8s4": "Sempre in Options, spunta Run On Windows Startup, Start Minimized e Minimize To Tray perché si apra da solo con Windows.",
+ "faq.a8end": "Lo Studio mostra se funziona in Generale › Temperatura del processore.",
  "final.title": "Tira fuori quel telefono dal cassetto. <strong>Ha del lavoro da fare.</strong>",
  "final.github": "Vedi su GitHub",
  "footer.text": "Nuvra Dock · open source, licenza MIT. Basato inizialmente sul progetto <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a>.",
@@ -174,7 +182,7 @@
    "new": [
     "Un cielo vero nella schermata Meteo: sole, luna con la fase reale, nuvole, pioggia, temporale e neve appaiono dietro le schede.",
     "Prestazioni passa da solo da Lavoro a Gioco quando sul PC si apre un gioco di Steam, Epic o Xbox, e torna indietro quando si chiude.",
-    "Temperatura del processore su Windows: lo Studio mostra i passaggi per attivarla, e ora appare anche in modalità Gioco."
+    "Temperatura del processore su Windows (<a href=\"/it/#temperatura-cpu\">LibreHardwareMonitor</a>): lo Studio mostra i passaggi per attivarla, e ora appare anche in modalità Gioco."
    ],
    "fixed": [
     "Lo sfondo della schermata Media ora segue il colore della copertina dell'album.",

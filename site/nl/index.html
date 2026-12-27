@@ -185,7 +185,7 @@
         <span class="tag">Prestaties</span>
         <h3>Zie hoe je pc het bijhoudt, zonder het spel te verlaten.</h3>
         <p>CPU, geheugen, videokaart, schijf, netwerk en ping met live minigrafieken. Op Windows herkent de Game-modus wat er draait en houdt hij bij hoe lang je speelt.</p>
-        <ul><li>Herkent games van Steam, Epic Games en Xbox (Windows)</li><li>GPU-gebruik en VRAM; temperatuur met een NVIDIA-kaart of met LibreHardwareMonitor open</li><li>Ping en netwerk in realtime</li></ul>
+        <ul><li>Herkent games van Steam, Epic Games en Xbox (Windows)</li><li>GPU-gebruik en VRAM; temperatuur met een NVIDIA-kaart of met LibreHardwareMonitor open</li><li>Ping en netwerk in realtime</li><li>Processortemperatuur in Windows, met <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Prestatiescherm in gamemodus met GPU, CPU en ping" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>Werkt het met een iPhone of iPad?</summary><p>Nog niet, maar het is in ontwikkeling: we werken aan een manier om oudere iPhones en iPads als paneel te gebruiken, gewoon via de browser. Voorlopig is de telefoonapp alleen voor Android. De computer kan Windows, macOS of Linux zijn.</p></details>
     <details><summary>Is het echt gratis? Wat is het addertje?</summary><p>Er is geen addertje. Het is een open-sourceproject met een MIT-licentie: geen abonnement, geen advertenties en geen gegevensverzameling. Vind je het leuk, dan help je het meest met een ster op GitHub en door het aan een vriend te vertellen.</p></details>
     <details><summary>Waarom toont Windows een waarschuwing bij de installatie?</summary><p>Certificaten voor codeondertekening kosten geld, en het project is gratis. De code staat open op GitHub en elke versie publiceert de controlecodes (SHA-256) van de bestanden, zodat je kunt nagaan dat je het origineel hebt gedownload.</p></details>
+    <details id="temperatura-cpu"><summary>Hoe zie ik de processortemperatuur?</summary><p>Windows geeft deze temperatuur niet door. Nuvra leest haar uit LibreHardwareMonitor, een gratis programma dat op je pc open moet blijven.</p><ol><li>Download <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> en pak het .zip-bestand uit.</li><li>Open het programma, sta beheerderstoegang toe en accepteer de installatie van het PawnIO-stuurprogramma.</li><li>Vink in het menu Options › Remote Web Server Run aan.</li><li>Vink ook in Options Run On Windows Startup, Start Minimized en Minimize To Tray aan, zodat het vanzelf met Windows opent.</li></ol><p>De Studio laat onder Algemeen › Processortemperatuur zien of het werkt.</p></details>
   </div>
 </section>
 

@@ -57,6 +57,7 @@
  "perf.li1": "識別 Steam、Epic Games 和 Xbox 遊戲（Windows）",
  "perf.li2": "顯示卡佔用率和VRAM；使用 NVIDIA 顯示卡或開啟 LibreHardwareMonitor 時可顯示溫度",
  "perf.li3": "即時延遲和網路狀態",
+ "perf.li4": "Windows 上的處理器溫度（使用 <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>）",
  "perf.alt": "遊戲模式下顯示 GPU、CPU 和延遲的效能畫面",
  "media.title": "切歌不用 Alt+Tab。",
  "media.text": "專輯封面、進度條、播放控制和電腦音量，觸手可及。直接配合你現在用的播放器。",
@@ -152,6 +153,13 @@
  "faq.a6": "沒有陷阱。這是採用 MIT 授權的開源專案：沒有訂閱，沒有廣告，也不收集資料。如果你喜歡，最好的支援方式是在 GitHub 上按個星，再推薦給朋友。",
  "faq.q7": "為什麼安裝時 Windows 會顯示警告？",
  "faq.a7": "程式碼簽名證書需要付費，而這個專案是免費的。程式碼在 GitHub 上公開，每個版本都會公佈檔案的校驗碼（SHA-256），方便你確認下載的是原版。",
+ "faq.q8": "如何查看處理器溫度？",
+ "faq.a8": "Windows 不提供此溫度。Nuvra 從 LibreHardwareMonitor 讀取，這是一款需要在您的電腦上保持開啟的免費程式。",
+ "faq.a8s1": "下載 <a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> 並解壓縮 .zip 檔案。",
+ "faq.a8s2": "開啟程式，允許系統管理員存取，並同意安裝 PawnIO 驅動程式。",
+ "faq.a8s3": "在選單 Options › Remote Web Server 中勾選 Run。",
+ "faq.a8s4": "同樣在 Options 中勾選 Run On Windows Startup, Start Minimized 和 Minimize To Tray，讓它隨 Windows 自動開啟。",
+ "faq.a8end": "可在 Studio 的「一般 › 處理器溫度」中查看是否正常運作。",
  "final.title": "把那臺手機從抽屜裡拿出來吧。<strong>它還有工作要做。</strong>",
  "final.github": "在 GitHub 上查看",
  "footer.text": "Nuvra Dock · 開源，MIT 授權。最初基於 <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a> 專案。",
@@ -174,7 +182,7 @@
    "new": [
     "天氣畫面有了真實的天空：太陽、符合實際月相的月亮、雲、雨、雷雨和雪會出現在卡片後面。",
     "在電腦上開啟 Steam、Epic 或 Xbox 遊戲時，效能會自動從工作切換到遊戲，關閉遊戲後再切換回來。",
-    "Windows 上的處理器溫度：Studio 會逐步說明如何開啟，現在遊戲模式中也會顯示。"
+    "Windows 上的處理器溫度（<a href=\"/zh-hant/#temperatura-cpu\">LibreHardwareMonitor</a>）：Studio 會逐步說明如何開啟，現在遊戲模式中也會顯示。"
    ],
    "fixed": [
     "媒體畫面的背景現在會跟隨專輯封面的顏色。",

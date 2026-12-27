@@ -185,7 +185,7 @@
         <span class="tag">Performances</span>
         <h3>Voyez votre PC tenir la charge, sans quitter le jeu.</h3>
         <p>Processeur, mémoire, carte graphique, disque, réseau et ping avec des mini-graphiques en direct. Sous Windows, le mode Jeu reconnaît ce qui tourne et chronomètre la partie.</p>
-        <ul><li>Détecte les jeux Steam, Epic Games et Xbox (Windows)</li><li>Utilisation et VRAM du GPU ; température avec une carte NVIDIA ou LibreHardwareMonitor ouvert</li><li>Ping et réseau en temps réel</li></ul>
+        <ul><li>Détecte les jeux Steam, Epic Games et Xbox (Windows)</li><li>Utilisation et VRAM du GPU ; température avec une carte NVIDIA ou LibreHardwareMonitor ouvert</li><li>Ping et réseau en temps réel</li><li>Température du processeur sous Windows, avec <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Écran de performances en mode jeu avec GPU, CPU et ping" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>Ça marche avec un iPhone ou un iPad ?</summary><p>Pas encore, mais c’est en développement : nous préparons un moyen d’utiliser d’anciens iPhone et iPad comme écran de bureau, directement depuis le navigateur. Pour l’instant, l’appli du téléphone est réservée à Android. L’ordinateur peut être sous Windows, macOS ou Linux.</p></details>
     <details><summary>C’est vraiment gratuit ? Où est le piège ?</summary><p>Il n’y a pas de piège. C’est un projet open source sous licence MIT : sans abonnement, sans publicité et sans collecte de données. S’il vous plaît, le meilleur moyen d’aider est de lui donner une étoile sur GitHub et d’en parler à un ami.</p></details>
     <details><summary>Pourquoi Windows affiche-t-il un avertissement à l’installation ?</summary><p>Les certificats de signature de code sont payants, et le projet est gratuit. Le code est ouvert sur GitHub et chaque version publie l’empreinte de vérification (SHA-256) des fichiers, pour que vous puissiez vérifier que vous avez bien téléchargé l’original.</p></details>
+    <details id="temperatura-cpu"><summary>Comment voir la température du processeur ?</summary><p>Windows ne fournit pas cette température. Nuvra la lit dans LibreHardwareMonitor, un programme gratuit qui doit rester ouvert sur votre PC.</p><ol><li>Téléchargez <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> et extrayez le fichier .zip.</li><li>Ouvrez le programme, autorisez l'accès administrateur et acceptez l'installation du pilote PawnIO.</li><li>Dans le menu Options › Remote Web Server, cochez Run.</li><li>Toujours dans Options, cochez Run On Windows Startup, Start Minimized et Minimize To Tray pour qu'il s'ouvre tout seul avec Windows.</li></ol><p>Le Studio indique si tout fonctionne dans Général › Température du processeur.</p></details>
   </div>
 </section>
 

@@ -185,7 +185,7 @@
         <span class="tag">Продуктивність</span>
         <h3>Дивіться, як тримається ПК, не виходячи з гри.</h3>
         <p>Процесор, пам'ять, відеокарта, диск, мережа й пінг із живими мініграфіками. У Windows ігровий режим розпізнає, у що ви граєте, і рахує час гри.</p>
-        <ul><li>Розпізнає ігри зі Steam, Epic Games і Xbox (Windows)</li><li>Навантаження та VRAM відеокарти; температура з картою NVIDIA або з запущеним LibreHardwareMonitor</li><li>Пінг і мережа в реальному часі</li></ul>
+        <ul><li>Розпізнає ігри зі Steam, Epic Games і Xbox (Windows)</li><li>Навантаження та VRAM відеокарти; температура з картою NVIDIA або з запущеним LibreHardwareMonitor</li><li>Пінг і мережа в реальному часі</li><li>Температура процесора у Windows, з програмою <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Екран продуктивності в ігровому режимі з GPU, CPU і пінгом" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>Чи працює з iPhone або iPad?</summary><p>Поки що ні, але ми над цим працюємо: готуємо спосіб використовувати старі iPhone та iPad як панель просто з браузера. Наразі застосунок для телефона є тільки для Android. На комп'ютері може бути Windows, macOS або Linux.</p></details>
     <details><summary>Справді безкоштовно? У чому підступ?</summary><p>Підступу немає. Це проєкт із відкритим кодом за ліцензією MIT: без підписки, без реклами й без збирання даних. Якщо сподобається, найкраще допомогти зірочкою на GitHub і розповісти про проєкт другові.</p></details>
     <details><summary>Чому Windows показує попередження під час встановлення?</summary><p>Сертифікати для підпису коду платні, а проєкт безкоштовний. Код відкритий на GitHub, а до кожної версії публікуються контрольні суми (SHA-256) файлів, щоб ви могли переконатися, що завантажили оригінал.</p></details>
+    <details id="temperatura-cpu"><summary>Як побачити температуру процесора?</summary><p>Windows не повідомляє цю температуру. Nuvra бере її з LibreHardwareMonitor, безкоштовної програми, яка має бути відкрита на вашому ПК.</p><ol><li>Завантажте <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> і розпакуйте файл .zip.</li><li>Відкрийте програму, дозвольте доступ адміністратора й погодьтеся встановити драйвер PawnIO.</li><li>У меню Options › Remote Web Server позначте Run.</li><li>Там само, в Options, позначте Run On Windows Startup, Start Minimized і Minimize To Tray, щоб програма запускалася разом із Windows.</li></ol><p>Studio показує, чи все працює, у розділі «Загальні» › «Температура процесора».</p></details>
   </div>
 </section>
 

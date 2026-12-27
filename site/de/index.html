@@ -185,7 +185,7 @@
         <span class="tag">Leistung</span>
         <h3>Sieh zu, wie dein PC durchhält, ohne das Spiel zu verlassen.</h3>
         <p>CPU, Arbeitsspeicher, Grafikkarte, Festplatte, Netzwerk und Ping mit Live-Minigrafiken. Unter Windows erkennt der Spielmodus, was gerade läuft, und misst die Spielzeit.</p>
-        <ul><li>Erkennt Spiele von Steam, Epic Games und Xbox (Windows)</li><li>GPU-Auslastung und VRAM; Temperatur mit NVIDIA-Karte oder geöffnetem LibreHardwareMonitor</li><li>Ping und Netzwerk in Echtzeit</li></ul>
+        <ul><li>Erkennt Spiele von Steam, Epic Games und Xbox (Windows)</li><li>GPU-Auslastung und VRAM; Temperatur mit NVIDIA-Karte oder geöffnetem LibreHardwareMonitor</li><li>Ping und Netzwerk in Echtzeit</li><li>Prozessortemperatur unter Windows, mit <a href="#temperatura-cpu">LibreHardwareMonitor</a></li></ul>
       </div>
       <div class="shot"><img src="/assets/img/06-desempenho-jogo.webp" alt="Leistungsbildschirm im Spielmodus mit GPU, CPU und Ping" width="1280" height="576" loading="lazy"></div>
     </article>
@@ -341,6 +341,7 @@
     <details><summary>Funktioniert es mit iPhone oder iPad?</summary><p>Noch nicht, aber es ist in Entwicklung: Wir arbeiten an einer Möglichkeit, ältere iPhones und iPads direkt über den Browser als Panel zu nutzen. Bis dahin gibt es die Handy-App nur für Android. Der Computer kann Windows, macOS oder Linux haben.</p></details>
     <details><summary>Ist das wirklich kostenlos? Wo ist der Haken?</summary><p>Es gibt keinen Haken. Es ist ein Open-Source-Projekt unter der MIT-Lizenz: kein Abo, keine Werbung, keine Datensammlung. Wenn es dir gefällt, hilfst du am meisten mit einem Stern auf GitHub und indem du es einem Freund erzählst.</p></details>
     <details><summary>Warum zeigt Windows bei der Installation eine Warnung?</summary><p>Zertifikate für Codesignaturen kosten Geld, und das Projekt ist kostenlos. Der Code liegt offen auf GitHub, und jede Version veröffentlicht die Prüfsummen (SHA-256) der Dateien, damit du sicher sein kannst, dass du das Original heruntergeladen hast.</p></details>
+    <details id="temperatura-cpu"><summary>Wie sehe ich die Prozessortemperatur?</summary><p>Windows meldet diese Temperatur nicht. Nuvra liest sie aus LibreHardwareMonitor, einem kostenlosen Programm, das auf deinem PC geöffnet bleiben muss.</p><ol><li>Lade <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest" target="_blank" rel="noopener">LibreHardwareMonitor</a> herunter und entpacke die .zip-Datei.</li><li>Öffne das Programm, erlaube den Administratorzugriff und stimme der Installation des PawnIO-Treibers zu.</li><li>Setze im Menü Options › Remote Web Server das Häkchen bei Run.</li><li>Setze ebenfalls unter Options die Häkchen bei Run On Windows Startup, Start Minimized und Minimize To Tray, damit es mit Windows startet.</li></ol><p>Ob es funktioniert, zeigt das Studio unter Allgemein › Prozessortemperatur.</p></details>
   </div>
 </section>
 

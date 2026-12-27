@@ -57,6 +57,7 @@
  "perf.li1": "Rozpozná hry ze Steamu, Epic Games a Xboxu (Windows)",
  "perf.li2": "Vytížení a VRAM grafiky; teplota s kartou NVIDIA nebo se spuštěným LibreHardwareMonitorem",
  "perf.li3": "Ping a síť v reálném čase",
+ "perf.li4": "Teplota procesoru ve Windows, s programem <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
  "perf.alt": "Obrazovka výkonu v herním režimu s GPU, CPU a pingem",
  "media.title": "Přeskočte skladbu bez Alt+Tab.",
  "media.text": "Obal alba, ukazatel průběhu, ovládání a hlasitost počítače na dosah prstu. Funguje s přehrávačem, který už používáte.",
@@ -152,6 +153,13 @@
  "faq.a6": "Žádný háček tu není. Je to projekt s otevřeným kódem pod licencí MIT: bez předplatného, bez reklam a bez sběru dat. Pokud se vám líbí, nejvíc pomůžete hvězdičkou na GitHubu a doporučením kamarádovi.",
  "faq.q7": "Proč Windows při instalaci zobrazuje varování?",
  "faq.a7": "Certifikáty pro podepisování kódu jsou placené a projekt je zdarma. Kód je otevřený na GitHubu a každá verze zveřejňuje kontrolní součty (SHA-256) souborů, abyste si mohli ověřit, že jste stáhli originál.",
+ "faq.q8": "Jak zobrazím teplotu procesoru?",
+ "faq.a8": "Windows tuto teplotu neposkytuje. Nuvra ji čte z LibreHardwareMonitor, bezplatného programu, který musí na vašem PC zůstat otevřený.",
+ "faq.a8s1": "Stáhněte <a href=\"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest\" target=\"_blank\" rel=\"noopener\">LibreHardwareMonitor</a> a rozbalte soubor .zip.",
+ "faq.a8s2": "Otevřete program, povolte přístup správce a potvrďte instalaci ovladače PawnIO.",
+ "faq.a8s3": "V nabídce Options › Remote Web Server zaškrtněte Run.",
+ "faq.a8s4": "Také v Options zaškrtněte Run On Windows Startup, Start Minimized a Minimize To Tray, aby se spouštěl sám s Windows.",
+ "faq.a8end": "Zda vše funguje, ukáže Studio v části Obecné › Teplota procesoru.",
  "final.title": "Vytáhněte ten telefon ze šuplíku. <strong>Čeká ho práce.</strong>",
  "final.github": "Zobrazit na GitHubu",
  "footer.text": "Nuvra Dock · otevřený kód, licence MIT. Původně vychází z projektu <a href=\"https://github.com/ersinkoc/phonebox\" rel=\"noopener\">PhoneBox</a>.",
@@ -174,7 +182,7 @@
    "new": [
     "Opravdová obloha na obrazovce Počasí: slunce, měsíc ve skutečné fázi, mraky, déšť, bouřka a sníh se zobrazují za kartami.",
     "Výkon se sám přepne z režimu Práce na Hra, když se na PC spustí hra ze Steamu, Epicu nebo Xboxu, a po jejím zavření se vrátí.",
-    "Teplota procesoru ve Windows: Studio ukáže postup, jak ji zapnout, a nově se zobrazuje i v režimu Hra."
+    "Teplota procesoru ve Windows (<a href=\"/cs/#temperatura-cpu\">LibreHardwareMonitor</a>): Studio ukáže postup, jak ji zapnout, a nově se zobrazuje i v režimu Hra."
    ],
    "fixed": [
     "Pozadí obrazovky Média teď odpovídá barvě obalu alba.",
