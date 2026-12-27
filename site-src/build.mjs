@@ -3,6 +3,7 @@
 //      node site-src/build.mjs --check (só confere se as traduções estão completas e se site/ está em dia)
 // Textos: site-src/i18n/<idioma>.json. Versões da página Novidades: site-src/releases.json.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -49,6 +50,10 @@ if (problems.length) {
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const GLOBE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>';
+
+// O endereço do CSS e dos scripts leva um código do conteúdo: mudou o arquivo, o navegador baixa de novo na hora.
+const stamp = html => html.replace(/\/assets\/([\w-]+\.(?:css|js))(?:\?v=\w+)?(?=")/g, (_, f) =>
+  `/assets/${f}?v=${createHash('sha256').update(readFileSync(join(OUT, 'assets', f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8)}`);
 
 function render(l, page) {
   const d = dict[l.code];
@@ -110,7 +115,7 @@ let stale = [];
 for (const l of langs) {
   for (const page of ['index', 'novidades']) {
     const file = join(OUT, l.code === 'pt' ? '' : l.code, `${page}.html`);
-    const html = render(l, page);
+    const html = stamp(render(l, page));
     if (CHECK) {
       if (!existsSync(file) || readFileSync(file, 'utf8') !== html) stale.push(file);
     } else {
@@ -118,6 +123,12 @@ for (const l of langs) {
       writeFileSync(file, html);
     }
   }
+}
+// Páginas escritas à mão: só o código do CSS e dos scripts é atualizado.
+for (const page of ['tiggo.html', '404.html']) {
+  const file = join(OUT, page);
+  const old = readFileSync(file, 'utf8'), html = stamp(old);
+  if (html !== old) CHECK ? stale.push(file) : writeFileSync(file, html);
 }
 if (CHECK && stale.length) {
   console.error('Páginas desatualizadas (rode: node site-src/build.mjs):\n  ' + stale.join('\n  '));
