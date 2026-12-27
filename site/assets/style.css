@@ -248,8 +248,8 @@ h2 strong { font-weight: 650; }
 .panel h2 { font-size: clamp(28px, 3.4vw, 40px); }
 .panel p { color: var(--muted); }
 .checks { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
-.checks li { display: flex; gap: 12px; }
-.checks li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+.checks li { position: relative; padding-inline-start: 27px; }
+.checks li::before { content: "✓"; color: var(--accent); font-weight: 700; position: absolute; inset-inline-start: 0; }
 @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
 
 /* Download */
@@ -331,6 +331,7 @@ footer a:hover { color: var(--text); }
 .rel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; }
 .rel h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 20px 0 0; font-weight: 600; }
 .rel .checks { margin-top: 14px; }
+.rel-fix li { padding-inline-start: 20px; }
 .rel-fix li::before { content: "•"; }
 .rel-tech { margin-top: 40px; color: var(--muted); }
 .rel-tech a { color: var(--accent); }
