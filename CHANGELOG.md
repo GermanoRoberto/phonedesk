@@ -11,6 +11,7 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 - **Tela do Spotify sem conta conectada:** a coluna da direita mostra um convite "Veja o que vem a seguir"; um toque abre o Studio no PC para conectar a conta. Antes a tela ficava igual ao player padrão, só com o verde.
 
 ### Correções
+- **Fundo da tela Mídia na cor da capa:** o fundo quase não acompanhava o álbum, porque usava a média das cores (que virava cinza) num brilho fraco atrás da capa. Agora a cor mais forte da capa cobre a tela toda, com o brilho limitado para o texto continuar legível. Se a capa não carrega, a cor do álbum anterior não fica mais presa.
 - **Spotify com a fila:** o volume ficava por cima da coluna "A seguir". Agora ele desce para baixo dos botões quando a coluna aparece.
 
 ---
