@@ -1671,12 +1671,23 @@
     .rd-wx[data-sky="night-clear"] { background: linear-gradient(180deg, #070b1f 0%, #141c3d 55%, #232a4f 100%) !important; }
     .rd-wx[data-sky="night-cloud"], .rd-wx[data-sky="night-rain"] { background: linear-gradient(180deg, #0b1026 0%, #1b2347 55%, #2a2f52 100%) !important; }
     .rd-wx[data-sky^="day-clear"], .rd-wx[data-sky="day-cloud"] { --wx-pop: #1e3a8a; }
-    .rd-wx-fx { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-    .rd-wx[data-sky="day-clear"] .rd-wx-fx { background: radial-gradient(28% 40% at 82% 8%, rgba(255, 236, 179, 0.55), transparent 70%), radial-gradient(60% 40% at 90% 100%, rgba(255, 214, 170, 0.3), transparent 70%); }
-    .rd-wx[data-sky="day-cloud"] .rd-wx-fx { background: radial-gradient(30% 22% at 75% 18%, rgba(255, 255, 255, 0.35), transparent 70%), radial-gradient(25% 18% at 35% 12%, rgba(255, 255, 255, 0.25), transparent 70%), radial-gradient(60% 40% at 90% 100%, rgba(255, 214, 170, 0.25), transparent 70%); }
-    .rd-wx[data-sky$="-rain"] .rd-wx-fx, .rd-wx[data-sky$="-storm"] .rd-wx-fx { opacity: 0.32; background: repeating-linear-gradient(105deg, transparent 0 14px, rgba(173, 200, 255, 0.5) 14px 15px, transparent 15px 31px); }
-    .rd-wx[data-sky="night-clear"] .rd-wx-fx { background-image: radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 8%, rgba(255,255,255,.8), transparent), radial-gradient(1.5px 1.5px at 46% 22%, #fff, transparent), radial-gradient(1px 1px at 63% 12%, rgba(255,255,255,.7), transparent), radial-gradient(1px 1px at 78% 26%, #fff, transparent), radial-gradient(1.5px 1.5px at 90% 9%, rgba(255,255,255,.9), transparent), radial-gradient(1px 1px at 55% 4%, #fff, transparent); }
-    .rd-wx[data-sky="night-cloud"] .rd-wx-fx { background: radial-gradient(35% 25% at 75% 15%, rgba(148, 163, 184, 0.18), transparent 70%); }
+    /* céu desenhado por weather-sky.js; as animações só andam com a tela Clima à vista */
+    .rd-wx-fx { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .rd-wx-fx > * { position: absolute; display: block; top: 0; left: 0; }
+    .rd-wx-fx > .wx-cloud { animation: wx-drift 70s ease-in-out infinite alternate; }
+    .rd-wx-fx > .wx-drops { animation: wx-fall var(--wx-t) linear infinite; will-change: transform; }
+    .rd-wx-fx > .wx-veil { opacity: 0.6; }
+    .rd-wx-fx > .wx-splash { width: 16px; height: 5px; margin: -3px 0 0 -8px; border: 1px solid rgba(225, 238, 255, 0.8); border-radius: 50%; animation: wx-splash 1s linear infinite; }
+    .rd-wx-fx > .wx-flash { width: 100%; height: 100%; opacity: 0; background: radial-gradient(60% 70% at 38% 0, rgba(214, 224, 255, 0.85), transparent 75%); }
+    .rd-wx-fx > .wx-flash.go { animation: wx-flash 0.9s ease-out 1; }
+    .rd-wx:not(.wx-on) .rd-wx-fx > *, body.standby-on .rd-wx-fx > * { animation-play-state: paused; }
+    html.rd-lite .rd-wx-fx > .wx-drops { animation: wx-fall var(--wx-t) linear infinite !important; }
+    html.rd-lite .rd-wx:not(.wx-on) .rd-wx-fx > .wx-drops, html.rd-lite body.standby-on .rd-wx-fx > .wx-drops { animation-play-state: paused !important; }
+    @keyframes wx-drift { from { transform: translate3d(-6px, 0, 0); } to { transform: translate3d(12px, 0, 0); } }
+    @keyframes wx-fall { from { transform: translate3d(0, -50%, 0); } to { transform: translate3d(var(--wx-dx), 0, 0); } }
+    @keyframes wx-splash { 0% { transform: scale(0.2); opacity: 0.9; } 70% { opacity: 0.35; } 100% { transform: scale(1); opacity: 0; } }
+    @keyframes wx-flash { 0%, 100% { opacity: 0; } 12% { opacity: 0.45; } 35% { opacity: 0.05; } 48% { opacity: 0.28; } }
+    .rd-wx .rd-wx-h, .rd-wx-hrs span, .rd-wx .rd-bar .rd-r { color: #fff; text-shadow: 0 0 3px rgba(20, 35, 70, 0.75), 0 1px 5px rgba(20, 35, 70, 0.65); }
     .rd-wx .rd-bar, .rd-wx-g, .rd-wx-empty { position: relative; z-index: 1; }
     .rd-wx .rd-t b, .rd-wx .rd-clk { color: var(--wx-tx); }
     .rd-wx .rd-t span, .rd-wx .rd-r { color: var(--wx-mu); }
@@ -2075,7 +2086,7 @@
     .rd-sp .rd-pl { background: #1db954; color: #000; }
     .rd-sp .rd-prog-fill { background: #1db954; }
     .rd-sp .rd-art-fb { color: #1db954; }
-    .rd-sp:not(.has-art) .rd-ambient { --amb: rgba(29, 185, 84, 0.7); opacity: 0.4; }
+    .rd-sp:not(.has-art) .rd-ambient { background: radial-gradient(50% 75% at 22% 55%, rgba(29, 185, 84, 0.7), transparent 72%); opacity: 0.4; }
     .rd-sp-side { width: clamp(170px, 26vw, 260px); flex: none; align-self: stretch; display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 6px 0; }
     .rd-sp-q { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
     .rd-sp-i { display: flex; align-items: center; gap: 10px; padding: 8px; min-width: 0; color: var(--pd-text); text-align: left; }
@@ -2099,8 +2110,11 @@
     @media (orientation: portrait), (max-width: 760px) { .rd-sp-side { display: none !important; } }
 
     /* ---------- Mídia ---------- */
-    .rd-media .rd-ambient { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity var(--m-state) var(--m-ease); background: radial-gradient(50% 75% at 22% 55%, var(--amb, var(--pd-accent-soft)), transparent 72%); pointer-events: none; }
-    .rd-media.has-art .rd-ambient { opacity: 0.55; }
+    /* fundo na cor da capa: --amb-dark e --amb-light ("r, g, b") vêm de mediaArtLoaded, já com o brilho ajustado para o texto continuar legível */
+    .rd-media .rd-ambient { --amb: var(--amb-dark, 0, 0, 0); position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity var(--m-state) var(--m-ease); background: linear-gradient(120deg, rgba(var(--amb), 0.62), rgba(var(--amb), 0.4) 55%, rgba(var(--amb), 0.24)); pointer-events: none; }
+    html[data-light="1"] .rd-media .rd-ambient { --amb: var(--amb-light, 255, 255, 255); }
+    .rd-media.has-art .rd-ambient { opacity: 1; }
+    #pageMedia.has-art #mediaArtist, #pageMedia.has-art #mediaPos, #pageMedia.has-art #mediaDur, #pageMedia.has-art .rd-dev, #pageMedia.has-art .rd-vol, #pageMedia.has-art .rd-mute:not(.muted), #pageMedia.has-art .rd-conn, #pageMedia.has-art:not(.rd-sp) #mediaApp { color: color-mix(in srgb, var(--pd-text) 60%, var(--pd-muted)); }
     .rd-media-play { flex: 1; display: flex; gap: 26px; align-items: center; min-height: 0; position: relative; z-index: 1; }
     .rd-art { width: clamp(170px, 62vh, 250px); aspect-ratio: 1; border-radius: 20px; flex: none; overflow: hidden; position: relative; background: var(--pd-card-bg); border: 1px solid var(--pd-card-border); box-shadow: 0 26px 50px -22px rgba(0, 0, 0, 0.7); }
     .rd-art img { width: 100%; height: 100%; object-fit: cover; display: none; }
@@ -2612,8 +2626,8 @@
         <div class="rd-t"><b id="hwModeTitle">Desempenho</b><span id="hwSub"></span><span class="hw-live-dot" id="hwLiveDot" style="display: none;"></span></div>
         <div class="rd-r">
           <div class="rd-seg" role="tablist" aria-label="Modo de Telemetria">
-            <button type="button" onclick="applyTeleMode('workstation'); haptic();" class="rd-segb tactile on" id="btnModeWork" role="tab" aria-selected="true">Trabalho</button>
-            <button type="button" onclick="applyTeleMode('gamer'); haptic(); fetchNowGame();" class="rd-segb tactile" id="btnModeGamer" role="tab" aria-selected="false">Jogo</button>
+            <button type="button" onclick="pickTeleMode('workstation'); haptic();" class="rd-segb tactile on" id="btnModeWork" role="tab" aria-selected="true">Trabalho</button>
+            <button type="button" onclick="pickTeleMode('gamer'); haptic(); fetchNowGame();" class="rd-segb tactile" id="btnModeGamer" role="tab" aria-selected="false">Jogo</button>
           </div>
           <span class="rd-conn"><i></i><span class="rd-conn-txt">PC</span></span><span class="rd-clk wall-clock">--:--</span>
         </div>
@@ -2624,6 +2638,7 @@
           <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>CPU</span><span class="rd-temp" id="cpuTemp" style="display: none;">--°C</span><span class="hw-tag" style="display: none;">USO</span></div>
           <div class="rd-tc-v" id="cpuVal">--%</div>
           <div class="rd-tc-sub" id="cpuModel">--</div>
+          <div class="rd-tc-sub" id="cpuTempHint" style="display: none;">Temperatura: ative no Studio</div>
           <div class="hw-bar-track" style="display: none;"><div class="hw-bar-fill" id="cpuBar"></div></div>
           <svg class="rd-spark" id="cpuSpark" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
           <span id="cpuHost" style="display: none;">--</span>
@@ -2676,7 +2691,7 @@
           <div class="rd-tc-ft rd-tc-ft-abs"><span>VRAM</span><b id="gpuVram">--</b></div>
         </div>
         <div class="rd-card rd-tc" id="cardGCpu">
-          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>CPU</span><span class="rd-chip rd-chip-ac">Ao vivo</span></div>
+          <div class="rd-tc-h"><span class="rd-tc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>CPU</span><span class="rd-temp" id="gCpuTemp" style="display: none;">--°C</span><span class="rd-chip rd-chip-ac" id="gCpuLive">Ao vivo</span></div>
           <div class="rd-tc-v" id="gCpuVal">--%</div>
           <div class="rd-mbar"><div class="hw-bar-fill" id="gCpuBar"></div></div>
           <div class="rd-tc-ft"><span id="gCpuName">--</span><b id="gRam">--</b></div>
@@ -2724,6 +2739,7 @@
   <div class="pager" id="pager" role="tablist" aria-label="Telas"></div>
 
   <script src="/panel/locale-panel.js"></script>
+  <script src="/panel/weather-sky.js"></script>
   <script>
     // ---- idioma do painel (o mesmo do Studio; "auto" = idioma do celular). Textos fixos são traduzidos pelo
     // locale-panel.js direto na tela; os montados com números passam por T('texto com {chave}', { chave }).
@@ -2817,6 +2833,7 @@
       const pager = document.getElementById('pager');
       if (pager) Array.from(pager.children).forEach((d, i) => { d.className = (i === cur) ? 'dot active' : 'dot'; });
       setTimeout(() => { try { fetchNowGame(); } catch (_) {} }, 60);
+      setTimeout(() => { try { drawWeatherSky(); } catch (_) {} }, 0);
     }
 
     function layoutPages() {
@@ -3133,6 +3150,7 @@
 
     function weatherDesc(code) {
       if (code >= 95) return 'Tempestade';
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'Neve';
       if (code >= 80 && code <= 82) return 'Pancadas de chuva';
       if (code >= 61 && code <= 67) return 'Chuva';
       if (code >= 51 && code <= 57) return 'Chuvisco';
@@ -3199,13 +3217,15 @@
       cl: '<path d="M17.5 19H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8z" fill="#cbd5e1"/>',
       fg: '<path d="M17.5 14H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20 6a4 4 0 0 1-2.5 8z" fill="#cbd5e1"/><path d="M4 17h16M6 20.5h12" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>',
       rn: '<path d="M17.5 15H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20 7a4 4 0 0 1-2.5 8z" fill="#cbd5e1"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>',
+      sn: '<path d="M17.5 15H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20 7a4 4 0 0 1-2.5 8z" fill="#cbd5e1"/><g fill="#fff"><circle cx="7.5" cy="18.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="16.5" cy="18.5" r="1.3"/></g>',
       mn: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="#e0e7ff"/>',
       st: '<path d="M17.5 14H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20 6a4 4 0 0 1-2.5 8z" fill="#94a3b8"/><path d="M13 14l-3 5h3l-2 4" stroke="#fde047" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
     };
     function wxKind(code, isDay) {
       code = Number(code || 0);
       if (code >= 95) return 'st';
-      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 71 && code <= 77) || code === 85 || code === 86) return 'rn';
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'sn';
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rn';
       if (code >= 45 && code <= 48) return 'fg';
       if (code === 3) return 'cl';
       if (code === 2 || code === 1) return isDay ? 'cs' : 'cn';
@@ -3216,7 +3236,7 @@
     }
     function wxSky(code, isDay) {
       const k = wxKind(code, true);
-      const g = k === 'st' ? 'storm' : k === 'rn' ? 'rain' : (k === 'cl' || k === 'fg') ? 'cloud' : (k === 'cs' && isDay ? 'cloud' : 'clear');
+      const g = k === 'st' ? 'storm' : (k === 'rn' || k === 'sn') ? 'rain' : (k === 'cl' || k === 'fg') ? 'cloud' : (Number(code) === 2 && isDay ? 'cloud' : 'clear');
       return (isDay ? 'day-' : 'night-') + g;
     }
     function wxUvLabel(uv) {
@@ -3232,7 +3252,8 @@
       return h === 0 ? 'da meia-noite' : h === 12 ? 'do meio-dia' : h === 1 ? 'da 1h' : `das ${h}h`;
     }
     function wxSummary(w, hours) {
-      const rainy = (c) => { const k = wxKind(c, true); return k === 'rn' || k === 'st'; };
+      if (wxKind(w.code, true) === 'sn') return weatherDesc(Number(w.code));
+      const rainy = (c) => { const k = wxKind(c, true); return k === 'rn' || k === 'sn' || k === 'st'; };
       const wet = (h) => rainy(h.code) || (h.pop !== null && h.pop !== undefined && h.pop >= 50);
       if (!hours.length) return weatherDesc(Number(w.code || 0));
       if (rainy(w.code)) {
@@ -3256,6 +3277,15 @@
     }
     const WX_DOW = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
     let _wxLast = null;
+    let _wxSky = null;
+    // O céu depende do tamanho dos cartões: redesenha ao chegar previsão, trocar de tela ou girar o celular.
+    function drawWeatherSky() {
+      const page = document.getElementById('pageWeather');
+      if (!page) return;
+      page.classList.toggle('wx-on', activeIds[cur] === 'weather');
+      if (_wxSky && window.nvWeatherSky) window.nvWeatherSky(page, { ..._wxSky, lite: document.documentElement.classList.contains('rd-lite') });
+    }
+    window.addEventListener('resize', () => setTimeout(drawWeatherSky, 150));
     function renderWeatherScreen(w, reason) {
       const page = document.getElementById('pageWeather');
       if (!page) return;
@@ -3270,6 +3300,8 @@
         document.getElementById('wxEmptyT').textContent = reason === 'no-city' ? 'Defina a cidade no Studio' : reason === 'city-not-found' ? 'Cidade não encontrada' : 'Clima indisponível';
         document.getElementById('wxEmptyS').textContent = reason === 'no-city' || reason === 'city-not-found' ? 'Abra o Studio no PC e escolha sua cidade.' : 'O PC não conseguiu buscar a previsão. Tentando de novo...';
         if (sub) sub.textContent = '';
+        _wxSky = { empty: true };
+        drawWeatherSky();
         return;
       }
       _wxLast = w;
@@ -3315,6 +3347,8 @@
         const top = 100 - (d.max - lo) / span * 100;
         return `<div><span>${name}</span>${wxIcon(d.code, true, 22)}<b>${d.max}°</b><i class="rd-wx-rb"><i style="bottom:${bottom.toFixed(1)}%;top:${top.toFixed(1)}%"></i></i><small>${d.min}°</small><em>${d.pop ? Math.round(d.pop) + '%' : ''}</em></div>`;
       }).join('');
+      _wxSky = { code, isDay };
+      drawWeatherSky();
     }
     // atualiza o "atualizado há X min" sem buscar de novo
     setInterval(() => { if (_wxLast) { const s = document.getElementById('wxSub'); if (s) s.textContent = [_wxLast.city, wxAgo(_wxLast.updated)].filter(Boolean).join(' · '); } }, 60000);
@@ -4056,6 +4090,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       r.dataset.vibrant = vibrant ? '1' : '0';
       r.dataset.glass = d.liquidGlass === true ? '1' : '0';
       r.classList.toggle('rd-lite', liteModeOn(d));
+      setTimeout(() => { try { drawWeatherSky(); } catch (_) {} }, 0);
       r.style.setProperty('--rd-ck-w', String((THEME_IDENTITY[mapped] && THEME_IDENTITY[mapped].w) || 300));
       r.dataset.light = light ? '1' : '0';
       r.dataset.wall = wallpaperRev ? '1' : '0';
@@ -4456,7 +4491,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         if (lastArtId !== m.artId) {
           lastArtId = m.artId;
           const want = m.artId;
-          const noArt = () => { img.style.display = 'none'; fb.style.display = 'flex'; };
+          const noArt = () => { if (lastArtId !== want) return; img.style.display = 'none'; fb.style.display = 'flex'; mediaArtLoaded(null); };
           img.onerror = noArt;
           img.onload = () => { img.style.display = 'block'; fb.style.display = 'none'; mediaArtLoaded(img); };
           fetch(`/api/art?id=${encodeURIComponent(want)}`)
@@ -4586,7 +4621,33 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         if (last) last.textContent = lastPlayed && lastPlayed.title ? T('Último: {title}', { title: lastPlayed.title + (lastPlayed.app ? ' · ' + lastPlayed.app : '') }) : T('Nada tocando no PC agora');
       }
     }
-    // capa carregada: miniatura no Início e brilho de fundo com a cor média da capa
+    // Cor mais marcante da capa. A média misturava cores opostas em cinza; aqui cores parecidas se juntam em grupos
+    // e ganha o grupo que soma mais área e saturação. Capa em preto e branco cai no cinza que ocupa mais espaço.
+    function coverColor(px) {
+      const groups = {};
+      for (let i = 0; i < px.length; i += 4) {
+        const r = px[i], g = px[i + 1], b = px[i + 2];
+        const w = 0.02 + (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
+        const k = (r >> 5) + ',' + (g >> 5) + ',' + (b >> 5);
+        const e = groups[k] || (groups[k] = [0, 0, 0, 0]);
+        e[0] += r * w; e[1] += g * w; e[2] += b * w; e[3] += w;
+      }
+      const top = Object.values(groups).sort((a, b) => b[3] - a[3])[0];
+      return [top[0] / top[3], top[1] / top[3], top[2] / top[3]];
+    }
+    function colorLum(c) {
+      const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+    // aproxima a cor do preto (tema escuro) ou do branco (tema claro) até o brilho passar no limite
+    function limitLum(c, target, ok) {
+      for (let t = 0; t < 1; t += 0.05) {
+        const m = c.map((v) => Math.round(v + (target - v) * t));
+        if (ok(colorLum(m))) return m;
+      }
+      return [target, target, target];
+    }
+    // capa carregada: miniatura no Início e fundo da tela na cor da capa
     function mediaArtLoaded(img) {
       const page = document.getElementById('pageMedia');
       const ga = document.getElementById('glMediaArt');
@@ -4598,15 +4659,13 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       if (ga) { ga.src = img.src; ga.style.display = 'block'; }
       try {
         const c = document.createElement('canvas');
-        c.width = c.height = 8;
+        c.width = c.height = 32;
         const x = c.getContext('2d');
-        x.drawImage(img, 0, 0, 8, 8);
-        const px = x.getImageData(0, 0, 8, 8).data;
-        let r = 0, g = 0, b = 0;
-        for (let i = 0; i < px.length; i += 4) { r += px[i]; g += px[i + 1]; b += px[i + 2]; }
-        const n = px.length / 4;
+        x.drawImage(img, 0, 0, 32, 32);
+        const color = coverColor(x.getImageData(0, 0, 32, 32).data);
         if (page) {
-          page.style.setProperty('--amb', `rgba(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)},0.9)`);
+          page.style.setProperty('--amb-dark', limitLum(color, 0, (l) => l <= 0.2).join(', '));
+          page.style.setProperty('--amb-light', limitLum(color, 255, (l) => l >= 0.35).join(', '));
           page.classList.add('has-art');
         }
       } catch (_) { if (page) page.classList.remove('has-art'); }
@@ -4722,7 +4781,6 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     let teleMode = localStorage.getItem('pd_tele_mode') || 'workstation';
     function applyTeleMode(mode) {
       teleMode = mode === 'gamer' ? 'gamer' : 'workstation';
-      localStorage.setItem('pd_tele_mode', teleMode);
       const isWork = teleMode === 'workstation';
       document.getElementById('viewWorkstation').style.display = isWork ? 'grid' : 'none';
       document.getElementById('viewGamer').style.display = isWork ? 'none' : 'grid';
@@ -4734,8 +4792,45 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     }
     applyTeleMode(teleMode);
 
+    // Modo Jogo automático (display.gameModeAuto, ligado por padrão): com um jogo aberto no PC, Trabalho vira Jogo,
+    // e volta quando o jogo fecha. A troca automática não muda a escolha salva (pd_tele_mode).
+    const GM_CLOSE_MS = 15000;   // sem jogo por esse tempo = fechou (um jogo que reinicia não faz a tela piscar)
+    let gmAuto = false;          // o modo Jogo na tela foi ligado por nós, não pelo toque
+    let gmGame = null, gmSeenAt = 0;   // último jogo visto aberto: { key, since }
+    let gmSkip = null;           // jogo em que a pessoa tocou em Trabalho: fica como ela quis até ele fechar
+    try { gmSkip = JSON.parse(localStorage.getItem('pd_tele_skip') || 'null'); } catch (_) {}
+    function setGmSkip(g) {
+      gmSkip = g;
+      try { if (g) localStorage.setItem('pd_tele_skip', JSON.stringify(g)); else localStorage.removeItem('pd_tele_skip'); } catch (_) {}
+    }
+    function pickTeleMode(mode) {
+      gmAuto = false;
+      applyTeleMode(mode);
+      try { localStorage.setItem('pd_tele_mode', teleMode); } catch (_) {}
+      setGmSkip(teleMode === 'workstation' ? gmGame : null);
+    }
+    function autoGameMode(g) {
+      const d = currentCfg && currentCfg.display;
+      const enabled = !(d && d.gameModeAuto === false);
+      const now = Date.now();
+      if (g && g.playing) {
+        // o mesmo jogo reaberto em seguida ganha outro "since", mas ainda é a mesma partida
+        const restarted = gmGame && gmGame.key === g.key && now - gmSeenAt < GM_CLOSE_MS;
+        if (gmSkip && gmSkip.key === g.key && gmSkip.since !== g.since && restarted) setGmSkip({ key: g.key, since: g.since });
+        gmGame = { key: g.key, since: g.since };
+        gmSeenAt = now;
+        const skipped = gmSkip && gmSkip.key === g.key && gmSkip.since === g.since;
+        if (enabled && !skipped && teleMode === 'workstation') { gmAuto = true; applyTeleMode('gamer'); }
+      } else if (now - gmSeenAt >= GM_CLOSE_MS) {
+        gmGame = null;
+        if (gmSkip) setGmSkip(null);
+        if (gmAuto) { gmAuto = false; applyTeleMode('workstation'); }
+      }
+      if (gmAuto && !enabled) { gmAuto = false; applyTeleMode('workstation'); }
+    }
+
     // Jogando agora (tela Jogo): o agente diz qual jogo da Steam, da Epic ou do Xbox está rodando no PC.
-    // Só pergunta com a tela Desempenho à vista, no modo Jogo e com o celular aceso.
+    // Só pergunta com a tela Desempenho à vista e com o celular aceso.
     const NG_SOURCES = { steam: 'Steam', epic: 'Epic Games', xbox: 'Xbox' };
     let ngKey = null, ngSince = 0, ngBusy = false;
     function ngElapsed() {
@@ -4783,11 +4878,11 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     }
     async function fetchNowGame() {
       if (ngBusy || (document.hidden && !IS_PREVIEW)) return;
-      if (teleMode !== 'gamer' || activeIds[cur] !== 'hardware') return;
+      if (activeIds[cur] !== 'hardware') return;
       ngBusy = true;
       try {
         const r = await fetch('/api/games/now');
-        if (r.ok) ngShow(await r.json());
+        if (r.ok) { const g = await r.json(); autoGameMode(g); ngShow(g); }
       } catch (_) {
       } finally { ngBusy = false; }
     }
@@ -4952,12 +5047,17 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         applyToggles(d.toggles);
         const hwSub = document.getElementById('hwSub');
         if (hwSub) hwSub.textContent = [d.host, pc.uptimeSec ? T('ativo há {t}', { t: fmtUptime(pc.uptimeSec) }) : ''].filter(Boolean).join(' · ');
-        const cpuT = document.getElementById('cpuTemp');
-        if (cpuT) {
-          const t = pc.cpuTemp;
-          cpuT.style.display = t !== null && t !== undefined ? '' : 'none';
-          if (t !== null && t !== undefined) { cpuT.textContent = `${Math.round(t)}°C`; cpuT.classList.toggle('hot', t >= 85); }
+        const cpuT = pc.cpuTemp;
+        const hasCpuT = cpuT !== null && cpuT !== undefined;
+        for (const id of ['cpuTemp', 'gCpuTemp']) {
+          const el = document.getElementById(id);
+          el.style.display = hasCpuT ? '' : 'none';
+          if (hasCpuT) { el.textContent = `${Math.round(cpuT)}°C`; el.classList.toggle('hot', cpuT >= 85); }
         }
+        // no modo Jogo a temperatura ocupa o lugar do "Ao vivo"
+        document.getElementById('gCpuLive').style.display = hasCpuT ? 'none' : '';
+        // no Windows ela depende do LibreHardwareMonitor: diz onde ativar em vez de só sumir
+        document.getElementById('cpuTempHint').style.display = !hasCpuT && d.os === 'windows' ? '' : 'none';
         pushSpark('cpu', cpuPct);
         const netStatusEl = document.getElementById('netStatus');
         const ms = ping.ms !== undefined && ping.ms !== null ? Math.round(ping.ms) : null;

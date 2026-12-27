@@ -170,6 +170,18 @@
  "js.copyFail": "Selecciona y copia",
  "js.downloadFor": "Descargar gratis para {os}",
  "releases": {
+  "1.3.0": {
+   "new": [
+    "Un cielo de verdad en la pantalla Clima: sol, luna con su fase real, nubes, lluvia, tormenta y nieve aparecen detrás de las tarjetas.",
+    "Rendimiento cambia solo de Trabajo a Juego cuando se abre un juego de Steam, Epic o Xbox en el PC, y vuelve cuando se cierra.",
+    "Temperatura del procesador en Windows: el Studio muestra los pasos para activarla, y ahora aparece también en el modo Juego."
+   ],
+   "fixed": [
+    "El fondo de la pantalla Multimedia ahora sigue el color de la portada del álbum.",
+    "Con pocas nubes el cielo del clima se ve azul, y la nieve aparece como nieve.",
+    "En la pantalla de Spotify, el volumen ya no tapa la cola, y sin cuenta conectada aparece una invitación para ver lo que viene a continuación."
+   ]
+  },
   "1.2.0": {
    "new": [
     "Pantalla Juegos: los juegos instalados en el PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net y Xbox) con portada, y lo que estás jugando con GPU, CPU y ping.",

@@ -170,6 +170,18 @@
  "js.copyFail": "Zaznacz i skopiuj",
  "js.downloadFor": "Pobierz za darmo na {os}",
  "releases": {
+  "1.3.0": {
+   "new": [
+    "Prawdziwe niebo na ekranie Pogoda: słońce, księżyc w rzeczywistej fazie, chmury, deszcz, burza i śnieg pojawiają się za kartami.",
+    "Wydajność sama przełącza się z trybu Praca na Gra, gdy na PC uruchomi się gra ze Steam, Epic lub Xbox, i wraca po jej zamknięciu.",
+    "Temperatura procesora w Windows: Studio pokazuje kroki potrzebne do jej włączenia, a teraz widać ją także w trybie Gra."
+   ],
+   "fixed": [
+    "Tło ekranu Multimedia dopasowuje się teraz do koloru okładki albumu.",
+    "Przy niewielkim zachmurzeniu niebo na ekranie pogody jest niebieskie, a śnieg jest pokazywany jako śnieg.",
+    "Na ekranie Spotify głośność nie zasłania już kolejki, a bez połączonego konta pojawia się zaproszenie, by zobaczyć, co będzie następne."
+   ]
+  },
   "1.2.0": {
    "new": [
     "Ekran Gry: gry zainstalowane na PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net i Xbox) z okładkami oraz bieżąca gra z GPU, CPU i pingiem.",

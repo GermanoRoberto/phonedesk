@@ -4,12 +4,17 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
-## [Não lançado]
+## [1.3.0] — 2026-12-27
 
 ### Melhorias
+- **Céu de verdade na tela Clima:** o sol, a lua (com a fase real) e as nuvens aparecem atrás dos cartões conforme o tempo. A chuva cai em três distâncias, com respingos nos cartões; a tempestade tem clarões suaves, com 15 a 40 segundos entre eles, e a neve tem flocos. No modo leve há menos gotas e nenhum clarão.
+- **Modo Jogo automático:** com a tela Desempenho aberta, o painel muda de Trabalho para Jogo quando um jogo da Steam, da Epic ou do Xbox abre no PC, e volta quando ele fecha. Se você tocar em Trabalho durante o jogo, ele fica assim até o jogo fechar. Dá para desligar em Studio › Apps e jogos › Telas do painel.
+- **Temperatura do processador mais fácil de ativar (Windows):** Studio › Geral › Temperatura do processador diz o que falta no LibreHardwareMonitor e mostra o passo a passo. Sem ele, o card CPU avisa onde ativar, em vez de só esconder o número. O modo Jogo também passa a mostrar a temperatura do processador.
 - **Tela do Spotify sem conta conectada:** a coluna da direita mostra um convite "Veja o que vem a seguir"; um toque abre o Studio no PC para conectar a conta. Antes a tela ficava igual ao player padrão, só com o verde.
 
 ### Correções
+- **Clima:** com poucas nuvens de dia, o céu fica azul em vez de cinza. Neve aparece como "Neve"; antes a tela dizia "Céu limpo".
+- **Fundo da tela Mídia na cor da capa:** o fundo quase não acompanhava o álbum, porque usava a média das cores (que virava cinza) num brilho fraco atrás da capa. Agora a cor mais forte da capa cobre a tela toda, com o brilho limitado para o texto continuar legível. Se a capa não carrega, a cor do álbum anterior não fica mais presa.
 - **Spotify com a fila:** o volume ficava por cima da coluna "A seguir". Agora ele desce para baixo dos botões quando a coluna aparece.
 
 ---

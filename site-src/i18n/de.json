@@ -170,6 +170,18 @@
  "js.copyFail": "Markieren und kopieren",
  "js.downloadFor": "Kostenlos für {os} herunterladen",
  "releases": {
+  "1.3.0": {
+   "new": [
+    "Ein echter Himmel auf dem Wetter-Bildschirm: Sonne, Mond mit echter Mondphase, Wolken, Regen, Gewitter und Schnee erscheinen hinter den Karten.",
+    "Leistung wechselt von selbst von Arbeit zu Spiel, wenn am PC ein Spiel von Steam, Epic oder Xbox startet, und zurück, wenn es geschlossen wird.",
+    "Prozessortemperatur unter Windows: Das Studio zeigt die Schritte zum Aktivieren, und sie erscheint jetzt auch im Spiel-Modus."
+   ],
+   "fixed": [
+    "Der Hintergrund des Medien-Bildschirms folgt jetzt der Farbe des Album-Covers.",
+    "Bei wenigen Wolken ist der Wetterhimmel blau, und Schnee wird als Schnee angezeigt.",
+    "Auf dem Spotify-Bildschirm verdeckt die Lautstärke die Warteschlange nicht mehr, und ohne verbundenes Konto erscheint eine Einladung, die nächsten Titel zu sehen."
+   ]
+  },
   "1.2.0": {
    "new": [
     "Spiele-Bildschirm: die auf dem PC installierten Spiele (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net und Xbox) mit Cover und das laufende Spiel mit GPU, CPU und Ping.",

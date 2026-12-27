@@ -170,6 +170,18 @@
  "js.copyFail": "Seçip kopyalayın",
  "js.downloadFor": "{os} için ücretsiz indir",
  "releases": {
+  "1.3.0": {
+   "new": [
+    "Hava ekranında gerçek bir gökyüzü: güneş, gerçek evresiyle ay, bulutlar, yağmur, fırtına ve kar kartların arkasında görünür.",
+    "Performans, PC'de bir Steam, Epic veya Xbox oyunu açıldığında kendiliğinden İş modundan Oyun moduna geçer ve oyun kapanınca geri döner.",
+    "Windows'ta işlemci sıcaklığı: Studio etkinleştirme adımlarını gösterir ve sıcaklık artık Oyun modunda da görünür."
+   ],
+   "fixed": [
+    "Medya ekranının arka planı artık albüm kapağının rengine uyuyor.",
+    "Az bulutlu havada gökyüzü mavi görünür ve kar, kar olarak gösterilir.",
+    "Spotify ekranında ses düzeyi artık sıranın üstünü kapatmıyor; hesap bağlı değilken sırada ne olduğunu görmek için bir davet çıkıyor."
+   ]
+  },
   "1.2.0": {
    "new": [
     "Oyunlar ekranı: PC'de yüklü oyunlar (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net ve Xbox) kapaklarıyla, ve oynadığınız oyun GPU, CPU ve ping ile.",
