@@ -170,6 +170,18 @@
  "js.copyFail": "Označte a zkopírujte",
  "js.downloadFor": "Stáhnout zdarma pro {os}",
  "releases": {
+  "1.3.0": {
+   "new": [
+    "Opravdová obloha na obrazovce Počasí: slunce, měsíc ve skutečné fázi, mraky, déšť, bouřka a sníh se zobrazují za kartami.",
+    "Výkon se sám přepne z režimu Práce na Hra, když se na PC spustí hra ze Steamu, Epicu nebo Xboxu, a po jejím zavření se vrátí.",
+    "Teplota procesoru ve Windows: Studio ukáže postup, jak ji zapnout, a nově se zobrazuje i v režimu Hra."
+   ],
+   "fixed": [
+    "Pozadí obrazovky Média teď odpovídá barvě obalu alba.",
+    "Při malé oblačnosti je obloha u počasí modrá a sníh se zobrazuje jako sníh.",
+    "Na obrazovce Spotify už hlasitost nezakrývá frontu a bez připojeného účtu se zobrazí pozvánka podívat se, co následuje."
+   ]
+  },
   "1.2.0": {
    "new": [
     "Obrazovka Hry: hry nainstalované na PC (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net a Xbox) s obaly a právě hraná hra s GPU, CPU a pingem.",

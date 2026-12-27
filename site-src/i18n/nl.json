@@ -170,6 +170,18 @@
  "js.copyFail": "Selecteer en kopieer",
  "js.downloadFor": "Gratis downloaden voor {os}",
  "releases": {
+  "1.3.0": {
+   "new": [
+    "Een echte lucht op het weerscherm: zon, maan met de werkelijke fase, wolken, regen, onweer en sneeuw verschijnen achter de kaarten.",
+    "Prestaties schakelt vanzelf van Werk naar Game als er op de pc een game van Steam, Epic of Xbox opent, en weer terug als die sluit.",
+    "Processortemperatuur in Windows: de Studio toont de stappen om die in te schakelen, en je ziet die nu ook in de Game-modus."
+   ],
+   "fixed": [
+    "De achtergrond van het Media-scherm volgt nu de kleur van de albumhoes.",
+    "Bij weinig wolken is de weerlucht blauw, en sneeuw wordt als sneeuw getoond.",
+    "Op het Spotify-scherm staat het volume niet meer over de wachtrij, en zonder gekoppeld account verschijnt een uitnodiging om te zien wat hierna komt."
+   ]
+  },
   "1.2.0": {
    "new": [
     "Games-scherm: de games op de pc (Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net en Xbox) met cover, en wat je speelt met GPU, CPU en ping.",
