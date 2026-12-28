@@ -1121,6 +1121,7 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
               <option value="vidro-liquido">Vidro Líquido</option>
               <option value="expressivo">Expressivo</option>
               <option value="brutalista">Brutalista</option>
+              <option value="brutalista-escuro">Brutalista Escuro</option>
               <option value="malha-aurora">Malha Aurora</option>
               <option value="custom">Personalizado (Workspace › Temas)</option>
             </select></div>
@@ -5379,6 +5380,7 @@ const PD_PRESETS = [
   { id: 'vidro-liquido', name: 'Vidro Líquido',  tag: 'Novo',    bgStart: '#111827', bgEnd: '#111827', bgAngle: 140, text: '#ffffff', muted: '#cbd5e1', clock: '#ffffff', accent: '#e2e8f0', cardBg: '#ffffff', cardOpacity: 10, cardBorder: '#ffffff', cardRadius: 26 },
   { id: 'expressivo',    name: 'Expressivo',     tag: 'Novo',    bgStart: '#1a1523', bgEnd: '#1a1523', bgAngle: 135, text: '#f5eefc', muted: '#cbb8e6', clock: '#e9d5ff', accent: '#c084fc', cardBg: '#3b2b52', cardOpacity: 60, cardBorder: '#3b2b52', cardRadius: 28 },
   { id: 'brutalista',    name: 'Brutalista',     tag: 'Novo',    bgStart: '#f4efe3', bgEnd: '#f4efe3', bgAngle: 135, text: '#111111', muted: '#3f3f3f', clock: '#111111', accent: '#ff5a1f', cardBg: '#ffffff', cardOpacity: 95, cardBorder: '#111111', cardRadius: 10 },
+  { id: 'brutalista-escuro', name: 'Brutalista Escuro', tag: 'Novo', bgStart: '#121211', bgEnd: '#121211', bgAngle: 135, text: '#f4efe3', muted: '#bdb7a8', clock: '#f4efe3', accent: '#ff5a1f', cardBg: '#1e1e1c', cardOpacity: 95, cardBorder: '#f4efe3', cardRadius: 10 },
   { id: 'malha-aurora',  name: 'Malha Aurora',   tag: 'Novo',    bgStart: '#070a14', bgEnd: '#070a14', bgAngle: 135, text: '#f8fafc', muted: '#a5b4fc', clock: '#f8fafc', accent: '#34d399', cardBg: '#0f172a', cardOpacity: 45, cardBorder: '#ffffff', cardRadius: 20 }
 
 ];
@@ -5398,7 +5400,7 @@ const PD_THEME_CLOCK = {
   'espresso-gold': 'editorial', 'tokyo-sakura': 'stacked', 'ocean-mint': 'standard', 'solar-coral': 'standard', 'monochrome-ink': 'white',
   'matcha-cream': 'editorial', 'apple-standby': 'round', 'nest-hub': 'standard', 'nothing-led': 'matrix', 'braun-desk': 'analog',
   'paper-eink': 'editorial', 'crt-terminal': 'mono', 'gaming-hud': 'mono', 'tahoe-glass': 'standard', 'vidro-liquido': 'standard',
-  'expressivo': 'round', 'brutalista': 'white', 'malha-aurora': 'standard'
+  'expressivo': 'round', 'brutalista': 'white', 'brutalista-escuro': 'standard', 'malha-aurora': 'standard'
 };
 function pdPresetView(p) {
   return cfg?.display?.vibrant && PD_PRESETS_VIBRANT[p.id] ? { ...p, ...PD_PRESETS_VIBRANT[p.id] } : p;

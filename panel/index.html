@@ -1953,6 +1953,14 @@
     html[data-theme="brutalista"] .pager { border: 2px solid #111 !important; background: #fff !important; box-shadow: 3px 3px 0 #111; }
     html[data-theme="brutalista"] .dot { background: rgba(17, 17, 17, 0.3) !important; }
     html[data-theme="brutalista"] .dot.active { background: #ff5a1f !important; }
+    /* Brutalista Escuro: o mesmo desenho com contorno creme e sombra bege */
+    html[data-theme="brutalista-escuro"] .rd-gl, html[data-theme="brutalista-escuro"] .rd-card, html[data-theme="brutalista-escuro"] .rd-key { background: #1e1e1c; border: 2.5px solid #f4efe3; box-shadow: 5px 5px 0 #6f6a5e; border-radius: 10px; }
+    html[data-theme="brutalista-escuro"] .rd-scene.on { border-color: var(--pd-accent); background: var(--pd-accent-soft); }
+    html[data-theme="brutalista-escuro"] .rd-key::before { display: none; }
+    html[data-theme="brutalista-escuro"] .rd-key-ic, html[data-theme="brutalista-escuro"] .rd-gl-ic { box-shadow: none; border: 2px solid #f4efe3; border-radius: 8px; }
+    html[data-theme="brutalista-escuro"] .pager { border: 2px solid #f4efe3 !important; background: #1e1e1c !important; box-shadow: 3px 3px 0 #6f6a5e; }
+    html[data-theme="brutalista-escuro"] .dot { background: rgba(244, 239, 227, 0.4) !important; }
+    html[data-theme="brutalista-escuro"] .dot.active { background: #ff5a1f !important; }
     /* Malha Aurora: degradê em malha com grão leve */
     html[data-theme="malha-aurora"] #rdThemeFx { background: radial-gradient(55% 80% at 0% 100%, rgba(16, 185, 129, 0.22), transparent 65%), radial-gradient(50% 70% at 100% 0%, rgba(30, 64, 175, 0.25), transparent 65%); }
     html[data-vibrant="1"][data-theme="malha-aurora"] #rdThemeFx { background: radial-gradient(55% 80% at 0% 100%, rgba(16, 185, 129, 0.45), transparent 65%), radial-gradient(50% 70% at 100% 0%, rgba(99, 102, 241, 0.5), transparent 65%), radial-gradient(40% 60% at 70% 90%, rgba(236, 72, 153, 0.35), transparent 65%); }
@@ -4136,6 +4144,7 @@
       'vidro-liquido': { bgStart: '#111827', bgEnd: '#111827', bgAngle: 140, text: '#ffffff', muted: '#cbd5e1', clock: '#ffffff', accent: '#e2e8f0', cardBg: '#ffffff', cardOpacity: 10, cardBorder: '#ffffff', cardRadius: 26 },
       'expressivo':    { bgStart: '#1a1523', bgEnd: '#1a1523', bgAngle: 135, text: '#f5eefc', muted: '#cbb8e6', clock: '#e9d5ff', accent: '#c084fc', cardBg: '#3b2b52', cardOpacity: 60, cardBorder: '#3b2b52', cardRadius: 28 },
       'brutalista':    { bgStart: '#f4efe3', bgEnd: '#f4efe3', bgAngle: 135, text: '#111111', muted: '#3f3f3f', clock: '#111111', accent: '#ff5a1f', cardBg: '#ffffff', cardOpacity: 95, cardBorder: '#111111', cardRadius: 10 },
+      'brutalista-escuro': { bgStart: '#121211', bgEnd: '#121211', bgAngle: 135, text: '#f4efe3', muted: '#bdb7a8', clock: '#f4efe3', accent: '#ff5a1f', cardBg: '#1e1e1c', cardOpacity: 95, cardBorder: '#f4efe3', cardRadius: 10 },
       'malha-aurora':  { bgStart: '#070a14', bgEnd: '#070a14', bgAngle: 135, text: '#f8fafc', muted: '#a5b4fc', clock: '#f8fafc', accent: '#34d399', cardBg: '#0f172a', cardOpacity: 45, cardBorder: '#ffffff', cardRadius: 20 }
     };
         // Versões coloridas dos temas que, por padrão, vêm sóbrios (uma cor só). Ligadas pela chave "Cores vibrantes" do Studio.
@@ -4159,6 +4168,7 @@
       'nothing-led': { clock: 'matrix' }, 'braun-desk': { clock: 'analog' }, 'paper-eink': { clock: 'editorial' },
       'crt-terminal': { clock: 'mono' }, 'gaming-hud': { clock: 'mono' }, 'tahoe-glass': { clock: 'standard', w: 300 },
       'vidro-liquido': { clock: 'standard', w: 300 }, 'expressivo': { clock: 'round' }, 'brutalista': { clock: 'white' },
+      'brutalista-escuro': { clock: 'standard' },
       'malha-aurora': { clock: 'standard', w: 300 }
     };
     // Modo leve: celular fraco troca desfoque e animações por fundo fixo. "auto" decide pelo aparelho.
