@@ -1825,17 +1825,17 @@
     .rd-home .clock-standard .standby-num, .rd-home .clock-outline .standby-num, .rd-home .clock-white .standby-num, .rd-home .clock-editorial .standby-num,
     .rd-home .clock-mono .standby-num, .rd-home .clock-round .standby-num, .rd-home .clock-gradient .standby-num { font-size: var(--rd-ck) !important; letter-spacing: -0.045em !important; line-height: 0.9 !important; }
     .rd-home .clock-standard .standby-num { font-weight: var(--rd-ck-w, 300) !important; }
-    .rd-home .clock-standard .colon-char, .rd-home .clock-mono .colon-char { color: var(--pd-accent) !important; opacity: 0.9 !important; }
+    .rd-home .clock-standard .colon-char, .rd-home .clock-mono .colon-char { color: var(--pd-colon, var(--pd-accent)) !important; opacity: 0.9 !important; }
     /* Branco pesado: na cor do texto do tema (preto nos temas claros) */
     .rd-home .clock-white .standby-num { font-weight: 800 !important; color: var(--pd-text) !important; letter-spacing: -0.055em !important; }
-    .rd-home .clock-white .colon-char { color: var(--pd-accent) !important; opacity: 1 !important; }
+    .rd-home .clock-white .colon-char { color: var(--pd-colon, var(--pd-accent)) !important; opacity: 1 !important; }
     /* Vazado: hora só no contorno, minutos cheios */
     .rd-home .clock-outline .standby-num { font-weight: 700 !important; }
     .rd-home .clock-outline .outline-h { -webkit-text-stroke: 0 !important; color: var(--pd-clock) !important; filter: url(#nvOutline); }
     .rd-home .clock-outline .colon-char { color: var(--pd-clock) !important; opacity: 0.5 !important; }
     /* Editorial serifado */
     .rd-home .clock-editorial .standby-num { font-family: Georgia, "Noto Serif", "DejaVu Serif", serif !important; font-weight: 400 !important; letter-spacing: -0.03em !important; font-size: calc(var(--rd-ck) * 1.04) !important; }
-    .rd-home .clock-editorial .colon-char { color: var(--pd-accent) !important; opacity: 1 !important; }
+    .rd-home .clock-editorial .colon-char { color: var(--pd-colon, var(--pd-accent)) !important; opacity: 1 !important; }
     /* Empilhado: hora sobre minuto */
     .rd-home .clock-stacked { align-items: flex-start !important; }
     .rd-home .clock-stacked .stack-h, .rd-home .clock-stacked .stack-m { font-size: calc(var(--rd-ck) * 0.8) !important; font-weight: 700 !important; letter-spacing: -0.05em !important; line-height: 0.86 !important; }
@@ -1882,13 +1882,13 @@
     /* Matriz de pontos: números grossos vazados por uma grade de furos */
     .rd-home .clock-matrix .standby-num { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", monospace !important; font-weight: 800 !important; letter-spacing: 0.02em !important; font-size: calc(var(--rd-ck) * 0.92) !important;
       -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 62%); mask-image: radial-gradient(circle, #000 58%, transparent 62%); -webkit-mask-size: 0.07em 0.07em; mask-size: 0.07em 0.07em; }
-    .rd-home .clock-matrix .colon-char { color: var(--pd-accent) !important; }
+    .rd-home .clock-matrix .colon-char { color: var(--pd-colon, var(--pd-accent)) !important; }
     /* Novos: Monoespaçado, Arredondado e Degradê */
     .clock-mono, .clock-round, .clock-gradient { display: flex; align-items: baseline; line-height: 0.9; }
     .rd-home .clock-mono .standby-num { font-family: ui-monospace, "JetBrains Mono", "Roboto Mono", "DejaVu Sans Mono", monospace !important; font-weight: 500 !important; letter-spacing: -0.04em !important; font-size: calc(var(--rd-ck) * 0.86) !important; }
     .rd-home .clock-round .standby-num { font-family: "NuvraRound", "SF Pro Rounded", system-ui, sans-serif !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
     .rd-home .clock-round .colon-char { color: var(--pd-muted) !important; opacity: 0.8 !important; }
-    .rd-home .clock-gradient .standby-num { font-weight: 600 !important; color: transparent !important; background: linear-gradient(135deg, var(--pd-clock) 10%, var(--pd-accent) 90%); -webkit-background-clip: text; background-clip: text; }
+    .rd-home .clock-gradient .standby-num { font-weight: 600 !important; color: transparent !important; background: linear-gradient(135deg, var(--pd-clock) 10%, var(--pd-colon, var(--pd-accent)) 90%); -webkit-background-clip: text; background-clip: text; }
     .rd-home .clock-gradient .colon-char { opacity: 0.7 !important; }
     html[data-light="1"] .rd-home .retro-flip-card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0 50%, rgba(0, 0, 0, 0.1) 50% 100%), #1f2937 !important; }
 
@@ -4278,13 +4278,14 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       if (isLightHex(pal.bgStart) && !light) {
         // Tema claro com uma foto que não é clara (ou escurecida): textos e cards passam para a versão clara/escura.
         const dark = (hex) => { const rgb = hexToRgb(hex); return !!rgb && (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255 < 0.35; };
-        pal = { ...pal, text: '#f8fafc', muted: '#cbd5e1', cardBg: '#0f172a', cardOpacity: 42, cardBorder: '#ffffff' };
+        pal = { ...pal, text: '#f8fafc', muted: '#cbd5e1', cardBg: '#0f172a', cardOpacity: 42, cardBorder: '#ffffff', solid: '#0f172a' }; // solid: símbolo dentro de botão claro
         if (dark(pal.clock)) pal.clock = '#f8fafc';
         if (dark(pal.accent)) pal.accent = '#38bdf8';
       }
       if (wallpaperRev && _themeHome) {
         const back = light ? wall.avg * (1 - wallDim) : Math.min(WALL_MAX, (wall ? wall.hi : 0) * (1 - wallDim));
         pal.clock = readableOn(pal.clock || '#86efac', back, 3.4);
+        pal.colon = readableOn(pal.accent || '#2dd4bf', back, 3.5);
         pal.muted = readableOn(pal.muted || '#94a3b8', back, 4.5);
       }
       const r = document.documentElement;
@@ -4300,7 +4301,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       r.dataset.light = light ? '1' : '0';
       r.dataset.wall = wallpaperRev ? '1' : '0';
       r.style.setProperty('--pd-bg', bg);
-      r.style.setProperty('--pd-bg-solid', pal.bgStart || (light ? '#f1f5f9' : '#000000'));
+      r.style.setProperty('--pd-bg-solid', pal.solid || pal.bgStart || (light ? '#f1f5f9' : '#000000'));
       r.style.setProperty('--pd-text', pal.text || (light ? '#0f172a' : '#ffffff'));
       r.style.setProperty('--pd-muted', pal.muted || (light ? '#475569' : '#94a3b8'));
       r.style.setProperty('--pd-soft', light ? (pal.text || '#0f172a') : '#cbd5e1');
@@ -4309,6 +4310,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       r.style.setProperty('--pd-clock-soft', rgbaFromHex(pal.clock || '#86efac', light ? 0.13 : 0.16, 'rgba(134,239,172,0.16)'));
       r.style.setProperty('--pd-clock-border', rgbaFromHex(pal.clock || '#86efac', light ? 0.34 : 0.38, 'rgba(134,239,172,0.38)'));
       r.style.setProperty('--pd-on-clock', isLightHex(pal.clock || '#86efac') ? '#0b1220' : '#ffffff');
+      r.style.setProperty('--pd-colon', pal.colon || pal.accent || '#2dd4bf'); // dois-pontos do relógio
       r.style.setProperty('--pd-accent', pal.accent || '#2dd4bf');
       r.style.setProperty('--pd-accent-glow', rgbaFromHex(pal.accent || '#2dd4bf', 0.28, 'rgba(45,212,191,0.28)'));
       r.style.setProperty('--pd-accent-soft', rgbaFromHex(pal.accent || '#2dd4bf', light ? 0.13 : 0.16, 'rgba(45,212,191,0.16)'));
