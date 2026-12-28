@@ -961,7 +961,7 @@
       font-weight: 600;
       color: rgba(255, 255, 255, 0.52);
     }
-    /* PC desligado: previsão, próximo compromisso e última notícia no rodapé do StandBy */
+    /* PC desligado: previsão e próximo compromisso no rodapé do StandBy */
     #sbInfo {
       position: absolute;
       left: clamp(16px, 3.5vw, 32px);
@@ -4459,7 +4459,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       if (d && d.nightWhenUnreachable === false) return Infinity;
       return Math.max(1, Number(d?.unreachableNightDelayMin || 1)) * 60;
     }
-    // Rodapé do StandBy com o PC desligado. Agenda e notícias são as últimas que o PC mandou; a idade aparece junto.
+    // Rodapé do StandBy com o PC desligado. A agenda é a última que o PC mandou.
     function renderStandbyInfo() {
       const box = document.getElementById('sbInfo');
       if (!box) return;
@@ -4481,8 +4481,6 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
           const ongoing = !next.allDay && next.start <= now;
           add(`${T('Próximo')} · ${ongoing ? T('agora') : getEventRelative(next.start, next.allDay).label}`, next.title);
         }
-        const n = _lastFeeds && _lastFeeds[0];
-        if (n) add([n.source || n.category || T('Notícias'), fmtRel(n.published)].filter(Boolean).join(' · '), n.title);
       }
       box.classList.toggle('on', show && box.childElementCount > 0);
     }
@@ -5649,14 +5647,13 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       return `${Math.floor(h / 24)}d`;
     }
 
-    let _lastFeeds = null;
     async function fetchFeeds() {
       if (document.hidden) return; // tela apagada: busca de novo quando acender
       try {
         const r = await fetch('/api/feeds');
         if (!r.ok) return;
         const d = await r.json();
-        const items = _lastFeeds = d.items || [];
+        const items = d.items || [];
         document.getElementById('feedsCount').textContent = T(items.length === 1 ? '{n} notícia' : '{n} notícias', { n: items.length });
         const list = document.getElementById('feedsList');
         list.textContent = '';
