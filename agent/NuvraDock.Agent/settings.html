@@ -175,6 +175,10 @@ table.items td.val { font-family: Consolas, monospace; font-size: 12px; max-widt
 .phone-row:first-child { border-top: 0; padding-top: 0; }
 .phone-row .row { gap: 10px; }
 .phone-pages { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
+.how { margin: 0 0 10px; } .how summary { cursor: pointer; font-weight: 600; } .how ol { margin: 8px 0; padding-inline-start: 22px; line-height: 1.7; } .how p { margin: 6px 0; }
+.how a.btn { color: inherit; text-decoration: none; }
+.how code { user-select: all; overflow-wrap: anywhere; }
+.cal-state { margin: -2px 0 12px; font-size: 13px; } .cal-state:empty { display: none; }
 .cal-row { display: grid; grid-template-columns: 160px minmax(0, 1fr) 44px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
 .feed-row { grid-template-columns: 140px 150px minmax(0, 1fr) auto; }
 .cam-row { grid-template-columns: 160px minmax(0, 1fr) 80px 80px auto; }
@@ -1281,9 +1285,24 @@ nav a[href="#themes"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Cs
 
       <div class="card">
         <h3 data-i18n="s.calendars.title">Calendars</h3>
-        <p class="hint" style="margin:0 0 12px" data-i18n-html="s.cal.hint">For the <b>Agenda</b> widget and calendar rules. Paste an iCalendar (ICS) address:
-          Google Calendar › Settings › your calendar › <i>Secret address in iCal format</i>; Outlook › Settings › Calendar › Shared calendars ›
-          <i>Publish a calendar</i> (ICS link); iCloud › share as a public calendar (<code>webcal://</code> works). The addresses stay on this computer.</p>
+        <p class="hint" style="margin:0 0 8px">Mostra seus próximos compromissos no painel. Escolha de onde vem a sua agenda:</p>
+        <details class="how" id="calHowGoogle">
+          <summary>Google Agenda: passo a passo</summary>
+          <ol>
+            <li><span>No computador, abra as configurações do Google Agenda.</span> <a class="btn sm" href="https://calendar.google.com/calendar/r/settings" target="_blank" rel="noopener">Abrir o Google Agenda</a></li>
+            <li>À esquerda, em “Configurações das minhas agendas”, clique no nome da sua agenda.</li>
+            <li>Clique em “Integrar agenda” e procure “Endereço secreto no formato iCal”.</li>
+            <li>Copie esse endereço pelo botão de copiar ao lado dele e cole no campo abaixo. Ele tem “/private-” no meio.</li>
+            <li>Quando aparecer o aviso verde, clique em Salvar.</li>
+          </ol>
+          <p class="hint">Não use o endereço público nem o link de compartilhar, e não deixe a agenda pública: qualquer pessoa veria seus compromissos. O endereço secreto fica só neste computador. Se ele não aparecer na página, a conta pode ser da escola ou do trabalho e o administrador pode ter bloqueado.</p>
+        </details>
+        <details class="how">
+          <summary>Outlook ou iCloud</summary>
+          <p class="hint">Outlook: Configurações › Calendário › Calendários compartilhados › Publicar um calendário. Escolha o calendário, clique em Publicar e copie o link ICS, não o HTML.</p>
+          <p class="hint">iCloud: compartilhe como calendário público e copie o link (webcal://).</p>
+          <p class="hint">Nos dois casos, quem tiver o link consegue ver esse calendário.</p>
+        </details>
         <div id="calList"></div>
         <button class="btn sm" id="calAdd" data-i18n="s.calendars.add">＋ Add a calendar</button>
       </div>
@@ -2933,14 +2952,48 @@ $('uploadJson').onclick = async () => {
 
 // ---------------------------------------------------------------- calendars
 const CAL_COLORS = ['#60a5fa', '#f472b6', '#34d399', '#fbbf24', '#a78bfa', '#f87171'];
+// Links do Google Agenda que as pessoas copiam por engano: são páginas, não a agenda (iCal)
+const CAL_SECRET = 'Copie o “Endereço secreto no formato iCal” (passo 3): ele tem “/private-” no meio.';
+function calWrongLink(url) {
+  let u;
+  try { u = new URL(url); } catch (_) { return null; }
+  if (!/^calendar\.google\.com$/i.test(u.hostname) || /^\/calendar\/ical\//i.test(u.pathname)) return null;
+  return /\/embed/i.test(u.pathname) ? 'Este é o link de incorporar a agenda num site. Ele não serve aqui.' : 'Este é um link para abrir a agenda no navegador. Ele não serve aqui.';
+}
+// Confere o endereço na hora (o agente abre e lê a agenda) e diz abaixo do campo se serve
+async function calCheck(url, out) {
+  const seq = out.seq = (out.seq || 0) + 1;
+  const say = (color, ...parts) => { if (out.seq === seq) { out.style.color = color; out.textContent = parts.join(' '); } };
+  if (!url) { say('', ''); return; }
+  const wrong = calWrongLink(url);
+  if (wrong) { $('calHowGoogle').open = true; say('var(--warn)', nvF(wrong), nvF(CAL_SECRET)); return; }
+  say('var(--muted)', nvF('Conferindo o endereço…'));
+  let j;
+  try { j = await (await fetch('/api/calendar-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) })).json(); }
+  catch (_) { say('var(--warn)', nvF('Não deu para consultar o agente.')); return; }
+  let isSaved = false;
+  try { isSaved = JSON.parse(saved).calendars.some((c) => c.url === url); } catch (_) { /* ainda carregando */ }
+  if (j.status === 'ok') say('var(--ok)', j.count ? nvF('✓ Funcionou: {n} compromisso(s) nos próximos 14 dias.', { n: j.count }) : nvF('✓ O endereço funciona, mas não há compromissos nos próximos 14 dias.'), isSaved ? '' : nvF('Clique em Salvar para usar.'));
+  else if (j.status === 'http' && /^https?:\/\/calendar\.google\.com\/calendar\/ical\/.*\/public\//i.test(url)) { $('calHowGoogle').open = true; say('var(--warn)', nvF('Este é o endereço público, e o Google não entregou a agenda por ele (erro {code}).', { code: j.code }), nvF(CAL_SECRET)); }
+  else if (j.status === 'http') say('var(--warn)', nvF('O endereço não abriu (erro {code}). Copie de novo e cole inteiro.', { code: j.code }));
+  else if (j.status === 'not-ical') say('var(--warn)', nvF('O endereço abriu, mas não traz uma agenda no formato iCal.'));
+  else if (j.status === 'bad-address') say('var(--warn)', nvF('Isto não é um endereço. Ele começa com https:// ou webcal://.'));
+  else say('var(--warn)', nvF('Não deu para abrir o endereço agora. Confira a internet deste computador.'));
+}
 function renderCalendars() {
   cfg.calendars ??= [];
-  $('calList').replaceChildren(...cfg.calendars.map((c, i) => h('div', { class: 'cal-row' },
-    h('input', { type: 'text', value: c.name || '', placeholder: 'Name, e.g. Work', oninput: (e) => { c.name = e.target.value; changed(); } }),
-    h('input', { type: 'text', class: 'cal-url', value: c.url || '', placeholder: 'https://calendar.google.com/calendar/ical/…/basic.ics', spellcheck: 'false',
-      oninput: (e) => { c.url = e.target.value.trim(); changed(); } }),
-    h('input', { type: 'color', value: c.color || CAL_COLORS[i % CAL_COLORS.length], title: 'Colour', oninput: (e) => { c.color = e.target.value; changed(); } }),
-    h('button', { class: 'btn sm danger', onclick: () => { cfg.calendars.splice(i, 1); renderCalendars(); changed(); } }, t('s.js.remove')))));
+  $('calHowGoogle').open = !cfg.calendars.some((c) => c.url);
+  $('calList').replaceChildren(...cfg.calendars.flatMap((c, i) => {
+    const state = h('div', { class: 'cal-state', role: 'status' });
+    let timer = 0;
+    if (c.url) calCheck(c.url, state);
+    return [h('div', { class: 'cal-row' },
+      h('input', { type: 'text', value: c.name || '', placeholder: 'Name, e.g. Work', oninput: (e) => { c.name = e.target.value; changed(); } }),
+      h('input', { type: 'text', class: 'cal-url', value: c.url || '', placeholder: 'https://calendar.google.com/calendar/ical/…/private-…/basic.ics', spellcheck: 'false', autocomplete: 'off',
+        oninput: (e) => { c.url = e.target.value.trim(); changed(); state.seq = (state.seq || 0) + 1; state.textContent = ''; clearTimeout(timer); timer = setTimeout(() => calCheck(c.url, state), 500); } }),
+      h('input', { type: 'color', value: c.color || CAL_COLORS[i % CAL_COLORS.length], title: 'Colour', oninput: (e) => { c.color = e.target.value; changed(); } }),
+      h('button', { class: 'btn sm danger', onclick: () => { clearTimeout(timer); cfg.calendars.splice(i, 1); renderCalendars(); changed(); } }, t('s.js.remove'))), state];
+  }));
 }
 $('installApp').onclick = async () => {
   $('installApp').disabled = true;
@@ -4612,6 +4665,7 @@ async function load() {
   // get back to a clean state
   saved = JSON.stringify(cfg);
   changed(); loadInfo(); loadPhones();
+  if (location.hash === '#apps' && !$('appsHost').firstChild) openIntegrations(); // aberta direto nesta tela
   if (typeof nvWizMaybeOpen === 'function') nvWizMaybeOpen();
 }
 
@@ -5009,7 +5063,7 @@ function integPill(ok, text) {
 async function openIntegrations() {
   // página "Apps e jogos" da barra lateral (antes era uma janela flutuante)
   const box = $('appsHost');
-  if (!box) return;
+  if (!box || !cfg) return; // configurações ainda carregando: load() chama de novo
   box.textContent = '';
   const close = () => openIntegrations();
   const lead = document.createElement('p'); lead.className = 'hint'; lead.style.margin = '0 0 10px';
@@ -5055,18 +5109,50 @@ async function openIntegrations() {
 
   // Spotify: tocar/pausar já vem da tela Mídia; teclas tocam uma playlist, álbum ou música
   const sp = j.spotify;
-  section('Spotify', integPill(sp.configured, sp.configured ? 'configurado' : sp.running ? 'aberto' : 'não está aberto'));
-  note('Tocar, pausar, pular e a tela do Spotify na Mídia funcionam sem configurar nada. Conectar é opcional e libera a fila na tela do Spotify e teclas que tocam uma playlist: o Spotify pede um Client ID (grátis), criado em developer.spotify.com.');
-  { const row = wrap(); const cid = input('Client ID do Spotify'); cid.value = (cfg.controls && cfg.controls.spotifyClientId) || '';
-    const st = document.createElement('div'); st.className = 'hint';
+  const spPill = integPill(false, sp.configured ? 'configurado' : sp.running ? 'aberto' : 'não está aberto');
+  section('Spotify', spPill);
+  note('Tocar, pausar, pular e a tela do Spotify na Mídia funcionam sem configurar nada. Conectar é opcional e libera a fila e as teclas que tocam uma playlist. Para conectar, o Spotify exige conta Premium.');
+  { const copy = h('button', { type: 'button', class: 'btn sm', onclick: () => { navigator.clipboard?.writeText(sp.redirectUri).then(() => { mark.textContent = ' ✓'; }, () => {}); } }, 'Copiar');
+    const mark = h('span', {});
+    body.appendChild(h('details', { class: 'how', open: !sp.configured }, h('summary', {}, 'Como conectar: passo a passo'), h('ol', {},
+      h('li', {}, h('span', {}, 'Abra o painel do Spotify, entre na sua conta e clique em “Create app”.'), ' ', h('a', { class: 'btn sm', href: 'https://developer.spotify.com/dashboard', target: '_blank', rel: 'noopener' }, 'Abrir o painel do Spotify')),
+      h('li', {}, 'Em “App name” e “App description”, escreva o que quiser, por exemplo: Meu painel.'),
+      h('li', {}, h('span', {}, 'Em “Redirect URI”, cole exatamente este endereço:'), ' ', h('code', { dir: 'ltr' }, sp.redirectUri), ' ', copy, mark),
+      h('li', {}, 'Se perguntar qual API vai usar, marque “Web API”. Aceite os termos e clique em “Save”.'),
+      h('li', {}, 'Copie o “Client ID” que aparece e cole aqui embaixo. O “Client secret” não é necessário.'),
+      h('li', {}, 'Clique em “Conectar ao Spotify” e autorize na janela que abrir.'))));
+    const row = wrap(); const cid = input('Client ID do Spotify'); cid.value = (cfg.controls && cfg.controls.spotifyClientId) || '';
+    const st = h('div', { class: 'hint', role: 'status' });
+    const warn = (text) => { st.style.color = 'var(--warn)'; st.textContent = nvF(text); };
+    // true = conectado; false = o Spotify recusou; null = ainda sem autorização
+    const check = async () => {
+      const s = await (await fetch('/api/controls/spotify/state')).json().catch(() => ({}));
+      if (s.connected) { spPill.textContent = nvF('conectado'); spPill.style.color = st.style.color = 'var(--ok)'; st.textContent = nvF('✓ Spotify conectado.'); return true; }
+      if (/HTTP 403/.test(s.error || '')) { warn('O Spotify recusou o acesso. Confira se a conta é Premium e se é a mesma que criou o app.'); return false; }
+      return null;
+    };
+    if (sp.configured) check().then((ok) => { if (ok === null) spPill.textContent = nvF('falta autorizar'); }, () => {});
+    let round = 0;
     row.append(cid, button('Conectar ao Spotify', async () => {
-      if (!cid.value.trim()) { st.textContent = nvF('Cole o Client ID primeiro.'); return; }
-      cfg.controls = cfg.controls || {}; cfg.controls.spotifyClientId = cid.value.trim(); changed();
+      const id = cid.value.trim(), mine = ++round;
+      if (!id) { warn('Cole o Client ID primeiro.'); return; }
+      if (!/^[A-Za-z0-9]+$/.test(id)) { warn('O Client ID tem só letras e números. Confira se copiou o campo certo.'); return; }
+      cfg.controls = cfg.controls || {}; cfg.controls.spotifyClientId = id; changed();
       if (!await saveThen()) return;
       const r = await fetch('/api/controls/spotify/connect'); const c = await r.json().catch(() => ({}));
-      if (!r.ok || !c.url) { st.textContent = c.error || nvF('Não deu para começar a conexão.'); return; }
-      st.textContent = nvF('No app do Spotify (developer.spotify.com), cadastre este Redirect URI: {uri} . Depois autorize na janela que abriu.', { uri: c.redirectUri });
+      if (!r.ok || !c.url) { warn(c.error || 'Não deu para começar a conexão.'); return; }
+      st.style.color = '';
+      st.replaceChildren(h('span', {}, 'Autorize na janela que abriu. Se a página do Spotify mostrar erro, confira o Client ID e o Redirect URI do passo 3.'), ' ', h('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Abrir a autorização de novo'));
       window.open(c.url, '_blank', 'noopener');
+      // a autorização vale 10 minutos; confere até lá, enquanto esta tela estiver aberta
+      const until = Date.now() + 600000;
+      (async () => {
+        while (Date.now() < until) {
+          await new Promise((ok) => setTimeout(ok, 4000));
+          if (mine !== round || !st.isConnected) return;
+          try { if (await check() !== null) return; } catch (_) { /* agente reiniciando: tenta de novo */ }
+        }
+      })();
     }), st); }
   { const row = wrap(); const link = input('Link de playlist, álbum ou música'); link.style.maxWidth = '300px'; const name = input('Nome da tecla'); name.style.maxWidth = '160px';
     const st = document.createElement('div'); st.className = 'hint';
