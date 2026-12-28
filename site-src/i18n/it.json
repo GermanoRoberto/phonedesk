@@ -54,7 +54,7 @@
  "deck.alt": "Schermata delle scorciatoie con tasti colorati",
  "perf.title": "Guarda il PC reggere il carico, senza uscire dal gioco.",
  "perf.text": "CPU, memoria, scheda video, disco, rete e ping con minigrafici in tempo reale. Su Windows, la modalità Gioco riconosce cosa stai giocando e cronometra la partita.",
- "perf.li1": "Rileva i giochi di Steam, Epic Games e Xbox (Windows)",
+ "perf.li1": "Rileva i giochi di Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net e Xbox (Windows)",
  "perf.li2": "Utilizzo e VRAM della GPU; temperatura con scheda NVIDIA o con LibreHardwareMonitor aperto",
  "perf.li3": "Ping e rete in tempo reale",
  "perf.li4": "Temperatura del processore su Windows, con <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

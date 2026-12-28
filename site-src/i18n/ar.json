@@ -54,7 +54,7 @@
  "deck.alt": "شاشة الاختصارات بأزرار ملونة",
  "perf.title": "راقب صمود حاسوبك دون أن تغادر اللعبة.",
  "perf.text": "المعالج والذاكرة وبطاقة الرسوميات والقرص والشبكة وزمن الاستجابة (ping) مع رسوم بيانية صغيرة مباشرة. على Windows، يتعرّف وضع اللعبة على ما تلعبه ويحسب مدة الجلسة.",
- "perf.li1": "يتعرّف على ألعاب Steam وEpic Games وXbox (على Windows)",
+ "perf.li1": "يتعرّف على ألعاب Steam وEpic Games وEA وUbisoft وGOG وRiot وBattle.net وXbox (على Windows)",
  "perf.li2": "استخدام بطاقة الرسوميات وذاكرتها VRAM، والحرارة مع بطاقة NVIDIA أو مع تشغيل LibreHardwareMonitor",
  "perf.li3": "زمن الاستجابة والشبكة لحظة بلحظة",
  "perf.li4": "درجة حرارة المعالج على Windows مع <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

@@ -54,7 +54,7 @@
  "deck.alt": "Pantalla de atajos con teclas de colores",
  "perf.title": "Mira cómo aguanta tu PC sin salir del juego.",
  "perf.text": "CPU, memoria, tarjeta gráfica, disco, red y ping con minigráficos en directo. En Windows, el modo Juego reconoce lo que estás jugando y cuenta el tiempo de partida.",
- "perf.li1": "Detecta juegos de Steam, Epic Games y Xbox (Windows)",
+ "perf.li1": "Detecta juegos de Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net y Xbox (Windows)",
  "perf.li2": "Uso y VRAM de la GPU; temperatura con una tarjeta NVIDIA o con LibreHardwareMonitor abierto",
  "perf.li3": "Ping y red en tiempo real",
  "perf.li4": "Temperatura del procesador en Windows, con <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

@@ -54,7 +54,7 @@
  "deck.alt": "Ekran skrótów z kolorowymi przyciskami",
  "perf.title": "Patrz, jak komputer daje radę, nie wychodząc z gry.",
  "perf.text": "Procesor, pamięć, karta graficzna, dysk, sieć i ping z wykresami na żywo. W systemie Windows tryb Gra rozpoznaje, w co grasz, i mierzy czas rozgrywki.",
- "perf.li1": "Wykrywa gry ze Steam, Epic Games i Xbox (Windows)",
+ "perf.li1": "Wykrywa gry ze Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net i Xbox (Windows)",
  "perf.li2": "Obciążenie i VRAM karty graficznej; temperatura z kartą NVIDIA lub przy włączonym LibreHardwareMonitor",
  "perf.li3": "Ping i sieć w czasie rzeczywistym",
  "perf.li4": "Temperatura procesora w Windows, z programem <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

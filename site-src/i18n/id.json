@@ -54,7 +54,7 @@
  "deck.alt": "Layar pintasan dengan tombol berwarna-warni",
  "perf.title": "Lihat PC Anda tetap kuat, tanpa keluar dari game.",
  "perf.text": "CPU, memori, kartu grafis, disk, jaringan, dan ping dengan grafik mini secara langsung. Di Windows, mode Game mengenali apa yang sedang dimainkan dan menghitung lama permainan.",
- "perf.li1": "Mendeteksi game dari Steam, Epic Games, dan Xbox (Windows)",
+ "perf.li1": "Mendeteksi game dari Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net, dan Xbox (Windows)",
  "perf.li2": "Pemakaian dan VRAM GPU; suhu dengan kartu NVIDIA atau saat LibreHardwareMonitor terbuka",
  "perf.li3": "Ping dan jaringan secara real-time",
  "perf.li4": "Suhu prosesor di Windows, dengan <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

@@ -54,7 +54,7 @@
  "deck.alt": "रंगीन बटनों वाली शॉर्टकट स्क्रीन",
  "perf.title": "गेम छोड़े बिना देखिए कि PC कैसे टिका हुआ है।",
  "perf.text": "CPU, मेमोरी, ग्राफ़िक्स कार्ड, डिस्क, नेटवर्क और पिंग, लाइव मिनी ग्राफ़ के साथ। Windows पर गेम मोड पहचान लेता है कि क्या चल रहा है और खेलने का समय गिनता है।",
- "perf.li1": "Steam, Epic Games और Xbox के गेम पहचानता है (Windows)",
+ "perf.li1": "Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net और Xbox के गेम पहचानता है (Windows)",
  "perf.li2": "GPU का उपयोग और VRAM; NVIDIA कार्ड या चालू LibreHardwareMonitor के साथ तापमान",
  "perf.li3": "रियल टाइम में पिंग और नेटवर्क",
  "perf.li4": "Windows पर प्रोसेसर का तापमान, <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a> के साथ",

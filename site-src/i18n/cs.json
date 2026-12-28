@@ -54,7 +54,7 @@
  "deck.alt": "Obrazovka zkratek s barevnými tlačítky",
  "perf.title": "Sledujte, jak počítač zvládá zátěž, aniž byste opustili hru.",
  "perf.text": "Procesor, paměť, grafická karta, disk, síť a ping s živými minigrafy. Ve Windows herní režim rozpozná, co právě hrajete, a měří délku hraní.",
- "perf.li1": "Rozpozná hry ze Steamu, Epic Games a Xboxu (Windows)",
+ "perf.li1": "Rozpozná hry ze Steamu, Epic Games, EA, Ubisoftu, GOG, Riotu, Battle.netu a Xboxu (Windows)",
  "perf.li2": "Vytížení a VRAM grafiky; teplota s kartou NVIDIA nebo se spuštěným LibreHardwareMonitorem",
  "perf.li3": "Ping a síť v reálném čase",
  "perf.li4": "Teplota procesoru ve Windows, s programem <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

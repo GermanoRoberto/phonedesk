@@ -54,7 +54,7 @@
  "deck.alt": "Écran de raccourcis avec des touches colorées",
  "perf.title": "Voyez votre PC tenir la charge, sans quitter le jeu.",
  "perf.text": "Processeur, mémoire, carte graphique, disque, réseau et ping avec des mini-graphiques en direct. Sous Windows, le mode Jeu reconnaît ce qui tourne et chronomètre la partie.",
- "perf.li1": "Détecte les jeux Steam, Epic Games et Xbox (Windows)",
+ "perf.li1": "Détecte les jeux Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net et Xbox (Windows)",
  "perf.li2": "Utilisation et VRAM du GPU ; température avec une carte NVIDIA ou LibreHardwareMonitor ouvert",
  "perf.li3": "Ping et réseau en temps réel",
  "perf.li4": "Température du processeur sous Windows, avec <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

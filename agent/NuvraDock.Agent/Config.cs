@@ -259,7 +259,7 @@ public sealed class DisplayConfig
     public bool GamesCoverSearch { get; set; } = true;
     /// <summary>The Media screen turns into the Spotify screen while Spotify plays on the computer (no account needed).</summary>
     public bool SpotifyScreen { get; set; } = true;
-    /// <summary>The Performance screen changes from Work to Game mode by itself while a game runs on the computer.</summary>
+    /// <summary>The panel goes to the Performance screen, in Game mode, when a game opens on the computer, and back when it closes.</summary>
     public bool GameModeAuto { get; set; } = true;
     /// <summary>Return to the first page after this many idle seconds; 0 = never.</summary>
     public int IdleReturnSec { get; set; } = 90;

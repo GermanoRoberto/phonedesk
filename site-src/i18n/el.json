@@ -54,7 +54,7 @@
  "deck.alt": "Οθόνη συντομεύσεων με χρωματιστά πλήκτρα",
  "perf.title": "Δείτε τον υπολογιστή να αντέχει, χωρίς να βγείτε από το παιχνίδι.",
  "perf.text": "CPU, μνήμη, κάρτα γραφικών, δίσκος, δίκτυο και ping με ζωντανά μικρογραφήματα. Στα Windows, η λειτουργία Παιχνίδι αναγνωρίζει τι παίζετε και μετράει τη διάρκεια.",
- "perf.li1": "Αναγνωρίζει παιχνίδια από Steam, Epic Games και Xbox (Windows)",
+ "perf.li1": "Αναγνωρίζει παιχνίδια από Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net και Xbox (Windows)",
  "perf.li2": "Χρήση και VRAM της GPU· θερμοκρασία με κάρτα NVIDIA ή με ανοιχτό το LibreHardwareMonitor",
  "perf.li3": "Ping και δίκτυο σε πραγματικό χρόνο",
  "perf.li4": "Θερμοκρασία επεξεργαστή στα Windows, με το <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

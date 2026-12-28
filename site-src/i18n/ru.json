@@ -54,7 +54,7 @@
  "deck.alt": "Экран ярлыков с цветными кнопками",
  "perf.title": "Смотрите, как держится ПК, не выходя из игры.",
  "perf.text": "Процессор, память, видеокарта, диск, сеть и пинг с живыми мини-графиками. В Windows игровой режим узнаёт, во что вы играете, и считает время партии.",
- "perf.li1": "Распознаёт игры из Steam, Epic Games и Xbox (Windows)",
+ "perf.li1": "Распознаёт игры из Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net и Xbox (Windows)",
  "perf.li2": "Загрузка и VRAM видеокарты; температура с картой NVIDIA или при запущенном LibreHardwareMonitor",
  "perf.li3": "Пинг и сеть в реальном времени",
  "perf.li4": "Температура процессора в Windows, с программой <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

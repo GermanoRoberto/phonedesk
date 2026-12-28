@@ -17,7 +17,7 @@
 - **Clima:** céu que muda com o tempo e a hora, próximas 10 horas, próximos 7 dias, sensação, umidade, vento e índice UV.
 - **Stream Deck:** teclas grandes e coloridas que abrem programas, sites, pastas, atalhos de teclado e macros no computador. O ícone do programa vem sozinho.
 - **Mídia:** capa do álbum, barra de progresso, play/pausa, faixa anterior e próxima e o volume do PC.
-- **Desempenho:** CPU, memória, GPU (uso, temperatura, VRAM), disco, rede e ping com mini-gráficos. No modo **Jogo**, mostra qual jogo está rodando (Steam, Epic Games e Xbox/Game Pass) e há quanto tempo.
+- **Desempenho:** CPU, memória, GPU (uso, temperatura, VRAM), disco, rede e ping com mini-gráficos. No modo **Jogo**, mostra qual jogo está rodando (Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net e Xbox/Game Pass) e há quanto tempo.
 - **Pomodoro:** ciclos de foco e pausa com a contagem do dia.
 - **Agenda e notícias:** compromissos do seu calendário (`.ics`) em linha do tempo e manchetes dos seus feeds RSS.
 - **StandBy:** com o PC desligado ou à noite, vira um relógio escuro e discreto, próprio para tela OLED.
