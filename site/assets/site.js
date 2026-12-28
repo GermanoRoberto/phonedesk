@@ -17,30 +17,19 @@
     'forest-moss':   ['Forest Moss',    '#06130e', '#0d261c', '#ecfdf5', '#6ee7b7', '#6ee7b7', '#10b981', '#065f46', 24, '#34d399', 18, 600],
     'sunset-slate':  ['Sunset Slate',   '#0f172a', '#241a33', '#f8fafc', '#cbd5e1', '#f9a8d4', '#f9a8d4', '#1e293b', 32, '#475569', 20, 500],
     'aurora-teal':   ['Aurora Boreal',  '#031316', '#082c2c', '#ecfeff', '#67e8f9', '#2dd4bf', '#14b8a6', '#0d9488', 18, '#2dd4bf', 18, 300],
-    'cyber-violet':  ['Cyber Violet',   '#0e0b14', '#17121f', '#faf5ff', '#c4b5fd', '#c4b5fd', '#c4b5fd', '#2a2338', 55, '#3b3350', 18, 300],
-    'espresso-gold': ['Espresso Gold',  '#0f0b08', '#241911', '#fefce8', '#d6bc98', '#facc15', '#eab308', '#713f12', 22, '#facc15', 18, 500],
     'tokyo-sakura':  ['Tokyo Sakura',   '#141018', '#2a1829', '#fdf2f8', '#f9a8d4', '#f472b6', '#ec4899', '#9d174d', 20, '#f472b6', 18, 600],
-    'ocean-mint':    ['Ocean Mint',     '#06121f', '#0b1d2e', '#f0f9ff', '#94b8cc', '#5eead4', '#5eead4', '#0f2a3f', 55, '#1e3a52', 18, 300],
-    'solar-coral':   ['Solar Coral',    '#140c0a', '#1f1310', '#fff7ed', '#d6b8a3', '#fb923c', '#fb923c', '#2a1a14', 60, '#4a2c22', 18, 500],
     'monochrome-ink':['Mono Ink',       '#000000', '#141414', '#ffffff', '#a1a1aa', '#e4e4e7', '#d4d4d8', '#ffffff', 8, '#ffffff', 16, 400],
-    'matcha-cream':  ['Matcha Cream',   '#f5f3ec', '#e7e4d8', '#1c241b', '#52634f', '#15803d', '#16a34a', '#ffffff', 86, '#cbd5c0', 16, 500],
     'paper-eink':    ['Paper E-Ink',    '#f2efe9', '#e7e2d8', '#18181b', '#52525b', '#18181b', '#18181b', '#e7e2d8', 85, '#d4cfc4', 14, 500],
     'crt-terminal':  ['Retro CRT',      '#040a04', '#040a04', '#86efac', '#22c55e', '#4ade80', '#22c55e', '#166534', 18, '#4ade80', 12, 400],
-    'gaming-hud':    ['Gaming HUD',     '#0b0d12', '#121620', '#f8fafc', '#94a3b8', '#e2e8f0', '#22d3ee', '#1e293b', 36, '#334155', 14, 500],
     'vidro-liquido': [lang === 'pt' ? 'Vidro Líquido' : 'Liquid Glass', '#111827', '#111827', '#ffffff', '#cbd5e1', '#ffffff', '#e2e8f0', '#ffffff', 10, '#ffffff', 26, 300],
     'expressivo':    [lang === 'pt' ? 'Expressivo' : 'Expressive', '#1a1523', '#1a1523', '#f5eefc', '#cbb8e6', '#e9d5ff', '#c084fc', '#3b2b52', 60, '#3b2b52', 28, 600],
     'brutalista':    [lang === 'pt' ? 'Brutalista' : 'Brutalist', '#f4efe3', '#f4efe3', '#111111', '#3f3f3f', '#111111', '#ff5a1f', '#ffffff', 95, '#111111', 10, 700],
-    'malha-aurora':  [lang === 'pt' ? 'Malha Aurora' : 'Aurora Mesh', '#070a14', '#070a14', '#f8fafc', '#a5b4fc', '#f8fafc', '#34d399', '#0f172a', 45, '#ffffff', 20, 300]
+    'brutalista-escuro': [lang === 'pt' ? 'Brutalista Escuro' : 'Dark Brutalist', '#121211', '#121211', '#f4efe3', '#bdb7a8', '#f4efe3', '#ff5a1f', '#1e1e1c', 95, '#f4efe3', 10, 700]
   };
   // Versões coloridas (chave "Cores vibrantes" do Studio)
   const V = {
     'sunset-slate':  ['#0f172a', '#3b1d5e', '#f8fafc', '#cbd5e1', '#f472b6', '#38bdf8', '#1e1b4b', 32, '#c084fc'],
-    'cyber-violet':  ['#0c0617', '#200f3d', '#faf5ff', '#c4b5fd', '#c084fc', '#a855f7', '#6d28d9', 22, '#c084fc'],
-    'ocean-mint':    ['#041221', '#0a2940', '#f0f9ff', '#7dd3fc', '#5eead4', '#38bdf8', '#0369a1', 20, '#5eead4'],
-    'solar-coral':   ['#170a09', '#301410', '#fff7ed', '#fdba74', '#fb7185', '#f97316', '#9a3412', 22, '#fb7185'],
-    'gaming-hud':    ['#090514', '#1b0a2e', '#f8fafc', '#a78bfa', '#22d3ee', '#f43f5e', '#1e1b4b', 36, '#f43f5e'],
-    'vidro-liquido': ['#1e1b4b', '#0e7490', '#ffffff', '#e0e7ff', '#ffffff', '#f0abfc', '#ffffff', 12, '#ffffff'],
-    'malha-aurora':  ['#070a14', '#070a14', '#f8fafc', '#c4b5fd', '#f8fafc', '#34d399', '#0f172a', 40, '#ffffff']
+    'vidro-liquido': ['#1e1b4b', '#0e7490', '#ffffff', '#e0e7ff', '#ffffff', '#f0abfc', '#ffffff', 12, '#ffffff']
   };
   const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
   const demo = document.querySelector('.demo');
@@ -90,7 +79,7 @@
     }
     vib && vib.addEventListener('change', () => { touring = false; applyTheme(); });
     applyTheme();
-    const tour = ['cobalt-desk', 'brutalista', 'tokyo-sakura', 'crt-terminal', 'solar-coral', 'matcha-cream', 'cyber-violet', 'standby-oled'];
+    const tour = ['cobalt-desk', 'brutalista', 'tokyo-sakura', 'crt-terminal', 'amber-night', 'paper-eink', 'brutalista-escuro', 'standby-oled'];
     let step = 0, visible = false;
     if ('IntersectionObserver' in window && !reduce) {
       new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, { threshold: .6 }).observe(demo);

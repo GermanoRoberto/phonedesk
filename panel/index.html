@@ -935,6 +935,8 @@
       gap: 6px;
     }
     #sbIcon { width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    /* o StandBy é sempre preto: o ícone fica claro também nos temas claros */
+    html[data-light="1"] #sbIcon svg[style] { color: #cbd5e1 !important; }
     #sbTemp {
       font-size: clamp(32px, 5vw, 42px);
       font-weight: 900;
@@ -1660,17 +1662,6 @@
     html[data-theme="crt-terminal"] .feed-src {
       font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
-    html[data-theme="nothing-led"] .hw-kicker,
-    html[data-theme="nothing-led"] .af-panel-title,
-    html[data-theme="nothing-led"] .hw-head-title,
-    html[data-theme="nothing-led"] .af-pill {
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      letter-spacing: 0.14em;
-    }
-    html[data-theme="gaming-hud"] .hw-card,
-    html[data-theme="gaming-hud"] .af-panel {
-      box-shadow: var(--pd-shadow), inset 0 1px 0 var(--pd-accent-border);
-    }
     /* ===================== Redesenho 1.0 ===================== */
     :root { --rd-dim: rgba(148, 163, 184, 0.62); --rd-s2: rgba(255, 255, 255, 0.08); }
     html, body { font-family: Roboto, Inter, -apple-system, "Segoe UI", system-ui, sans-serif; font-feature-settings: "tnum" 1; }
@@ -1894,48 +1885,38 @@
 
     /* ---------- Identidade dos temas ---------- */
     #rdThemeFx { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none; }
-    html[data-theme="aurora-teal"] #rdThemeFx, html[data-theme="tahoe-glass"] #rdThemeFx, html[data-theme="vidro-liquido"] #rdThemeFx,
-    html[data-theme="malha-aurora"] #rdThemeFx, html[data-theme="crt-terminal"] #rdThemeFx, html[data-theme="expressivo"] #rdThemeFx,
+    html[data-theme="aurora-teal"] #rdThemeFx, html[data-theme="tahoe-glass"] #rdThemeFx, html[data-theme="vidro-liquido"] #rdThemeFx, html[data-theme="crt-terminal"] #rdThemeFx, html[data-theme="expressivo"] #rdThemeFx,
     html[data-vibrant="1"][data-theme="sunset-slate"] #rdThemeFx { display: block; }
     /* OLED: cartões só com contorno (menos pixels acesos) */
     html[data-theme="standby-oled"] .rd-gl, html[data-theme="standby-oled"] .rd-card, html[data-theme="standby-oled"] .rd-key { background: transparent; }
     /* Cobalt: filete de luz azul em cima dos cartões */
     html[data-theme="cobalt-desk"] .rd-gl, html[data-theme="cobalt-desk"] .rd-card, html[data-theme="cobalt-desk"] .rd-key { box-shadow: inset 0 1px 0 rgba(147, 197, 253, 0.35); }
-    /* Carbon e Gaming: rótulos técnicos em mono */
-    html[data-theme="carbon-pro"] .rd-k, html[data-theme="carbon-pro"] .rd-lbl, html[data-theme="carbon-pro"] .rd-t span,
-    html[data-theme="gaming-hud"] .rd-k, html[data-theme="gaming-hud"] .rd-lbl { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", monospace; letter-spacing: 0; }
+    /* Carbon: rótulos técnicos em mono */
+    html[data-theme="carbon-pro"] .rd-k, html[data-theme="carbon-pro"] .rd-lbl, html[data-theme="carbon-pro"] .rd-t span { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", monospace; letter-spacing: 0; }
     /* Claros com sombra suave */
-    html[data-theme="nordic-light"] .rd-gl, html[data-theme="nordic-light"] .rd-card, html[data-theme="nordic-light"] .rd-key,
-    html[data-theme="nest-hub"] .rd-gl, html[data-theme="nest-hub"] .rd-card, html[data-theme="nest-hub"] .rd-key { box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.18); }
+    html[data-theme="nordic-light"] .rd-gl, html[data-theme="nordic-light"] .rd-card, html[data-theme="nordic-light"] .rd-key { box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.18); }
     /* Serifados: títulos e data */
     html[data-theme="crimson-studio"] .rd-v, html[data-theme="crimson-studio"] .rd-date, html[data-theme="crimson-studio"] .rd-t b,
-    html[data-theme="espresso-gold"] .rd-v, html[data-theme="espresso-gold"] .rd-date, html[data-theme="espresso-gold"] .rd-t b,
-    html[data-theme="matcha-cream"] .rd-v, html[data-theme="matcha-cream"] .rd-date, html[data-theme="matcha-cream"] .rd-t b,
     html[data-theme="paper-eink"] .rd-v, html[data-theme="paper-eink"] .rd-date, html[data-theme="paper-eink"] .rd-t b { font-family: Georgia, "Noto Serif", "DejaVu Serif", serif; }
-    html[data-theme="espresso-gold"] .rd-gl, html[data-theme="espresso-gold"] .rd-card, html[data-theme="espresso-gold"] .rd-key { border-color: rgba(250, 204, 21, 0.35); }
     /* Brilho parado no fundo (DESIGN.md: nada de deriva contínua) */
     html[data-theme="aurora-teal"] #rdThemeFx { background: radial-gradient(40% 60% at 30% 30%, rgba(45, 212, 191, 0.22), transparent 70%), radial-gradient(35% 55% at 75% 80%, rgba(56, 189, 248, 0.18), transparent 70%); }
     html[data-theme="tahoe-glass"] #rdThemeFx { background: radial-gradient(35% 55% at 70% 25%, rgba(244, 114, 182, 0.35), transparent 70%), radial-gradient(40% 60% at 25% 80%, rgba(56, 189, 248, 0.35), transparent 70%); }
     html[data-theme="tahoe-glass"] .rd-gl, html[data-theme="tahoe-glass"] .rd-card, html[data-theme="tahoe-glass"] .rd-key { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); }
     html[data-theme="paper-eink"] .rd-gl, html[data-theme="paper-eink"] .rd-card, html[data-theme="paper-eink"] .rd-key, html[data-theme="paper-eink"] .rd-key-ic { box-shadow: none !important; }
-    html[data-theme="paper-eink"] .rd-key::before, html[data-theme="matcha-cream"] .rd-key::before { opacity: 0.08; }
+    html[data-theme="paper-eink"] .rd-key::before { opacity: 0.08; }
     html[data-theme="paper-eink"] .rd-key-ic, html[data-theme="monochrome-ink"] .rd-key-ic, html[data-theme="monochrome-ink"] .rd-gl-art, html[data-theme="monochrome-ink"] .rd-key::before { filter: grayscale(1); }
-    html[data-theme="matcha-cream"] .rd-gl, html[data-theme="matcha-cream"] .rd-card, html[data-theme="matcha-cream"] .rd-key { box-shadow: none; }
-    html[data-theme="nothing-led"] .rd-conn i { background: #ff2e2e; box-shadow: 0 0 0 3px rgba(255, 46, 46, 0.2); }
-    html[data-theme="nothing-led"] .rd-k, html[data-theme="nothing-led"] .rd-lbl { font-family: ui-monospace, "Roboto Mono", monospace; letter-spacing: 0.08em; }
     /* CRT: tudo em mono verde com linhas de varredura */
     html[data-theme="crt-terminal"] #rdThemeFx { z-index: 5; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px); }
     html[data-theme="crt-terminal"] .page:not(.rd-wx) * { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", monospace !important; }
     html[data-theme="crt-terminal"] .page:not(.rd-wx) .standby-num, html[data-theme="crt-terminal"] .rd-v, html[data-theme="crt-terminal"] .rd-t b { text-shadow: 0 0 8px rgba(74, 222, 128, 0.35) !important; }
-    /* Gaming: cantos cortados */
-    html[data-theme="gaming-hud"] .rd-gl, html[data-theme="gaming-hud"] .rd-card, html[data-theme="gaming-hud"] .rd-key { border-radius: 0; clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
     html[data-theme="tokyo-sakura"] .rd-gl, html[data-theme="tokyo-sakura"] .rd-card, html[data-theme="tokyo-sakura"] .rd-key,
     html[data-theme="forest-moss"] .rd-gl, html[data-theme="forest-moss"] .rd-card, html[data-theme="forest-moss"] .rd-key { border-radius: 24px; }
-    html[data-theme="apple-standby"] .rd-gl, html[data-theme="apple-standby"] .rd-card, html[data-theme="apple-standby"] .rd-key { background: #1c1c1e; border-color: transparent; }
     /* Vidro Líquido: vidro com reflexo nas bordas */
     html[data-theme="vidro-liquido"] #rdThemeFx { background: radial-gradient(45% 70% at 15% 20%, rgba(100, 116, 139, 0.55), transparent 70%), radial-gradient(40% 60% at 85% 85%, rgba(71, 85, 105, 0.5), transparent 70%); }
     html[data-vibrant="1"][data-theme="vidro-liquido"] #rdThemeFx { background: radial-gradient(40% 60% at 18% 22%, rgba(244, 114, 182, 0.55), transparent 70%), radial-gradient(45% 65% at 82% 80%, rgba(56, 189, 248, 0.5), transparent 70%), radial-gradient(35% 50% at 60% 10%, rgba(167, 139, 250, 0.45), transparent 70%); }
     html[data-theme="vidro-liquido"] .rd-gl, html[data-theme="vidro-liquido"] .rd-card, html[data-theme="vidro-liquido"] .rd-key { background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06)); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.15), 0 12px 30px -12px rgba(0, 0, 0, 0.45); }
+    /* vibrante: o vidro das listas fica mais escuro, senão os horários somem no fundo colorido */
+    html[data-vibrant="1"][data-theme="vidro-liquido"] .rd-pan { background: linear-gradient(135deg, rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.38)); }
     html[data-theme="vidro-liquido"] .rd-key::before { display: none; }
     html[data-theme="vidro-liquido"] .pager { background: rgba(255, 255, 255, 0.18) !important; border-color: rgba(255, 255, 255, 0.35) !important; }
     /* Expressivo: formas grandes e arredondadas */
@@ -1955,16 +1936,11 @@
     html[data-theme="brutalista"] .dot.active { background: #ff5a1f !important; }
     /* Brutalista Escuro: o mesmo desenho com contorno creme e sombra branca */
     html[data-theme="brutalista-escuro"] .rd-gl, html[data-theme="brutalista-escuro"] .rd-card, html[data-theme="brutalista-escuro"] .rd-key { background: #1e1e1c; border: 2.5px solid #f4efe3; box-shadow: 5px 5px 0 #fff; border-radius: 10px; }
-    html[data-theme="brutalista-escuro"] .rd-scene.on { border-color: var(--pd-accent); background: var(--pd-accent-soft); }
     html[data-theme="brutalista-escuro"] .rd-key::before { display: none; }
     html[data-theme="brutalista-escuro"] .rd-key-ic, html[data-theme="brutalista-escuro"] .rd-gl-ic { box-shadow: none; border: 2px solid #f4efe3; border-radius: 8px; }
     html[data-theme="brutalista-escuro"] .pager { border: 2px solid #f4efe3 !important; background: #1e1e1c !important; box-shadow: 3px 3px 0 #fff; }
     html[data-theme="brutalista-escuro"] .dot { background: rgba(244, 239, 227, 0.4) !important; }
     html[data-theme="brutalista-escuro"] .dot.active { background: #ff5a1f !important; }
-    /* Malha Aurora: degradê em malha com grão leve */
-    html[data-theme="malha-aurora"] #rdThemeFx { background: radial-gradient(55% 80% at 0% 100%, rgba(16, 185, 129, 0.22), transparent 65%), radial-gradient(50% 70% at 100% 0%, rgba(30, 64, 175, 0.25), transparent 65%); }
-    html[data-vibrant="1"][data-theme="malha-aurora"] #rdThemeFx { background: radial-gradient(55% 80% at 0% 100%, rgba(16, 185, 129, 0.45), transparent 65%), radial-gradient(50% 70% at 100% 0%, rgba(99, 102, 241, 0.5), transparent 65%), radial-gradient(40% 60% at 70% 90%, rgba(236, 72, 153, 0.35), transparent 65%); }
-    html[data-theme="malha-aurora"] #rdThemeFx::after { content: ""; position: absolute; inset: 0; opacity: 0.18; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
     html[data-vibrant="1"][data-theme="sunset-slate"] #rdThemeFx { background: radial-gradient(45% 60% at 85% 15%, rgba(244, 114, 182, 0.25), transparent 70%); }
     /* Modo leve (celular fraco): sem desfoque, sem animação, sem grão */
     html.rd-lite *, html.rd-lite *::before, html.rd-lite *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; animation: none !important; transition: none !important; }
@@ -2047,7 +2023,8 @@
     .rd-ab[disabled] { opacity: 0.4; pointer-events: none; }
     .rd-app-scenes { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: 58px; gap: 10px; min-height: 0; align-content: start; }
     .rd-scene { padding: 0 14px; display: flex; align-items: center; font-size: 14.5px; font-weight: 600; color: var(--pd-text); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .rd-scene.on { border-color: var(--pd-accent); background: var(--pd-accent-soft, rgba(45, 212, 191, 0.16)); }
+    /* html[data-theme] + .rd-card: vence o fundo fixo que alguns temas dão aos cartões */
+    html[data-theme] .rd-card.rd-scene.on { border-color: var(--pd-accent); background: var(--pd-accent-soft, rgba(45, 212, 191, 0.16)); }
     .rd-dc { flex: 1; min-height: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
     .rd-dc-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .rd-dc-ht { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
@@ -2271,7 +2248,8 @@
     .rd-tc-big .rd-tc-v { font-size: clamp(38px, 6vw, 52px); letter-spacing: -2px; }
     .rd-tc-sub { font-size: 12px; color: var(--pd-muted); margin-top: 6px; font-weight: 500; position: relative; z-index: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rd-spark { position: absolute; left: 0; bottom: 0; width: 100%; height: 50%; pointer-events: none; }
-    .rd-tc-wide .rd-spark { height: 42%; }
+    /* Rede: o gráfico fica abaixo dos números, nunca por cima deles */
+    .rd-tc-wide .rd-spark { position: relative; flex: 1 1 0; min-height: 0; height: auto; width: calc(100% + 30px); margin: 6px -15px 0; }
     /* GPU: o gráfico ocupa o espaço entre o nome da placa e a linha da VRAM, sem passar por cima de nenhum dos dois */
     #cardGpu .rd-spark { position: relative; flex: 0 1 45%; min-height: 0; width: calc(100% + 30px); margin: auto -15px 0; }
     #cardGpu .rd-tc-ft { margin-top: 8px; }
@@ -2289,7 +2267,7 @@
     /* cor cheia, para ler bem em qualquer tema: verde tranquilo, amarelo quente, vermelho perto do limite */
     .rd-temp.warm { background: #fbbf24; color: #1f1300; }
     .rd-temp.hot { background: #dc2626; color: #ffffff; }
-    .rd-netrow { display: flex; gap: 24px; margin-top: 8px; align-items: baseline; position: relative; z-index: 1; flex-wrap: wrap; }
+    .rd-netrow { display: flex; gap: 4px 24px; margin-top: 8px; align-items: baseline; position: relative; z-index: 1; flex-wrap: wrap; }
     .rd-netrow .rd-tc-v { margin-top: 0; }
     .rd-rate { font-size: 15px; font-weight: 600; color: var(--pd-text); white-space: nowrap; }
     .rd-rate-big { font-size: 22px; }
@@ -2303,7 +2281,7 @@
     .rd-tl::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 2px; background: var(--pd-card-border); }
     .rd-tl .af-empty, .rd-fl .af-empty { margin-left: -22px; }
     .rd-fl .af-empty { margin-left: 0; }
-    .rd-daysep { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--rd-dim); text-transform: uppercase; margin: 8px 0 2px -22px; position: relative; }
+    .rd-daysep { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--pd-muted); text-transform: uppercase; margin: 8px 0 2px -22px; position: relative; }
     .rd-ev { position: relative; padding: 6px 0 8px; }
     .rd-ev::before { content: ""; position: absolute; left: -22px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--pd-bg-solid, #000); border: 2px solid var(--rd-dim); }
     .rd-ev.is-next::before { border-color: var(--pd-accent); background: var(--pd-accent); box-shadow: 0 0 0 4px var(--pd-accent-soft); }
@@ -2316,7 +2294,7 @@
     .rd-feat-t { font-size: 16px; font-weight: 600; line-height: 1.3; margin-top: 4px; letter-spacing: -0.2px; color: var(--pd-text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .rd-fi { display: flex; gap: 12px; padding: 9px 2px; border-top: 1px solid var(--pd-card-border); align-items: baseline; }
     .rd-fi-t { font-size: 14px; font-weight: 500; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--pd-text); }
-    .rd-fi-ag { font-size: 12px; color: var(--rd-dim); font-weight: 500; white-space: nowrap; }
+    .rd-fi-ag { font-size: 12px; color: var(--pd-muted); font-weight: 500; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -4126,50 +4104,33 @@
       'forest-moss':   { bgStart: '#06130e', bgEnd: '#0d261c', bgAngle: 135, text: '#ecfdf5', muted: '#6ee7b7', clock: '#6ee7b7', accent: '#10b981', cardBg: '#065f46', cardOpacity: 24, cardBorder: '#34d399', cardRadius: 18 },
       'sunset-slate':  { bgStart: '#0f172a', bgEnd: '#241a33', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f9a8d4', accent: '#f9a8d4', cardBg: '#1e293b', cardOpacity: 32, cardBorder: '#475569', cardRadius: 20 },
       'aurora-teal':   { bgStart: '#031316', bgEnd: '#082c2c', bgAngle: 135, text: '#ecfeff', muted: '#67e8f9', clock: '#2dd4bf', accent: '#14b8a6', cardBg: '#0d9488', cardOpacity: 18, cardBorder: '#2dd4bf', cardRadius: 18 },
-      'cyber-violet':  { bgStart: '#0e0b14', bgEnd: '#17121f', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c4b5fd', accent: '#c4b5fd', cardBg: '#2a2338', cardOpacity: 55, cardBorder: '#3b3350', cardRadius: 18 },
-      'espresso-gold': { bgStart: '#0f0b08', bgEnd: '#241911', bgAngle: 135, text: '#fefce8', muted: '#d6bc98', clock: '#facc15', accent: '#eab308', cardBg: '#713f12', cardOpacity: 22, cardBorder: '#facc15', cardRadius: 18 },
       'tokyo-sakura':  { bgStart: '#141018', bgEnd: '#2a1829', bgAngle: 135, text: '#fdf2f8', muted: '#f9a8d4', clock: '#f472b6', accent: '#ec4899', cardBg: '#9d174d', cardOpacity: 20, cardBorder: '#f472b6', cardRadius: 18 },
-      'ocean-mint':    { bgStart: '#06121f', bgEnd: '#0b1d2e', bgAngle: 135, text: '#f0f9ff', muted: '#94b8cc', clock: '#5eead4', accent: '#5eead4', cardBg: '#0f2a3f', cardOpacity: 55, cardBorder: '#1e3a52', cardRadius: 18 },
-      'solar-coral':   { bgStart: '#140c0a', bgEnd: '#1f1310', bgAngle: 135, text: '#fff7ed', muted: '#d6b8a3', clock: '#fb923c', accent: '#fb923c', cardBg: '#2a1a14', cardOpacity: 60, cardBorder: '#4a2c22', cardRadius: 18 },
       'monochrome-ink':{ bgStart: '#000000', bgEnd: '#141414', bgAngle: 135, text: '#ffffff', muted: '#a1a1aa', clock: '#e4e4e7', accent: '#d4d4d8', cardBg: '#ffffff', cardOpacity: 8,  cardBorder: '#ffffff', cardRadius: 16 },
-      'matcha-cream':  { bgStart: '#f5f3ec', bgEnd: '#e7e4d8', bgAngle: 135, text: '#1c241b', muted: '#52634f', clock: '#15803d', accent: '#16a34a', cardBg: '#ffffff', cardOpacity: 86, cardBorder: '#cbd5c0', cardRadius: 16 },
-      'apple-standby': { bgStart: '#000000', bgEnd: '#000000', bgAngle: 135, text: '#ffffff', muted: '#98989d', clock: '#ff453a', accent: '#ff9f0a', cardBg: '#1c1c1e', cardOpacity: 85, cardBorder: '#ffffff', cardRadius: 20 },
-      'nest-hub':      { bgStart: '#171c22', bgEnd: '#232b35', bgAngle: 135, text: '#e8eaed', muted: '#9aa0a6', clock: '#e8eaed', accent: '#8ab4f8', cardBg: '#8ab4f8', cardOpacity: 14, cardBorder: '#8ab4f8', cardRadius: 20 },
-      'nothing-led':   { bgStart: '#0a0a0a', bgEnd: '#0a0a0a', bgAngle: 135, text: '#ffffff', muted: '#737373', clock: '#ffffff', accent: '#ff2e2e', cardBg: '#ffffff', cardOpacity: 6,  cardBorder: '#ffffff', cardRadius: 14 },
       'braun-desk':    { bgStart: '#1c1c1e', bgEnd: '#1c1c1e', bgAngle: 135, text: '#f5f5f4', muted: '#a8a29e', clock: '#f5f5f4', accent: '#ea580c', cardBg: '#27272a', cardOpacity: 75, cardBorder: '#52525b', cardRadius: 14 },
       'paper-eink':    { bgStart: '#f2efe9', bgEnd: '#e7e2d8', bgAngle: 135, text: '#18181b', muted: '#52525b', clock: '#18181b', accent: '#18181b', cardBg: '#e7e2d8', cardOpacity: 85, cardBorder: '#d4cfc4', cardRadius: 14 },
       'crt-terminal':  { bgStart: '#040a04', bgEnd: '#040a04', bgAngle: 135, text: '#86efac', muted: '#22c55e', clock: '#4ade80', accent: '#22c55e', cardBg: '#166534', cardOpacity: 18, cardBorder: '#4ade80', cardRadius: 12 },
-      'gaming-hud':    { bgStart: '#0b0d12', bgEnd: '#121620', bgAngle: 135, text: '#f8fafc', muted: '#94a3b8', clock: '#e2e8f0', accent: '#22d3ee', cardBg: '#1e293b', cardOpacity: 36, cardBorder: '#334155', cardRadius: 14 },
       'tahoe-glass':   { bgStart: '#0a1428', bgEnd: '#162b4d', bgAngle: 135, text: '#f8fafc', muted: '#93c5fd', clock: '#ffffff', accent: '#38bdf8', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 20 },
       'vidro-liquido': { bgStart: '#111827', bgEnd: '#111827', bgAngle: 140, text: '#ffffff', muted: '#cbd5e1', clock: '#ffffff', accent: '#e2e8f0', cardBg: '#ffffff', cardOpacity: 10, cardBorder: '#ffffff', cardRadius: 26 },
       'expressivo':    { bgStart: '#1a1523', bgEnd: '#1a1523', bgAngle: 135, text: '#f5eefc', muted: '#cbb8e6', clock: '#e9d5ff', accent: '#c084fc', cardBg: '#3b2b52', cardOpacity: 60, cardBorder: '#3b2b52', cardRadius: 28 },
       'brutalista':    { bgStart: '#f4efe3', bgEnd: '#f4efe3', bgAngle: 135, text: '#111111', muted: '#3f3f3f', clock: '#111111', accent: '#ff5a1f', cardBg: '#ffffff', cardOpacity: 95, cardBorder: '#111111', cardRadius: 10 },
-      'brutalista-escuro': { bgStart: '#121211', bgEnd: '#121211', bgAngle: 135, text: '#f4efe3', muted: '#bdb7a8', clock: '#f4efe3', accent: '#ff5a1f', cardBg: '#1e1e1c', cardOpacity: 95, cardBorder: '#f4efe3', cardRadius: 10 },
-      'malha-aurora':  { bgStart: '#070a14', bgEnd: '#070a14', bgAngle: 135, text: '#f8fafc', muted: '#a5b4fc', clock: '#f8fafc', accent: '#34d399', cardBg: '#0f172a', cardOpacity: 45, cardBorder: '#ffffff', cardRadius: 20 }
+      'brutalista-escuro': { bgStart: '#121211', bgEnd: '#121211', bgAngle: 135, text: '#f4efe3', muted: '#bdb7a8', clock: '#f4efe3', accent: '#ff5a1f', cardBg: '#1e1e1c', cardOpacity: 95, cardBorder: '#f4efe3', cardRadius: 10 }
     };
         // Versões coloridas dos temas que, por padrão, vêm sóbrios (uma cor só). Ligadas pela chave "Cores vibrantes" do Studio.
     const PHONEDESK_THEMES_VIBRANT = {
       'sunset-slate':  { bgStart: '#0f172a', bgEnd: '#3b1d5e', bgAngle: 135, text: '#f8fafc', muted: '#cbd5e1', clock: '#f472b6', accent: '#38bdf8', cardBg: '#1e1b4b', cardOpacity: 32, cardBorder: '#c084fc', cardRadius: 20 },
-      'cyber-violet':  { bgStart: '#0c0617', bgEnd: '#200f3d', bgAngle: 135, text: '#faf5ff', muted: '#c4b5fd', clock: '#c084fc', accent: '#a855f7', cardBg: '#6d28d9', cardOpacity: 22, cardBorder: '#c084fc', cardRadius: 18 },
-      'ocean-mint':    { bgStart: '#041221', bgEnd: '#0a2940', bgAngle: 135, text: '#f0f9ff', muted: '#7dd3fc', clock: '#5eead4', accent: '#38bdf8', cardBg: '#0369a1', cardOpacity: 20, cardBorder: '#5eead4', cardRadius: 18 },
-      'solar-coral':   { bgStart: '#170a09', bgEnd: '#301410', bgAngle: 135, text: '#fff7ed', muted: '#fdba74', clock: '#fb7185', accent: '#f97316', cardBg: '#9a3412', cardOpacity: 22, cardBorder: '#fb7185', cardRadius: 18 },
-      'gaming-hud':    { bgStart: '#090514', bgEnd: '#1b0a2e', bgAngle: 135, text: '#f8fafc', muted: '#a78bfa', clock: '#22d3ee', accent: '#f43f5e', cardBg: '#1e1b4b', cardOpacity: 36, cardBorder: '#f43f5e', cardRadius: 14 },
-      'vidro-liquido': { bgStart: '#1e1b4b', bgEnd: '#0e7490', bgAngle: 140, text: '#ffffff', muted: '#e0e7ff', clock: '#ffffff', accent: '#f0abfc', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 26 },
-      'malha-aurora':  { bgStart: '#070a14', bgEnd: '#070a14', bgAngle: 135, text: '#f8fafc', muted: '#c4b5fd', clock: '#f8fafc', accent: '#34d399', cardBg: '#0f172a', cardOpacity: 40, cardBorder: '#ffffff', cardRadius: 20 }
+      'vidro-liquido': { bgStart: '#1e1b4b', bgEnd: '#0e7490', bgAngle: 140, text: '#ffffff', muted: '#e0e7ff', clock: '#ffffff', accent: '#f0abfc', cardBg: '#ffffff', cardOpacity: 12, cardBorder: '#ffffff', cardRadius: 26 }
     };
     // Identidade de cada tema: relógio sugerido (o Studio aplica ao escolher o tema; continua trocável) e peso dos números
     const THEME_IDENTITY = {
       'standby-oled': { clock: 'standard', w: 300 }, 'cobalt-desk': { clock: 'standard', w: 500 }, 'carbon-pro': { clock: 'mono' },
       'amber-night': { clock: 'flip' }, 'nordic-light': { clock: 'standard', w: 300 }, 'crimson-studio': { clock: 'editorial' },
       'forest-moss': { clock: 'stacked' }, 'sunset-slate': { clock: 'standard', w: 500 }, 'aurora-teal': { clock: 'standard', w: 300 },
-      'cyber-violet': { clock: 'standard', w: 300 }, 'espresso-gold': { clock: 'editorial' }, 'tokyo-sakura': { clock: 'stacked' },
-      'ocean-mint': { clock: 'standard', w: 300 }, 'solar-coral': { clock: 'standard', w: 500 }, 'monochrome-ink': { clock: 'white' },
-      'matcha-cream': { clock: 'editorial' }, 'apple-standby': { clock: 'round' }, 'nest-hub': { clock: 'standard', w: 300 },
-      'nothing-led': { clock: 'matrix' }, 'braun-desk': { clock: 'analog' }, 'paper-eink': { clock: 'editorial' },
-      'crt-terminal': { clock: 'mono' }, 'gaming-hud': { clock: 'mono' }, 'tahoe-glass': { clock: 'standard', w: 300 },
+      'tokyo-sakura': { clock: 'stacked' },
+      'monochrome-ink': { clock: 'white' },
+      'braun-desk': { clock: 'analog' }, 'paper-eink': { clock: 'editorial' },
+      'crt-terminal': { clock: 'mono' }, 'tahoe-glass': { clock: 'standard', w: 300 },
       'vidro-liquido': { clock: 'standard', w: 300 }, 'expressivo': { clock: 'round' }, 'brutalista': { clock: 'white' },
-      'brutalista-escuro': { clock: 'standard' },
-      'malha-aurora': { clock: 'standard', w: 300 }
+      'brutalista-escuro': { clock: 'standard' }
     };
     // Modo leve: celular fraco troca desfoque e animações por fundo fixo. "auto" decide pelo aparelho.
     function liteModeOn(d) {
@@ -4196,6 +4157,12 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       if (!rgb) return false;
       const lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
       return lum > 0.62;
+    }
+    // texto dentro de um botão colorido: branco só quando dá para ler bem (contraste 4,5), senão escuro
+    function inkOn(hex) {
+      const rgb = hexToRgb(hex); if (!rgb) return '#ffffff';
+      const [r, g, b] = rgb.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05) >= 4.5 ? '#ffffff' : '#0b1220';
     }
     let _themeArgs = null, _themeHome = true;
     const WALL_MAX = 0.4; // brilho máximo da foto atrás de texto claro
@@ -4319,13 +4286,13 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       r.style.setProperty('--pd-clock-glow', rgbaFromHex(pal.clock || '#86efac', 0.24, 'rgba(134,239,172,0.24)'));
       r.style.setProperty('--pd-clock-soft', rgbaFromHex(pal.clock || '#86efac', light ? 0.13 : 0.16, 'rgba(134,239,172,0.16)'));
       r.style.setProperty('--pd-clock-border', rgbaFromHex(pal.clock || '#86efac', light ? 0.34 : 0.38, 'rgba(134,239,172,0.38)'));
-      r.style.setProperty('--pd-on-clock', isLightHex(pal.clock || '#86efac') ? '#0b1220' : '#ffffff');
+      r.style.setProperty('--pd-on-clock', inkOn(pal.clock || '#86efac'));
       r.style.setProperty('--pd-colon', pal.colon || pal.accent || '#2dd4bf'); // dois-pontos do relógio
       r.style.setProperty('--pd-accent', pal.accent || '#2dd4bf');
       r.style.setProperty('--pd-accent-glow', rgbaFromHex(pal.accent || '#2dd4bf', 0.28, 'rgba(45,212,191,0.28)'));
       r.style.setProperty('--pd-accent-soft', rgbaFromHex(pal.accent || '#2dd4bf', light ? 0.13 : 0.16, 'rgba(45,212,191,0.16)'));
       r.style.setProperty('--pd-accent-border', rgbaFromHex(pal.accent || '#2dd4bf', light ? 0.34 : 0.38, 'rgba(45,212,191,0.38)'));
-      r.style.setProperty('--pd-on-accent', isLightHex(pal.accent || '#2dd4bf') ? '#0b1220' : '#ffffff');
+      r.style.setProperty('--pd-on-accent', inkOn(pal.accent || '#2dd4bf'));
       r.style.setProperty('--pd-card-bg', rgbaFromHex(pal.cardBg || '#ffffff', op, 'rgba(255,255,255,0.06)'));
       r.style.setProperty('--pd-card-border', rgbaFromHex(pal.cardBorder || '#ffffff', light ? 0.65 : 0.24, 'rgba(255,255,255,0.13)'));
       r.style.setProperty('--pd-divider', light ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.14)');
