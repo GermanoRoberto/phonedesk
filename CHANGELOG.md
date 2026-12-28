@@ -7,7 +7,7 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 ## [Não lançado]
 
 ### Novidades
-- **Tema Brutalista Escuro:** o desenho do Brutalista em fundo escuro, com contorno creme, sombra bege e detalhes em laranja.
+- **Tema Brutalista Escuro:** o desenho do Brutalista em fundo escuro, com contorno creme, sem sombra, e detalhes em laranja.
 
 ### Melhorias
 - **StandBy útil com o PC desligado:** o celular passa a buscar a previsão direto no Open-Meteo, com a cidade definida no Studio, e o rodapé do StandBy mostra o clima das próximas horas, o próximo compromisso e a última notícia recebida. Quando o PC volta, tudo volta a vir dele. Se o app for reaberto com o PC desligado, ele ainda espera o PC.
