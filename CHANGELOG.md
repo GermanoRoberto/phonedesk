@@ -12,6 +12,7 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 - **Tema Brutalista Escuro:** o desenho do Brutalista em fundo escuro, com contorno creme, sombra branca e detalhes em laranja.
 
 ### Melhorias
+- **De 28 para 19 temas:** saíram 10 que eram parecidos com outros (Apple StandBy, Nothing/LED, Espresso Gold, Solar Coral, Gaming HUD, Nest Hub Clean, Ocean Mint, Malha Aurora, Cyber Violet e Matcha Cream). Quem usa um deles passa sozinho para Personalizado, com as mesmas cores.
 - **Modo Jogo:** o tempo de jogo conta desde que o jogo abriu, mesmo se o Nuvra reiniciar. A temperatura da CPU e da GPU fica verde abaixo de 75 °C, amarela de 75 a 84 °C e vermelha a partir de 85 °C.
 - **StandBy útil com o PC desligado:** o celular passa a buscar a previsão direto no Open-Meteo, com a cidade definida no Studio, e o rodapé do StandBy mostra o clima das próximas horas e o próximo compromisso. Quando o PC volta, tudo volta a vir dele. Se o app for reaberto com o PC desligado, ele ainda espera o PC.
 - **Agenda explicada no Studio:** Studio › Geral › Calendários traz o passo a passo do Google Agenda e confere o endereço na hora: diz se funcionou e quantos compromissos achou, ou por que o link não serve (de incorporar, de compartilhar, público) e qual copiar.
@@ -19,6 +20,7 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ### Correções
 - **Texto legível sobre o papel de parede:** a cor do texto, do relógio e dos dois-pontos segue o brilho da foto, em qualquer tema. Se a foto for clara demais para texto claro, ela escurece só o que falta. A troca vale só na tela inicial; antes, com Escurecer em 50% ou mais, os títulos das outras telas sumiam nos temas claros.
+- **Detalhes dos temas:** ficaram legíveis o texto do botão Iniciar Foco, o ícone do clima no StandBy com tema claro e os dias e horários da Agenda. O gráfico de Rede não passa mais por cima do texto, as miniaturas dos temas aparecem certas no Studio e a cena ativa do OBS fica destacada.
 - **Gráfico da GPU** não cobre mais a linha da VRAM.
 - **Studio › Apps e jogos** ficava incompleta, sem Spotify, Plex e Discord, quando a página era recarregada nessa tela.
 
