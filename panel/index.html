@@ -3747,13 +3747,13 @@
       const root = document.getElementById('deckSteam');
       const playing = !!now;
       root.classList.toggle('is-playing', playing);
-      // o jogo aberto não se repete na lista de baixo (Steam: mesmo app id; Epic/Xbox: mesmo nome)
+      // o jogo aberto não se repete na lista de baixo (mesmo id; Epic/Xbox: mesmo nome)
       const games = (lib.games || []).filter((g) => !(playing && (now.key === g.id.replace(':', '-') || (now.name && now.name === g.name))));
       const canLaunch = !!(currentCfg && currentCfg.display && currentCfg.display.gamesLaunch);
       const sub = document.getElementById('deckSub');
       if (sub) sub.textContent = playing ? T('Jogando no PC')
         : T((lib.games || []).length === 1 ? '{n} jogo instalado' : '{n} jogos instalados', { n: (lib.games || []).length }) + (canLaunch ? ' · ' + T('toque para jogar no PC') : '');
-      // "Jogando agora": capa grande, tempo de jogo e os números da telemetria (Steam, Epic ou Xbox)
+      // "Jogando agora": capa grande, tempo de jogo e os números da telemetria
       const hero = document.getElementById('stHero');
       hero.hidden = !playing;
       if (playing) {
@@ -3766,7 +3766,7 @@
           const bg = document.getElementById('stHeroBg');
           cv.querySelectorAll('img').forEach((i) => i.remove());
           cv.querySelector('svg').style.display = '';
-          cv.classList.toggle('is-icon', now.source === 'epic' || (now.source === 'xbox' && now.coverShape === 'square'));
+          cv.classList.toggle('is-icon', now.source !== 'steam' && now.coverShape === 'square');
           bg.style.backgroundImage = '';
           const want = now.key;
           if (now.cover) authImageUrl('/api/games/now/cover?k=' + encodeURIComponent(now.key)).then((u) => {
@@ -4829,9 +4829,9 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       if (gmAuto && !enabled) { gmAuto = false; applyTeleMode('workstation'); }
     }
 
-    // Jogando agora (tela Jogo): o agente diz qual jogo da Steam, da Epic ou do Xbox está rodando no PC.
+    // Jogando agora (tela Jogo): o agente diz qual jogo está rodando no PC, de qualquer uma das lojas abaixo.
     // Só pergunta com a tela Desempenho à vista e com o celular aceso.
-    const NG_SOURCES = { steam: 'Steam', epic: 'Epic Games', xbox: 'Xbox' };
+    const NG_SOURCES = { steam: 'Steam', epic: 'Epic Games', gog: 'GOG', ubisoft: 'Ubisoft', ea: 'EA', riot: 'Riot', battlenet: 'Battle.net', xbox: 'Xbox' };
     let ngKey = null, ngSince = 0, ngBusy = false;
     function ngElapsed() {
       const el = document.getElementById('ngTime');
@@ -4867,7 +4867,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         const img = new Image();
         img.alt = '';
         img.src = u;
-        if (g.source === 'epic' || (g.source === 'xbox' && g.coverShape === 'square')) img.className = 'is-icon';
+        if (g.source !== 'steam' && g.coverShape === 'square') img.className = 'is-icon';
         img.onload = () => {
           if (ngKey !== want) return;
           cover.querySelector('svg').style.display = 'none';

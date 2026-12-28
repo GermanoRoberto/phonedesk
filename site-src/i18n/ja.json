@@ -54,7 +54,7 @@
  "deck.alt": "カラフルなキーが並ぶショートカット画面",
  "perf.title": "ゲームを離れずに、PC の頑張りをチェック。",
  "perf.text": "CPU、メモリー、グラフィックボード、ディスク、ネットワーク、ping をリアルタイムのミニグラフで表示。Windows ではゲームモードがプレイ中のタイトルを認識し、プレイ時間を計ります。",
- "perf.li1": "Steam、Epic Games、Xbox のゲームを検出（Windows）",
+ "perf.li1": "Steam、Epic Games、EA、Ubisoft、GOG、Riot、Battle.net、Xbox のゲームを検出（Windows）",
  "perf.li2": "GPU の使用率と VRAM。温度は NVIDIA のボードか、LibreHardwareMonitor を起動している場合に表示",
  "perf.li3": "ping とネットワークをリアルタイムで",
  "perf.li4": "Windows のプロセッサ温度（<a href=\"#temperatura-cpu\">LibreHardwareMonitor</a> を使用）",

@@ -54,7 +54,7 @@
  "deck.alt": "หน้าจอทางลัดที่มีปุ่มหลากสี",
  "perf.title": "ดูว่า PC ยังไหวแค่ไหน โดยไม่ต้องออกจากเกม",
  "perf.text": "CPU หน่วยความจำ การ์ดจอ ดิสก์ เครือข่าย และ ping พร้อมกราฟขนาดเล็กแบบสด บน Windows โหมดเกมจะรู้ว่าคุณเล่นอะไรอยู่และจับเวลาการเล่นให้",
- "perf.li1": "ตรวจจับเกมจาก Steam, Epic Games และ Xbox (Windows)",
+ "perf.li1": "ตรวจจับเกมจาก Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net และ Xbox (Windows)",
  "perf.li2": "การใช้งานและ VRAM ของ GPU; อุณหภูมิเมื่อใช้การ์ด NVIDIA หรือเปิด LibreHardwareMonitor ไว้",
  "perf.li3": "Ping และเครือข่ายแบบเรียลไทม์",
  "perf.li4": "อุณหภูมิโปรเซสเซอร์บน Windows เมื่อใช้ <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

@@ -54,7 +54,7 @@
  "deck.alt": "Verknüpfungsbildschirm mit bunten Tasten",
  "perf.title": "Sieh zu, wie dein PC durchhält, ohne das Spiel zu verlassen.",
  "perf.text": "CPU, Arbeitsspeicher, Grafikkarte, Festplatte, Netzwerk und Ping mit Live-Minigrafiken. Unter Windows erkennt der Spielmodus, was gerade läuft, und misst die Spielzeit.",
- "perf.li1": "Erkennt Spiele von Steam, Epic Games und Xbox (Windows)",
+ "perf.li1": "Erkennt Spiele von Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net und Xbox (Windows)",
  "perf.li2": "GPU-Auslastung und VRAM; Temperatur mit NVIDIA-Karte oder geöffnetem LibreHardwareMonitor",
  "perf.li3": "Ping und Netzwerk in Echtzeit",
  "perf.li4": "Prozessortemperatur unter Windows, mit <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

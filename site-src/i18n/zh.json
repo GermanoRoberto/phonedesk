@@ -54,7 +54,7 @@
  "deck.alt": "带彩色按键的快捷方式界面",
  "perf.title": "不用退出游戏，也能看到电脑扛不扛得住。",
  "perf.text": "CPU、内存、显卡、硬盘、网络和延迟，配上实时迷你图表。在 Windows 上，游戏模式会识别正在运行的游戏并记录游戏时长。",
- "perf.li1": "识别 Steam、Epic Games 和 Xbox 游戏（Windows）",
+ "perf.li1": "识别 Steam、Epic Games、EA、Ubisoft、GOG、Riot、Battle.net 和 Xbox 游戏（Windows）",
  "perf.li2": "显卡占用率和显存；使用 NVIDIA 显卡或开启 LibreHardwareMonitor 时可显示温度",
  "perf.li3": "实时延迟和网络状态",
  "perf.li4": "Windows 上的处理器温度（使用 <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>）",

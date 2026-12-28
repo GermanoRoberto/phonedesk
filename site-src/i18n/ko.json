@@ -54,7 +54,7 @@
  "deck.alt": "화려한 키가 있는 바로 가기 화면",
  "perf.title": "게임을 끄지 않고도 PC 상태를 확인하세요.",
  "perf.text": "CPU, 메모리, 그래픽 카드, 디스크, 네트워크, 핑을 실시간 미니 그래프로 보여 줍니다. Windows에서는 게임 모드가 실행 중인 게임을 알아보고 플레이 시간을 잽니다.",
- "perf.li1": "Steam, Epic Games, Xbox 게임 감지(Windows)",
+ "perf.li1": "Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net, Xbox 게임 감지(Windows)",
  "perf.li2": "GPU 사용률과 VRAM, NVIDIA 그래픽 카드나 LibreHardwareMonitor 실행 시 온도",
  "perf.li3": "실시간 핑과 네트워크",
  "perf.li4": "Windows의 프로세서 온도(<a href=\"#temperatura-cpu\">LibreHardwareMonitor</a> 사용)",

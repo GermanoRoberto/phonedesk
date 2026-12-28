@@ -141,4 +141,76 @@ public class GameLibraryTests : IDisposable
         Assert.False(Lan.AllowedOverLan(new PathString("/api/steam/games")));
         Assert.False(Lan.AllowedOverLan(new PathString("/api/steam")));
     }
+
+    private GameNow Now(GameLibrary.Entry[] installed, params string[] programs)
+    {
+        var cfg = Config("{}"); // the Games screen is not chosen: "Playing now" works without it
+        var steam = new SteamLibrary(cfg, NullLogger<SteamLibrary>.Instance) { FindRoot = () => null };
+        var (lib, _) = Library(cfg, installed);
+        return new GameNow(steam, lib, NullLogger<GameNow>.Instance)
+        {
+            Programs = () => programs.Select((p, i) => (100 + i, p)),
+            EpicManifests = () => null,
+        };
+    }
+
+    private static readonly GameLibrary.Entry Battlefield = new("ea", "{c508544b-57bd-4c6c-96ed-8f57235285b4}", "Battlefield™ 6", null,
+        @"G:\Battlefield 6\bf6.exe", @"G:\Battlefield 6\");
+
+    [Theory]
+    [InlineData(@"G:\Battlefield 6\bf6.exe")]
+    [InlineData(@"g:\battlefield 6\Bin\other.exe")]
+    [InlineData("bf6.exe")] // the anti-cheat hides the path
+    public void PlayingNowFindsAnEaGame(string program)
+    {
+        var v = Now([Battlefield], @"C:\Windows\explorer.exe", program).View();
+        Assert.True(v.Playing);
+        Assert.Equal(("ea", "Battlefield™ 6", "ea-{c508544b-57bd-4c6c-96ed-8f57235285b4}", true, "square"), (v.Source, v.Name, v.Key, v.Cover, v.CoverShape));
+    }
+
+    [Theory]
+    [InlineData(@"C:\Program Files\Electronic Arts\EA Desktop\EADesktop.exe")]
+    [InlineData(@"G:\Battlefield 6\EAAntiCheat.GameServiceLauncher.exe")]
+    [InlineData(@"G:\Battlefield 6 Event\bf6event.exe")]
+    [InlineData(@"C:\Other\bf6.exe")]
+    [InlineData("explorer.exe")]
+    public void PlayingNowIgnoresLaunchersAndOtherPrograms(string program) =>
+        Assert.False(Now([Battlefield], program).View().Playing);
+
+    [Fact]
+    public void PlayingNowUsesTheCoverAlreadyKept()
+    {
+        var covers = Path.Combine(_dir, "covers");
+        Directory.CreateDirectory(covers);
+        var now = Now([Ubi("635", "Rainbow Six Siege") with { Folder = @"C:\Ubi\R6\" }], @"C:\Ubi\R6\RainbowSix.exe");
+        File.WriteAllBytes(Path.Combine(covers, "ubisoft_635.jpg"), [0xFF, 0xD8, 1, 2]);
+        var v = now.View();
+        Assert.Equal(("ubisoft", true, "tall"), (v.Source, v.Cover, v.CoverShape));
+        Assert.Equal("image/jpeg", now.Cover()!.Value.Type);
+    }
+
+    [Fact]
+    public void InstallFoldersComeFromTheUninstallList()
+    {
+        var game = Path.Combine(_dir, "bf6.exe");
+        var cleanup = Path.Combine(_dir, "EAInstaller", "Cleanup.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(cleanup)!);
+        File.WriteAllText(game, "");
+        File.WriteAllText(cleanup, "");
+        var un = $"\"{cleanup}\" uninstall_game -autologging";
+        var found = GameLibrary.FromUninstall([
+            new("a", "Battlefield™ 6", un, game, @"G:\Battlefield 6\"),
+            new("b", "No location", un, game, null),
+            new("c", "Uninstaller icon", un, cleanup, @"D:\EA Games\Other"),
+            new("d", "Nothing known", un, cleanup, null),
+            new("e", "Battle.net", "\"C:\\x\\Blizzard Uninstaller.exe\" --uid=battle.net", null, @"C:\Program Files (x86)\Battle.net"),
+            new("f", "Overwatch", "\"C:\\x\\Blizzard Uninstaller.exe\" --uid=prometheus", null, @"C:\Program Files (x86)\Overwatch"),
+        ]).ToList();
+        Assert.Equal(["a", "b", "c", "prometheus"], found.Select(e => e.Key));
+        Assert.Equal(@"G:\Battlefield 6\", found[0].Folder);
+        Assert.Equal(_dir.Replace('/', '\\') + "\\", found[1].Folder);
+        Assert.Null(found[2].Launch); // never starts the uninstaller
+        Assert.Equal(@"C:\Program Files (x86)\Overwatch\", found[3].Folder);
+        Assert.Null(GameLibrary.GameFolder(@"D:\"));
+    }
 }

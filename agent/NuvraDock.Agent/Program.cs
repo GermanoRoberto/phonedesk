@@ -1358,7 +1358,7 @@ app.MapGet("/api/steam/avatar", async (string id, SteamMonitor steam, Cancellati
 // Steam library from Steam's own files on this computer (no API key, no account): installed games, covers, the game
 // being played. Nothing is read while no Steam library widget is on an enabled page.
 app.MapGet("/api/steam/library", (SteamLibrary library) => Results.Json(library.View()));
-// "Playing now" on the phone's Game screen: the game running on this computer (Steam, Epic, Xbox app), and its cover.
+// "Playing now" on the phone's Game screen: the game running on this computer (any launcher GameLibrary reads), and its cover.
 // The cover is always the running game's own, so the phone sends no id or path.
 app.MapGet("/api/games/now", (GameNow games) => Results.Json(games.View()));
 app.MapGet("/api/games/now/cover", (GameNow games, HttpResponse res) =>

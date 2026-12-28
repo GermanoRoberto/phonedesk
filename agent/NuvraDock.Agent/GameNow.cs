@@ -7,7 +7,7 @@ using System.Xml.Linq;
 namespace PhoneBox.Agent;
 
 /// <summary>What <c>/api/games/now</c> sends: the game being played, or <see cref="Playing"/> false.</summary>
-/// <param name="Source">steam, epic or xbox.</param>
+/// <param name="Source">steam, epic, gog, ubisoft, ea, riot, battlenet or xbox.</param>
 /// <param name="Key">Changes when the game changes: the phone adds it to the cover address so an old cover is not reused.</param>
 /// <param name="Since">When the agent first saw this game running (Unix ms).</param>
 public sealed record GameNowView(bool Playing, string? Source, string? Name, string? Key, long Since, bool Cover, string? CoverShape);
@@ -16,14 +16,15 @@ public sealed record GameNowView(bool Playing, string? Source, string? Name, str
 /// "Playing now" for the phone's Game screen: the game running on this computer, from the Steam client
 /// (RunningAppID, see <see cref="SteamLibrary.Running"/>), the Epic Games launcher (its install manifests, matched against
 /// the programs running) or the Xbox app / PC Game Pass (programs running from an XboxGames folder, named by the game's
-/// MicrosoftGame.config). Nothing is sent to the internet and nothing needs a widget or a setting.
+/// MicrosoftGame.config). Games of the EA app, Ubisoft Connect, GOG, Riot and Battle.net are the ones
+/// <see cref="GameLibrary"/> finds installed, matched by their folder. Nothing is sent to the internet and nothing needs a widget or a setting.
 /// <para>
 /// Results are kept for <see cref="CacheMs"/>, so several phones (and a phone asking every few seconds) share one look.
 /// Epic manifests are read again at most every minute. Covers: Steam's library cache, the Xbox game's own logo inside
-/// its Content folder (checked to stay inside it), or the program's icon for Epic.
+/// its Content folder (checked to stay inside it), the cover the Games screen already keeps, or the program's icon.
 /// </para>
 /// </summary>
-public sealed class GameNow(SteamLibrary steam, ILogger<GameNow> log)
+public sealed class GameNow(SteamLibrary steam, GameLibrary library, ILogger<GameNow> log)
 {
     internal const int CacheMs = 3000;
     internal const long MaxCoverBytes = 4 << 20;
@@ -41,7 +42,7 @@ public sealed class GameNow(SteamLibrary steam, ILogger<GameNow> log)
     internal sealed record Found(string Source, string Id, string Name, string? CoverFile, string? IconExe, string? CoverShape);
     internal sealed record EpicGame(string Name, string AppName, string Folder);
 
-    /// <summary>Overridable for tests: the running programs (process id, full path).</summary>
+    /// <summary>Overridable for tests: the running programs (process id, full path, or only the file name when Windows does not give the path).</summary>
     internal Func<IEnumerable<(int Pid, string Path)>> Programs { get; init; } = RunningPrograms;
     /// <summary>Overridable for tests: Epic's manifests folder.</summary>
     internal Func<string?> EpicManifests { get; init; } = DefaultEpicManifests;
@@ -107,7 +108,8 @@ public sealed class GameNow(SteamLibrary steam, ILogger<GameNow> log)
                 null, s.Cover is null ? null : Path.GetFileName(s.Cover).StartsWith("header", StringComparison.OrdinalIgnoreCase) ? "wide" : "tall");
         var epic = EpicGames();
         List<Found> candidates = [];
-        foreach (var (pid, path) in Programs())
+        var programs = Programs().ToList();
+        foreach (var (_, path) in programs)
         {
             if (FromXbox(path) is { } x) { candidates.Add(x); continue; }
             foreach (var g in epic)
@@ -119,10 +121,44 @@ public sealed class GameNow(SteamLibrary steam, ILogger<GameNow> log)
                 }
             }
         }
-        if (candidates.Count == 0) return null;
+        if (candidates.Count == 0) return FromLibrary(programs, library.InstalledElsewhere());
         // a game usually runs more than one program (launcher, crash handler): the first one is enough, they share the name
         return candidates[0];
     }
+
+    /// <summary>
+    /// The installed game (EA app, Ubisoft, GOG, Riot, Battle.net) with a program running from its folder. Programs that also
+    /// run without the game (launchers, anti-cheat services, crash handlers) do not count. A program whose path Windows does
+    /// not give (some anti-cheats protect it) is matched by the file name of the game's own program.
+    /// </summary>
+    private Found? FromLibrary(List<(int Pid, string Path)> programs, IEnumerable<GameLibrary.Entry> installed)
+    {
+        // the deepest folder first, so a game inside another one's folder is itself
+        var games = installed.OrderByDescending(g => g.Folder?.Length ?? 0).ToList();
+        if (games.Count == 0) return null;
+        foreach (var (_, raw) in programs)
+        {
+            var path = raw.Replace('/', '\\');
+            var file = FileName(path);
+            if (IsHelper(file)) continue;
+            var hasPath = file.Length < path.Length;
+            var game = games.FirstOrDefault(g => hasPath
+                ? g.Folder is not null && path.StartsWith(g.Folder, StringComparison.OrdinalIgnoreCase)
+                : g.Icon is not null && FileName(g.Icon.Replace('/', '\\')).Equals(file, StringComparison.OrdinalIgnoreCase));
+            if (game is null) continue;
+            if (library.KeptCover(game) is { } kept) return new Found(game.Source, game.Key, game.Name, kept.File, null, kept.Shape);
+            return new Found(game.Source, game.Key, game.Name, null, game.Icon ?? (hasPath ? raw : null), "square");
+        }
+        return null;
+    }
+
+    private static string FileName(string path) => path[(path.LastIndexOf('\\') + 1)..];
+
+    private static readonly string[] HelperNames =
+        ["launcher", "anticheat", "crash", "uninst", "cleanup", "touchup", "updater", "redist", "leagueclient", "riotclient"];
+
+    /// <summary>A program in a game's folder that is not the game: it may run before it, after it or without it.</summary>
+    internal static bool IsHelper(string file) => HelperNames.Any(h => file.Contains(h, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Epic's installed games from its manifests (*.item, JSON), read again at most every minute.</summary>
     private List<EpicGame> EpicGames()
@@ -241,7 +277,7 @@ public sealed class GameNow(SteamLibrary steam, ILogger<GameNow> log)
         return data.Length == 0 ? null : Path.Combine(data, "Epic", "EpicGamesLauncher", "Data", "Manifests");
     }
 
-    /// <summary>The programs running on Windows, by full path (programs this user may not look at are skipped).</summary>
+    /// <summary>The programs running on Windows, by full path, or by file name when Windows does not give the path (protected programs).</summary>
     private static IEnumerable<(int Pid, string Path)> RunningPrograms()
     {
         if (!OperatingSystem.IsWindows()) yield break;
@@ -250,11 +286,16 @@ public sealed class GameNow(SteamLibrary steam, ILogger<GameNow> log)
         foreach (var p in all)
         {
             int pid;
-            try { pid = p.Id; } catch { p.Dispose(); continue; }
-            p.Dispose();
-            if (pid <= 4) continue;
-            var path = ImagePath(pid);
-            if (path is not null) yield return (pid, path);
+            string path;
+            try
+            {
+                pid = p.Id;
+                if (pid <= 4) continue;
+                path = ImagePath(pid) ?? p.ProcessName + ".exe";
+            }
+            catch { continue; }
+            finally { p.Dispose(); }
+            yield return (pid, path);
         }
     }
 

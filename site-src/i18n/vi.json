@@ -54,7 +54,7 @@
  "deck.alt": "Màn hình phím tắt với các phím nhiều màu",
  "perf.title": "Xem PC gánh nổi đến đâu mà không cần thoát game.",
  "perf.text": "CPU, bộ nhớ, card đồ họa, ổ đĩa, mạng và ping với biểu đồ mini theo thời gian thực. Trên Windows, chế độ Game nhận ra trò bạn đang chơi và đếm thời gian chơi.",
- "perf.li1": "Nhận diện game từ Steam, Epic Games và Xbox (Windows)",
+ "perf.li1": "Nhận diện game từ Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net và Xbox (Windows)",
  "perf.li2": "Mức dùng và VRAM của GPU; nhiệt độ với card NVIDIA hoặc khi mở LibreHardwareMonitor",
  "perf.li3": "Ping và mạng theo thời gian thực",
  "perf.li4": "Nhiệt độ bộ xử lý trên Windows, với <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",

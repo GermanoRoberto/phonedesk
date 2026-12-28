@@ -39,8 +39,9 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
     internal const long MaxCoverBytes = 4 << 20, MaxConfigBytes = 1 << 20;
     private static readonly TimeSpan RetryMissingCover = TimeSpan.FromDays(7);
 
-    /// <summary>A game found by a reader. <see cref="Launch"/> is how to start it; <see cref="Icon"/> a program or image for its picture.</summary>
-    internal sealed record Entry(string Source, string Key, string Name, Launcher? Launch, string? Icon);
+    /// <summary>A game found by a reader. <see cref="Launch"/> is how to start it; <see cref="Icon"/> a program or image for its picture;
+    /// <see cref="Folder"/> where it is installed (see <see cref="GameFolder"/>), to know when it is running (<see cref="GameNow"/>).</summary>
+    internal sealed record Entry(string Source, string Key, string Name, Launcher? Launch, string? Icon, string? Folder = null);
 
     /// <summary>How to start a game: a URL handed to the system, or a program with arguments.</summary>
     internal sealed record Launcher(string? Url, string? Exe, IReadOnlyList<string> Args, string? WorkDir);
@@ -97,6 +98,16 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
                  .. games.Where(g => g.Source != "steam")];
         return new GameLibraryView(true, steamView.Found || games.Count > 0, games);
     }
+
+    /// <summary>
+    /// The installed games of the launchers <see cref="GameNow"/> does not read itself (all but Steam, Epic and Xbox).
+    /// Unlike <see cref="View"/> this does not need the Games screen to be chosen.
+    /// </summary>
+    internal IEnumerable<Entry> InstalledElsewhere() => Others().Where(e => e.Source is not ("steam" or "epic" or "xbox"));
+
+    /// <summary>The store cover already kept on this computer for an installed game (nothing is looked up), or null.</summary>
+    internal (string File, string Shape)? KeptCover(Entry e) =>
+        CachedCover(e.Source + ":" + e.Key) is { } f ? (f, f.EndsWith("-wide.jpg", StringComparison.Ordinal) ? "wide" : "tall") : null;
 
     private bool SearchCovers() => config.Get().Display?.GamesCoverSearch != false;
 
@@ -450,20 +461,48 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
             if (u.Contains("RiotClientServices.exe", StringComparison.OrdinalIgnoreCase) && ParseRiot(u) is { } riot)
             {
                 yield return new Entry("riot", riot.Product + "." + riot.Patchline, a.DisplayName!.Trim(),
-                    new Launcher(null, riot.Exe, [$"--launch-product={riot.Product}", $"--launch-patchline={riot.Patchline}"], null), IconPath(a.DisplayIcon) ?? riot.Exe);
+                    new Launcher(null, riot.Exe, [$"--launch-product={riot.Product}", $"--launch-patchline={riot.Patchline}"], null), IconPath(a.DisplayIcon) ?? riot.Exe,
+                    GameFolder(a.InstallLocation));
             }
             else if (u.Contains("Blizzard Uninstaller", StringComparison.OrdinalIgnoreCase) && Arg(u, "--uid") is { } uid && SafeToken(uid))
             {
+                if (uid.Equals("battle.net", StringComparison.OrdinalIgnoreCase)) continue; // the launcher itself
                 var code = BattleNetCode(uid);
                 yield return new Entry("battlenet", uid, a.DisplayName!.Trim(),
-                    new Launcher("battlenet://" + (code ?? ""), null, [], null), IconPath(a.DisplayIcon));
+                    new Launcher("battlenet://" + (code ?? ""), null, [], null), IconPath(a.DisplayIcon), GameFolder(a.InstallLocation));
             }
-            else if (u.Contains("EAInstaller", StringComparison.OrdinalIgnoreCase) && !a.DisplayName!.StartsWith("EA app", StringComparison.OrdinalIgnoreCase)
-                     && IconPath(a.DisplayIcon) is { } exe && exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            else if (u.Contains("EAInstaller", StringComparison.OrdinalIgnoreCase) && !a.DisplayName!.StartsWith("EA app", StringComparison.OrdinalIgnoreCase))
             {
-                yield return new Entry("ea", a.KeyName, a.DisplayName!.Trim(), new Launcher(null, exe, [], Path.GetDirectoryName(exe)), exe);
+                // the icon may be the uninstaller's (EAInstaller\…\Cleanup.exe): never the game, and never to be started
+                var icon = IconPath(a.DisplayIcon);
+                var exe = icon is not null && icon.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
+                    && !icon.Contains("EAInstaller", StringComparison.OrdinalIgnoreCase) ? icon : null;
+                var folder = GameFolder(a.InstallLocation) ?? GameFolder(Path.GetDirectoryName(exe));
+                if (exe is null && folder is null) continue;
+                yield return new Entry("ea", a.KeyName, a.DisplayName!.Trim(),
+                    exe is null ? null : new Launcher(null, exe, [], Path.GetDirectoryName(exe)), exe, folder);
             }
         }
+    }
+
+    /// <summary>
+    /// A game's install folder as <see cref="GameNow"/> compares it (backslashes, one at the end), or null when it is not a
+    /// folder of its own: a whole drive, or a system folder that every program shares.
+    /// </summary>
+    internal static string? GameFolder(string? folder)
+    {
+        if (string.IsNullOrWhiteSpace(folder)) return null;
+        var f = folder.Trim().Trim('"').Replace('/', '\\').TrimEnd('\\');
+        if (f.Length < 4) return null;
+        foreach (var shared in new[]
+        {
+            Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86, Environment.SpecialFolder.Windows,
+            Environment.SpecialFolder.UserProfile, Environment.SpecialFolder.CommonApplicationData,
+        })
+        {
+            if (f.Equals(Environment.GetFolderPath(shared).Replace('/', '\\').TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) return null;
+        }
+        return f + "\\";
     }
 
     /// <summary>The program in a DisplayIcon value ("C:\x\game.exe,0" or quoted), if it exists.</summary>
@@ -577,7 +616,8 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
                     var exe = k.GetValue("exe") as string;
                     if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(exe) || !File.Exists(exe) || !exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) continue;
                     var work = k.GetValue("workingDir") as string;
-                    list.Add(new Entry("gog", id, name.Trim(), new Launcher(null, exe, [], Directory.Exists(work) ? work : Path.GetDirectoryName(exe)), exe));
+                    list.Add(new Entry("gog", id, name.Trim(), new Launcher(null, exe, [], Directory.Exists(work) ? work : Path.GetDirectoryName(exe)), exe,
+                        GameFolder(k.GetValue("path") as string) ?? GameFolder(Path.GetDirectoryName(exe))));
                 }
                 catch { }
             }
@@ -605,7 +645,7 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
                     if (string.IsNullOrWhiteSpace(dir) || !Directory.Exists(dir)) continue;
                     var u = uninstall.FirstOrDefault(x => x.KeyName.Equals("Uplay Install " + id, StringComparison.OrdinalIgnoreCase));
                     var name = u?.DisplayName is { Length: > 0 } n ? n : Path.GetFileName(dir.TrimEnd('\\', '/'));
-                    list.Add(new Entry("ubisoft", id, name.Trim(), new Launcher($"uplay://launch/{id}/0", null, [], null), IconPath(u?.DisplayIcon)));
+                    list.Add(new Entry("ubisoft", id, name.Trim(), new Launcher($"uplay://launch/{id}/0", null, [], null), IconPath(u?.DisplayIcon), GameFolder(dir)));
                 }
                 catch { }
             }
