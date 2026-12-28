@@ -186,6 +186,19 @@
  "js.copyFail": "Select and copy",
  "js.downloadFor": "Free download for {os}",
  "releases": {
+  "1.4.0": {
+   "new": [
+    "Performance opens by itself when a game opens on the PC, from any store: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot and Battle.net.",
+    "StandBy with the PC off shows up-to-date weather and your next appointment.",
+    "The Studio explains step by step how to connect your calendar and Spotify, and tells you right away if the calendar link is the wrong one.",
+    "New Dark Brutalist theme, and the 10 themes that looked like others are gone."
+   ],
+   "fixed": [
+    "Home screen text is readable over the wallpaper in every theme.",
+    "Play time counts from when the game opened, and the temperature turns green, yellow or red.",
+    "Apps and games, in the Studio, is no longer incomplete after reloading the page."
+   ]
+  },
   "1.3.0": {
    "new": [
     "A real sky on the Weather screen: sun, moon with its actual phase, clouds, rain, storms and snow appear behind the cards.",

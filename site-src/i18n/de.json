@@ -186,6 +186,19 @@
  "js.copyFail": "Markieren und kopieren",
  "js.downloadFor": "Kostenlos für {os} herunterladen",
  "releases": {
+  "1.4.0": {
+   "new": [
+    "Leistung öffnet sich von selbst, wenn am PC ein Spiel startet, egal aus welchem Store: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot und Battle.net.",
+    "StandBy zeigt bei ausgeschaltetem PC das aktuelle Wetter und den nächsten Termin.",
+    "Das Studio erklärt Schritt für Schritt, wie man Kalender und Spotify verbindet, und meldet sofort, wenn der Kalenderlink der falsche ist.",
+    "Neues Design Brutalist Dunkel, und die 10 Designs, die anderen ähnelten, wurden entfernt."
+   ],
+   "fixed": [
+    "Der Text auf dem Startbildschirm ist in allen Designs über dem Hintergrundbild lesbar.",
+    "Die Spielzeit zählt ab dem Start des Spiels, und die Temperatur wird grün, gelb oder rot angezeigt.",
+    "Apps und Spiele im Studio ist nach dem Neuladen der Seite nicht mehr unvollständig."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Ein echter Himmel auf dem Wetter-Bildschirm: Sonne, Mond mit echter Mondphase, Wolken, Regen, Gewitter und Schnee erscheinen hinter den Karten.",

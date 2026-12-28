@@ -186,6 +186,19 @@
  "js.copyFail": "Označte a zkopírujte",
  "js.downloadFor": "Stáhnout zdarma pro {os}",
  "releases": {
+  "1.4.0": {
+   "new": [
+    "Výkon se sám otevře, když se na PC spustí hra z jakéhokoli obchodu: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot a Battle.net.",
+    "StandBy při vypnutém PC ukazuje aktuální počasí a další událost.",
+    "Studio krok za krokem vysvětluje, jak připojit kalendář a Spotify, a hned upozorní, když je odkaz na kalendář nesprávný.",
+    "Nový motiv Brutalistický tmavý a 10 motivů, které se podobaly jiným, bylo odebráno."
+   ],
+   "fixed": [
+    "Text na domovské obrazovce je na tapetě čitelný ve všech motivech.",
+    "Herní čas se počítá od spuštění hry a teplota se zobrazuje zeleně, žlutě nebo červeně.",
+    "Aplikace a hry ve Studiu už nejsou po obnovení stránky neúplné."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Opravdová obloha na obrazovce Počasí: slunce, měsíc ve skutečné fázi, mraky, déšť, bouřka a sníh se zobrazují za kartami.",

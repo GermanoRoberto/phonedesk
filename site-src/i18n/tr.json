@@ -186,6 +186,19 @@
  "js.copyFail": "Seçip kopyalayın",
  "js.downloadFor": "{os} için ücretsiz indir",
  "releases": {
+  "1.4.0": {
+   "new": [
+    "Performans, PC'de herhangi bir mağazadan oyun açıldığında kendiliğinden açılır: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot ve Battle.net.",
+    "PC kapalıyken StandBy güncel hava durumunu ve sıradaki randevuyu gösterir.",
+    "Studio, takvimi ve Spotify'ı bağlamayı adım adım anlatır ve takvim bağlantısı yanlışsa hemen uyarır.",
+    "Yeni Brütalist Koyu tema geldi, diğerlerine benzeyen 10 tema kaldırıldı."
+   ],
+   "fixed": [
+    "Ana ekrandaki metin tüm temalarda duvar kâğıdı üzerinde okunuyor.",
+    "Oyun süresi oyunun açılışından itibaren sayılıyor, sıcaklık yeşil, sarı veya kırmızı oluyor.",
+    "Studio'daki uygulamalar ve oyunlar sayfası yenilendiğinde artık eksik kalmıyor."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Hava ekranında gerçek bir gökyüzü: güneş, gerçek evresiyle ay, bulutlar, yağmur, fırtına ve kar kartların arkasında görünür.",

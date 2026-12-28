@@ -186,6 +186,19 @@
  "js.copyFail": "Zaznacz i skopiuj",
  "js.downloadFor": "Pobierz za darmo na {os}",
  "releases": {
+  "1.4.0": {
+   "new": [
+    "Wydajność otwiera się sama, gdy na PC uruchomi się gra z dowolnego sklepu: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot i Battle.net.",
+    "StandBy przy wyłączonym PC pokazuje aktualną pogodę i najbliższe spotkanie.",
+    "Studio wyjaśnia krok po kroku, jak połączyć kalendarz i Spotify, i od razu informuje, gdy link do kalendarza jest niewłaściwy.",
+    "Nowy motyw Brutalistyczny ciemny, a 10 motywów podobnych do innych zostało usuniętych."
+   ],
+   "fixed": [
+    "Tekst na ekranie głównym jest czytelny na tapecie w każdym motywie.",
+    "Czas gry liczy się od jej uruchomienia, a temperatura ma kolor zielony, żółty lub czerwony.",
+    "Aplikacje i gry w Studio nie są już niekompletne po odświeżeniu strony."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Prawdziwe niebo na ekranie Pogoda: słońce, księżyc w rzeczywistej fazie, chmury, deszcz, burza i śnieg pojawiają się za kartami.",

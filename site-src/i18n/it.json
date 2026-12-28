@@ -186,6 +186,19 @@
  "js.copyFail": "Seleziona e copia",
  "js.downloadFor": "Scarica gratis per {os}",
  "releases": {
+  "1.4.0": {
+   "new": [
+    "Prestazioni si apre da sola quando sul PC si apre un gioco, di qualsiasi store: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot e Battle.net.",
+    "StandBy con il PC spento mostra il meteo aggiornato e il prossimo appuntamento.",
+    "Lo Studio spiega passo passo come collegare il calendario e Spotify, e avvisa subito se il link del calendario è quello sbagliato.",
+    "Nuovo tema Brutalista scuro, e sono stati tolti i 10 temi simili ad altri."
+   ],
+   "fixed": [
+    "Il testo della schermata iniziale è leggibile sopra lo sfondo in tutti i temi.",
+    "Il tempo di gioco conta da quando il gioco si è aperto, e la temperatura diventa verde, gialla o rossa.",
+    "App e giochi, nello Studio, non resta più incompleta quando si ricarica la pagina."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Un cielo vero nella schermata Meteo: sole, luna con la fase reale, nuvole, pioggia, temporale e neve appaiono dietro le schede.",

@@ -186,6 +186,19 @@
  "js.copyFail": "Sélectionnez et copiez",
  "js.downloadFor": "Télécharger gratuitement pour {os}",
  "releases": {
+  "1.4.0": {
+   "new": [
+    "Performances s'ouvre tout seul quand un jeu s'ouvre sur le PC, quelle que soit la boutique : Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot et Battle.net.",
+    "StandBy avec le PC éteint affiche la météo à jour et le prochain rendez-vous.",
+    "Le Studio explique pas à pas comment connecter l'agenda et Spotify, et signale aussitôt si le lien de l'agenda n'est pas le bon.",
+    "Nouveau thème Brutaliste sombre, et les 10 thèmes qui ressemblaient à d'autres ont été retirés."
+   ],
+   "fixed": [
+    "Le texte de l'écran d'accueil est lisible sur le fond d'écran dans tous les thèmes.",
+    "Le temps de jeu compte depuis l'ouverture du jeu, et la température passe au vert, au jaune ou au rouge.",
+    "Applis et jeux, dans le Studio, n'est plus incomplète après un rechargement de la page."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Un vrai ciel sur l'écran Météo : soleil, lune avec sa phase réelle, nuages, pluie, orage et neige apparaissent derrière les cartes.",

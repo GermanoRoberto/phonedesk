@@ -186,6 +186,19 @@
  "js.copyFail": "Selecteer en kopieer",
  "js.downloadFor": "Gratis downloaden voor {os}",
  "releases": {
+  "1.4.0": {
+   "new": [
+    "Prestaties opent vanzelf als er op de pc een game opent, uit elke winkel: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot en Battle.net.",
+    "StandBy toont met de pc uit het actuele weer en je volgende afspraak.",
+    "De Studio legt stap voor stap uit hoe je je agenda en Spotify koppelt, en meldt meteen als de agendalink de verkeerde is.",
+    "Nieuw thema Brutalistisch donker, en de 10 thema's die op andere leken zijn verwijderd."
+   ],
+   "fixed": [
+    "Tekst op het startscherm is in elk thema leesbaar op de achtergrond.",
+    "De speeltijd telt vanaf het openen van de game, en de temperatuur wordt groen, geel of rood.",
+    "Apps en games in de Studio is niet langer onvolledig na het herladen van de pagina."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Een echte lucht op het weerscherm: zon, maan met de werkelijke fase, wolken, regen, onweer en sneeuw verschijnen achter de kaarten.",

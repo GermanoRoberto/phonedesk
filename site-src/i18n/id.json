@@ -186,6 +186,19 @@
  "js.copyFail": "Pilih lalu salin",
  "js.downloadFor": "Unduh gratis untuk {os}",
  "releases": {
+  "1.4.0": {
+   "new": [
+    "Kinerja terbuka sendiri saat game dibuka di PC, dari toko mana pun: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot, dan Battle.net.",
+    "StandBy saat PC mati menampilkan cuaca terbaru dan janji berikutnya.",
+    "Studio menjelaskan langkah demi langkah cara menghubungkan kalender dan Spotify, dan langsung memberi tahu jika tautan kalendernya salah.",
+    "Tema baru Brutalis Gelap, dan 10 tema yang mirip dengan tema lain dihapus."
+   ],
+   "fixed": [
+    "Teks layar beranda terbaca di atas wallpaper pada semua tema.",
+    "Waktu bermain dihitung sejak game dibuka, dan suhu berwarna hijau, kuning, atau merah.",
+    "Aplikasi dan game di Studio tidak lagi tampil tidak lengkap saat halaman dimuat ulang."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Langit sungguhan di layar Cuaca: matahari, bulan dengan fase sebenarnya, awan, hujan, badai, dan salju muncul di belakang kartu.",
