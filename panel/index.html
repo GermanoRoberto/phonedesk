@@ -2880,8 +2880,9 @@
 
     function go(idx) {
       if (standbyActive) return;
-      gmFrom = null;             // a pessoa escolheu a tela: não voltamos sozinhos
       cur = Math.max(0, Math.min(TOTAL_PAGES - 1, idx));
+      gmFrom = null;             // a pessoa escolheu a tela: não voltamos sozinhos
+      if (gmJumped) setGmJumped({ key: gmJumped.key, since: gmJumped.since, left: activeIds[cur] !== 'hardware' });
       haptic();
       window.scrollTo(0, 0);
       document.documentElement.scrollLeft = 0;
@@ -4805,7 +4806,9 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       gmSkip = g;
       try { if (g) localStorage.setItem('pd_tele_skip', JSON.stringify(g)); else localStorage.removeItem('pd_tele_skip'); } catch (_) {}
     }
-    let gmJumped = null;         // jogo que já levou o painel para a Desempenho; guardado para recarregar não repetir
+    // Jogo que já levou o painel para a Desempenho: { key, since, from (tela de antes), left (a pessoa saiu) }. Guardado
+    // porque o painel recarrega na tela inicial (ex.: o Nuvra reiniciou): com o mesmo jogo aberto, retoma de onde estava.
+    let gmJumped = null, gmResumed = false;
     try { gmJumped = JSON.parse(localStorage.getItem('pd_game_jump') || 'null'); } catch (_) {}
     function setGmJumped(g) {
       gmJumped = g;
@@ -4826,10 +4829,16 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     function autoGameScreen(g, restarted) {
       if (IS_PREVIEW || standbyActive || !gameAutoOn()) return;
       const same = gmJumped && gmJumped.key === g.key && (gmJumped.since === g.since || restarted);
-      if (!same || gmJumped.since !== g.since) setGmJumped({ key: g.key, since: g.since });
-      if (same) return;
+      const loaded = !gmResumed;
+      gmResumed = true;
+      if (same) {
+        if (gmJumped.since !== g.since) setGmJumped({ ...gmJumped, since: g.since });
+        if (loaded && !gmJumped.left && autoGo('hardware')) gmFrom = gmJumped.from || null;
+        return;
+      }
       const from = activeIds[cur];
       if (autoGo('hardware')) gmFrom = from;
+      setGmJumped({ key: g.key, since: g.since, from: gmFrom });
     }
     function pickTeleMode(mode) {
       gmAuto = false;
