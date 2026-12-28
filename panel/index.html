@@ -1990,6 +1990,7 @@
     html[data-wall="1"][data-light="0"] .rd-home .rd-k,
     html[data-wall="1"][data-light="0"] .rd-home .rd-s,
     html[data-wall="1"][data-light="0"] .rd-home .rd-date,
+    html[data-wall="1"][data-light="0"] .rd-home .rd-conn,
     html[data-wall="1"][data-light="0"] .rd-home #wCity { color: color-mix(in srgb, var(--pd-muted) 55%, #ffffff); } /* a cor do tema, mais clara (WebView antigo ignora e fica como antes) */
     html[data-wall="1"][data-light="0"] .rd-home .rd-clockcol,
     html[data-wall="1"][data-light="0"] .rd-home .rd-bar-home,
@@ -2873,6 +2874,7 @@
       if (pager) Array.from(pager.children).forEach((d, i) => { d.className = (i === cur) ? 'dot active' : 'dot'; });
       setTimeout(() => { try { fetchNowGame(); } catch (_) {} }, 60);
       setTimeout(() => { try { drawWeatherSky(); } catch (_) {} }, 0);
+      setTimeout(() => { if (_themeArgs && _themeHome !== (activeIds[cur] === 'home')) applyPhoneDeskTheme(_themeArgs[0], _themeArgs[1], false); }, 0);
     }
 
     function layoutPages() {
@@ -4185,6 +4187,68 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       const lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
       return lum > 0.62;
     }
+    let _themeArgs = null, _themeHome = true;
+    const WALL_MAX = 0.4; // brilho máximo da foto atrás de texto claro
+    // Brilho (0-1) do que aparece da foto na tela inicial, sem o escurecer: média e partes claras (90% da área fica abaixo).
+    // A cor do tema entra nas faixas que a foto inteira ("contain") ou o zoom menor deixam. Sem foto carregada: null.
+    function wallStats(d, bgHex) {
+      const src = window._wpThumb;
+      if (!src) return null;
+      try {
+        const W = 40, H = Math.max(8, Math.min(90, Math.round(W * window.innerHeight / Math.max(1, window.innerWidth))));
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const g = c.getContext('2d');
+        g.fillStyle = bgHex;
+        g.fillRect(0, 0, W, H);
+        const num = (v, def, lo, hi) => Math.max(lo, Math.min(hi, Number(v ?? def)));
+        const px = num(d.wallpaper?.posX, 50, 0, 100) / 100, py = num(d.wallpaper?.posY, 50, 0, 100) / 100;
+        const zoom = num(d.wallpaper?.zoom, 100, 50, 250) / 100;
+        const k = Math[d.wallpaper?.fit === 'contain' ? 'min' : 'max'](W / src.width, H / src.height);
+        const w = src.width * k, h = src.height * k;
+        // mesma conta do background-position + transform-origin de #pdWallpaper; o recorte da caixa vale com zoom menor
+        g.translate(W * px, H * py); g.scale(zoom, zoom); g.translate(-W * px, -H * py);
+        g.beginPath(); g.rect(0, 0, W, H); g.clip();
+        g.drawImage(src, (W - w) * px, (H - h) * py, w, h);
+        const p = g.getImageData(0, 0, W, H).data, v = [];
+        for (let i = 0; i < p.length; i += 4) v.push((0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]) / 255);
+        v.sort((a, b) => a - b);
+        return { avg: v.reduce((a, b) => a + b, 0) / v.length, hi: v[Math.floor(v.length * 0.9)] };
+      } catch (_) { return null; }
+    }
+    // puxa a cor para o branco (ou para o preto, em fundo claro) só o quanto falta para ler sobre a foto
+    function readableOn(hex, back, min) {
+      const rgb = hexToRgb(hex); if (!rgb) return hex;
+      const lin = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+      const lb = lin(back), to = lb > 0.18 ? 0 : 255;
+      let c = rgb;
+      for (let k = 0; k <= 1.001; k += 0.05) {
+        c = rgb.map((v) => Math.round(v + (to - v) * k));
+        const l = 0.2126 * lin(c[0] / 255) + 0.7152 * lin(c[1] / 255) + 0.0722 * lin(c[2] / 255);
+        if ((Math.max(l, lb) + 0.05) / (Math.min(l, lb) + 0.05) >= min) break;
+      }
+      return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+    }
+    // guarda a foto em miniatura para medir e aplica o tema de novo
+    function measureWall(url, revStr) {
+      const img = new Image();
+      const done = (thumb) => {
+        if (window._wpLoadedRev !== revStr) return;
+        window._wpThumb = thumb;
+        if (_themeArgs) applyPhoneDeskTheme(_themeArgs[0], _themeArgs[1], false);
+      };
+      img.onload = () => {
+        try {
+          const k = Math.min(1, 96 / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          done(c);
+        } catch (_) { done(null); }
+      };
+      img.onerror = () => done(null);
+      img.src = url;
+    }
     function applyPhoneDeskTheme(display, wallpaperRev, applyClockFromServer = true) {
       if (display && typeof display.language === 'string' && display.language !== nvPanelLang) {
         nvPanelLang = display.language;
@@ -4205,13 +4269,23 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         pal.accent = d.accent;
         if (mapped === 'standby-oled') pal.clock = d.accent;
       }
-      const light = isLightHex(pal.bgStart) && (!wallpaperRev || Number(d.wallpaper?.dim ?? 45) < 50);
+      _themeArgs = [display, wallpaperRev];
+      _themeHome = activeIds[cur] === 'home';
+      // a foto só aparece na tela inicial: nas outras o tema claro continua claro
+      const wall = wallpaperRev && _themeHome ? wallStats(d, pal.bgStart) : null;
+      const wallDim = Math.max(0, Math.min(0.9, Number(d.wallpaper?.dim ?? 45) / 100));
+      const light = isLightHex(pal.bgStart) && (!wallpaperRev || !_themeHome || (!!wall && wall.avg * (1 - wallDim) > 0.75));
       if (isLightHex(pal.bgStart) && !light) {
-        // Tema claro com papel de parede escurecido: o fundo fica escuro, então textos e cards passam para a versão clara/escura.
+        // Tema claro com uma foto que não é clara (ou escurecida): textos e cards passam para a versão clara/escura.
         const dark = (hex) => { const rgb = hexToRgb(hex); return !!rgb && (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255 < 0.35; };
         pal = { ...pal, text: '#f8fafc', muted: '#cbd5e1', cardBg: '#0f172a', cardOpacity: 42, cardBorder: '#ffffff' };
         if (dark(pal.clock)) pal.clock = '#f8fafc';
         if (dark(pal.accent)) pal.accent = '#38bdf8';
+      }
+      if (wallpaperRev && _themeHome) {
+        const back = light ? wall.avg * (1 - wallDim) : Math.min(WALL_MAX, (wall ? wall.hi : 0) * (1 - wallDim));
+        pal.clock = readableOn(pal.clock || '#86efac', back, 3.4);
+        pal.muted = readableOn(pal.muted || '#94a3b8', back, 4.5);
       }
       const r = document.documentElement;
       const bg = pal.bgStart === pal.bgEnd ? pal.bgStart : `linear-gradient(${Number(pal.bgAngle ?? 135)}deg, ${pal.bgStart} 0%, ${pal.bgEnd} 100%)`;
@@ -4278,6 +4352,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
                 window._wpLoadedRev = revStr;
                 if (window._wpBlobUrl) URL.revokeObjectURL(window._wpBlobUrl);
                 window._wpBlobUrl = URL.createObjectURL(blob);
+                measureWall(window._wpBlobUrl, revStr);
                 wp.style.backgroundImage = `url('${window._wpBlobUrl}')`;
               })
               .catch(() => { if (window._wpLoadingRev === revStr) window._wpLoadingRev = null; });
@@ -4297,10 +4372,13 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
           const totalScale = (zoomPct / 100) * (blurPx > 0 ? 1.06 : 1);
           wp.style.transform = totalScale !== 1 ? `scale(${totalScale.toFixed(3)})` : '';
           wd.style.display = 'block';
-          wd.style.opacity = String(Math.max(0, Math.min(0.9, Number(d.wallpaper?.dim ?? 45) / 100)));
+          // texto claro: o escurecer escolhido vale, mas nunca menos do que as partes claras da foto pedem
+          const need = !light && wall && wall.hi > 0 ? 1 - WALL_MAX / wall.hi : 0;
+          wd.style.opacity = String(Math.max(wallDim, need));
         } else {
           window._wpLoadedRev = null;
           window._wpWantedRev = null;
+          window._wpThumb = null;
           wp.style.display = 'none';
           wd.style.display = 'none';
         }
