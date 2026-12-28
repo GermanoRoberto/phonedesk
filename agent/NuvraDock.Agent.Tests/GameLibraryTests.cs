@@ -233,7 +233,7 @@ public class GameLibraryTests : IDisposable
     [Fact]
     public void AnEpicGameWithAManifestIsListedOnce()
     {
-        var url = "com.epicgames.launcher://apps/ns%3Aitem%3Aapp?action=uninstall";
+        var url = "\"C:\\Epic\\EpicGamesLauncher.exe\" \"com.epicgames.launcher://apps/ns:item:app?action=uninstall\"";
         var registered = Assert.Single(GameLibrary.FromUninstall([new("EpicGames-1", "Alan Wake 2", url, null, @"D:\Games\AW2")]));
         Assert.Equal("com.epicgames.launcher://apps/ns%3Aitem%3Aapp?action=launch&silent=true", registered.Launch!.Url);
         var (lib, _) = Library(Config("{\"deckScreen\":\"games\"}"), new GameLibrary.Entry("epic", "Dodo", "Alan Wake 2", null, null), registered);

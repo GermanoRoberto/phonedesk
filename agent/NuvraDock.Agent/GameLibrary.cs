@@ -508,8 +508,8 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
         var name = a.DisplayName!.Trim();
         if (!SafeToken(key) || GameFolder(a.InstallLocation) is not { } folder) return null;
         if (name.StartsWith("Epic ", StringComparison.OrdinalIgnoreCase) || name.StartsWith("Unreal Engine", StringComparison.OrdinalIgnoreCase)) return null;
-        var m = Regex.Match(a.UninstallString ?? "", @"com\.epicgames\.launcher://apps/((?:[A-Za-z0-9._-]|%3A)+)", RegexOptions.IgnoreCase);
-        var launch = m.Success ? new Launcher($"com.epicgames.launcher://apps/{m.Groups[1].Value}?action=launch&silent=true", null, [], null) : null;
+        var m = Regex.Match(a.UninstallString ?? "", @"com\.epicgames\.launcher://apps/((?:[A-Za-z0-9._-]|:|%3A)+)(?=[?""\s]|$)", RegexOptions.IgnoreCase);
+        var launch = m.Success ? new Launcher($"com.epicgames.launcher://apps/{m.Groups[1].Value.Replace(":", "%3A")}?action=launch&silent=true", null, [], null) : null;
         // an icon outside the game's folder is the launcher's own
         var icon = IconPath(a.DisplayIcon);
         if (icon is not null && !icon.Replace('/', '\\').StartsWith(folder, StringComparison.OrdinalIgnoreCase)) icon = null;
