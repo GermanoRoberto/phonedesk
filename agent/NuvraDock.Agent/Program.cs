@@ -1099,8 +1099,8 @@ app.MapPost("/api/phone-mic/setup", async (ConfigStore cfg, CancellationToken ct
 });
 app.MapPost("/api/phone/open", async (AdbReverse adb) => { await adb.OpenPanelAsync(); return Results.Ok(); });
 // Studio › Apps e jogos: which integrations are installed, running and connected (local port only).
-app.MapGet("/api/integrations", async (ConfigStore cfg, ObsMonitor obs, SteamLibrary steam) =>
-    Results.Json(await Integrations.SnapshotAsync(cfg.Get(), obs, steam)));
+app.MapGet("/api/integrations", async (ConfigStore cfg, ObsMonitor obs, SteamLibrary steam, SpotifyControl spotify) =>
+    Results.Json(await Integrations.SnapshotAsync(cfg.Get(), obs, steam, spotify.RedirectUri)));
 // Studio › Geral › Temperatura do processador: what is missing to read it (local port only).
 app.MapGet("/api/cpu-temp", async (SystemMonitor monitor, CancellationToken ct) => Results.Json(await monitor.CheckCpuTempAsync(ct)));
 // Pair a phone over Wi-Fi with the 6-digit Wireless debugging code (Studio, local port only: not in Lan.AllowedOverLan).
@@ -1198,6 +1198,8 @@ object State(IServiceProvider sp, long? ev)
 
 // Upcoming calendar events (Agenda widget); the feed URLs stay here.
 app.MapGet("/api/calendar", (CalendarMonitor cal) => Results.Json(cal.Snapshot()));
+// Studio › Calendários: opens the pasted address and says whether it is a calendar (local port only: not in Lan.AllowedOverLan).
+app.MapPost("/api/calendar-test", async (CalendarTestRequest body, CancellationToken ct) => Results.Json(await CalendarMonitor.TestAsync(body.Url, ct)));
 
 // Cached Open-Meteo weather forecast and city geocoding search.
 app.MapGet("/api/weather", async (bool? force, ConfigStore cfg, WeatherService weather, CancellationToken ct) =>

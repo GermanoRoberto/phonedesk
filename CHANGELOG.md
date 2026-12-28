@@ -8,6 +8,11 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ### Melhorias
 - **StandBy útil com o PC desligado:** o celular passa a buscar a previsão direto no Open-Meteo, com a cidade definida no Studio, e o rodapé do StandBy mostra o clima das próximas horas, o próximo compromisso e a última notícia recebida. Quando o PC volta, tudo volta a vir dele. Se o app for reaberto com o PC desligado, ele ainda espera o PC.
+- **Agenda explicada no Studio:** Studio › Geral › Calendários traz o passo a passo do Google Agenda e confere o endereço na hora: diz se funcionou e quantos compromissos achou, ou por que o link não serve (de incorporar, de compartilhar, público) e qual copiar.
+- **Spotify explicado no Studio:** Studio › Apps e jogos traz o passo a passo para criar o Client ID, com o Redirect URI pronto para copiar antes de conectar, avisa que o Spotify exige conta Premium e mostra quando a conexão deu certo.
+
+### Correções
+- **Studio › Apps e jogos** ficava incompleta, sem Spotify, Plex e Discord, quando a página era recarregada nessa tela.
 
 ---
 

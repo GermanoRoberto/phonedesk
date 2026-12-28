@@ -42,7 +42,7 @@ internal static class Integrations
         return u.IsLoopback ? (u.Port > 0 ? u.Port : 4455) : null;
     }
 
-    internal static async Task<object> SnapshotAsync(AgentConfig cfg, ObsMonitor obs, SteamLibrary steam)
+    internal static async Task<object> SnapshotAsync(AgentConfig cfg, ObsMonitor obs, SteamLibrary steam, string spotifyRedirect)
     {
         var o = obs.Snapshot();
         var obsPort = LocalPort(cfg.Obs.Url);
@@ -70,6 +70,7 @@ internal static class Integrations
             {
                 running = Running("Spotify", "spotify"),
                 configured = !string.IsNullOrWhiteSpace(cfg.Controls.SpotifyClientId) || !string.IsNullOrWhiteSpace(cfg.Controls.SpotifyToken),
+                redirectUri = spotifyRedirect,
             },
             discord = new
             {
