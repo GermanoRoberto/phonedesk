@@ -321,3 +321,5 @@ html.tiggo { transition: --accent .9s ease; }
 }
 @media (min-width: 1000px) and (max-width: 1199px) { .tstage { --k: .21; } }
 @media (max-width: 999px) { .tstage { --k: .15; } .tstage .mon { width: min(100%, calc(2571px * var(--k))); height: auto; border-width: 6px; border-radius: 10px; } }
+.tstory .feature .shot.think { display: block; max-width: 520px; transform: none; }
+@media (max-width: 999px) { .tstory .feature:has(.think) { display: flex; flex-direction: column; align-items: stretch; } .tstory .feature .shot.think { width: 100%; max-width: 100%; margin-top: 16px; } }
