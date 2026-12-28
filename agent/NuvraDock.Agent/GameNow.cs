@@ -16,7 +16,7 @@ public sealed record GameNowView(bool Playing, string? Source, string? Name, str
 /// "Playing now" for the phone's Game screen: the game running on this computer, from the Steam client
 /// (RunningAppID, see <see cref="SteamLibrary.Running"/>), the Epic Games launcher (its install manifests, matched against
 /// the programs running) or the Xbox app / PC Game Pass (programs running from an XboxGames folder, named by the game's
-/// MicrosoftGame.config). Games of the EA app, Ubisoft Connect, GOG, Riot and Battle.net are the ones
+/// MicrosoftGame.config). Games of newer Epic launchers, the EA app, Ubisoft Connect, GOG, Riot and Battle.net are the ones
 /// <see cref="GameLibrary"/> finds installed, matched by their folder. Nothing is sent to the internet and nothing needs a widget or a setting.
 /// <para>
 /// Results are kept for <see cref="CacheMs"/>, so several phones (and a phone asking every few seconds) share one look.
@@ -127,7 +127,7 @@ public sealed class GameNow(SteamLibrary steam, GameLibrary library, ILogger<Gam
     }
 
     /// <summary>
-    /// The installed game (EA app, Ubisoft, GOG, Riot, Battle.net) with a program running from its folder. Programs that also
+    /// The installed game (Epic without manifests, EA app, Ubisoft, GOG, Riot, Battle.net) with a program running from its folder. Programs that also
     /// run without the game (launchers, anti-cheat services, crash handlers) do not count. A program whose path Windows does
     /// not give (some anti-cheats protect it) is matched by the file name of the game's own program.
     /// </summary>

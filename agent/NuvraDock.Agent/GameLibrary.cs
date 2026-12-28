@@ -21,7 +21,7 @@ public sealed record GameLibraryView(bool Enabled, bool Found, IReadOnlyList<Lib
 
 /// <summary>
 /// Every game installed on this computer, for the panel's Games screen: Steam (its own files, see <see cref="SteamLibrary"/>),
-/// Epic (its install manifests), GOG, Ubisoft Connect, the EA app, Riot and Battle.net (what they register in Windows) and
+/// Epic (its install manifests, or what a newer launcher registers in Windows), GOG, Ubisoft Connect, the EA app, Riot and Battle.net (what they register in Windows) and
 /// the Xbox app / PC Game Pass (the XboxGames folders). Nothing needs an account.
 /// <para>
 /// Read only while the Games screen is chosen, at most every <see cref="ScanMs"/>. Covers: Steam's library cache, else (with
@@ -100,11 +100,12 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
     }
 
     /// <summary>
-    /// The installed games of the launchers <see cref="GameNow"/> does not read itself (all but Steam, Epic and Xbox).
+    /// The installed games of the launchers <see cref="GameNow"/> does not read itself: all but Steam, Xbox and Epic's
+    /// manifests (an Epic game found in the uninstall list has its <see cref="Entry.Folder"/>).
     /// Unlike <see cref="View"/> this does not need the Games screen to be chosen. Asked all the time,
     /// so the list may be up to <see cref="PlayingScanMs"/> old.
     /// </summary>
-    internal IEnumerable<Entry> InstalledElsewhere() => Others(maxAge: PlayingScanMs).Where(e => e.Source is not ("steam" or "epic" or "xbox"));
+    internal IEnumerable<Entry> InstalledElsewhere() => Others(maxAge: PlayingScanMs).Where(e => e.Source is not ("steam" or "xbox") && (e.Source != "epic" || e.Folder is not null));
 
     /// <summary>The store cover already kept on this computer for an installed game (nothing is looked up), or null.</summary>
     internal (string File, string Shape)? KeptCover(Entry e) =>
@@ -200,7 +201,12 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
             {
                 var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var e in ReadOthers())
-                    if (seen.Add(e.Source + ":" + e.Key) && !string.IsNullOrWhiteSpace(e.Name)) list.Add(e);
+                {
+                    if (string.IsNullOrWhiteSpace(e.Name) || !seen.Add(e.Source + ":" + e.Key)) continue;
+                    // the same Epic game may have a manifest and an uninstall entry, with different ids
+                    if (e.Source == "epic" && !seen.Add("epic name:" + Normalize(e.Name))) continue;
+                    list.Add(e);
+                }
             }
             catch (Exception ex) { log.LogDebug("games library: {Msg}", ex.Message); }
             lock (_gate)
@@ -452,12 +458,18 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
 #endif
     }
 
-    /// <summary>EA app, Riot and Battle.net games, from what they register under Uninstall.</summary>
+    /// <summary>Epic (launchers without the manifests folder), EA app, Riot and Battle.net games, from what they register under Uninstall.</summary>
     internal static IEnumerable<Entry> FromUninstall(IEnumerable<Installed> apps)
     {
         foreach (var a in apps)
         {
-            if (string.IsNullOrWhiteSpace(a.DisplayName) || string.IsNullOrWhiteSpace(a.UninstallString)) continue;
+            if (string.IsNullOrWhiteSpace(a.DisplayName)) continue;
+            if (a.KeyName.StartsWith("EpicGames-", StringComparison.OrdinalIgnoreCase))
+            {
+                if (ParseEpicInstalled(a) is { } epic) yield return epic;
+                continue;
+            }
+            if (string.IsNullOrWhiteSpace(a.UninstallString)) continue;
             var u = a.UninstallString!;
             if (u.Contains("RiotClientServices.exe", StringComparison.OrdinalIgnoreCase) && ParseRiot(u) is { } riot)
             {
@@ -484,6 +496,24 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
                     exe is null ? null : new Launcher(null, exe, [], Path.GetDirectoryName(exe)), exe, folder);
             }
         }
+    }
+
+    /// <summary>
+    /// A game the Epic launcher registered under Uninstall (key "EpicGames-&lt;id&gt;"): newer launchers keep no manifests in
+    /// ProgramData. It can be started only when the uninstall command names it as com.epicgames.launcher://apps/&lt;id&gt;.
+    /// </summary>
+    internal static Entry? ParseEpicInstalled(Installed a)
+    {
+        var key = a.KeyName["EpicGames-".Length..];
+        var name = a.DisplayName!.Trim();
+        if (!SafeToken(key) || GameFolder(a.InstallLocation) is not { } folder) return null;
+        if (name.StartsWith("Epic ", StringComparison.OrdinalIgnoreCase) || name.StartsWith("Unreal Engine", StringComparison.OrdinalIgnoreCase)) return null;
+        var m = Regex.Match(a.UninstallString ?? "", @"com\.epicgames\.launcher://apps/((?:[A-Za-z0-9._-]|%3A)+)", RegexOptions.IgnoreCase);
+        var launch = m.Success ? new Launcher($"com.epicgames.launcher://apps/{m.Groups[1].Value}?action=launch&silent=true", null, [], null) : null;
+        // an icon outside the game's folder is the launcher's own
+        var icon = IconPath(a.DisplayIcon);
+        if (icon is not null && !icon.Replace('/', '\\').StartsWith(folder, StringComparison.OrdinalIgnoreCase)) icon = null;
+        return new Entry("epic", key, name, launch, icon, folder);
     }
 
     /// <summary>

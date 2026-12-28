@@ -213,4 +213,30 @@ public class GameLibraryTests : IDisposable
         Assert.Equal(@"C:\Program Files (x86)\Overwatch\", found[3].Folder);
         Assert.Null(GameLibrary.GameFolder(@"D:\"));
     }
+
+    [Fact]
+    public void PlayingNowFindsAnEpicGameWithoutManifests()
+    {
+        const string folder = @"C:\Users\someone\Epic Games\TotalWarPHARAOHDYNASTIES";
+        var installed = GameLibrary.FromUninstall([
+            new("EpicGames-c90f02864e054feba10b315af7592fa3", "Total War: PHARAOH DYNASTIES", null, null, folder),
+            new("EpicGames-ue", "Unreal Engine 5.6", "x", null, @"C:\Epic Games\UE_5.6"),
+            new("EpicGames-nofolder", "Nowhere", "x", null, null),
+        ]).ToArray();
+        var game = Assert.Single(installed);
+        Assert.Null(game.Launch);
+        var v = Now(installed, folder + @"\Pharaoh.exe").View();
+        Assert.Equal((true, "epic", "Total War: PHARAOH DYNASTIES", "square"), (v.Playing, v.Source, v.Name, v.CoverShape));
+        Assert.False(Now(installed, folder + @"\Launcher.exe").View().Playing);
+    }
+
+    [Fact]
+    public void AnEpicGameWithAManifestIsListedOnce()
+    {
+        var url = "com.epicgames.launcher://apps/ns%3Aitem%3Aapp?action=uninstall";
+        var registered = Assert.Single(GameLibrary.FromUninstall([new("EpicGames-1", "Alan Wake 2", url, null, @"D:\Games\AW2")]));
+        Assert.Equal("com.epicgames.launcher://apps/ns%3Aitem%3Aapp?action=launch&silent=true", registered.Launch!.Url);
+        var (lib, _) = Library(Config("{\"deckScreen\":\"games\"}"), new GameLibrary.Entry("epic", "Dodo", "Alan Wake 2", null, null), registered);
+        Assert.Equal("epic:Dodo", Assert.Single(lib.View().Games).Id);
+    }
 }
