@@ -22,7 +22,7 @@
 - **Agenda e notícias:** compromissos do seu calendário (`.ics`) em linha do tempo e manchetes dos seus feeds RSS.
 - **StandBy:** com o PC desligado ou à noite, vira um relógio escuro e discreto, próprio para tela OLED.
 - **Studio:** a central de ajustes no navegador do computador (`http://127.0.0.1:8765/`), no idioma do seu sistema (21 idiomas), com prévia do celular ao vivo.
-- **28 temas** com identidade própria, opção de cores vibrantes, efeito vidro líquido e modo leve para celulares mais fracos.
+- **19 temas** com identidade própria, opção de cores vibrantes, efeito vidro líquido e modo leve para celulares mais fracos.
 - **Atualiza sozinho:** o agente do PC baixa as versões novas e instala o app no celular pelo cabo ou pelo Wi-Fi.
 
 ---

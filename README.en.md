@@ -24,7 +24,7 @@
 - **Calendar and news:** events from your calendar (`.ics`) on a timeline and headlines from your RSS feeds.
 - **StandBy:** with the PC off or at night it turns into a dark, quiet clock, made for OLED screens.
 - **Studio:** the settings hub in your computer's browser (`http://127.0.0.1:8765/`), with a live phone preview.
-- **28 themes** with their own identity, a vibrant colors option, a liquid glass effect and a lite mode for slower phones.
+- **19 themes** with their own identity, a vibrant colors option, a liquid glass effect and a lite mode for slower phones.
 - **Updates itself:** the PC agent downloads new versions and installs the phone app over USB or Wi-Fi.
 
 ---

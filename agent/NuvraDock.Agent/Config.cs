@@ -281,7 +281,7 @@ public sealed class DisplayConfig
     public string Theme { get; set; } = "standby-oled";
     /// <summary>Accent colour (background glow, page dots), e.g. "#86efac".</summary>
     public string Accent { get; set; } = "#2dd4bf";
-    /// <summary>Colourful version of the themes that ship calm by default (Sunset, Ocean, Solar, Cyber Violet, Gaming HUD, Vidro Líquido, Malha Aurora).</summary>
+    /// <summary>Colourful version of the themes that ship calm by default (Sunset, Vidro Líquido).</summary>
     public bool Vibrant { get; set; }
     /// <summary>Liquid glass cards (translucent, blurred, light edge) on top of any theme's colours.</summary>
     public bool LiquidGlass { get; set; }
@@ -1057,6 +1057,7 @@ public sealed partial class ConfigStore(string path)
         c.Controls.PlexToken = new string((c.Controls.PlexToken ?? "").Where(ch => !char.IsControl(ch)).ToArray()).Trim() is { Length: > 0 } plexToken
             ? Cap(plexToken, 256) : null;
         c.Display ??= new();
+        RetiredThemes.Migrate(c.Display);
         c.Display.Appearance?.Normalize();
         c.Display.Hour12 = Hour12JsonConverter.Normalize(c.Display.Hour12);
         c.Display.PageBar = c.Display.PageBar is "dots" or "auto" or "bar" or "hidden" ? c.Display.PageBar : "dots";
