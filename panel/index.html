@@ -961,6 +961,37 @@
       font-weight: 600;
       color: rgba(255, 255, 255, 0.52);
     }
+    /* PC desligado: previsão, próximo compromisso e última notícia no rodapé do StandBy */
+    #sbInfo {
+      position: absolute;
+      left: clamp(16px, 3.5vw, 32px);
+      right: clamp(16px, 3.5vw, 32px);
+      bottom: clamp(10px, 3vh, 24px);
+      display: none;
+      gap: clamp(16px, 3vw, 32px);
+    }
+    #sbInfo.on { display: flex; }
+    #sbInfo > div { flex: 1 1 0; min-width: 0; }
+    #sbInfo small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.55);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #sbInfo b {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      margin-top: 2px;
+      font-size: clamp(13px, 1.9vw, 16px);
+      font-weight: 600;
+      line-height: 1.25;
+      color: rgba(255, 255, 255, 0.88);
+    }
 
     /* Tela Pomodoro & Foco (100% guiada pelas variáveis do tema) */
     .pomo-page {
@@ -2296,6 +2327,7 @@
       <span id="sbH">--</span><span class="sb-colon">:</span><span id="sbM">--</span>
     </div>
     <div id="sbDate"></div>
+    <div id="sbInfo"></div>
   </div>
 
   <div id="rdThemeFx"></div>
@@ -3358,15 +3390,105 @@
       }).join('');
       _wxSky = { code, isDay };
       drawWeatherSky();
+      renderStandbyInfo();
     }
     // atualiza o "atualizado há X min" sem buscar de novo
     setInterval(() => { if (_wxLast) { const s = document.getElementById('wxSub'); if (s) s.textContent = [_wxLast.city, wxAgo(_wxLast.updated)].filter(Boolean).join(' · '); } }, 60000);
 
-    async function fetchWeather() {
+    // PC desligado: o celular busca a previsão direto no Open-Meteo, com a cidade que o PC já usava.
+    let _wxPlace = null;      // { city, lat, lon, unit, model, everyMs }, só na memória
+    let _wxPlaceAt = 0;
+    let _wxDirectAt = 0;      // última previsão buscada sem o PC; 0 = a da tela veio do PC
+    async function learnWeatherPlace(city) {
+      if (IS_PREVIEW || (_wxPlace && _wxPlace.city === city && Date.now() - _wxPlaceAt < 1800000)) return;
       try {
-        const res = await fetch('/api/phonedesk/weather');
+        const r = await fetch('/api/weather');
+        if (!r.ok) return;
+        const d = await r.json();
+        if (!Number.isFinite(d.lat) || !Number.isFinite(d.lon)) return;
+        _wxPlace = { city: d.city || city, lat: d.lat, lon: d.lon, unit: d.unit, model: d.model || '', everyMs: Math.max(5, Number(d.intervalMin) || 15) * 60000 };
+        _wxPlaceAt = Date.now();
+      } catch (_) {}
+    }
+    // Mesma regra do agente (WeatherService.CurrentConditionCode) quando não há MET.NO: a nuvem medida vale mais que o "chuvisco" sem chuva.
+    function wxCurrentCode(c) {
+      const code = Number(c.weather_code || 0);
+      const wet = Math.max(Number(c.precipitation || 0), Number(c.rain || 0)) >= 0.1;
+      const isWet = (code >= 51 && code <= 67) || (code >= 71 && code <= 77) || (code >= 80 && code <= 86) || code >= 95;
+      if (wet) return isWet ? code : 61;
+      if (code === 45 || code === 48) return 45;
+      const cloud = typeof c.cloud_cover === 'number' ? c.cloud_cover : 50;
+      return cloud < 20 ? 0 : cloud < 45 ? 1 : cloud < 75 ? 2 : 3;
+    }
+    // Resposta do Open-Meteo no formato de /api/phonedesk/weather
+    function wxFromOpenMeteo(d, city) {
+      const c = d.current;
+      const rnd = (v) => (typeof v === 'number' ? Math.round(v) : null);
+      const at = (o, k, i) => (o && Array.isArray(o[k]) && typeof o[k][i] === 'number' ? o[k][i] : null);
+      const hourly = d.hourly || {}, daily = d.daily || {};
+      const nowKey = new Date(Date.now() + Number(d.utc_offset_seconds || 0) * 1000).toISOString().slice(0, 13);
+      const hours = [];
+      (hourly.time || []).forEach((t, i) => {
+        if (hours.length >= 10 || t.slice(0, 13) < nowKey) return;
+        hours.push({ h: Number(t.slice(11, 13)), temp: rnd(at(hourly, 'temperature_2m', i)), code: at(hourly, 'weather_code', i) || 0, pop: rnd(at(hourly, 'precipitation_probability', i)), isDay: at(hourly, 'is_day', i) !== 0 });
+      });
+      const days = (daily.time || []).slice(0, 7).map((date, i) => ({
+        date, code: at(daily, 'weather_code', i) || 0, min: rnd(at(daily, 'temperature_2m_min', i)), max: rnd(at(daily, 'temperature_2m_max', i)), pop: rnd(at(daily, 'precipitation_probability_max', i))
+      }));
+      return {
+        city, temp: rnd(c.temperature_2m), feelsLike: rnd(c.apparent_temperature), code: wxCurrentCode(c), isDay: c.is_day !== 0,
+        minTemp: days.length ? days[0].min : null, maxTemp: days.length ? days[0].max : null,
+        humidity: rnd(c.relative_humidity_2m), wind: rnd(c.wind_speed_10m), windGusts: rnd(c.wind_gusts_10m),
+        uv: at(daily, 'uv_index_max', 0), hours, days, alert: null, updated: Date.now()
+      };
+    }
+    // true = a previsão da tela está em dia sem o PC
+    async function fetchWeatherDirect() {
+      const p = _wxPlace;
+      if (IS_PREVIEW || !p) return false;
+      if (_wxDirectAt && Date.now() - _wxDirectAt < p.everyMs) return true;
+      const base = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat.toFixed(4)}&longitude=${p.lon.toFixed(4)}`
+        + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,is_day'
+        + '&hourly=temperature_2m,weather_code,precipitation_probability,is_day'
+        + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=7'
+        + (p.unit === 'fahrenheit' ? '&temperature_unit=fahrenheit' : '');
+      for (const url of p.model ? [`${base}&models=${encodeURIComponent(p.model)}`, base] : [base]) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        try {
+          const r = await fetch(url, { signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
+          if (!r.ok) continue;
+          const d = await r.json();
+          if (!d.current || typeof d.current.temperature_2m !== 'number') continue;
+          showWeather(wxFromOpenMeteo(d, p.city));
+          _wxDirectAt = Date.now();
+          return true;
+        } catch (_) {
+        } finally { clearTimeout(timer); }
+      }
+      return false;
+    }
+
+    async function fetchWeather() {
+      let w = null;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 30000); // PC desligado no Wi-Fi: a conexão pode ficar pendurada
+      try {
+        const res = await fetch('/api/phonedesk/weather', { signal: ctrl.signal });
         if (!res.ok) { showWeatherUnavailable('error'); scheduleWeatherRetry(); return; }
-        const w = await res.json();
+        w = await res.json();
+      } catch (_) {
+        if (await fetchWeatherDirect()) return;
+        showWeatherUnavailable('error');
+        scheduleWeatherRetry();
+        return;
+      } finally { clearTimeout(timer); }
+      _wxDirectAt = 0;
+      showWeather(w);
+      if (w.temp !== null && w.temp !== undefined) learnWeatherPlace(w.city);
+    }
+    function showWeather(w) {
+      try {
         if (w.temp !== null && w.temp !== undefined) {
           if (_weatherRetryTimer) { clearTimeout(_weatherRetryTimer); _weatherRetryTimer = null; }
           _weatherFailures = 0;
@@ -3426,7 +3548,7 @@
         scheduleWeatherRetry();
       }
     }
-    fetchWeather();
+    setTimeout(fetchWeather, 0); // depois do resto do script: usa IS_PREVIEW e o StandBy, declarados abaixo
     setInterval(fetchWeather, 300000);
 
     // Tela 2: Stream Deck dinâmico a partir de /api/config
@@ -4286,6 +4408,8 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       if (clock) clock.style.opacity = visualOpacity.toFixed(3);
       if (weather) weather.style.opacity = Math.max(0.3, visualOpacity * 0.92).toFixed(3);
       if (dateEl) dateEl.style.opacity = Math.max(0.35, visualOpacity * 0.85).toFixed(3);
+      const info = document.getElementById('sbInfo');
+      if (info) info.style.opacity = Math.max(0.35, visualOpacity * 0.85).toFixed(3);
     }
     function applyStandbyBrightness(v) {
       applyStandbyVisualDim(v);
@@ -4335,9 +4459,41 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       if (d && d.nightWhenUnreachable === false) return Infinity;
       return Math.max(1, Number(d?.unreachableNightDelayMin || 1)) * 60;
     }
+    // Rodapé do StandBy com o PC desligado. Agenda e notícias são as últimas que o PC mandou; a idade aparece junto.
+    function renderStandbyInfo() {
+      const box = document.getElementById('sbInfo');
+      if (!box) return;
+      box.textContent = '';
+      const show = standbyActive && standbyReason === 'offline';
+      const add = (k, v) => {
+        const d = document.createElement('div'), s = document.createElement('small'), b = document.createElement('b');
+        s.textContent = k; b.textContent = v;
+        d.appendChild(s); d.appendChild(b); box.appendChild(d);
+      };
+      if (show) {
+        const now = Date.now();
+        const w = _wxLast;
+        const age = w && w.updated ? now - w.updated : 0;
+        if (w && age < 7200000) add(w.city || T('Clima'), wxSummary(w, Array.isArray(w.hours) ? w.hours : []));
+        else if (w) add(w.city || T('Clima'), wxAgo(w.updated));
+        const next = upcomingEvents()[0];
+        if (next) {
+          const ongoing = !next.allDay && next.start <= now;
+          add(`${T('Próximo')} · ${ongoing ? T('agora') : getEventRelative(next.start, next.allDay).label}`, next.title);
+        }
+        const n = _lastFeeds && _lastFeeds[0];
+        if (n) add([n.source || n.category || T('Notícias'), fmtRel(n.published)].filter(Boolean).join(' · '), n.title);
+      }
+      box.classList.toggle('on', show && box.childElementCount > 0);
+    }
+    setInterval(() => {
+      if (!standbyActive || standbyReason !== 'offline') return;
+      renderStandbyInfo();
+    }, 30000);
     function showStandby(on, reason) {
       const ov = document.getElementById('pureStandby');
       if (on) {
+        const changed = !standbyActive || standbyReason !== (reason || standbyReason);
         standbyReason = reason || standbyReason;
         if (!standbyActive) {
           standbyActive = true;
@@ -4348,6 +4504,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
           }
           updateClock();
         }
+        if (changed) renderStandbyInfo();
         if (!boostTimer) applyStandbyBrightness(standbyBrightness());
       } else if (standbyActive) {
         standbyActive = false;
@@ -5184,6 +5341,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         // PC online: sai do StandBy Puro (a menos que esteja no horário noturno)
         offlineSeconds = 0;
         evaluateStandby();
+        if (_wxDirectAt) { _wxDirectAt = 0; fetchWeather(); } // PC voltou: a previsão volta a vir dele
       } catch (_) {
         markStateFailure();
       } finally {
@@ -5373,14 +5531,26 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       };
     }
 
+    let _lastEvents = null;
+    function upcomingEvents() {
+      const now = Date.now();
+      return (_lastEvents || []).filter((e) => (e.end || e.start) >= now).sort((a, b) => a.start - b.start);
+    }
     async function fetchCalendar() {
       if (document.hidden) return; // tela apagada: busca de novo quando acender
       try {
         const r = await fetch('/api/calendar');
         if (!r.ok) return;
-        const d = await r.json();
+        _lastEvents = (await r.json()).events || [];
+      } catch (_) {
+        if (!_lastEvents) return; // PC desligado: segue com a última agenda, para "Hoje" e "Próximo" não ficarem parados
+      }
+      renderCalendar();
+    }
+    function renderCalendar() {
+      try {
         const now = Date.now();
-        const events = (d.events || []).filter((e) => (e.end || e.start) >= now).sort((a, b) => a.start - b.start);
+        const events = upcomingEvents();
 
         // Início: linha antiga (oculta) e cartão "Próximo"
         const statusEl = document.getElementById('standbyStatusText');
@@ -5479,13 +5649,14 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       return `${Math.floor(h / 24)}d`;
     }
 
+    let _lastFeeds = null;
     async function fetchFeeds() {
       if (document.hidden) return; // tela apagada: busca de novo quando acender
       try {
         const r = await fetch('/api/feeds');
         if (!r.ok) return;
         const d = await r.json();
-        const items = d.items || [];
+        const items = _lastFeeds = d.items || [];
         document.getElementById('feedsCount').textContent = T(items.length === 1 ? '{n} notícia' : '{n} notícias', { n: items.length });
         const list = document.getElementById('feedsList');
         list.textContent = '';
