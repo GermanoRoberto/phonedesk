@@ -14,7 +14,7 @@
   <meta property="og:image" content="/assets/img/tiggo-inicio.webp">
   <meta property="og:locale" content="pt_BR">
   <link rel="stylesheet" href="/assets/style.css?v=50dbd9f6">
-  <link rel="stylesheet" href="/assets/motion.css?v=ff264649">
+  <link rel="stylesheet" href="/assets/motion.css?v=088268cc">
   <script src="/assets/transition.js?v=5aa0224e"></script>
   <script src="/assets/site.js?v=f4c5f15c" defer></script>
   <script src="/assets/motion.js?v=a3b26553" defer></script>
@@ -56,7 +56,7 @@
       <div class="press"></div></div>
       <div class="sc" data-s="hi" style="--w:640px;--h:148px;--ox:320px;background-image:url(/assets/img/tiggo-saudacao.webp)"></div></div></div><svg class="mouse" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1-4 7z" fill="#fff" stroke="#111" stroke-width="1.4"/></svg></div>
 <div class="wrap"><div class="txt">
-    <span class="eyebrow"><span class="dot"></span>Novo · versão 1.2.2 · agora no Mac</span>
+    <span class="eyebrow"><span class="dot"></span>Novo · versão 1.2.3 · Windows e Mac</span>
     <h1>Tiggo Notch: um gatinho no topo do seu PC</h1>
     <p class="lead">Parado, é só um relógio discreto. Pare o mouse em cima e ele abre com a sua música, o clima, a agenda, os avisos e os pedidos dos seus agentes de IA. Grátis, de código aberto e sem conta.</p>
     <div class="cta">
@@ -126,6 +126,7 @@
     <div class="story tstory">
       <div class="stage tstage" aria-hidden="true">
       <div class="mon">
+      <i class="win code"></i><i class="win web"></i><i class="bar"><b></b><b></b><b></b><b></b><b></b><b></b></i>
       <div class="notch"><div class="in">
       <div class="sc" data-s="t-cmd" style="--w:1080px;--h:388px;--ox:100px;background-image:url(/assets/img/tiggo-inicio-cmd.webp)"><i class="type" style="--x:216px;--y:22px;--pw:170px;--ph:46px;--d:0s;background-color:#141316"></i><i class="late" style="--x:716px;--y:22px;--pw:116px;--ph:46px;--d:1.5s;background-color:#141316"></i></div>
       <div class="sc" data-s="pill" style="--w:464px;--h:72px;--ox:408px;background-image:url(/assets/img/tiggo-pilula-musica.webp)">
@@ -237,15 +238,16 @@
         <span class="tag">IA opcional</span>
         <h3>Converse com a IA no notch</h3>
         <p>A tela Conversa é um chat de verdade, direto no notch. Pergunte, peça mais detalhes e continue de onde parou: a conversa fica lá mesmo depois de recolher o Tiggo. Se der erro, ele diz qual foi e deixa tentar de novo.</p>
-        <ul><li>Também dá para perguntar pela caixa de comandos</li><li>Copie a resposta com um clique</li><li>"Nova conversa" começa do zero</li></ul>
+        <ul><li>Enquanto a IA pensa, o gatinho pensa junto: vira detetive, lê um livro, digita no notebook, tem uma ideia ou brinca com um novelo</li><li>Também dá para perguntar pela caixa de comandos</li><li>Copie a resposta com um clique</li><li>"Nova conversa" começa do zero</li></ul>
       </div>
       <div class="shot"><img src="/assets/img/tiggo-chat.webp" alt="Tela Conversa com perguntas e respostas da IA" width="1280" height="798" loading="lazy"></div>
+      <div class="shot think" style="border:0;box-shadow:none;background:#000"><img src="/assets/img/tiggo-gato-pensando.webp" alt="As cinco cenas do gatinho pensando enquanto a IA responde: detetive com lupa, lendo um livro, digitando no notebook, com uma ideia e brincando com um novelo" width="900" height="252" loading="lazy"></div>
     </article></div><article class="feature reveal wide">
       <div>
         <span class="tag">IA de graça</span>
         <h3>Use a sua chave, até de graça</h3>
         <p>Escolha o Groq, o Gemini, o Claude ou a OpenAI e cole a sua chave. Os Ajustes mostram quais serviços têm plano grátis e têm um botão para criar a chave. Ela fica criptografada no seu computador. Com a chave salva, o que você escrever na caixa e não for um comando do Tiggo é enviado como pergunta ao serviço escolhido.</p>
-        <ul><li>Groq e Gemini têm plano grátis, com limite de uso</li><li>Claude e OpenAI são pagos por uso. A assinatura do Claude ou do ChatGPT não serve como chave</li><li>Sem chave, todo o resto funciona igual</li></ul>
+        <ul><li>Groq e Gemini têm plano grátis, com limite de uso. Se o Gemini demorar ou estiver sobrecarregado, o Tiggo pergunta também a um modelo mais rápido e mostra a primeira resposta</li><li>Claude e OpenAI são pagos por uso. A assinatura do Claude ou do ChatGPT não serve como chave</li><li>Sem chave, todo o resto funciona igual</li></ul>
         <div class="ai-free">
           <strong>Quer usar de graça? Use o Groq ou o Gemini, do Google.</strong>
           <ol>
@@ -328,8 +330,16 @@
     <h2>O que mudou <strong>em cada versão.</strong></h2>
   </div>
   <div class="wrap reveal" style="max-width:900px">
+    <article class="rel" id="v1.2.3">
+      <header class="rel-head"><h2>Versão 1.2.3</h2><span class="rel-badge">Versão atual</span></header>
+      <div class="rel-cols">
+        <div><h3>Novo</h3><ul class="checks"><li>O gatinho pensa junto: enquanto a IA responde, ele vira detetive com lupa, lê um livro, digita no notebook, tem uma ideia ou brinca com um novelo. A cena é sorteada e muda se a resposta demorar</li></ul></div>
+        <div><h3>Melhorado</h3><ul class="checks rel-fix"><li>Gemini mais rápido: quando o Gemini Flash passa de 6 segundos ou está sobrecarregado, o Tiggo pergunta também ao Flash Lite e mostra a primeira resposta que chegar</li></ul></div>
+      </div>
+      <p style="margin:18px 0 0;color:var(--muted)">A versão 1.2.3 é para Windows 10 e 11 e para Mac. Quem já usa recebe sozinho.</p>
+    </article>
     <article class="rel" id="v1.2.2">
-      <header class="rel-head"><h2>Versão 1.2.2</h2><span class="rel-badge">Versão atual</span></header>
+      <header class="rel-head"><h2>Versão 1.2.2</h2></header>
       <div class="rel-cols">
         <div><h3>Novo</h3><ul class="checks"><li>Versão para Mac, com Intel e Apple Silicon</li><li>O Tiggo não aparece mais sozinho: depois de encolher, só volta com um aviso ou quando você passa o mouse no topo</li><li>Tela Conversa: um chat com a IA no notch, que continua depois de recolher</li><li>Groq na IA, e os Ajustes mostram quais serviços têm plano grátis e onde criar a chave</li><li>O gato pergunta o seu nome na primeira abertura</li><li>Clicar no aviso abre o app de onde ele veio. No Mac, o primeiro clique já vale</li></ul></div>
         <div><h3>Melhorado</h3><ul class="checks rel-fix"><li>Capas em preto e branco deixam o destaque prata, em vez de laranja</li><li>Se a IA der erro, o Tiggo diz qual foi e deixa tentar de novo</li></ul><h3 style="margin-top:18px">Corrigido</h3><ul class="checks rel-fix"><li>No Mac, o Tiggo não perde mais os avisos que chegam depois de você dispensar um</li></ul></div>
