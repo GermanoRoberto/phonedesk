@@ -2817,6 +2817,7 @@
     let TOTAL_PAGES = activeIds.length;
     let cur = 0;
     let standbyActive = false;
+    let gmFrom = null;           // tela de onde o painel saiu sozinho quando o jogo abriu (ver autoGameScreen)
     function loadSavedStandbyCfg() {
       try {
         const raw = localStorage.getItem('nuvra_standby_cfg');
@@ -2879,6 +2880,7 @@
 
     function go(idx) {
       if (standbyActive) return;
+      gmFrom = null;             // a pessoa escolheu a tela: não voltamos sozinhos
       cur = Math.max(0, Math.min(TOTAL_PAGES - 1, idx));
       haptic();
       window.scrollTo(0, 0);
@@ -4792,8 +4794,8 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     }
     applyTeleMode(teleMode);
 
-    // Modo Jogo automático (display.gameModeAuto, ligado por padrão): com um jogo aberto no PC, Trabalho vira Jogo,
-    // e volta quando o jogo fecha. A troca automática não muda a escolha salva (pd_tele_mode).
+    // Modo Jogo automático (display.gameModeAuto, ligado por padrão): quando um jogo abre no PC, o painel vai para a
+    // Desempenho (uma vez por jogo aberto) e Trabalho vira Jogo; volta quando o jogo fecha. A troca automática não muda a escolha salva (pd_tele_mode).
     const GM_CLOSE_MS = 15000;   // sem jogo por esse tempo = fechou (um jogo que reinicia não faz a tela piscar)
     let gmAuto = false;          // o modo Jogo na tela foi ligado por nós, não pelo toque
     let gmGame = null, gmSeenAt = 0;   // último jogo visto aberto: { key, since }
@@ -4803,6 +4805,32 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       gmSkip = g;
       try { if (g) localStorage.setItem('pd_tele_skip', JSON.stringify(g)); else localStorage.removeItem('pd_tele_skip'); } catch (_) {}
     }
+    let gmJumped = null;         // jogo que já levou o painel para a Desempenho; guardado para recarregar não repetir
+    try { gmJumped = JSON.parse(localStorage.getItem('pd_game_jump') || 'null'); } catch (_) {}
+    function setGmJumped(g) {
+      gmJumped = g;
+      try { if (g) localStorage.setItem('pd_game_jump', JSON.stringify(g)); else localStorage.removeItem('pd_game_jump'); } catch (_) {}
+    }
+    function gameAutoOn() {
+      const d = currentCfg && currentCfg.display;
+      return !(d && d.gameModeAuto === false);
+    }
+    function autoGo(id) {
+      const i = activeIds.indexOf(id);
+      if (i < 0 || i === cur) return false;
+      cur = i;
+      applyPos();
+      return true;
+    }
+    // Uma vez por jogo aberto: se a pessoa sair da Desempenho durante a partida, o painel fica onde ela deixou.
+    function autoGameScreen(g, restarted) {
+      if (IS_PREVIEW || standbyActive || !gameAutoOn()) return;
+      const same = gmJumped && gmJumped.key === g.key && (gmJumped.since === g.since || restarted);
+      if (!same || gmJumped.since !== g.since) setGmJumped({ key: g.key, since: g.since });
+      if (same) return;
+      const from = activeIds[cur];
+      if (autoGo('hardware')) gmFrom = from;
+    }
     function pickTeleMode(mode) {
       gmAuto = false;
       applyTeleMode(mode);
@@ -4810,8 +4838,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
       setGmSkip(teleMode === 'workstation' ? gmGame : null);
     }
     function autoGameMode(g) {
-      const d = currentCfg && currentCfg.display;
-      const enabled = !(d && d.gameModeAuto === false);
+      const enabled = gameAutoOn();
       const now = Date.now();
       if (g && g.playing) {
         // o mesmo jogo reaberto em seguida ganha outro "since", mas ainda é a mesma partida
@@ -4819,20 +4846,25 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         if (gmSkip && gmSkip.key === g.key && gmSkip.since !== g.since && restarted) setGmSkip({ key: g.key, since: g.since });
         gmGame = { key: g.key, since: g.since };
         gmSeenAt = now;
+        autoGameScreen(g, restarted);
         const skipped = gmSkip && gmSkip.key === g.key && gmSkip.since === g.since;
         if (enabled && !skipped && teleMode === 'workstation') { gmAuto = true; applyTeleMode('gamer'); }
       } else if (now - gmSeenAt >= GM_CLOSE_MS) {
         gmGame = null;
         if (gmSkip) setGmSkip(null);
+        if (gmJumped) setGmJumped(null);
+        if (gmFrom && enabled && !standbyActive) autoGo(gmFrom);
+        gmFrom = null;
         if (gmAuto) { gmAuto = false; applyTeleMode('workstation'); }
       }
       if (gmAuto && !enabled) { gmAuto = false; applyTeleMode('workstation'); }
     }
 
     // Jogando agora (tela Jogo): o agente diz qual jogo está rodando no PC, de qualquer uma das lojas abaixo.
-    // Só pergunta com a tela Desempenho à vista e com o celular aceso.
+    // Só pergunta com o celular aceso: a cada 5 s com a Desempenho à vista; nas outras telas a cada 10 s, e só com o
+    // modo Jogo automático ligado.
     const NG_SOURCES = { steam: 'Steam', epic: 'Epic Games', gog: 'GOG', ubisoft: 'Ubisoft', ea: 'EA', riot: 'Riot', battlenet: 'Battle.net', xbox: 'Xbox' };
-    let ngKey = null, ngSince = 0, ngBusy = false;
+    let ngKey = null, ngSince = 0, ngBusy = false, ngAskedAt = 0;
     function ngElapsed() {
       const el = document.getElementById('ngTime');
       if (!el || !ngSince) return;
@@ -4878,7 +4910,9 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     }
     async function fetchNowGame() {
       if (ngBusy || (document.hidden && !IS_PREVIEW)) return;
-      if (activeIds[cur] !== 'hardware') return;
+      if (activeIds[cur] !== 'hardware'
+        && (IS_PREVIEW || standbyActive || !gameAutoOn() || !activeIds.includes('hardware') || Date.now() - ngAskedAt < 9000)) return;
+      ngAskedAt = Date.now();
       ngBusy = true;
       try {
         const r = await fetch('/api/games/now');

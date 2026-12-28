@@ -35,7 +35,7 @@ public sealed record GameLibraryView(bool Enabled, bool Found, IReadOnlyList<Lib
 /// </summary>
 public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<GameLibrary> log)
 {
-    internal const int ScanMs = 30_000;
+    internal const int ScanMs = 30_000, PlayingScanMs = 300_000;
     internal const long MaxCoverBytes = 4 << 20, MaxConfigBytes = 1 << 20;
     private static readonly TimeSpan RetryMissingCover = TimeSpan.FromDays(7);
 
@@ -101,9 +101,10 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
 
     /// <summary>
     /// The installed games of the launchers <see cref="GameNow"/> does not read itself (all but Steam, Epic and Xbox).
-    /// Unlike <see cref="View"/> this does not need the Games screen to be chosen.
+    /// Unlike <see cref="View"/> this does not need the Games screen to be chosen. Asked all the time,
+    /// so the list may be up to <see cref="PlayingScanMs"/> old.
     /// </summary>
-    internal IEnumerable<Entry> InstalledElsewhere() => Others().Where(e => e.Source is not ("steam" or "epic" or "xbox"));
+    internal IEnumerable<Entry> InstalledElsewhere() => Others(maxAge: PlayingScanMs).Where(e => e.Source is not ("steam" or "epic" or "xbox"));
 
     /// <summary>The store cover already kept on this computer for an installed game (nothing is looked up), or null.</summary>
     internal (string File, string Shape)? KeptCover(Entry e) =>
@@ -185,11 +186,11 @@ public sealed class GameLibrary(ConfigStore config, SteamLibrary steam, ILogger<
         return at <= 0 ? ("", "") : (id[..at], id[(at + 1)..]);
     }
 
-    private List<Entry> Others(bool force = false)
+    private List<Entry> Others(bool force = false, int maxAge = ScanMs)
     {
         lock (_gate)
         {
-            if (!force && Clock() - _othersAt < ScanMs) return _others;
+            if (!force && Clock() - _othersAt < maxAge) return _others;
         }
         if (!_scan.Wait(force ? 10_000 : 0)) { lock (_gate) return _others; }
         try
