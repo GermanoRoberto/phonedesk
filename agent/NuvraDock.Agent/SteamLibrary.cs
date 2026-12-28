@@ -107,7 +107,12 @@ public sealed class VdfNode
 /// <param name="State">ready, update (waiting for an update), updating (downloading or installing) or paused.</param>
 /// <param name="Progress">0–1 while an update or download is known to be under way, else null.</param>
 /// <param name="LastPlayed">Unix seconds; 0 = never.</param>
-public sealed record SteamGame(string Id, string Name, long LastPlayed, double SizeGb, string State, double? Progress, bool Cover);
+public sealed record SteamGame(string Id, string Name, long LastPlayed, double SizeGb, string State, double? Progress, bool Cover)
+{
+    /// <summary>The game's folder name under steamapps/common, for this computer only (<see cref="GameNow"/>).</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? InstallDir { get; init; }
+}
 
 /// <summary>An installed game in the settings page's favorites picker.</summary>
 public sealed record SteamPick(string Id, string Name);
@@ -225,7 +230,7 @@ public sealed class SteamLibrary(ConfigStore config, ILogger<SteamLibrary> log)
     /// the installed list (cached, read again at most every <see cref="MinScanMs"/>). Null when Steam is not here or no
     /// game runs.
     /// </summary>
-    public (string Id, string Name, string? Cover)? Running()
+    public (string Id, string Name, string? Cover, string? InstallDir)? Running()
     {
         var root = Root();
         if (root is null) return null;
@@ -234,7 +239,7 @@ public sealed class SteamLibrary(ConfigStore config, ILogger<SteamLibrary> log)
         var id = running.ToString(CultureInfo.InvariantCulture);
         if (Tools.Contains(id)) return null;
         var game = Games().FirstOrDefault(g => g.Id == id);
-        return (id, game?.Name ?? "", FindCover(root, id));
+        return (id, game?.Name ?? "", FindCover(root, id), game?.InstallDir);
     }
 
     /// <summary>
@@ -524,7 +529,7 @@ public sealed class SteamLibrary(ConfigStore config, ILogger<SteamLibrary> log)
         if (name.StartsWith("Proton ", StringComparison.OrdinalIgnoreCase) || name.StartsWith("Steam Linux Runtime", StringComparison.OrdinalIgnoreCase)
             || name.StartsWith("Steamworks ", StringComparison.OrdinalIgnoreCase)) return null;
         var (state, progress) = StateOf(app.Long("StateFlags"), app.Long("BytesToDownload"), app.Long("BytesDownloaded"));
-        return new SteamGame(id!, name, app.Long("LastPlayed"), Math.Round(app.Long("SizeOnDisk") / 1e9, 1), state, progress, false);
+        return new SteamGame(id!, name, app.Long("LastPlayed"), Math.Round(app.Long("SizeOnDisk") / 1e9, 1), state, progress, false) { InstallDir = app.Str("installdir") };
     }
 
     /// <summary>

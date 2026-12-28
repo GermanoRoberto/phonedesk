@@ -2232,6 +2232,10 @@
     .rd-tc-sub { font-size: 12px; color: var(--pd-muted); margin-top: 6px; font-weight: 500; position: relative; z-index: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rd-spark { position: absolute; left: 0; bottom: 0; width: 100%; height: 50%; pointer-events: none; }
     .rd-tc-wide .rd-spark { height: 42%; }
+    /* GPU: o gráfico ocupa o espaço entre o nome da placa e a linha da VRAM, sem passar por cima de nenhum dos dois */
+    #cardGpu .rd-spark { position: relative; flex: 0 1 45%; min-height: 0; width: calc(100% + 30px); margin: auto -15px 0; }
+    #cardGpu .rd-tc-ft { margin-top: 8px; }
+    #gpuName { flex: none; }
     .rd-mbar { height: 6px; border-radius: 9px; background: var(--rd-s2); margin-top: auto; overflow: hidden; }
     .rd-mbar .hw-bar-fill { height: 100%; border-radius: 9px; background: var(--pd-accent) !important; box-shadow: none !important; }
     .rd-mbar .hw-bar-fill.is-alt { background: var(--pd-clock) !important; }
@@ -2241,8 +2245,10 @@
     .rd-tc-ft span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rd-tc-ft b { color: var(--pd-text); font-weight: 600; white-space: nowrap; }
     .rd-tc-ft-abs { margin-top: auto; }
-    .rd-temp { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: rgba(251, 191, 36, 0.13); color: #f59e0b; }
-    .rd-temp.hot { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    .rd-temp { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: #15803d; color: #ffffff; }
+    /* cor cheia, para ler bem em qualquer tema: verde tranquilo, amarelo quente, vermelho perto do limite */
+    .rd-temp.warm { background: #fbbf24; color: #1f1300; }
+    .rd-temp.hot { background: #dc2626; color: #ffffff; }
     .rd-netrow { display: flex; gap: 24px; margin-top: 8px; align-items: baseline; position: relative; z-index: 1; flex-wrap: wrap; }
     .rd-netrow .rd-tc-v { margin-top: 0; }
     .rd-rate { font-size: 15px; font-weight: 600; color: var(--pd-text); white-space: nowrap; }
@@ -4950,6 +4956,14 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
     let lastStateOkAt = Date.now();
     let lastReconnectAt = 0;
     // Mini-gráficos do último minuto (CPU, ping, GPU, download): só no celular, sem pedir nada novo ao PC
+    // Temperatura da CPU e da GPU: verde abaixo de 75 °C, amarelo de 75 a 84 °C, vermelho com 85 °C ou mais
+    const TEMP_WARM = 75, TEMP_HOT = 85;
+    function showTemp(el, t) {
+      const v = Math.round(t);
+      el.textContent = `${v}°C`;
+      el.classList.toggle('warm', v >= TEMP_WARM && v < TEMP_HOT);
+      el.classList.toggle('hot', v >= TEMP_HOT);
+    }
     const SPARK = { cpu: [], ping: [], gpu: [], net: [] };
     function pushSpark(k, v) {
       const a = SPARK[k];
@@ -5095,7 +5109,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         for (const id of ['cpuTemp', 'gCpuTemp']) {
           const el = document.getElementById(id);
           el.style.display = hasCpuT ? '' : 'none';
-          if (hasCpuT) { el.textContent = `${Math.round(cpuT)}°C`; el.classList.toggle('hot', cpuT >= 85); }
+          if (hasCpuT) { showTemp(el, cpuT); }
         }
         // no modo Jogo a temperatura ocupa o lugar do "Ao vivo"
         document.getElementById('gCpuLive').style.display = hasCpuT ? 'none' : '';
@@ -5131,7 +5145,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         document.getElementById('gpuMain').textContent = gpu.util !== null && gpu.util !== undefined ? `${Math.round(gpu.util)}%` : (gpuParts.length ? gpuParts.join(' · ') : '--');
         const gpuUtil = Math.min(100, Math.round(gpu.util || 0));
         document.getElementById('gpuBar').style.width = `${gpuUtil}%`;
-        setHigh('cardGpu', gpuUtil >= 85 || (gpu.temp !== null && gpu.temp !== undefined && gpu.temp >= 82));
+        setHigh('cardGpu', gpuUtil >= 85 || (gpu.temp !== null && gpu.temp !== undefined && Math.round(gpu.temp) >= TEMP_HOT));
         document.getElementById('gpuName').textContent = gpu.name || 'Sem GPU detectada';
         document.getElementById('gpuVram').textContent = gpu.vramTotal ? `${Number(gpu.vramUsed || 0).toFixed(2)} / ${Number(gpu.vramTotal).toFixed(2)} GB` : '--';
 
@@ -5145,7 +5159,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
         if (gtc) {
           const t = gpu.temp;
           gtc.style.display = t !== null && t !== undefined ? '' : 'none';
-          if (t !== null && t !== undefined) { gtc.textContent = `${Math.round(t)}°C`; gtc.classList.toggle('hot', t >= 82); }
+          if (t !== null && t !== undefined) { showTemp(gtc, t); }
         }
         drawSparks();
         const netRateBar = document.getElementById('netRateBar');

@@ -9,7 +9,7 @@ namespace PhoneBox.Agent;
 /// <summary>What <c>/api/games/now</c> sends: the game being played, or <see cref="Playing"/> false.</summary>
 /// <param name="Source">steam, epic, gog, ubisoft, ea, riot, battlenet or xbox.</param>
 /// <param name="Key">Changes when the game changes: the phone adds it to the cover address so an old cover is not reused.</param>
-/// <param name="Since">When the agent first saw this game running (Unix ms).</param>
+/// <param name="Since">When the game was opened (Unix ms); when the system does not say, when the agent first saw it.</param>
 public sealed record GameNowView(bool Playing, string? Source, string? Name, string? Key, long Since, bool Cover, string? CoverShape);
 
 /// <summary>
@@ -39,11 +39,17 @@ public sealed class GameNow(SteamLibrary steam, GameLibrary library, ILogger<Gam
     private long _epicAt = -(1L << 40);
 
     /// <summary>A game found running: <see cref="CoverFile"/> is a file to serve, <see cref="IconExe"/> a program whose icon to serve.</summary>
-    internal sealed record Found(string Source, string Id, string Name, string? CoverFile, string? IconExe, string? CoverShape);
+    internal sealed record Found(string Source, string Id, string Name, string? CoverFile, string? IconExe, string? CoverShape)
+    {
+        /// <summary>The game's programs running now, to know when it was opened.</summary>
+        public IReadOnlyList<int> Pids { get; init; } = [];
+    }
     internal sealed record EpicGame(string Name, string AppName, string Folder);
 
     /// <summary>Overridable for tests: the running programs (process id, full path, or only the file name when Windows does not give the path).</summary>
     internal Func<IEnumerable<(int Pid, string Path)>> Programs { get; init; } = RunningPrograms;
+    /// <summary>Overridable for tests: when a program was opened (Unix ms), or null when the system does not say.</summary>
+    internal Func<int, long?> OpenedAt { get; init; } = StartTime;
     /// <summary>Overridable for tests: Epic's manifests folder.</summary>
     internal Func<string?> EpicManifests { get; init; } = DefaultEpicManifests;
     internal Func<long> Clock { get; init; } = () => Environment.TickCount64;
@@ -87,6 +93,10 @@ public sealed class GameNow(SteamLibrary steam, GameLibrary library, ILogger<Gam
         Found? found = null;
         try { found = Look(); }
         catch (Exception ex) { log.LogDebug("games now: {Msg}", ex.Message); }
+        // from the system, not from when we first looked: that would start again whenever the agent restarts
+        long? opened = null;
+        foreach (var pid in found?.Pids ?? [])
+            if (OpenedAt(pid) is { } at && (opened is null || at < opened)) opened = at;
         lock (_gate)
         {
             _last = found;
@@ -97,33 +107,41 @@ public sealed class GameNow(SteamLibrary steam, GameLibrary library, ILogger<Gam
                 _sinceKey = key;
                 _since = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             }
+            if (opened is not null) _since = opened.Value;
         }
         return found;
     }
 
     private Found? Look()
     {
+        var programs = Programs().ToList();
         if (steam.Running() is { } s)
+        {
+            var folder = string.IsNullOrWhiteSpace(s.InstallDir) ? null : "\\steamapps\\common\\" + s.InstallDir + "\\";
             return new Found("steam", s.Id, s.Name, s.Cover,
-                null, s.Cover is null ? null : Path.GetFileName(s.Cover).StartsWith("header", StringComparison.OrdinalIgnoreCase) ? "wide" : "tall");
+                null, s.Cover is null ? null : Path.GetFileName(s.Cover).StartsWith("header", StringComparison.OrdinalIgnoreCase) ? "wide" : "tall")
+            {
+                Pids = folder is null ? [] : [.. programs.Where(p => p.Path.Contains(folder, StringComparison.OrdinalIgnoreCase)).Select(p => p.Pid)],
+            };
+        }
         var epic = EpicGames();
         List<Found> candidates = [];
-        var programs = Programs().ToList();
-        foreach (var (_, path) in programs)
+        foreach (var (pid, path) in programs)
         {
-            if (FromXbox(path) is { } x) { candidates.Add(x); continue; }
+            if (FromXbox(path) is { } x) { candidates.Add(x with { Pids = [pid] }); continue; }
             foreach (var g in epic)
             {
                 if (path.StartsWith(g.Folder, StringComparison.OrdinalIgnoreCase))
                 {
-                    candidates.Add(new Found("epic", g.AppName, g.Name, null, path, "square"));
+                    candidates.Add(new Found("epic", g.AppName, g.Name, null, path, "square") { Pids = [pid] });
                     break;
                 }
             }
         }
         if (candidates.Count == 0) return FromLibrary(programs, library.InstalledElsewhere());
         // a game usually runs more than one program (launcher, crash handler): the first one is enough, they share the name
-        return candidates[0];
+        var first = candidates[0];
+        return first with { Pids = [.. candidates.Where(c => c.Source == first.Source && c.Id == first.Id).SelectMany(c => c.Pids)] };
     }
 
     /// <summary>
@@ -136,20 +154,26 @@ public sealed class GameNow(SteamLibrary steam, GameLibrary library, ILogger<Gam
         // the deepest folder first, so a game inside another one's folder is itself
         var games = installed.OrderByDescending(g => g.Folder?.Length ?? 0).ToList();
         if (games.Count == 0) return null;
-        foreach (var (_, raw) in programs)
+        GameLibrary.Entry? game = null;
+        string? exe = null;
+        List<int> pids = [];
+        foreach (var (pid, raw) in programs)
         {
             var path = raw.Replace('/', '\\');
             var file = FileName(path);
             if (IsHelper(file)) continue;
             var hasPath = file.Length < path.Length;
-            var game = games.FirstOrDefault(g => hasPath
+            var match = games.FirstOrDefault(g => hasPath
                 ? g.Folder is not null && path.StartsWith(g.Folder, StringComparison.OrdinalIgnoreCase)
                 : g.Icon is not null && FileName(g.Icon.Replace('/', '\\')).Equals(file, StringComparison.OrdinalIgnoreCase));
-            if (game is null) continue;
-            if (library.KeptCover(game) is { } kept) return new Found(game.Source, game.Key, game.Name, kept.File, null, kept.Shape);
-            return new Found(game.Source, game.Key, game.Name, null, game.Icon ?? (hasPath ? raw : null), "square");
+            if (match is null || (game is not null && match != game)) continue;
+            game = match;
+            if (hasPath) exe ??= raw;
+            pids.Add(pid);
         }
-        return null;
+        if (game is null) return null;
+        var kept = library.KeptCover(game);
+        return new Found(game.Source, game.Key, game.Name, kept?.File, kept is null ? game.Icon ?? exe : null, kept?.Shape ?? "square") { Pids = pids };
     }
 
     private static string FileName(string path) => path[(path.LastIndexOf('\\') + 1)..];
@@ -299,6 +323,21 @@ public sealed class GameNow(SteamLibrary steam, GameLibrary library, ILogger<Gam
         }
     }
 
+    private static long? StartTime(int pid)
+    {
+        if (!OperatingSystem.IsWindows()) return null;
+        var h = OpenProcess(0x1000 /* PROCESS_QUERY_LIMITED_INFORMATION */, false, pid);
+        if (h == 0) return null;
+        try
+        {
+            if (!GetProcessTimes(h, out var created, out _, out _, out _) || created <= 0) return null;
+            var at = DateTimeOffset.FromFileTime(created).ToUnixTimeMilliseconds();
+            return Math.Min(at, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        }
+        catch { return null; }
+        finally { CloseHandle(h); }
+    }
+
     private static string? ImagePath(int pid)
     {
         var h = OpenProcess(0x1000 /* PROCESS_QUERY_LIMITED_INFORMATION */, false, pid);
@@ -317,6 +356,9 @@ public sealed class GameNow(SteamLibrary steam, GameLibrary library, ILogger<Gam
 
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
     private static extern bool QueryFullProcessImageName(nint h, int flags, StringBuilder name, ref int size);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetProcessTimes(nint h, out long created, out long exited, out long kernel, out long user);
 
     [DllImport("kernel32.dll")]
     private static extern bool CloseHandle(nint h);

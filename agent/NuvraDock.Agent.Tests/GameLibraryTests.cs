@@ -142,7 +142,9 @@ public class GameLibraryTests : IDisposable
         Assert.False(Lan.AllowedOverLan(new PathString("/api/steam")));
     }
 
-    private GameNow Now(GameLibrary.Entry[] installed, params string[] programs)
+    private GameNow Now(GameLibrary.Entry[] installed, params string[] programs) => Now(installed, _ => null, programs);
+
+    private GameNow Now(GameLibrary.Entry[] installed, Func<int, long?> openedAt, params string[] programs)
     {
         var cfg = Config("{}"); // the Games screen is not chosen: "Playing now" works without it
         var steam = new SteamLibrary(cfg, NullLogger<SteamLibrary>.Instance) { FindRoot = () => null };
@@ -151,6 +153,7 @@ public class GameLibraryTests : IDisposable
         {
             Programs = () => programs.Select((p, i) => (100 + i, p)),
             EpicManifests = () => null,
+            OpenedAt = openedAt,
         };
     }
 
@@ -238,5 +241,18 @@ public class GameLibraryTests : IDisposable
         Assert.Equal("com.epicgames.launcher://apps/ns%3Aitem%3Aapp?action=launch&silent=true", registered.Launch!.Url);
         var (lib, _) = Library(Config("{\"deckScreen\":\"games\"}"), new GameLibrary.Entry("epic", "Dodo", "Alan Wake 2", null, null), registered);
         Assert.Equal("epic:Dodo", Assert.Single(lib.View().Games).Id);
+    }
+
+    [Fact]
+    public void PlayingTimeCountsFromWhenTheGameOpened()
+    {
+        // pids 100 (another program), 101 and 102 (the game), 103 (its anti-cheat, open before it)
+        long? At(int pid) => pid switch { 100 => 1000, 101 => 9000, 102 => 5000, 103 => 2000, _ => null };
+        var v = Now([Battlefield], At, @"C:\Windows\explorer.exe", @"G:\Battlefield 6\bf6.exe", @"G:\Battlefield 6\bf6.exe",
+            @"G:\Battlefield 6\EAAntiCheat.GameServiceLauncher.exe").View();
+        Assert.Equal(5000, v.Since);
+        // the system does not say: from when it was first seen
+        var before = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        Assert.True(Now([Battlefield], @"G:\Battlefield 6\bf6.exe").View().Since >= before);
     }
 }
