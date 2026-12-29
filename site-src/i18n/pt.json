@@ -54,7 +54,7 @@
  "deck.alt": "Tela de atalhos com teclas coloridas",
  "perf.title": "Veja o PC aguentando o tranco, sem sair do jogo.",
  "perf.text": "CPU, memória, placa de vídeo, disco, rede e ping com mini-gráficos ao vivo. No Windows, o modo Jogo reconhece o que está rodando e conta o tempo de partida.",
- "perf.li1": "Detecta jogos da Steam, Epic Games e Xbox (Windows)",
+ "perf.li1": "Detecta jogos da Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net e Xbox (Windows)",
  "perf.li2": "Uso e VRAM da GPU, com temperatura em placas NVIDIA ou pelo LibreHardwareMonitor",
  "perf.li3": "Ping e rede em tempo real",
  "perf.li4": "Temperatura do processador no Windows, com o <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "Banda Exemplo",
  "themes.pickLabel": "Escolha um tema",
  "themes.vibrant": "Cores vibrantes",
- "themes.note": "Alguns temas têm duas versões: sóbria e vibrante. São 28 temas no app, além de um Personalizado com as suas cores.",
+ "themes.note": "Alguns temas têm duas versões: sóbria e vibrante. São 19 temas no app, além de um Personalizado com as suas cores.",
  "studio.title": "Tudo se ajusta pelo PC, <strong>com prévia ao vivo.</strong>",
  "studio.lead": "O Studio abre no navegador do computador, no seu idioma, e mostra o celular ao lado enquanto você mexe. Nada de digitar na telinha.",
  "studio.alt": "Studio no navegador do computador, com a prévia do celular",
@@ -187,6 +187,19 @@
  "js.copyFail": "Selecione e copie",
  "js.downloadFor": "Baixar grátis para {os}",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "Desempenho abre sozinha quando um jogo abre no PC, de qualquer loja: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot e Battle.net.",
+    "StandBy com o PC desligado mostra o clima atualizado e o próximo compromisso.",
+    "O Studio explica passo a passo como ligar a agenda e o Spotify, e avisa na hora se o link da agenda for o errado.",
+    "Tema novo Brutalista Escuro, e saíram os 10 temas que eram parecidos com outros."
+   ],
+   "fixed": [
+    "O texto da tela inicial fica legível sobre o papel de parede em todos os temas.",
+    "O tempo de jogo conta desde que o jogo abriu, e a temperatura fica verde, amarela ou vermelha.",
+    "Apps e jogos, no Studio, não fica mais incompleta ao recarregar a página."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Céu de verdade na tela Clima: sol, lua com a fase real, nuvens, chuva, tempestade e neve aparecem atrás dos cartões.",

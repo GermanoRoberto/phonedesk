@@ -54,7 +54,7 @@
  "deck.alt": "Schermata delle scorciatoie con tasti colorati",
  "perf.title": "Guarda il PC reggere il carico, senza uscire dal gioco.",
  "perf.text": "CPU, memoria, scheda video, disco, rete e ping con minigrafici in tempo reale. Su Windows, la modalità Gioco riconosce cosa stai giocando e cronometra la partita.",
- "perf.li1": "Rileva i giochi di Steam, Epic Games e Xbox (Windows)",
+ "perf.li1": "Rileva i giochi di Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net e Xbox (Windows)",
  "perf.li2": "Utilizzo e VRAM della GPU; temperatura con scheda NVIDIA o con LibreHardwareMonitor aperto",
  "perf.li3": "Ping e rete in tempo reale",
  "perf.li4": "Temperatura del processore su Windows, con <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "Band di esempio",
  "themes.pickLabel": "Scegli un tema",
  "themes.vibrant": "Colori vivaci",
- "themes.note": "Alcuni temi hanno due versioni: sobria e vivace. Nell’app ci sono 28 temi, più uno Personalizzato con i tuoi colori.",
+ "themes.note": "Alcuni temi hanno due versioni: sobria e vivace. Nell’app ci sono 19 temi, più uno Personalizzato con i tuoi colori.",
  "studio.title": "Si regola tutto dal PC, <strong>con anteprima dal vivo.</strong>",
  "studio.lead": "Lo Studio si apre nel browser del computer, nella tua lingua, e mostra il telefono accanto mentre fai le modifiche. Niente più digitare sullo schermo piccolo.",
  "studio.alt": "Studio nel browser del computer, con l’anteprima del telefono",
@@ -186,6 +186,19 @@
  "js.copyFail": "Seleziona e copia",
  "js.downloadFor": "Scarica gratis per {os}",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "Prestazioni si apre da sola quando sul PC si apre un gioco, di qualsiasi store: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot e Battle.net.",
+    "StandBy con il PC spento mostra il meteo aggiornato e il prossimo appuntamento.",
+    "Lo Studio spiega passo passo come collegare il calendario e Spotify, e avvisa subito se il link del calendario è quello sbagliato.",
+    "Nuovo tema Brutalista scuro, e sono stati tolti i 10 temi simili ad altri."
+   ],
+   "fixed": [
+    "Il testo della schermata iniziale è leggibile sopra lo sfondo in tutti i temi.",
+    "Il tempo di gioco conta da quando il gioco si è aperto, e la temperatura diventa verde, gialla o rossa.",
+    "App e giochi, nello Studio, non resta più incompleta quando si ricarica la pagina."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Un cielo vero nella schermata Meteo: sole, luna con la fase reale, nuvole, pioggia, temporale e neve appaiono dietro le schede.",

@@ -141,4 +141,118 @@ public class GameLibraryTests : IDisposable
         Assert.False(Lan.AllowedOverLan(new PathString("/api/steam/games")));
         Assert.False(Lan.AllowedOverLan(new PathString("/api/steam")));
     }
+
+    private GameNow Now(GameLibrary.Entry[] installed, params string[] programs) => Now(installed, _ => null, programs);
+
+    private GameNow Now(GameLibrary.Entry[] installed, Func<int, long?> openedAt, params string[] programs)
+    {
+        var cfg = Config("{}"); // the Games screen is not chosen: "Playing now" works without it
+        var steam = new SteamLibrary(cfg, NullLogger<SteamLibrary>.Instance) { FindRoot = () => null };
+        var (lib, _) = Library(cfg, installed);
+        return new GameNow(steam, lib, NullLogger<GameNow>.Instance)
+        {
+            Programs = () => programs.Select((p, i) => (100 + i, p)),
+            EpicManifests = () => null,
+            OpenedAt = openedAt,
+        };
+    }
+
+    private static readonly GameLibrary.Entry Battlefield = new("ea", "{c508544b-57bd-4c6c-96ed-8f57235285b4}", "Battlefield™ 6", null,
+        @"G:\Battlefield 6\bf6.exe", @"G:\Battlefield 6\");
+
+    [Theory]
+    [InlineData(@"G:\Battlefield 6\bf6.exe")]
+    [InlineData(@"g:\battlefield 6\Bin\other.exe")]
+    [InlineData("bf6.exe")] // the anti-cheat hides the path
+    public void PlayingNowFindsAnEaGame(string program)
+    {
+        var v = Now([Battlefield], @"C:\Windows\explorer.exe", program).View();
+        Assert.True(v.Playing);
+        Assert.Equal(("ea", "Battlefield™ 6", "ea-{c508544b-57bd-4c6c-96ed-8f57235285b4}", true, "square"), (v.Source, v.Name, v.Key, v.Cover, v.CoverShape));
+    }
+
+    [Theory]
+    [InlineData(@"C:\Program Files\Electronic Arts\EA Desktop\EADesktop.exe")]
+    [InlineData(@"G:\Battlefield 6\EAAntiCheat.GameServiceLauncher.exe")]
+    [InlineData(@"G:\Battlefield 6 Event\bf6event.exe")]
+    [InlineData(@"C:\Other\bf6.exe")]
+    [InlineData("explorer.exe")]
+    public void PlayingNowIgnoresLaunchersAndOtherPrograms(string program) =>
+        Assert.False(Now([Battlefield], program).View().Playing);
+
+    [Fact]
+    public void PlayingNowUsesTheCoverAlreadyKept()
+    {
+        var covers = Path.Combine(_dir, "covers");
+        Directory.CreateDirectory(covers);
+        var now = Now([Ubi("635", "Rainbow Six Siege") with { Folder = @"C:\Ubi\R6\" }], @"C:\Ubi\R6\RainbowSix.exe");
+        File.WriteAllBytes(Path.Combine(covers, "ubisoft_635.jpg"), [0xFF, 0xD8, 1, 2]);
+        var v = now.View();
+        Assert.Equal(("ubisoft", true, "tall"), (v.Source, v.Cover, v.CoverShape));
+        Assert.Equal("image/jpeg", now.Cover()!.Value.Type);
+    }
+
+    [Fact]
+    public void InstallFoldersComeFromTheUninstallList()
+    {
+        var game = Path.Combine(_dir, "bf6.exe");
+        var cleanup = Path.Combine(_dir, "EAInstaller", "Cleanup.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(cleanup)!);
+        File.WriteAllText(game, "");
+        File.WriteAllText(cleanup, "");
+        var un = $"\"{cleanup}\" uninstall_game -autologging";
+        var found = GameLibrary.FromUninstall([
+            new("a", "Battlefield™ 6", un, game, @"G:\Battlefield 6\"),
+            new("b", "No location", un, game, null),
+            new("c", "Uninstaller icon", un, cleanup, @"D:\EA Games\Other"),
+            new("d", "Nothing known", un, cleanup, null),
+            new("e", "Battle.net", "\"C:\\x\\Blizzard Uninstaller.exe\" --uid=battle.net", null, @"C:\Program Files (x86)\Battle.net"),
+            new("f", "Overwatch", "\"C:\\x\\Blizzard Uninstaller.exe\" --uid=prometheus", null, @"C:\Program Files (x86)\Overwatch"),
+        ]).ToList();
+        Assert.Equal(["a", "b", "c", "prometheus"], found.Select(e => e.Key));
+        Assert.Equal(@"G:\Battlefield 6\", found[0].Folder);
+        Assert.Equal(_dir.Replace('/', '\\') + "\\", found[1].Folder);
+        Assert.Null(found[2].Launch); // never starts the uninstaller
+        Assert.Equal(@"C:\Program Files (x86)\Overwatch\", found[3].Folder);
+        Assert.Null(GameLibrary.GameFolder(@"D:\"));
+    }
+
+    [Fact]
+    public void PlayingNowFindsAnEpicGameWithoutManifests()
+    {
+        const string folder = @"C:\Users\someone\Epic Games\TotalWarPHARAOHDYNASTIES";
+        var installed = GameLibrary.FromUninstall([
+            new("EpicGames-c90f02864e054feba10b315af7592fa3", "Total War: PHARAOH DYNASTIES", null, null, folder),
+            new("EpicGames-ue", "Unreal Engine 5.6", "x", null, @"C:\Epic Games\UE_5.6"),
+            new("EpicGames-nofolder", "Nowhere", "x", null, null),
+        ]).ToArray();
+        var game = Assert.Single(installed);
+        Assert.Null(game.Launch);
+        var v = Now(installed, folder + @"\Pharaoh.exe").View();
+        Assert.Equal((true, "epic", "Total War: PHARAOH DYNASTIES", "square"), (v.Playing, v.Source, v.Name, v.CoverShape));
+        Assert.False(Now(installed, folder + @"\Launcher.exe").View().Playing);
+    }
+
+    [Fact]
+    public void AnEpicGameWithAManifestIsListedOnce()
+    {
+        var url = "\"C:\\Epic\\EpicGamesLauncher.exe\" \"com.epicgames.launcher://apps/ns:item:app?action=uninstall\"";
+        var registered = Assert.Single(GameLibrary.FromUninstall([new("EpicGames-1", "Alan Wake 2", url, null, @"D:\Games\AW2")]));
+        Assert.Equal("com.epicgames.launcher://apps/ns%3Aitem%3Aapp?action=launch&silent=true", registered.Launch!.Url);
+        var (lib, _) = Library(Config("{\"deckScreen\":\"games\"}"), new GameLibrary.Entry("epic", "Dodo", "Alan Wake 2", null, null), registered);
+        Assert.Equal("epic:Dodo", Assert.Single(lib.View().Games).Id);
+    }
+
+    [Fact]
+    public void PlayingTimeCountsFromWhenTheGameOpened()
+    {
+        // pids 100 (another program), 101 and 102 (the game), 103 (its anti-cheat, open before it)
+        long? At(int pid) => pid switch { 100 => 1000, 101 => 9000, 102 => 5000, 103 => 2000, _ => null };
+        var v = Now([Battlefield], At, @"C:\Windows\explorer.exe", @"G:\Battlefield 6\bf6.exe", @"G:\Battlefield 6\bf6.exe",
+            @"G:\Battlefield 6\EAAntiCheat.GameServiceLauncher.exe").View();
+        Assert.Equal(5000, v.Since);
+        // the system does not say: from when it was first seen
+        var before = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        Assert.True(Now([Battlefield], @"G:\Battlefield 6\bf6.exe").View().Since >= before);
+    }
 }

@@ -17,12 +17,12 @@
 - **Clima:** céu que muda com o tempo e a hora, próximas 10 horas, próximos 7 dias, sensação, umidade, vento e índice UV.
 - **Stream Deck:** teclas grandes e coloridas que abrem programas, sites, pastas, atalhos de teclado e macros no computador. O ícone do programa vem sozinho.
 - **Mídia:** capa do álbum, barra de progresso, play/pausa, faixa anterior e próxima e o volume do PC.
-- **Desempenho:** CPU, memória, GPU (uso, temperatura, VRAM), disco, rede e ping com mini-gráficos. No modo **Jogo**, mostra qual jogo está rodando (Steam, Epic Games e Xbox/Game Pass) e há quanto tempo.
+- **Desempenho:** CPU, memória, GPU (uso, temperatura, VRAM), disco, rede e ping com mini-gráficos. No modo **Jogo**, mostra qual jogo está rodando (Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net e Xbox/Game Pass) e há quanto tempo.
 - **Pomodoro:** ciclos de foco e pausa com a contagem do dia.
 - **Agenda e notícias:** compromissos do seu calendário (`.ics`) em linha do tempo e manchetes dos seus feeds RSS.
 - **StandBy:** com o PC desligado ou à noite, vira um relógio escuro e discreto, próprio para tela OLED.
 - **Studio:** a central de ajustes no navegador do computador (`http://127.0.0.1:8765/`), no idioma do seu sistema (21 idiomas), com prévia do celular ao vivo.
-- **28 temas** com identidade própria, opção de cores vibrantes, efeito vidro líquido e modo leve para celulares mais fracos.
+- **19 temas** com identidade própria, opção de cores vibrantes, efeito vidro líquido e modo leve para celulares mais fracos.
 - **Atualiza sozinho:** o agente do PC baixa as versões novas e instala o app no celular pelo cabo ou pelo Wi-Fi.
 
 ---

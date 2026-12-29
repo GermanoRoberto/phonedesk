@@ -54,7 +54,7 @@
  "deck.alt": "Écran de raccourcis avec des touches colorées",
  "perf.title": "Voyez votre PC tenir la charge, sans quitter le jeu.",
  "perf.text": "Processeur, mémoire, carte graphique, disque, réseau et ping avec des mini-graphiques en direct. Sous Windows, le mode Jeu reconnaît ce qui tourne et chronomètre la partie.",
- "perf.li1": "Détecte les jeux Steam, Epic Games et Xbox (Windows)",
+ "perf.li1": "Détecte les jeux Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net et Xbox (Windows)",
  "perf.li2": "Utilisation et VRAM du GPU ; température avec une carte NVIDIA ou LibreHardwareMonitor ouvert",
  "perf.li3": "Ping et réseau en temps réel",
  "perf.li4": "Température du processeur sous Windows, avec <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "Groupe Exemple",
  "themes.pickLabel": "Choisissez un thème",
  "themes.vibrant": "Couleurs vives",
- "themes.note": "Certains thèmes existent en deux versions : sobre et vive. L’appli propose 28 thèmes, plus un thème Personnalisé à vos couleurs.",
+ "themes.note": "Certains thèmes existent en deux versions : sobre et vive. L’appli propose 19 thèmes, plus un thème Personnalisé à vos couleurs.",
  "studio.title": "Tout se règle depuis le PC, <strong>avec un aperçu en direct.</strong>",
  "studio.lead": "Le Studio s’ouvre dans le navigateur de l’ordinateur, dans votre langue, et affiche le téléphone à côté pendant vos réglages. Fini de taper sur un petit écran.",
  "studio.alt": "Studio dans le navigateur de l’ordinateur, avec l’aperçu du téléphone",
@@ -186,6 +186,19 @@
  "js.copyFail": "Sélectionnez et copiez",
  "js.downloadFor": "Télécharger gratuitement pour {os}",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "Performances s'ouvre tout seul quand un jeu s'ouvre sur le PC, quelle que soit la boutique : Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot et Battle.net.",
+    "StandBy avec le PC éteint affiche la météo à jour et le prochain rendez-vous.",
+    "Le Studio explique pas à pas comment connecter l'agenda et Spotify, et signale aussitôt si le lien de l'agenda n'est pas le bon.",
+    "Nouveau thème Brutaliste sombre, et les 10 thèmes qui ressemblaient à d'autres ont été retirés."
+   ],
+   "fixed": [
+    "Le texte de l'écran d'accueil est lisible sur le fond d'écran dans tous les thèmes.",
+    "Le temps de jeu compte depuis l'ouverture du jeu, et la température passe au vert, au jaune ou au rouge.",
+    "Applis et jeux, dans le Studio, n'est plus incomplète après un rechargement de la page."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Un vrai ciel sur l'écran Météo : soleil, lune avec sa phase réelle, nuages, pluie, orage et neige apparaissent derrière les cartes.",

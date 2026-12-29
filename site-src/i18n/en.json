@@ -54,7 +54,7 @@
  "deck.alt": "Shortcut screen with colorful keys",
  "perf.title": "Watch your PC keep up, without leaving the game.",
  "perf.text": "CPU, memory, graphics card, disk, network and ping with live mini charts. On Windows, Game mode recognizes what you are playing and how long you have been at it.",
- "perf.li1": "Detects Steam, Epic Games and Xbox games (Windows)",
+ "perf.li1": "Detects Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net and Xbox games (Windows)",
  "perf.li2": "GPU usage and VRAM; temperature with an NVIDIA card or LibreHardwareMonitor running",
  "perf.li3": "Live ping and network",
  "perf.li4": "Processor temperature on Windows, with <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "Sample Band",
  "themes.pickLabel": "Pick a theme",
  "themes.vibrant": "Vibrant colors",
- "themes.note": "Some themes come in two versions: subtle and vibrant. The app has 28 themes, plus a Custom one with your own colors.",
+ "themes.note": "Some themes come in two versions: subtle and vibrant. The app has 19 themes, plus a Custom one with your own colors.",
  "studio.title": "Set it up from your PC, <strong>with a live preview.</strong>",
  "studio.lead": "The Studio opens in your computer browser, in your language, and shows the phone next to your changes. No typing on a tiny screen.",
  "studio.alt": "Studio in the computer browser with the phone preview",
@@ -186,6 +186,19 @@
  "js.copyFail": "Select and copy",
  "js.downloadFor": "Free download for {os}",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "Performance opens by itself when a game opens on the PC, from any store: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot and Battle.net.",
+    "StandBy with the PC off shows up-to-date weather and your next appointment.",
+    "The Studio explains step by step how to connect your calendar and Spotify, and tells you right away if the calendar link is the wrong one.",
+    "New Dark Brutalist theme, and the 10 themes that looked like others are gone."
+   ],
+   "fixed": [
+    "Home screen text is readable over the wallpaper in every theme.",
+    "Play time counts from when the game opened, and the temperature turns green, yellow or red.",
+    "Apps and games, in the Studio, is no longer incomplete after reloading the page."
+   ]
+  },
   "1.3.0": {
    "new": [
     "A real sky on the Weather screen: sun, moon with its actual phase, clouds, rain, storms and snow appear behind the cards.",

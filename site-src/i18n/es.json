@@ -54,7 +54,7 @@
  "deck.alt": "Pantalla de atajos con teclas de colores",
  "perf.title": "Mira cómo aguanta tu PC sin salir del juego.",
  "perf.text": "CPU, memoria, tarjeta gráfica, disco, red y ping con minigráficos en directo. En Windows, el modo Juego reconoce lo que estás jugando y cuenta el tiempo de partida.",
- "perf.li1": "Detecta juegos de Steam, Epic Games y Xbox (Windows)",
+ "perf.li1": "Detecta juegos de Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net y Xbox (Windows)",
  "perf.li2": "Uso y VRAM de la GPU; temperatura con una tarjeta NVIDIA o con LibreHardwareMonitor abierto",
  "perf.li3": "Ping y red en tiempo real",
  "perf.li4": "Temperatura del procesador en Windows, con <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "Banda de ejemplo",
  "themes.pickLabel": "Elige un tema",
  "themes.vibrant": "Colores vivos",
- "themes.note": "Algunos temas tienen dos versiones: sobria y viva. La app trae 28 temas, además de uno Personalizado con tus colores.",
+ "themes.note": "Algunos temas tienen dos versiones: sobria y viva. La app trae 19 temas, además de uno Personalizado con tus colores.",
  "studio.title": "Todo se ajusta desde el PC, <strong>con vista previa en directo.</strong>",
  "studio.lead": "El Studio se abre en el navegador del ordenador, en tu idioma, y muestra el móvil al lado mientras haces cambios. Nada de escribir en la pantallita.",
  "studio.alt": "Studio en el navegador del ordenador, con la vista previa del móvil",
@@ -186,6 +186,19 @@
  "js.copyFail": "Selecciona y copia",
  "js.downloadFor": "Descargar gratis para {os}",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "Rendimiento se abre solo cuando se abre un juego en el PC, de cualquier tienda: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot y Battle.net.",
+    "StandBy con el PC apagado muestra el clima actualizado y la próxima cita.",
+    "El Studio explica paso a paso cómo conectar el calendario y Spotify, y avisa al momento si el enlace del calendario no es el correcto.",
+    "Nuevo tema Brutalista oscuro, y se quitaron los 10 temas que se parecían a otros."
+   ],
+   "fixed": [
+    "El texto de la pantalla de inicio se lee bien sobre el fondo en todos los temas.",
+    "El tiempo de juego cuenta desde que se abrió el juego, y la temperatura se pone verde, amarilla o roja.",
+    "Apps y juegos, en el Studio, ya no queda incompleta al recargar la página."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Un cielo de verdad en la pantalla Clima: sol, luna con su fase real, nubes, lluvia, tormenta y nieve aparecen detrás de las tarjetas.",

@@ -54,7 +54,7 @@
  "deck.alt": "Obrazovka zkratek s barevnými tlačítky",
  "perf.title": "Sledujte, jak počítač zvládá zátěž, aniž byste opustili hru.",
  "perf.text": "Procesor, paměť, grafická karta, disk, síť a ping s živými minigrafy. Ve Windows herní režim rozpozná, co právě hrajete, a měří délku hraní.",
- "perf.li1": "Rozpozná hry ze Steamu, Epic Games a Xboxu (Windows)",
+ "perf.li1": "Rozpozná hry ze Steamu, Epic Games, EA, Ubisoftu, GOG, Riotu, Battle.netu a Xboxu (Windows)",
  "perf.li2": "Vytížení a VRAM grafiky; teplota s kartou NVIDIA nebo se spuštěným LibreHardwareMonitorem",
  "perf.li3": "Ping a síť v reálném čase",
  "perf.li4": "Teplota procesoru ve Windows, s programem <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "Ukázková kapela",
  "themes.pickLabel": "Vyberte motiv",
  "themes.vibrant": "Živé barvy",
- "themes.note": "Některé motivy mají dvě verze: střídmou a živou. Aplikace má 28 motivů a k tomu Vlastní s vašimi barvami.",
+ "themes.note": "Některé motivy mají dvě verze: střídmou a živou. Aplikace má 19 motivů a k tomu Vlastní s vašimi barvami.",
  "studio.title": "Vše nastavíte z počítače, <strong>s živým náhledem.</strong>",
  "studio.lead": "Studio se otevře v prohlížeči počítače, ve vašem jazyce, a během úprav ukazuje vedle telefon. Žádné psaní na malém displeji.",
  "studio.alt": "Studio v prohlížeči počítače s náhledem telefonu",
@@ -186,6 +186,19 @@
  "js.copyFail": "Označte a zkopírujte",
  "js.downloadFor": "Stáhnout zdarma pro {os}",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "Výkon se sám otevře, když se na PC spustí hra z jakéhokoli obchodu: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot a Battle.net.",
+    "StandBy při vypnutém PC ukazuje aktuální počasí a další událost.",
+    "Studio krok za krokem vysvětluje, jak připojit kalendář a Spotify, a hned upozorní, když je odkaz na kalendář nesprávný.",
+    "Nový motiv Brutalistický tmavý a 10 motivů, které se podobaly jiným, bylo odebráno."
+   ],
+   "fixed": [
+    "Text na domovské obrazovce je na tapetě čitelný ve všech motivech.",
+    "Herní čas se počítá od spuštění hry a teplota se zobrazuje zeleně, žlutě nebo červeně.",
+    "Aplikace a hry ve Studiu už nejsou po obnovení stránky neúplné."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Opravdová obloha na obrazovce Počasí: slunce, měsíc ve skutečné fázi, mraky, déšť, bouřka a sníh se zobrazují za kartami.",

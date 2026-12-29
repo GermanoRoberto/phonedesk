@@ -54,7 +54,7 @@
  "deck.alt": "Màn hình phím tắt với các phím nhiều màu",
  "perf.title": "Xem PC gánh nổi đến đâu mà không cần thoát game.",
  "perf.text": "CPU, bộ nhớ, card đồ họa, ổ đĩa, mạng và ping với biểu đồ mini theo thời gian thực. Trên Windows, chế độ Game nhận ra trò bạn đang chơi và đếm thời gian chơi.",
- "perf.li1": "Nhận diện game từ Steam, Epic Games và Xbox (Windows)",
+ "perf.li1": "Nhận diện game từ Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net và Xbox (Windows)",
  "perf.li2": "Mức dùng và VRAM của GPU; nhiệt độ với card NVIDIA hoặc khi mở LibreHardwareMonitor",
  "perf.li3": "Ping và mạng theo thời gian thực",
  "perf.li4": "Nhiệt độ bộ xử lý trên Windows, với <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "Ban nhạc mẫu",
  "themes.pickLabel": "Chọn chủ đề",
  "themes.vibrant": "Màu sống động",
- "themes.note": "Một số chủ đề có hai phiên bản: nhã nhặn và sống động. Ứng dụng có 28 chủ đề, cùng một chủ đề Tùy chỉnh với màu của riêng bạn.",
+ "themes.note": "Một số chủ đề có hai phiên bản: nhã nhặn và sống động. Ứng dụng có 19 chủ đề, cùng một chủ đề Tùy chỉnh với màu của riêng bạn.",
  "studio.title": "Mọi thứ chỉnh từ PC, <strong>có xem trước trực tiếp.</strong>",
  "studio.lead": "Studio mở trong trình duyệt của máy tính, bằng ngôn ngữ của bạn, và hiển thị điện thoại ngay bên cạnh khi bạn chỉnh sửa. Không phải gõ trên màn hình nhỏ.",
  "studio.alt": "Studio trên trình duyệt máy tính, với bản xem trước điện thoại",
@@ -186,6 +186,19 @@
  "js.copyFail": "Hãy chọn rồi sao chép",
  "js.downloadFor": "Tải miễn phí cho {os}",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "Hiệu năng tự mở khi một game mở trên PC, từ mọi cửa hàng: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot và Battle.net.",
+    "StandBy khi PC tắt hiển thị thời tiết mới nhất và lịch hẹn tiếp theo.",
+    "Studio hướng dẫn từng bước cách kết nối lịch và Spotify, và báo ngay nếu liên kết lịch bị sai.",
+    "Giao diện mới Brutalist Tối, và 10 giao diện giống các giao diện khác đã được gỡ bỏ."
+   ],
+   "fixed": [
+    "Chữ trên màn hình chính dễ đọc trên hình nền ở mọi giao diện.",
+    "Thời gian chơi được tính từ lúc mở game, và nhiệt độ hiển thị màu xanh, vàng hoặc đỏ.",
+    "Mục ứng dụng và trò chơi trong Studio không còn bị thiếu khi tải lại trang."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Bầu trời thật trên màn hình Thời tiết: mặt trời, mặt trăng đúng pha thực tế, mây, mưa, giông và tuyết xuất hiện phía sau các thẻ.",

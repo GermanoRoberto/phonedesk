@@ -54,7 +54,7 @@
  "deck.alt": "Layar pintasan dengan tombol berwarna-warni",
  "perf.title": "Lihat PC Anda tetap kuat, tanpa keluar dari game.",
  "perf.text": "CPU, memori, kartu grafis, disk, jaringan, dan ping dengan grafik mini secara langsung. Di Windows, mode Game mengenali apa yang sedang dimainkan dan menghitung lama permainan.",
- "perf.li1": "Mendeteksi game dari Steam, Epic Games, dan Xbox (Windows)",
+ "perf.li1": "Mendeteksi game dari Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net, dan Xbox (Windows)",
  "perf.li2": "Pemakaian dan VRAM GPU; suhu dengan kartu NVIDIA atau saat LibreHardwareMonitor terbuka",
  "perf.li3": "Ping dan jaringan secara real-time",
  "perf.li4": "Suhu prosesor di Windows, dengan <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "Band Contoh",
  "themes.pickLabel": "Pilih tema",
  "themes.vibrant": "Warna cerah",
- "themes.note": "Beberapa tema punya dua versi: kalem dan cerah. Ada 28 tema di aplikasi, ditambah tema Kustom dengan warna pilihan Anda.",
+ "themes.note": "Beberapa tema punya dua versi: kalem dan cerah. Ada 19 tema di aplikasi, ditambah tema Kustom dengan warna pilihan Anda.",
  "studio.title": "Semua diatur dari PC, <strong>dengan pratinjau langsung.</strong>",
  "studio.lead": "Studio terbuka di browser komputer, dalam bahasa Anda, dan menampilkan ponsel di sebelahnya selama Anda mengubah pengaturan. Tidak perlu mengetik di layar kecil.",
  "studio.alt": "Studio di browser komputer dengan pratinjau ponsel",
@@ -186,6 +186,19 @@
  "js.copyFail": "Pilih lalu salin",
  "js.downloadFor": "Unduh gratis untuk {os}",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "Kinerja terbuka sendiri saat game dibuka di PC, dari toko mana pun: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot, dan Battle.net.",
+    "StandBy saat PC mati menampilkan cuaca terbaru dan janji berikutnya.",
+    "Studio menjelaskan langkah demi langkah cara menghubungkan kalender dan Spotify, dan langsung memberi tahu jika tautan kalendernya salah.",
+    "Tema baru Brutalis Gelap, dan 10 tema yang mirip dengan tema lain dihapus."
+   ],
+   "fixed": [
+    "Teks layar beranda terbaca di atas wallpaper pada semua tema.",
+    "Waktu bermain dihitung sejak game dibuka, dan suhu berwarna hijau, kuning, atau merah.",
+    "Aplikasi dan game di Studio tidak lagi tampil tidak lengkap saat halaman dimuat ulang."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Langit sungguhan di layar Cuaca: matahari, bulan dengan fase sebenarnya, awan, hujan, badai, dan salju muncul di belakang kartu.",

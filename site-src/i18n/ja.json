@@ -54,7 +54,7 @@
  "deck.alt": "カラフルなキーが並ぶショートカット画面",
  "perf.title": "ゲームを離れずに、PC の頑張りをチェック。",
  "perf.text": "CPU、メモリー、グラフィックボード、ディスク、ネットワーク、ping をリアルタイムのミニグラフで表示。Windows ではゲームモードがプレイ中のタイトルを認識し、プレイ時間を計ります。",
- "perf.li1": "Steam、Epic Games、Xbox のゲームを検出（Windows）",
+ "perf.li1": "Steam、Epic Games、EA、Ubisoft、GOG、Riot、Battle.net、Xbox のゲームを検出（Windows）",
  "perf.li2": "GPU の使用率と VRAM。温度は NVIDIA のボードか、LibreHardwareMonitor を起動している場合に表示",
  "perf.li3": "ping とネットワークをリアルタイムで",
  "perf.li4": "Windows のプロセッサ温度（<a href=\"#temperatura-cpu\">LibreHardwareMonitor</a> を使用）",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "サンプルバンド",
  "themes.pickLabel": "テーマを選ぶ",
  "themes.vibrant": "鮮やかな色",
- "themes.note": "一部のテーマには落ち着いた版と鮮やかな版の 2 種類があります。アプリには 28 種類のテーマと、好きな色で作れるカスタムテーマがあります。",
+ "themes.note": "一部のテーマには落ち着いた版と鮮やかな版の 2 種類があります。アプリには 19 種類のテーマと、好きな色で作れるカスタムテーマがあります。",
  "studio.title": "設定はすべて PC から、<strong>ライブプレビュー付き。</strong>",
  "studio.lead": "Studio は PC のブラウザーで、あなたの言語で開きます。変更している間、すぐ横にスマホの画面が表示されます。小さな画面で文字を打つ必要はありません。",
  "studio.alt": "スマホのプレビュー付きで PC のブラウザーに表示された Studio",
@@ -186,6 +186,19 @@
  "js.copyFail": "選択してコピーしてください",
  "js.downloadFor": "{os} 版を無料ダウンロード",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "PCでゲームを起動すると、どのストアのゲームでもパフォーマンスが自動で開きます：Steam、Epic、Xbox、EA、Ubisoft、GOG、Riot、Battle.net。",
+    "PCの電源が切れているときのStandByに、最新の天気と次の予定が表示されます。",
+    "Studioがカレンダーと Spotify の連携方法を順を追って説明し、カレンダーのリンクが違う場合はすぐに知らせます。",
+    "新テーマ「ブルータリスト ダーク」を追加し、他と似ていた10個のテーマを削除しました。"
+   ],
+   "fixed": [
+    "ホーム画面の文字が、すべてのテーマで壁紙の上でも読めるようになりました。",
+    "プレイ時間はゲームの起動時から数え、温度は緑・黄・赤で表示されます。",
+    "Studioのアプリとゲームのページが、再読み込みしても欠けなくなりました。"
+   ]
+  },
   "1.3.0": {
    "new": [
     "天気画面に本物のような空。太陽、実際の満ち欠けの月、雲、雨、嵐、雪がカードの後ろに表示されます。",

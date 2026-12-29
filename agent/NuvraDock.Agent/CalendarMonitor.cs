@@ -7,6 +7,11 @@ public sealed record CalendarEvent(string Title, long Start, long End, bool AllD
 
 public sealed record CalendarSnapshot(IReadOnlyList<CalendarEvent> Events, long Updated, IReadOnlyList<string> Errors);
 
+public sealed record CalendarTestRequest(string? Url);
+
+/// <summary>Status: ok, http (Code), not-ical, bad-address or unreachable. Count: events still to end in the window.</summary>
+public sealed record CalendarTestResult(string Status, int Count = 0, int? Code = null);
+
 /// <summary>
 /// Upcoming events from iCalendar (ICS) feeds — Google's "secret address in iCal format", Outlook's published
 /// calendar link, iCloud public calendars, any CalDAV server's export. Fetched every 10 minutes; the URLs stay on
@@ -57,21 +62,9 @@ public sealed class CalendarMonitor(ConfigStore config, ILogger<CalendarMonitor>
             var name = string.IsNullOrWhiteSpace(src.Name) ? "Calendar" : src.Name;
             try
             {
-                var url = src.Url.Trim();
-                if (url.StartsWith("webcal://", StringComparison.OrdinalIgnoreCase)) url = "https://" + url[9..];
-                string text;
-                if (url.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
-                {
-                    text = await Http.GetStringAsync(url, ct);
-                }
-                else if (File.Exists(url))
-                {
-                    text = await File.ReadAllTextAsync(url, ct);
-                }
-                else
-                {
-                    continue;
-                }
+                if (await ReadAsync(src.Url, ct) is not { } text) continue;
+                // a web page (an embed or share link) parses as "no events": say so instead of showing an empty agenda
+                if (!Ics.IsCalendar(text)) throw new InvalidDataException("the address does not return an iCalendar (ICS) file");
                 var fresh = Ics.Parse(text, from, to).Select(e => e with { Calendar = name, Color = src.Color ?? "#60a5fa" }).ToList();
                 _lastGood[src.Url] = fresh;
                 events.AddRange(fresh);
@@ -88,6 +81,32 @@ public sealed class CalendarMonitor(ConfigStore config, ILogger<CalendarMonitor>
         if (sources.Count > 0) log.LogInformation("calendars: {Count} events{Errors}", events.Count, errors.Count > 0 ? "; " + string.Join("; ", errors) : "");
     }
 
+    /// <summary>The text behind a calendar address (http, https, webcal or a file on this computer); null when it is none of these.</summary>
+    private static async Task<string?> ReadAsync(string address, CancellationToken ct)
+    {
+        var url = address.Trim();
+        if (url.StartsWith("webcal://", StringComparison.OrdinalIgnoreCase)) url = "https://" + url[9..];
+        if (url.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            return await Http.GetStringAsync(url, ct);
+        return File.Exists(url) ? await File.ReadAllTextAsync(url, ct) : null;
+    }
+
+    /// <summary>Opens an address the user just pasted, before it is saved. The answer never repeats the address.</summary>
+    internal static async Task<CalendarTestResult> TestAsync(string? address, CancellationToken ct)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(address) || await ReadAsync(address, ct) is not { } text) return new("bad-address");
+            if (!Ics.IsCalendar(text)) return new("not-ical");
+            var now = DateTime.UtcNow;
+            var nowMs = new DateTimeOffset(now).ToUnixTimeMilliseconds();
+            return new("ok", Ics.Parse(text, now, now.AddDays(DaysAhead)).Count(e => e.End > nowMs));
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode is { } code) { return new("http", Code: (int)code); }
+        catch (Exception ex) when (ex is UriFormatException or InvalidOperationException) { return new("bad-address"); }
+        catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException || ex is OperationCanceledException && !ct.IsCancellationRequested) { return new("unreachable"); }
+    }
+
     /// <summary>The event happening now (not all-day), if any, optionally only those whose title contains one of the names.</summary>
     public CalendarEvent? Current(string[] names)
     {
@@ -100,6 +119,8 @@ public sealed class CalendarMonitor(ConfigStore config, ILogger<CalendarMonitor>
 /// <summary>A small iCalendar reader: VEVENTs with time zones and the common recurrence rules.</summary>
 public static class Ics
 {
+    public static bool IsCalendar(string text) => text.AsSpan().TrimStart("\uFEFF \t\r\n").StartsWith("BEGIN:VCALENDAR", StringComparison.OrdinalIgnoreCase);
+
     private sealed class Prop(string name, Dictionary<string, string> pars, string value)
     {
         public string Name = name; public Dictionary<string, string> Params = pars; public string Value = value;

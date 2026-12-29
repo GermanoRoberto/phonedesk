@@ -37,7 +37,7 @@ Quando os prints de `docs/screenshots/` mudarem, gere os WebP de novo (largura 1
 
 ## Temas na página
 
-A seção de temas usa as mesmas cores de `panel/index.html` (`PHONEDESK_THEMES` e `PHONEDESK_THEMES_VIBRANT`). Se um tema mudar no app, atualize a tabela em `assets/site.js`. Os temas com nome de marca de terceiros (Apple StandBy, Nest Hub Clean, Nothing / LED, Braun Industrial e Tahoe Glass) ficaram fora da página de propósito.
+A seção de temas usa as mesmas cores de `panel/index.html` (`PHONEDESK_THEMES` e `PHONEDESK_THEMES_VIBRANT`). Se um tema mudar no app, atualize a tabela em `assets/site.js`. Os temas com nome de marca de terceiros (Braun Industrial e Tahoe Glass) ficaram fora da página de propósito.
 
 ## Idiomas
 

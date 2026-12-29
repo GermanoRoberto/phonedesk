@@ -54,7 +54,7 @@
  "deck.alt": "Renkli tuşlarla kısayol ekranı",
  "perf.title": "Oyundan çıkmadan PC'nin nasıl dayandığını görün.",
  "perf.text": "İşlemci, bellek, ekran kartı, disk, ağ ve ping; canlı mini grafiklerle. Windows'ta Oyun modu neyin çalıştığını tanır ve oyun süresini sayar.",
- "perf.li1": "Steam, Epic Games ve Xbox oyunlarını tanır (Windows)",
+ "perf.li1": "Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net ve Xbox oyunlarını tanır (Windows)",
  "perf.li2": "GPU kullanımı ve VRAM; NVIDIA kartla ya da LibreHardwareMonitor açıkken sıcaklık",
  "perf.li3": "Gerçek zamanlı ping ve ağ",
  "perf.li4": "Windows'ta işlemci sıcaklığı, <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a> ile",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "Örnek Grup",
  "themes.pickLabel": "Bir tema seçin",
  "themes.vibrant": "Canlı renkler",
- "themes.note": "Bazı temaların iki sürümü var: sade ve canlı. Uygulamada 28 tema ve kendi renklerinizle bir Özel tema bulunur.",
+ "themes.note": "Bazı temaların iki sürümü var: sade ve canlı. Uygulamada 19 tema ve kendi renklerinizle bir Özel tema bulunur.",
  "studio.title": "Her şey PC'den, <strong>canlı önizlemeyle ayarlanır.</strong>",
  "studio.lead": "Studio, bilgisayarınızın tarayıcısında kendi dilinizde açılır ve değişiklik yaparken telefonu yanında gösterir. Küçük ekranda yazı yazmaya gerek yok.",
  "studio.alt": "Telefon önizlemesiyle bilgisayar tarayıcısında Studio",
@@ -186,6 +186,19 @@
  "js.copyFail": "Seçip kopyalayın",
  "js.downloadFor": "{os} için ücretsiz indir",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "Performans, PC'de herhangi bir mağazadan oyun açıldığında kendiliğinden açılır: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot ve Battle.net.",
+    "PC kapalıyken StandBy güncel hava durumunu ve sıradaki randevuyu gösterir.",
+    "Studio, takvimi ve Spotify'ı bağlamayı adım adım anlatır ve takvim bağlantısı yanlışsa hemen uyarır.",
+    "Yeni Brütalist Koyu tema geldi, diğerlerine benzeyen 10 tema kaldırıldı."
+   ],
+   "fixed": [
+    "Ana ekrandaki metin tüm temalarda duvar kâğıdı üzerinde okunuyor.",
+    "Oyun süresi oyunun açılışından itibaren sayılıyor, sıcaklık yeşil, sarı veya kırmızı oluyor.",
+    "Studio'daki uygulamalar ve oyunlar sayfası yenilendiğinde artık eksik kalmıyor."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Hava ekranında gerçek bir gökyüzü: güneş, gerçek evresiyle ay, bulutlar, yağmur, fırtına ve kar kartların arkasında görünür.",

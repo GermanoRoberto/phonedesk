@@ -54,7 +54,7 @@
  "deck.alt": "Snelkoppelingenscherm met kleurrijke toetsen",
  "perf.title": "Zie hoe je pc het bijhoudt, zonder het spel te verlaten.",
  "perf.text": "CPU, geheugen, videokaart, schijf, netwerk en ping met live minigrafieken. Op Windows herkent de Game-modus wat er draait en houdt hij bij hoe lang je speelt.",
- "perf.li1": "Herkent games van Steam, Epic Games en Xbox (Windows)",
+ "perf.li1": "Herkent games van Steam, Epic Games, EA, Ubisoft, GOG, Riot, Battle.net en Xbox (Windows)",
  "perf.li2": "GPU-gebruik en VRAM; temperatuur met een NVIDIA-kaart of met LibreHardwareMonitor open",
  "perf.li3": "Ping en netwerk in realtime",
  "perf.li4": "Processortemperatuur in Windows, met <a href=\"#temperatura-cpu\">LibreHardwareMonitor</a>",
@@ -109,7 +109,7 @@
  "themes.demoArtist": "Voorbeeldband",
  "themes.pickLabel": "Kies een thema",
  "themes.vibrant": "Levendige kleuren",
- "themes.note": "Sommige thema's hebben twee versies: ingetogen en levendig. De app heeft 28 thema's, plus een Aangepast thema met je eigen kleuren.",
+ "themes.note": "Sommige thema's hebben twee versies: ingetogen en levendig. De app heeft 19 thema's, plus een Aangepast thema met je eigen kleuren.",
  "studio.title": "Alles instellen vanaf je pc, <strong>met een live voorbeeld.</strong>",
  "studio.lead": "De Studio opent in de browser van je computer, in jouw taal, en toont de telefoon ernaast terwijl je dingen aanpast. Niet meer typen op dat kleine scherm.",
  "studio.alt": "Studio in de browser van de computer, met het voorbeeld van de telefoon",
@@ -186,6 +186,19 @@
  "js.copyFail": "Selecteer en kopieer",
  "js.downloadFor": "Gratis downloaden voor {os}",
  "releases": {
+  "1.4.1": {
+   "new": [
+    "Prestaties opent vanzelf als er op de pc een game opent, uit elke winkel: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot en Battle.net.",
+    "StandBy toont met de pc uit het actuele weer en je volgende afspraak.",
+    "De Studio legt stap voor stap uit hoe je je agenda en Spotify koppelt, en meldt meteen als de agendalink de verkeerde is.",
+    "Nieuw thema Brutalistisch donker, en de 10 thema's die op andere leken zijn verwijderd."
+   ],
+   "fixed": [
+    "Tekst op het startscherm is in elk thema leesbaar op de achtergrond.",
+    "De speeltijd telt vanaf het openen van de game, en de temperatuur wordt groen, geel of rood.",
+    "Apps en games in de Studio is niet langer onvolledig na het herladen van de pagina."
+   ]
+  },
   "1.3.0": {
    "new": [
     "Een echte lucht op het weerscherm: zon, maan met de werkelijke fase, wolken, regen, onweer en sneeuw verschijnen achter de kaarten.",
