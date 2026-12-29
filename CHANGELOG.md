@@ -4,7 +4,7 @@ Todas as mudanças notáveis do **Nuvra Dock** serão documentadas neste arquivo
 
 ---
 
-## [1.4.0] — 2026-12-28
+## [1.4.0] — 2026-12-29
 
 ### Novidades
 - **Desempenho abre sozinha com o jogo:** quando um jogo abre no PC, o painel vai de qualquer tela para a Desempenho no modo Jogo, uma vez por jogo aberto, e volta para a tela anterior quando ele fecha, a menos que você tenha trocado de tela. Não acontece durante o StandBy. Dá para desligar em Studio › Apps e jogos › Telas do painel.
