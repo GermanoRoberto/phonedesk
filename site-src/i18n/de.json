@@ -186,7 +186,7 @@
  "js.copyFail": "Markieren und kopieren",
  "js.downloadFor": "Kostenlos für {os} herunterladen",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "Leistung öffnet sich von selbst, wenn am PC ein Spiel startet, egal aus welchem Store: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot und Battle.net.",
     "StandBy zeigt bei ausgeschaltetem PC das aktuelle Wetter und den nächsten Termin.",

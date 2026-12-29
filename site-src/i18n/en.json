@@ -186,7 +186,7 @@
  "js.copyFail": "Select and copy",
  "js.downloadFor": "Free download for {os}",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "Performance opens by itself when a game opens on the PC, from any store: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot and Battle.net.",
     "StandBy with the PC off shows up-to-date weather and your next appointment.",

@@ -186,7 +186,7 @@
  "js.copyFail": "Selecciona y copia",
  "js.downloadFor": "Descargar gratis para {os}",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "Rendimiento se abre solo cuando se abre un juego en el PC, de cualquier tienda: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot y Battle.net.",
     "StandBy con el PC apagado muestra el clima actualizado y la próxima cita.",

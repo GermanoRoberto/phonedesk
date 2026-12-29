@@ -186,7 +186,7 @@
  "js.copyFail": "선택해서 복사하세요",
  "js.downloadFor": "{os}용 무료 다운로드",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "PC에서 게임이 열리면 어느 스토어의 게임이든 성능 화면이 자동으로 열립니다: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot, Battle.net.",
     "PC가 꺼져 있을 때 StandBy에 최신 날씨와 다음 일정이 표시됩니다.",

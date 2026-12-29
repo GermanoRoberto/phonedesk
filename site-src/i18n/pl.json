@@ -186,7 +186,7 @@
  "js.copyFail": "Zaznacz i skopiuj",
  "js.downloadFor": "Pobierz za darmo na {os}",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "Wydajność otwiera się sama, gdy na PC uruchomi się gra z dowolnego sklepu: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot i Battle.net.",
     "StandBy przy wyłączonym PC pokazuje aktualną pogodę i najbliższe spotkanie.",

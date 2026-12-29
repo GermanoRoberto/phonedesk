@@ -186,7 +186,7 @@
  "js.copyFail": "Označte a zkopírujte",
  "js.downloadFor": "Stáhnout zdarma pro {os}",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "Výkon se sám otevře, když se na PC spustí hra z jakéhokoli obchodu: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot a Battle.net.",
     "StandBy při vypnutém PC ukazuje aktuální počasí a další událost.",

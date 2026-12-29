@@ -186,7 +186,7 @@
  "js.copyFail": "Seçip kopyalayın",
  "js.downloadFor": "{os} için ücretsiz indir",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "Performans, PC'de herhangi bir mağazadan oyun açıldığında kendiliğinden açılır: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot ve Battle.net.",
     "PC kapalıyken StandBy güncel hava durumunu ve sıradaki randevuyu gösterir.",

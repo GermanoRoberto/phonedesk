@@ -186,7 +186,7 @@
  "js.copyFail": "請選中後複製",
  "js.downloadFor": "免費下載 {os} 版",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "在電腦上開啟任何商店的遊戲時，效能會自動開啟：Steam、Epic、Xbox、EA、Ubisoft、GOG、Riot 和 Battle.net。",
     "電腦關機時，StandBy 會顯示最新天氣和下一個行程。",

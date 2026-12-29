@@ -186,7 +186,7 @@
  "js.copyFail": "Sélectionnez et copiez",
  "js.downloadFor": "Télécharger gratuitement pour {os}",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "Performances s'ouvre tout seul quand un jeu s'ouvre sur le PC, quelle que soit la boutique : Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot et Battle.net.",
     "StandBy avec le PC éteint affiche la météo à jour et le prochain rendez-vous.",

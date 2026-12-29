@@ -186,7 +186,7 @@
  "js.copyFail": "Hãy chọn rồi sao chép",
  "js.downloadFor": "Tải miễn phí cho {os}",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "Hiệu năng tự mở khi một game mở trên PC, từ mọi cửa hàng: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot và Battle.net.",
     "StandBy khi PC tắt hiển thị thời tiết mới nhất và lịch hẹn tiếp theo.",

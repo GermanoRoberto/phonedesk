@@ -187,7 +187,7 @@
  "js.copyFail": "Selecione e copie",
  "js.downloadFor": "Baixar grátis para {os}",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "Desempenho abre sozinha quando um jogo abre no PC, de qualquer loja: Steam, Epic, Xbox, EA, Ubisoft, GOG, Riot e Battle.net.",
     "StandBy com o PC desligado mostra o clima atualizado e o próximo compromisso.",

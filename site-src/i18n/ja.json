@@ -186,7 +186,7 @@
  "js.copyFail": "選択してコピーしてください",
  "js.downloadFor": "{os} 版を無料ダウンロード",
  "releases": {
-  "1.4.0": {
+  "1.4.1": {
    "new": [
     "PCでゲームを起動すると、どのストアのゲームでもパフォーマンスが自動で開きます：Steam、Epic、Xbox、EA、Ubisoft、GOG、Riot、Battle.net。",
     "PCの電源が切れているときのStandByに、最新の天気と次の予定が表示されます。",
