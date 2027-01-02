@@ -2262,6 +2262,8 @@
     .rd-tc-ft { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--pd-muted); margin-top: 8px; font-weight: 500; position: relative; z-index: 1; }
     .rd-tc-ft span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rd-tc-ft b { color: var(--pd-text); font-weight: 600; white-space: nowrap; }
+    /* nome do processador + "RAM x/y GB" na mesma linha: em tela estreita o nome era cortado */
+    @media (max-width: 860px) { #cardGCpu .rd-tc-ft { font-size: 10.5px; gap: 6px; } }
     .rd-tc-ft-abs { margin-top: auto; }
     .rd-temp { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: #15803d; color: #ffffff; }
     /* cor cheia, para ler bem em qualquer tema: verde tranquilo, amarelo quente, vermelho perto do limite */
@@ -5292,7 +5294,7 @@ const LEGACY_THEME_MAP = { default: 'standby-oled', amoled: 'standby-oled', midn
           document.getElementById('ramBar').style.width = `${pct}%`;
           document.getElementById('ramTotal').textContent = `de ${tot.toFixed(1)} GB`;
           document.getElementById('ramAvail').textContent = `${avail} GB`;
-          document.getElementById('gRam').textContent = `${used.toFixed(1)}/${tot.toFixed(1)} GB`;
+          document.getElementById('gRam').textContent = `RAM ${used.toFixed(1)}/${tot.toFixed(1)} GB`;
           setHigh('cardRam', pct >= 85);
         }
 
